@@ -151,3 +151,30 @@ test('save and close leaves unsaved input open until a successful save actually 
   assert.equal(f.window.closed,true);
 });
 
+test('malformed IPC data cannot clear dirty state, consume a close request or start an export',async()=>{
+  const f=environment();
+  await f.api.start();
+  const sender=f.window.webContents;
+  const ipc=(name,value)=>f.handlers.get('guitarist:'+name)({sender,senderFrame:sender.mainFrame},value);
+
+  await ipc('set-dirty',true);
+  await assert.rejects(ipc('set-dirty','false'),/onbewaarde wijzigingen/);
+  f.closeAnswer(0);
+  f.window.close();
+  assert.equal(f.window.closed,false);
+  assert.deepEqual(f.window.messages,[['guitarist:save-before-close']]);
+  await assert.rejects(ipc('complete-close-save',{saved:false}),/is opgeslagen/);
+
+  const bytes=new TextEncoder().encode('<score-partwise/>');
+  await assert.rejects(ipc('save',null),/uitvoerformaat/);
+  await assert.rejects(ipc('save',{kind:'xml',title:['Title'],bytes}),/titel/);
+  await assert.rejects(ipc('save',{kind:'xml',title:'Title',bytes:[60,62]}),/bestandsgegevens/);
+  await assert.rejects(ipc('save-separate-outputs',{kind:'xml',entries:[{title:'Valid',bytes},,]}),/uitvoerformaat/);
+  await assert.rejects(ipc('recognize',{name:'score.pdf',bytes,pages:['1']}),/paginanummers/);
+  assert.deepEqual(f.operations,[]);
+
+  await ipc('set-dirty',false);
+  assert.equal(await ipc('complete-close-save',true),true);
+  assert.equal(f.window.closed,true);
+});
+

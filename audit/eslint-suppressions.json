@@ -325,7 +325,7 @@
   },
   "src/project.mjs": {
     "complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "src/recognized-lead-sheet.mjs": {
@@ -388,11 +388,6 @@
   "src/tempo-line.mjs": {
     "complexity": {
       "count": 1
-    }
-  },
-  "src/tempo-model.mjs": {
-    "complexity": {
-      "count": 2
     }
   },
   "src/tool-window.mjs": {

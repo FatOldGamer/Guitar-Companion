@@ -1,4 +1,5 @@
 /* File readers emit concert MIDI pitches and use quarter-note units throughout. */
+import {validatedImportScore as checkScore} from './core/music-model.ts';
 import { parseChord, transposeChord } from './arrangement.mjs';
 import { mergeRecognizedLeadSheet } from './recognized-lead-sheet.mjs';
 import { joinRecognizedMeasures } from './recognized-measures.mjs';
@@ -55,13 +56,6 @@ function rhythmicGrid(end, changes = []) {
     cursor = next;
   }
   return output;
-}
-
-function checkScore(score) {
-  if (!score.parts.some(part => part.notes.length || part.chords.length || part.composed===true)) throw new Error('Er zijn geen leesbare noten of akkoorden gevonden.');
-  if (!score.measures.length || score.measures.some(bar => bar.start > 50_000 || bar.length > 256) || score.tempoMap.length > 10_000) throw new Error('Kies een fragment met een ondersteunde maatindeling.');
-  if (score.parts.length > MAX_PARTS || score.parts.reduce((sum, part) => sum + part.notes.length + part.chords.length, 0) > MAX_NOTES) throw new Error('Gebruik maximaal 128 partijen en 50.000 noten of akkoorden per bestand.');
-  return score;
 }
 
 function instrumentOf(name, program, percussion = false) {
@@ -861,7 +855,7 @@ function musicXmlBars(partEntries, catalog, score, recognizedPdf,sourcePages=[],
   score.tempo = tempos.get(0) ?? score.tempo;
   score.tempoMap = [{ beat: 0, bpm: score.tempo }, ...[...tempos].filter(([beat]) => beat > 0).sort(([a], [b]) => a - b).map(([beat, bpm]) => ({ beat, bpm }))];
   score.warnings.push(...warnings);
-  return checkScore(score);
+  return score;
 }
 
 export async function parseMusicXml(text, { name = 'Partituur.musicxml', recognizedPdf = false,sourcePages=[] } = {}) {
@@ -965,7 +959,7 @@ export async function parseMusicXml(text, { name = 'Partituur.musicxml', recogni
       result.warnings.push('De extra uitvoeringsroute van Guitarist Companion is ongeldig en is overgeslagen. De geschreven MusicXML-muziek is behouden.');
     }
   }
-  return result;
+  return checkScore(result);
 }
 
 async function compressedScore(bytes) {
@@ -1252,8 +1246,9 @@ export async function importMusic(file, { recognize, pages, signal, onStatus } =
       score = mergeRecognizedLeadSheet(score);
       restorePrintedChords(score, output.pdfChords);
       score = joinRecognizedMeasures(score, output.pdfMeasureJoins, output.pdfFirstMeasureLabel);
-      score = checkScore(verifiedPdfTranscription(score, sourceSha256, pageSelection));
+      score = verifiedPdfTranscription(score, sourceSha256, pageSelection);
     }
+    score = checkScore(score);
   } else if (isLegacyGp(bytes) || /^gp(?:[3-8]|x)?$/.test(ext)) score = await parseGuitarPro(bytes, { name });
   else if (decode.decode(bytes.subarray(0, 4)) === 'MThd' || ext === 'mid' || ext === 'midi') score = await parseMidi(bytes, { name });
   else if (['mxl', 'xml', 'musicxml'].includes(ext)) score = await readMusicXml(bytes, name);

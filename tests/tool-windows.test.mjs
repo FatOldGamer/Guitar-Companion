@@ -102,3 +102,31 @@ test('a person can keep an interactive action dialog open beyond the control tim
   t.mock.timers.tick(90000);await Promise.resolve();assert.equal(resolved,false);
   await env.invoke({op:'result',requestId:command.requestId,ok:true});assert.deepEqual(await request,{ok:true});env.manager.dispose();
 });
+
+test('malformed tool messages leave the published snapshot and pending edit intact',async()=>{
+  const env=environment();
+  await env.invoke({op:'publish',panels:{chords:{html:'original selection',revision:7}}});
+  await env.invoke({op:'open',key:'chords'});
+  const child=env.manager.windows.get('chords');
+  const count=child.webContents.messages.length;
+  await assert.rejects(env.invoke({op:'publish',panels:{
+    chords:{html:'replacement',revision:8},
+    tempo:{html:'invalid',revision:8,disabled:'false'},
+  }}),/vensterinhoud/);
+  assert.equal(child.webContents.messages.length,count);
+  assert.equal((await env.invoke({op:'ready'},child)).snapshot.html,'original selection');
+
+  const invalidControl={kind:'control',revision:7,index:0,values:[{tag:'INPUT',name:'tempo',value:90}]};
+  await assert.rejects(env.invoke({op:'relay',message:invalidControl},child),/gereedschapsbewerking/);
+  await assert.rejects(env.invoke({op:'relay',message:{kind:'action',revision:7,action:null}},child),/gereedschapsbewerking/);
+  assert.equal(env.main.webContents.messages.filter(row=>row.payload.type==='command').length,0);
+
+  const control={...invalidControl,values:[{tag:'INPUT',name:'tempo',value:'90',checked:false}]};
+  const waiting=env.invoke({op:'relay',message:control},child);
+  const {requestId,message}=env.main.webContents.messages.at(-1).payload;
+  assert.deepEqual(message,control);
+  await assert.rejects(env.invoke({op:'result',requestId,ok:'true'}),/vensteropdracht/);
+  assert.deepEqual(await env.invoke({op:'result',requestId,ok:true}),{done:true});
+  assert.deepEqual(await waiting,{ok:true});
+  env.manager.dispose();
+});

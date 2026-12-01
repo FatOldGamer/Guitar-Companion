@@ -15,6 +15,7 @@ const { fileURLToPath, pathToFileURL } = require('node:url');
 const { recoverPdfChords } = require('./pdf-chords.cjs');
 const { createSavedOutputs } = require('./saved-outputs.cjs');
 const { createRecentProjects, isProjectPath, projectTitle } = require('./recent-projects.cjs');
+const {mainRequest}=require('./ipc-contracts.cjs');
 const {createRecognitionProgress}=require('./recognition-progress.cjs');
 const {createPdfInspector}=require('./pdf-info.cjs');
 const {createToolWindows}=require('./tool-windows.cjs');
@@ -69,10 +70,10 @@ const trusted = url => {
 
 function handle(name, fn) {
   ipcMain.handle(`guitarist:${name}`, async (event, argument) => {
-    if (event.sender !== win?.webContents || event.senderFrame !== event.sender.mainFrame || !trusted(event.senderFrame.url)) {
+    if (event.sender !== win?.webContents || !event.senderFrame || event.senderFrame !== event.sender.mainFrame || !trusted(event.senderFrame.url)) {
       throw new Error('Aanvraag buiten het lokale hoofdvenster.');
     }
-    return fn(argument);
+    return fn(mainRequest(name,argument));
   });
 }
 
@@ -170,14 +171,12 @@ function exportBytes(kind,value) {
   return bytes;
 }
 
-async function saveSeparateOutputs({kind,entries}={}) {
-  if (!['pdf','xml','midi'].includes(kind)||!Array.isArray(entries)||!entries.length||entries.length>128)
-    throw Error('Kies minstens één partij en een uitvoerformaat.');
+async function saveSeparateOutputs({kind,entries}) {
   let total=0;
   const prepared=entries.map(entry=>{
-    total+=entry?.bytes?.byteLength??0;
+    total+=entry.bytes.byteLength;
     if(total>128*1024*1024)throw Error('Deze uitvoer is te groot. Exporteer de partijen per stuk.');
-    return {title:safeTitle(entry?.title),bytes:exportBytes(kind,entry?.bytes)};
+    return {title:safeTitle(entry.title),bytes:exportBytes(kind,entry.bytes)};
   });
   const directory=await dialog.showOpenDialog(win,{
     title:`Map voor ${formats[kind][1]}-bestanden kiezen`,
@@ -221,12 +220,11 @@ function omrHome() {
   return __dirname.includes('.asar') ? path.resolve(__dirname, '../../audiveris') : path.resolve(__dirname, '../.local/audiveris/Audiveris');
 }
 
-async function recognize({ name, bytes: value, pages = [] } = {}) {
+async function recognize({ name, bytes: value, pages }) {
   if (recognition) throw new Error('Er loopt al een herkenning.');
-  const bytes = fileBytes(value), extension = path.extname(String(name)).toLowerCase();
+  const bytes = fileBytes(value), extension = path.extname(name).toLowerCase();
   const valid = { '.pdf': () => bytes.subarray(0, 5).toString() === '%PDF-', '.png': () => bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])), '.jpg': () => bytes[0] === 255 && bytes[1] === 216, '.jpeg': () => bytes[0] === 255 && bytes[1] === 216, '.tif': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')), '.tiff': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')) };
   if (!owns(valid, extension) || !valid[extension]()) throw new Error('Kies een geldige PDF, PNG, JPG of TIFF.');
-  if (!Array.isArray(pages) || pages.length > 80 || !pages.every(page => Number.isInteger(page) && page > 0 && page <= 500)) throw new Error('Kies geldige paginanummers.');
   const home = omrHome(), executable = path.join(home, 'Audiveris.exe');
   const job = { controller: new AbortController(), child: null, canceled:false };
   recognition = job;
@@ -354,7 +352,7 @@ async function recognize({ name, bytes: value, pages = [] } = {}) {
     job.controller.signal.throwIfAborted();
     const resultBytes=await readBounded(result);
     outcome='completed';
-    return { name: path.parse(String(name)).name+path.extname(result), bytes: resultBytes, recognition:{ partial:partial||Boolean(recoveryPlan)||Boolean(rasterizedPages.length),jobId:job.progress.jobId,
+    return { name: path.parse(name).name+path.extname(result), bytes: resultBytes, recognition:{ partial:partial||Boolean(recoveryPlan)||Boolean(rasterizedPages.length),jobId:job.progress.jobId,
       ...(rasterizedPages.length?{rasterized:true,rasterizedPages,...(!recoveryPlan?{sourcePages:pages.length?[...new Set(pages)].sort((a,b)=>a-b):rasterSourcePages}:{})}:{}),
       ...(recoveryPlan?{recovered:true,sourcePages:recoveryPlan.sourcePages,skippedPages:recoveryPlan.skippedPages}:{}) },
       warnings, pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel };
@@ -437,14 +435,14 @@ handle('accept-open-file', async localFileId => {
   await recentProjects.openedFile(file.filename,file.title);
   file.accepted=true;
 });
-handle('save', async ({ kind, title, bytes: value, projectFileId } = {}) => {
+handle('save', async ({ kind, title, bytes: value, projectFileId }) => {
   const bytes=kind==='project'?fileBytes(value,projectLimit):exportBytes(kind,value);
   if(kind==='project')projectTitle(bytes);
   return saveOutput(kind, title, bytes, projectFileId);
 });
 handle('save-separate-outputs',saveSeparateOutputs);
 handle('output-preview-pdf',async()=>new Uint8Array(await win.webContents.printToPDF({preferCSSPageSize:true,printBackground:true})));
-handle('print-pdf', async ({ title } = {}) => saveOutput('pdf', title, await win.webContents.printToPDF({ preferCSSPageSize: true, printBackground: true })));
+handle('print-pdf', async ({ title }) => saveOutput('pdf', title, await win.webContents.printToPDF({ preferCSSPageSize: true, printBackground: true })));
 handle('reveal-saved', request => savedOutputs.reveal(request));
 handle('recent-projects', () => recentProjects.list());
 handle('open-recent-project', async request => {
@@ -459,7 +457,7 @@ handle('open-music-search',async request=>{
   await shell.openExternal(url);
   return {opened:true,provider:request.provider};
 });
-handle('inspect-pdf',({name,bytes:value}={})=>inspectPdf({name,bytes:fileBytes(value),runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined}));
+handle('inspect-pdf',({name,bytes:value})=>inspectPdf({name,bytes:fileBytes(value),runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined}));
 handle('recognize', recognize);
 handle('cancel-recognition', () => {
   if (!recognition || recognition.controller.signal.aborted) return false;
@@ -468,7 +466,7 @@ handle('cancel-recognition', () => {
   recognition.controller.abort(new Error('Notenherkenning geannuleerd.'));
   return true;
 });
-handle('set-dirty', value => { dirty = value === true; });
+handle('set-dirty', value => { dirty = value; });
 handle('complete-close-save', saved=>{
   if(!closeSaveRequested)return false;
   closeSaveRequested=false;

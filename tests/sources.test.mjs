@@ -112,6 +112,13 @@ test('MusicXML keeps pitched guitar and unpitched drum parts selectable', async 
   assert.equal((await resolveMusicPart(percussion)).partId,'D');
 });
 
+test('MusicXML rejects a note too short for the supported timeline before returning a score', async () => {
+  const malformed = scoreXml('Onleesbare duur', ['Gitaar'])
+    .replace('<divisions>2</divisions>', '<divisions>200000</divisions>')
+    .replace('<duration>8</duration>', '<duration>1</duration>');
+  await assert.rejects(importMusic({name: 'duur.musicxml', bytes: bytes(malformed)}), /ongeldige noten of akkoorden/);
+});
+
 test('MusicXML uses known instrument names only when the source omits a GM program', async () => {
   const score = await parseMusicXml(scoreXml('Orkestproef', ['B. Tbn.', 'Viola', '1st Violin', 'Double Bass', 'New Viola Study'])
     .replace('New Viola Study</part-name>','New Viola Study</part-name><score-instrument id="S5"><instrument-name>Oboe</instrument-name></score-instrument>')

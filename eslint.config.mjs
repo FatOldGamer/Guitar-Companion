@@ -13,4 +13,13 @@ export default [
     files: ['src/**/*.ts'],
     languageOptions: { parser: tsParser },
   },
+  {
+    files: ['src/core/**/*.{js,mjs,ts}'],
+    rules: {
+      'no-restricted-globals': ['error', {
+        globals: ['document', 'window', 'navigator', 'localStorage', 'sessionStorage', 'indexedDB', 'fetch'],
+        checkGlobalObject: true,
+      }],
+    },
+  },
 ];

@@ -79,6 +79,23 @@ test('malformed source parts and zero-beat meters are reported as invalid projec
   assert.throws(()=>verifyScore(badMeter),/ongeldige maatindeling/);
 });
 
+test('the project boundary reports malformed notes as music errors', () => {
+  for (const badNote of [null, [], {beat: '0', duration: 4, midi: 64}, {beat: 0, duration: 0, midi: 64}]) {
+    const source = score();
+    source.parts[0].notes = [badNote];
+    assert.throws(() => parseProject(projectBytes(source, 'guitar', {})), /ongeldige noten of akkoorden/);
+  }
+});
+
+test('a project source reference requires an actual saved document', () => {
+  const source = score();
+  source.parts[0].sourceId = 'toString';
+  assert.throws(() => parseProject(projectBytes(source, 'guitar', {}, undefined, undefined, {})), /bronverwijzing/);
+  const documents = {toString: {name: 'bron.pdf', base64: 'ZmlsZQ=='}};
+  const parsed = parseProject(projectBytes(source, 'guitar', {}, undefined, undefined, documents));
+  assert.deepEqual(parsed.documents, documents);
+});
+
 test('reopening checks track-specific grids and the actual anchors used by the layout planners',()=>{
   const source=score();
   source.measures.push({...source.measures[0],start:4});

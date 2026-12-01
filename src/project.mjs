@@ -1,3 +1,5 @@
+import {isDataRecord as object,validateScoreShape} from './core/music-model.ts';
+import {readProjectBytes,readProjectRecord} from './core/project-boundary.ts';
 import {validateFineOffset,validatePerformanceOrder} from './navigation.mjs';
 import {validateBeamMetadata} from './beam-metadata.mjs';
 import {validatePhraseData} from './phrase-data.mjs';
@@ -18,7 +20,6 @@ import {sheetSizes} from './sheet-sizes.mjs';
 
 const finite = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
 const text = value => typeof value === 'string' && value.length <= 1000;
-const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const integer = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 const choice = (...values) => value => values.includes(value);
 const flag = value => typeof value === 'boolean';
@@ -126,11 +127,10 @@ function practiceIsValid(practice){
   return Object.entries(shape).every(([field,test])=>optional(practice,field,test));
 }
 
+/** @param {unknown} score @returns {import('./core/music-model.ts').Score} */
 export function verifyScore(score,{archived=false}={}) {
-  if (!score || !text(score.title) || !finite(score.tempo, 15, 1000)
-    || !Array.isArray(score.measures) || !score.measures.length || score.measures.length > 1500
-    || !Array.isArray(score.parts) || !score.parts.length || score.parts.length > 128) throw new Error('De bron bevat geen ondersteunde partituur.');
-  verifyMeasureGrid(score.measures);
+  validateScoreShape(score);
+  verifyMeasureMetadata(score.measures);
   if(Object.hasOwn(score,'noteCompositionEdits')){
     const record=score.noteCompositionEdits;
     if(!object(record)||record.version!==1||!text(record.partId)||!object(record.originalPart)||record.originalPart.id!==record.partId||!Array.isArray(record.originalPart.notes)||!Array.isArray(record.originalPart.chords)||!Array.isArray(record.operations)||record.operations.length>200||record.operations.some(row=>!object(row)||!text(row.type)||!integer(row.notes,0,90000)||!Array.isArray(row.measures)||row.measures.some(index=>!integer(index,0,1499)))||JSON.stringify(record).length>12000000)throw Error('Het archief van de nootbewerkingen is ongeldig.');
@@ -139,84 +139,42 @@ export function verifyScore(score,{archived=false}={}) {
   }
   if(Object.hasOwn(score,'compositionEdits'))validateCompositionEdits(score.compositionEdits);
   if(Object.hasOwn(score,'performanceOrder'))validatePerformanceOrder(score.performanceOrder,score.measures.length);
-  const ids = new Set();
   for (const part of score.parts) {
-    if (!object(part) || !text(part.id) || ids.has(part.id) || !text(part.name) || !Array.isArray(part.notes) || !Array.isArray(part.chords)
-      || part.notes.length > 90000 || part.chords.length > 25000) throw new Error('De bron bevat een ongeldige partij.');
-    ids.add(part.id);
     if(!optional(part,'program',value=>integer(value,0,127))||!optional(part,'midiProgram',value=>integer(value,0,127))||!optional(part,'channel',value=>integer(value,0,15))||
       !optional(part,'percussion',flag)||!optional(part,'independent',flag)||!optional(part,'clef',choice(...CLEFS,'G','F','C','TAB'))||!optional(part,'clefLine',value=>integer(value,1,5))||!optional(part,'staves',value=>integer(value,1,MAX_STAVES))||
       !optional(part,'tuning',value=>Array.isArray(value)&&value.length>=1&&value.length<=12&&value.every(n=>integer(n,0,127)))||!optional(part,'writtenOctaveShift',v=>integer(v,-24,24)&&v%12===0)||!optional(part,'defaultDrumPitch',v=>integer(v,0,127))||!optional(part,'sourceNotation',validSourceNotation))throw Error('De instrumentgegevens van de partij zijn ongeldig.');
     if(!optional(part,'notationTransposition',isWrittenTransposition))throw Error('De geschreven instrumenttranspositie is ongeldig.');
-    if(!optional(part,'composed',flag)||part.notes.some(note=>!optional(note,'stem',choice('up','down','none','double'))))throw Error('De compositie bevat een ongeldige stem of stokrichting.');
-    if(part.measures!=null)verifyMeasureGrid(part.measures);
+    if(part.notes.some(note=>!optional(note,'stem',choice('up','down','none','double'))))throw Error('De compositie bevat een ongeldige stem of stokrichting.');
+    if(part.measures!=null)verifyMeasureMetadata(part.measures);
     if(!optional(part,'staffClefEdits',edits=>validStaffClefEdits(edits,part,part.measures??score.measures,{requireOnGrid:!archived||Boolean(part.measures)})))throw Error('De bewerkte sleutels van de partij zijn ongeldig.');
     if(Object.hasOwn(part,'performanceOrder'))validatePerformanceOrder(part.performanceOrder,(part.measures??score.measures).length);
     if(Object.hasOwn(score,'performanceOrder')&&part.measures&&!part.independent&&!Object.hasOwn(part,'performanceOrder'))validatePerformanceOrder(score.performanceOrder,part.measures.length);
-    if(Object.hasOwn(part,'tempoMap')&&(!Array.isArray(part.tempoMap)||part.tempoMap.some(p=>!p||!beat(p.beat)||!finite(p.bpm,15,1000)||!optional(p,'transition',choice('step','linear'))||!optional(p,'beforeBpm',v=>finite(v,15,1000))||Object.hasOwn(p,'beforeBpm')&&p.transition!=='linear')))throw Error('De tempogegevens van de partij zijn ongeldig.');
-    if (part.notes.some(note => !note || !finite(note.beat, 0, 50000) || !finite(note.duration, .00001, 5000) || !Number.isInteger(note.midi) || !finite(note.midi, 0, 127))
-      || part.chords.some(chord => !chord || !finite(chord.beat, 0, 50000) || !text(chord.symbol) ||
-        !optional(chord,'strumming',validStrumming)||!optional(chord,'strummingMaterialized',flag)||
-        !optional(chord,'authoredGrip',grip=>object(grip)&&text(grip.symbol)&&grip.symbol.length<=1000&&integer(grip.capo,0,12)&&
-          Array.isArray(grip.tuning)&&grip.tuning.length===6&&grip.tuning.every(pitch=>integer(pitch,0,127))&&
-          Array.isArray(grip.frets)&&grip.frets.length===6&&grip.frets.some(Number.isInteger)&&grip.frets.every(fret=>fret===null||integer(fret,0,24-grip.capo))))) throw new Error('De bron bevat ongeldige noten of akkoorden.');
+    if(part.chords.some(chord=>!optional(chord,'strumming',validStrumming)||!optional(chord,'strummingMaterialized',flag)||
+      !optional(chord,'authoredGrip',grip=>object(grip)&&text(grip.symbol)&&grip.symbol.length<=1000&&integer(grip.capo,0,12)&&
+        Array.isArray(grip.tuning)&&grip.tuning.length===6&&grip.tuning.every(pitch=>integer(pitch,0,127))&&
+        Array.isArray(grip.frets)&&grip.frets.length===6&&grip.frets.some(Number.isInteger)&&grip.frets.every(fret=>fret===null||integer(fret,0,24-grip.capo))))) throw new Error('De bron bevat ongeldige noten of akkoorden.');
     for(const note of part.notes)if(Object.hasOwn(note,'beams'))validateBeamMetadata(note.beams);
     for(const note of part.notes)validatePhraseData(note,(part.measures??score.measures).length);
     for(const note of part.notes)if(Object.hasOwn(note,'expression')){validateNoteExpression(note.expression);noteExpressionBendTarget(note);}
   }
-  if(!optional(score,'warnings',value=>Array.isArray(value)&&value.length<=1000&&value.every(text)))throw new Error('De bron bevat ongeldige meldingen.');
-  if (score.tempoMap!=null && (!Array.isArray(score.tempoMap) || score.tempoMap.length > 10000 || score.tempoMap.some(mark => !mark || !finite(mark.beat, 0, 50000) || !finite(mark.bpm, 15, 1000) || !optional(mark,'transition',choice('step','linear')) || !optional(mark,'beforeBpm',value=>finite(value,15,1000)) || Object.hasOwn(mark,'beforeBpm')&&mark.transition!=='linear'))) throw new Error('De bron bevat ongeldige tempogegevens.');
   return score;
 }
 
-function verifyMeasureGrid(measures){
+function verifyMeasureMetadata(measures){
   const error=()=>new Error('De bron bevat een ongeldige maatindeling.');
-  if(!Array.isArray(measures)||!measures.length||measures.length>1500)throw error();
-  let end=0;
   for(const bar of measures){
-    if(!object(bar))throw error();
     validateEndingText(bar);
     if(!optional(bar,'sourceMeasureIndex',value=>value===null||integer(value,0,1499)) ||
       !optional(bar,'compositionInserted',flag))throw error();
-    if(!beat(bar.start)||!finite(bar.length,.01,256)||Math.abs(bar.start-end)>=1e-7
-      ||!integer(bar.numerator,1,64)||![1,2,4,8,16,32,64,128].includes(bar.denominator))throw error();
     if(!optional(bar,'staffClefs',changes=>Array.isArray(changes)&&changes.length<=256&&changes.every(change=>validStaffClef(change,bar.length))))throw error();
     validateFineOffset(bar);
-    end=bar.start+bar.length;
   }
 }
+
+const projectValidation = {verifyScore,settingsAreValid,practiceIsValid};
 
 export function parseProject(bytes) {
-  let value;
-  try { value = JSON.parse(new TextDecoder().decode(bytes)); }
-  catch { throw new Error('Dit projectbestand kan niet worden gelezen.'); }
-  return validateProjectRecord(value);
-}
-
-function validateProjectRecord(value) {
-  if (value?.kind !== 'guitarist-companion' || value.version !== 1) throw new Error('Dit is geen ondersteund Guitarist Companion-project.');
-  verifyScore(value.score);
-  const selected=value.score.parts.find(part=>part.id===value.partId);
-  if (!selected || !(selected.notes.length||selected.chords.length||selected.composed===true)) throw new Error('De gekozen partij ontbreekt in het project.');
-  if (!optional(value,'settings',settings=>settingsAreValid(settings,(selected.measures??value.score.measures).length)))throw new Error('De projectinstellingen zijn ongeldig.');
-  if (!optional(value,'practice',practiceIsValid))throw new Error('De oefeninstellingen zijn ongeldig.');
-  if(Object.hasOwn(value,'partStates')){
-    if(!object(value.partStates)||Object.keys(value.partStates).length>128)throw Error('De partijinstellingen zijn ongeldig.');
-    for(const [id,state]of Object.entries(value.partStates)){
-      const part=value.score.parts.find(p=>p.id===id);
-      if(!part||!object(state)||!optional(state,'settings',s=>settingsAreValid(s,(part.measures??value.score.measures).length))||!optional(state,'practice',practiceIsValid))throw Error('De partijinstellingen zijn ongeldig.');
-    }
-  }
-  if(Object.hasOwn(value,'documents')){
-    if(!object(value.documents)||Object.keys(value.documents).length>128)throw Error('De bronverzameling is ongeldig.');
-    for(const [id,document]of Object.entries(value.documents))if(!id||id.length>180||!object(document)||!text(document.name)||
-      typeof document.base64!=='string'||!document.base64.length||document.base64.length>28*1024*1024||document.base64.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(document.base64)||
-      document.base64.length/4*3-(document.base64.endsWith('==')?2:document.base64.endsWith('=')?1:0)>20*1024*1024||
-      !optional(document,'sha256',v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v))||!optional(document,'mime',text))throw Error('Een opgeslagen bronbestand is ongeldig.');
-  }
-  for(const part of value.score.parts)if(part.sourceId!==undefined&&(!text(part.sourceId)||!value.documents?.[part.sourceId]))throw Error('De bronverwijzing van een partij ontbreekt.');
-  value.settings ??= {};
-  return value;
+  return readProjectBytes(bytes,projectValidation);
 }
 
 function projectRecord(score,partId,settings,practice,partStates,documents) {
@@ -237,5 +195,5 @@ export function validateWorkspaceProject({score,partId,settings,practice,partSta
     const {base64,...metadata}=document;
     return [id,{...JSON.parse(JSON.stringify(metadata)),base64}];
   }));
-  return validateProjectRecord(normalized);
+  return readProjectRecord(normalized,projectValidation);
 }
