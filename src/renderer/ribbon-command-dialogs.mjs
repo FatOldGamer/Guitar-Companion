@@ -4,6 +4,7 @@ import { planPractice, PracticeSession } from '../practice.mjs';
 import { harmonyAuditionScore } from '../harmony-session.mjs';
 import { revealRibbonElement } from '../ribbon-disclosure-scroll.mjs';
 import { uiIcon } from '../ui-icons.mjs';
+import { SHORTCUTS, shortcutForAction } from './keyboard-shortcuts.mjs';
 
 function allRibbonCommands(services) {
   const { hasCommand, state, workspaceInspector, workspaceTools } = services;
@@ -11,7 +12,7 @@ function allRibbonCommands(services) {
     (a, b) => Number(b.id === state.ribbonTab) - Number(a.id === state.ribbonTab),
   );
   const template = document.createElement('template');
-  return areas.flatMap(({ id, label }) => {
+  const rows = areas.flatMap(({ id, label }) => {
     template.innerHTML = workspaceTools({ tab: id, commandIndex: true });
     for (const slot of template.content.querySelectorAll('[data-inspector-slot]'))
       slot.innerHTML = workspaceInspector(slot.dataset.inspectorSlot, id);
@@ -26,9 +27,15 @@ function allRibbonCommands(services) {
           control?.disabled || control?.getAttribute('aria-disabled') === 'true'
             ? control.dataset.cReason || 'Kies een passende selectie om deze opdracht te gebruiken.'
             : '';
-        return { ...row, control, reason };
+        return { ...row, control, reason, icon: control?.querySelector('[data-icon]')?.dataset.icon };
       });
   });
+  const known = new Set(rows.map(({ action }) => action));
+  for (const { action, label, icon, scope } of SHORTCUTS) {
+    if (known.has(action) || scope === 'gallery' || !hasCommand(action)) continue;
+    rows.push({ tab: scope === 'score' ? 'view' : state.ribbonTab, tabLabel: 'Sneltoetsen', action, label, icon });
+  }
+  return rows;
 }
 
 async function showRibbonCommand(services, { tab, action: command, control, reason }) {
@@ -89,10 +96,11 @@ async function openGlobalRibbonSearch(services) {
         ? `${matches.length} ${matches.length === 1 ? 'opdracht' : 'opdrachten'}`
         : 'Geen opdracht gevonden.';
     result.innerHTML = matches
-      .map(
-        ({ action, label, tabLabel, reason }, i) =>
-          `<li><button type="submit" class="button" value="match:${i}" data-c-global-result data-command-action="${escape(action)}"${reason ? ' data-d5-unavailable' : ''}><span>${escape(label)}</span><span>${escape(reason || tabLabel)}</span></button></li>`,
-      )
+      .map(({ action, label, tabLabel, reason, icon }, i) => {
+        const shortcut = shortcutForAction(action);
+        const hint = [label, shortcut?.label, shortcut?.note].filter(Boolean).join(' · ');
+        return `<li><button type="submit" class="button" value="match:${i}" data-c-global-result data-command-action="${escape(action)}" title="${escape(hint)}"${shortcut?.aria ? ` aria-keyshortcuts="${escape(shortcut.aria)}"` : ''}${reason ? ' data-d5-unavailable' : ''}><span>${uiIcon(icon ?? 'edit')}${escape(label)}</span><span>${escape(reason || tabLabel)}</span></button></li>`;
+      })
       .join('');
     result.scrollTop = 0;
   }
@@ -100,6 +108,11 @@ async function openGlobalRibbonSearch(services) {
   search.addEventListener('keydown', (event) => {
     if (event.isComposing) return;
     const first = result.querySelector('button');
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      form.closest('dialog').close('cancel');
+      return;
+    }
     if (event.key === 'Enter') {
       event.preventDefault();
       if (first) form.requestSubmit(first);
@@ -126,21 +139,12 @@ async function openGlobalRibbonSearch(services) {
 
 async function openRibbonHelp(services) {
   const { $, dialog, escape, state } = services;
-  const shortcuts = [
-    ['Zoek een opdracht in alle werkplekken', 'Ctrl+K'],
-    ['Muziek openen', 'Ctrl+O'],
-    ['Opslaan', 'Ctrl+S'],
-    ['Opslaan als', 'Ctrl+Shift+S'],
-    ['Ongedaan maken', 'Ctrl+Z'],
-    ['Opnieuw uitvoeren', 'Ctrl+Y'],
-    ['Alle noten selecteren', 'Ctrl+A'],
-    ['Selectie wissen', 'Escape'],
-    ['Spelen of pauzeren', 'Spatie'],
-    ['Noot invoegen op de notenbalk', '1'],
-    ['Noot omhoog of omlaag', '↑ / ↓'],
-    ['Fret invullen in TAB', '0–9'],
-    ['Geselecteerde noot wissen', 'Delete / Backspace'],
-  ];
+  const shortcuts = SHORTCUTS.flatMap(({ action, label, number }) => {
+    if (number === 6) return action.endsWith(':0') ? [['Fret invullen in TAB', '0–9']] : [];
+    if (number === 52) return action.endsWith('-1') ? [['Kies een greep in het Greepvenster', '1–9']] : [];
+    const binding = shortcutForAction(action);
+    return [[label, binding.label, binding.note]];
+  });
   const listenButtons = [
     ['length', 'Halve, kwart- en achtste noot', 'duration'],
     ['attack', 'Gewoon, staccato, tenuto', 'staccato'],
@@ -158,7 +162,7 @@ async function openRibbonHelp(services) {
   };
   const closed = dialog({
     title: 'Hulp en sneltoetsen',
-    body: `<section class="c-help"><dl>${shortcuts.map(([label, keys]) => `<dt>${escape(label)}</dt><dd><kbd>${escape(keys)}</kbd></dd>`).join('')}</dl><h3>Luister naar het verschil</h3><div class="c-help-examples">${listenButtons.map(([id, label, icon]) => `<button type="button" class="button" data-c-listen="${id}">${uiIcon(icon)}${escape(label)}</button>`).join('')}</div><p data-c-help-status role="status"></p></section>`,
+    body: `<section class="c-help"><dl>${shortcuts.map(([label, keys, note]) => `<dt>${escape(label)}</dt><dd title="${escape(note)}"><kbd>${escape(keys)}</kbd></dd>`).join('')}</dl><h3>Luister naar het verschil</h3><div class="c-help-examples">${listenButtons.map(([id, label, icon]) => `<button type="button" class="button" data-c-listen="${id}">${uiIcon(icon)}${escape(label)}</button>`).join('')}</div><p data-c-help-status role="status"></p></section>`,
     buttons: [['cancel', 'Gereed', true]],
   });
   const modal = $('dialog.modal[open]:last-of-type'),

@@ -2,6 +2,8 @@ import './workspace-styles.mjs';
 import {applyInterfaceAppearance, bindInterfaceAppearance} from './interface-appearance.mjs';
 import {bindRibbonDisclosureScroll, revealRibbonElement} from './ribbon-disclosure-scroll.mjs';
 import {filterRibbonCommands, findRibbonCommand, updateRibbonLegend} from './audit-c-workspace.mjs';
+import {ICON_GENRES,setIconGenre,uiIcon} from './ui-icons.mjs';
+import {resolveShortcut} from './renderer/keyboard-shortcuts.mjs';
 
 bindInterfaceAppearance();
 bindRibbonDisclosureScroll(document);
@@ -23,6 +25,14 @@ function snapshot(panel){
   const focused=controls().indexOf(active),scroll=content.scrollTop,searchFocused=inside&&active.matches('[data-c-filter]');
   const commandFocused=inside&&active.matches('button[data-action]')?active.dataset.action:null;
   content.innerHTML=panel.html;revision=panel.revision;pending=null;content.scrollTop=scroll;
+  const genre=content.querySelector('svg.ui-icon[data-genre]')?.dataset.genre;
+  if(ICON_GENRES.includes(genre)&&document.documentElement.dataset.genre!==genre){
+    document.documentElement.dataset.genre=genre;
+    setIconGenre(genre);
+    document.querySelector('#tool-drag').innerHTML=uiIcon('move');
+    document.querySelector('#dock-self').innerHTML=uiIcon('dock')+'Vastzetten';
+    document.querySelector('#hide-self').innerHTML=uiIcon('close');
+  }
   content.inert=Boolean(panel.disabled);
   for(const details of content.querySelectorAll('details')){const key=disclosureKey(details);if(disclosures.has(key))details.open=disclosures.get(key);}
   const search=content.querySelector('[data-c-filter]');
@@ -76,6 +86,6 @@ for(const eventType of ['focusin','pointerover'])content.addEventListener(eventT
   if(button)updateRibbonLegend(content,button);
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();api.toolRequest({op:'hide-self'});}});
-document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&['z','y'].includes(event.key.toLowerCase())&&!event.target.matches('input,textarea')){event.preventDefault();relay({kind:'history',action:event.key.toLowerCase()==='y'||event.shiftKey?'redo':'undo'});}});
+document.addEventListener('keydown',event=>{const key=resolveShortcut(event,['global']);if(key&&['undo','redo'].includes(key.action)){event.preventDefault();relay({kind:'history',action:key.action});}});
 api.onToolSnapshot(snapshot);
 const ready=await api.toolRequest({op:'ready'});tool=ready.key;document.querySelector('#workspace').dataset.ribbonTab=tool;document.querySelector('#tool-title').textContent=ready.title;snapshot(ready.snapshot);

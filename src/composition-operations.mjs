@@ -15,11 +15,17 @@ const near=(left,right)=>Math.abs(left-right)<EPS;
 const finite=(value,min,max)=>Number.isFinite(value)&&value>=min&&value<=max;
 const lane=note=>`${note.staff??1}:${note.voice??'1'}`;
 const endOf=note=>note.beat+note.duration;
+function matchesClearLane(note,operation){
+  return (operation.staff===undefined||(note.staff??1)===operation.staff)&&
+    (operation.voice===undefined||String(note.voice??1)===String(operation.voice))&&
+    (operation.string===undefined||note.string===operation.string);
+}
 const ordered=rows=>[...rows].sort((a,b)=>a.note.beat-b.note.beat||a.note.midi-b.note.midi||a.order-b.order);
 const labels={transpose:'Transponeren',diatonic:'Diatonisch verplaatsen',enharmonic:'Enharmonisch herschrijven','pitch-mirror':'Melodie spiegelen','reverse-pitches':'Toonvolgorde omkeren',retrograde:'Passage achterstevoren',
   'set-duration':'Nootwaarde wijzigen','scale-duration':'Nootwaarden schalen',dot:'Punt toevoegen',undot:'Punt verwijderen',shift:'Noten verschuiven',quantize:'Ritme uitlijnen',split:'Noten splitsen',join:'Noten samenvoegen',tie:'Overbinden',untie:'Overbinding verwijderen',slur:'Fraseboog toevoegen',unslur:'Fraseboog verwijderen',beam:'Waardestrepen verbinden',unbeam:'Waardestrepen losmaken','reset-beams':'Waardestrepen automatisch',stem:'Stokrichting wijzigen',voice:'Stem wijzigen',tuplet:'Antimetrische figuur maken','remove-tuplet':'Antimetrische figuur opheffen','delete-notes':'Noten in rusten veranderen','clear-range':'Passage in rusten veranderen','insert-note':'Noot invoegen','duplicate-notes':'Noten kopiëren','add-interval':'Interval toevoegen'};
 labels['set-note-pitch']='Noot en snaarpositie wijzigen';
 labels['set-staff-clef']='Sleutel plaatsen';
+labels['paste-notes']='Noten plakken';
 export const COMPOSITION_OPERATION_TYPES=Object.freeze(Object.keys(labels));
 export const TONAL_COMPOSITION_OPERATIONS=Object.freeze(['transpose','diatonic','enharmonic','pitch-mirror','reverse-pitches','add-interval']);
 
@@ -80,7 +86,7 @@ export function compositionOperationAvailability(score,partId,selection,operatio
     }
     const ctx=context(score,partId,selection,{copy:false,validate:false}),chosen=ordered(ctx.rows.filter(row=>row.selected));
     if(TONAL_COMPOSITION_OPERATIONS.includes(operation.type)&&(instrumentDefinition(ctx.part).percussion||chosen.some(row=>row.note.unpitched)))throw Error('Slagwerknoten zijn klanken, geen toonhoogten. Kies expliciet een slagwerkstem om de klank te wijzigen.');
-    if(['insert-note','clear-range'].includes(operation.type)){
+    if(['insert-note','clear-range','paste-notes'].includes(operation.type)){
       if(!ctx.measureIndices.length&&!chosen.length&&!Number.isFinite(operation.beat??operation.startBeat))throw Error('Selecteer een maat of een bestaande noot.');
     }else if(!chosen.length)throw Error('Selecteer eerst noten.');
     if(operation.type==='tie')tiePairs(ctx.rows);
@@ -359,12 +365,19 @@ export function applyCompositionOperation(score,partId,selection={},operation={}
   else if(type==='clear-range'){
     const spans=operation.startBeat!==undefined||operation.endBeat!==undefined?[{start:operation.startBeat,end:operation.endBeat}]:ctx.measureIndices.length?ctx.measureIndices.map(index=>({start:ctx.grid[index].start,end:ctx.grid[index].start+ctx.grid[index].length})):[{start:first,end:last}];
     if(spans.some(span=>!finite(span.start,0,ctx.end)||!finite(span.end,0,ctx.end)||span.end<=span.start))throw Error('Kies een bestaande passage om in rusten te veranderen.');
-    for(const span of spans)rows=rows.flatMap(row=>{const n=row.note;if(endOf(n)<=span.start+EPS||n.beat>=span.end-EPS)return[row];const pieces=[];if(n.beat<span.start-EPS){const piece=create({...n,duration:span.start-n.beat},row.origins);delete piece.note.tieStart;sanitizeRhythm(piece.note);retainAttackExpression(piece.note,n,true);pieces.push(piece);}if(endOf(n)>span.end+EPS){const piece=create({...n,beat:span.end,duration:endOf(n)-span.end},row.origins);delete piece.note.tieEnd;sanitizeRhythm(piece.note);retainAttackExpression(piece.note,n,false);pieces.push(piece);}return pieces;});
+    for(const span of spans)rows=rows.flatMap(row=>{const n=row.note;if(endOf(n)<=span.start+EPS||n.beat>=span.end-EPS||!matchesClearLane(n,operation))return[row];const pieces=[];if(n.beat<span.start-EPS){const piece=create({...n,duration:span.start-n.beat},row.origins);delete piece.note.tieStart;sanitizeRhythm(piece.note);retainAttackExpression(piece.note,n,true);pieces.push(piece);}if(endOf(n)>span.end+EPS){const piece=create({...n,beat:span.end,duration:endOf(n)-span.end},row.origins);delete piece.note.tieEnd;sanitizeRhythm(piece.note);retainAttackExpression(piece.note,n,false);pieces.push(piece);}return pieces;});
   }else if(type==='insert-note'){
     const beat=operation.beat??(ctx.measureIndices.length?ctx.grid[ctx.measureIndices[0]].start:last),note={beat,duration:operation.duration??1,midi:operation.midi??64,voice:String(operation.voice??'1'),staff:operation.staff??1};
     if(!Number.isInteger(note.midi)||!finite(note.midi,0,127)||!finite(note.duration,1/1024,5000)||!['1','2','3','4'].includes(note.voice)||!Number.isInteger(note.staff)||!finite(note.staff,1,8))throw Error('Kies een geldige toonhoogte, nootwaarde, stem en notenbalk.');
     entryProperties(note,operation,ctx.part);
     for(const row of rows)row.selected=false;rows.push(create(note));
+  }else if(type==='paste-notes'){
+    const incoming=operation.notes;
+    if(!Array.isArray(incoming)||!incoming.length||incoming.length+rows.length>90000)throw Error('Kopieer eerst een geldige selectie noten.');
+    const definition=instrumentDefinition(ctx.part);
+    if(incoming.some(note=>Boolean(note.unpitched)!==definition.percussion))throw Error('Plak noten in een partij met hetzelfde soort toonhoogten.');
+    for(const row of rows)row.selected=false;
+    for(const note of incoming)rows.push(create(note));
   }else if(type==='duplicate-notes'||type==='add-interval'){
     if(type==='duplicate-notes'&&!finite(operation.offset??last-first,-50000,50000))throw Error('Kies een geldige plaats voor de kopie.');
     if(type==='add-interval'&&(!Number.isInteger(operation.semitones)||!finite(operation.semitones,-48,48)||operation.semitones===0))throw Error('Kies een interval van minstens een halve toon.');

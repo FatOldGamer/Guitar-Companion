@@ -220,13 +220,13 @@
   },
   "src/main.mjs": {
     "complexity": {
-      "count": 33
+      "count": 32
     },
     "max-lines": {
       "count": 1
     },
     "max-lines-per-function": {
-      "count": 4
+      "count": 3
     }
   },
   "src/manual-score-entry.mjs": {
