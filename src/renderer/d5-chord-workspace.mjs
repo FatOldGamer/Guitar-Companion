@@ -1,5 +1,6 @@
 import { parseHarmonyChord } from '../harmony-theory.mjs';
-import { uiIcon } from '../ui-icons.mjs';
+import { getIconGenre, uiIcon } from '../ui-icons.mjs';
+import { genrePitchText } from '../project-genre.mjs';
 import { CHORD_TASK_STEPS, createChordTaskState } from './d5-chord-task-state.mjs';
 import { shortcutForAction } from './keyboard-shortcuts.mjs';
 import {
@@ -19,7 +20,7 @@ import {
 } from './d5-chord-model.mjs';
 
 const escape = (value) =>
-  String(value ?? '').replace(
+  genrePitchText(value, getIconGenre()).replace(
     /[&<>"']/g,
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
   );

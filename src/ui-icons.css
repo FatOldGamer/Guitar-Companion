@@ -48,7 +48,7 @@ svg.ui-icon[data-genre][data-icon] {
   --icon-size: 24px;
 }
 
-:where([role='menu'], .command-search-results, .command-result, .d5-palette-results) {
+:where([role='menu'], .command-search-results, .command-result, .d5-palette-results, .d5-menu, .c-global-command-results) {
   --icon-size: 16px;
 }
 

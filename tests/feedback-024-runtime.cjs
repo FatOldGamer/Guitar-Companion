@@ -16447,6 +16447,9 @@ var sheetSizes = sheetSizeGroups.flatMap(([group3, , entries]) => entries.map(([
 })));
 var sizeByName = new Map(sheetSizes.map((size) => [size.name, size]));
 
+// src/project-genre.mjs
+var projectGenres = Object.freeze(["standaard", "akoestisch", "klassiek", "blues", "jazz", "rock"]);
+
 // src/project.mjs
 var finite2 = (value2, min, max) => Number.isFinite(value2) && value2 >= min && value2 <= max;
 var text3 = (value2) => typeof value2 === "string" && value2.length <= 1e3;
@@ -16591,6 +16594,7 @@ function practiceIsValid(practice) {
 }
 function verifyScore(score, { archived = false } = {}) {
   validateScoreShape(score);
+  if (!optional(score, "projectGenre", choice(...projectGenres))) throw Error("Kies een geldig projectgenre.");
   verifyMeasureMetadata(score.measures);
   if (Object.hasOwn(score, "noteCompositionEdits")) {
     const record = score.noteCompositionEdits;
@@ -16690,6 +16694,7 @@ var labels = {
 };
 labels["set-note-pitch"] = "Noot en snaarpositie wijzigen";
 labels["set-staff-clef"] = "Sleutel plaatsen";
+labels["paste-notes"] = "Noten plakken";
 var COMPOSITION_OPERATION_TYPES = Object.freeze(Object.keys(labels));
 var TONAL_COMPOSITION_OPERATIONS = Object.freeze(["transpose", "diatonic", "enharmonic", "pitch-mirror", "reverse-pitches", "add-interval"]);
 

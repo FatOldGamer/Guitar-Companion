@@ -1,8 +1,8 @@
 {
   "name": "guitarist-companion",
   "productName": "Guitarist Companion",
-  "version": "0.6.0-d.8",
-  "displayVersion": "0.6d.8",
+  "version": "0.6.0-d.9",
+  "displayVersion": "0.6d.9",
   "private": true,
   "description": "Gitaarpartijen vinden, bewerken, spelen en afdrukken",
   "author": "Guitarist Companion",
@@ -14,6 +14,7 @@
     "start": "electron .",
     "test": "node --test tests/*.test.mjs",
     "test:desktop": "node scripts/test-desktop.mjs",
+    "test:icons": "node scripts/test-icons.mjs",
     "portable": "node scripts/package.mjs",
     "typecheck": "tsc --project tsconfig.json",
     "check:lint": "eslint --suppressions-location audit/eslint-suppressions.json src desktop",

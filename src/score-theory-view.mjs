@@ -2,9 +2,11 @@ import {chordPreviewNotes} from './harmony-session.mjs';
 import {parseHarmonyChord} from './harmony-theory.mjs';
 import {scoreTheory,describeTheorySelection,THEORY_LEVELS,theoryGlossary} from './score-theory.mjs';
 import {writtenInterval} from './written-part.mjs';
-import {uiIcon} from './ui-icons.mjs';
+import {getIconGenre,uiIcon} from './ui-icons.mjs';
+import {genrePitchText} from './project-genre.mjs';
 
-const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const shown=value=>genrePitchText(value,getIconGenre());
+const esc=value=>shown(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const preference='guitarist:theory-level';
 const indexOf=level=>Math.max(0,THEORY_LEVELS.findIndex(row=>row[0]===level));
 export function theoryLevel(){
@@ -33,9 +35,9 @@ export function scoreTheoryBand({key,partId,rows},{editable=true,printable=false
   if(key){
     const change=document.createElement('span');
     change.className='score-theory-key';
-    change.textContent=`♪ ${key}`;
-    change.setAttribute('aria-label',`Toonsoortwissel naar ${key}`);
-    change.title=`Toonsoortwissel naar ${key}`;
+    change.textContent=shown(`♪ ${key}`);
+    change.setAttribute('aria-label',shown(`Toonsoortwissel naar ${key}`));
+    change.title=shown(`Toonsoortwissel naar ${key}`);
     band.append(change);
   }
   for(const row of rows){
@@ -49,8 +51,8 @@ export function scoreTheoryBand({key,partId,rows},{editable=true,printable=false
     }
     if(row.secondary)label.dataset.secondary='';
     if(row.cadence)label.dataset.cadence='';
-    label.textContent=row.label+(row.secondary?' →':row.cadence?' ⌟':'');
-    label.title=`${row.symbol} · ${row.label}${row.secondary?` → ${row.secondary}`:''}${row.cadence?` · mogelijke slotbeweging ${row.cadence}`:''}`;
+    label.textContent=shown(row.label)+(row.secondary?' →':row.cadence?' ⌟':'');
+    label.title=shown(`${row.symbol} · ${row.label}${row.secondary?` → ${row.secondary}`:''}${row.cadence?` · mogelijke slotbeweging ${row.cadence}`:''}`);
     label.setAttribute('aria-label',label.title);
     band.append(label);
   }

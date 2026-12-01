@@ -20,6 +20,7 @@ files:
   - tests/audit-c3.cjs
   - tests/audit-d5.cjs
   - tests/audit-d6.cjs
+  - tests/audit-d9.cjs
   - tests/navigation-overhaul.cjs
   - tests/project-file-route.cjs
   - tests/blue-moon-fine.cjs
@@ -90,5 +91,5 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.8-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.9-Portable.${ext}
   unpackDirName: true

@@ -4641,7 +4641,14 @@ function stepKeyboardNotes(direction,event) {
 function positionKeyboardNotes(direction,extend,event) {
   if(noteEntry.cursor&&!extend&&event){noteEntry.handleKey(event);return;}
   const notes=adjacentNotes(state.edited.part.notes,selectedNotes(),direction,extend);
-  if(notes.length)selectScoreNotes(notes,{scroll:true});
+  if(notes.length){selectScoreNotes(notes,{scroll:true});return;}
+  const range=state.activeSelection;
+  if(!extend){moveKeyboardMeasure(direction<0?'previous':'next');return;}
+  if(range?.kind==='measure'){
+    const first=Math.max(0,range.first+Math.min(0,direction));
+    const last=Math.min(state.edited.score.measures.length-1,range.last+Math.max(0,direction));
+    useSelection({kind:'measure',first,last,anchor:range.anchor},{scroll:true});
+  }
 }
 
 const keyboardActions=new Map([

@@ -711,6 +711,7 @@
   width: 36px;
   min-width: 36px;
   height: 36px;
+  color: var(--genre-accent, #31495f);
 }
 
 .d5-genre-options {
