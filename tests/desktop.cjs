@@ -68,6 +68,7 @@ function isolate(app) {
 }
 
 async function run({ win, app, dialog }) {
+  if(process.argv.includes('--accept-audit-d5'))return require('./audit-d5.cjs').runAuditD5({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-c3'))return require('./audit-c3.cjs').runAuditC3({win,app,output});
   if(process.argv.includes('--accept-audit-c2'))return require('./audit-c2.cjs').runAuditC2({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-c1-windows'))return require('./audit-c1-windows.cjs').runAuditC1Windows({win,app,dialog,output});

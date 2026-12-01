@@ -12,9 +12,10 @@ Installeer met `npm ci` op Node.js 22.18 of nieuwer. Windows-portables gebruiken
 | `npm run build` | Productiebundel voor Electron |
 | `npm run test:desktop` | Windows-rooktest via Electron met een tijdelijk profiel. Bouw eerst de productiebundel |
 | `npm run test:desktop -- --accept-audit-c-files` | Zoek-, import- en exportroute |
+| `npm run test:desktop -- --accept-audit-d5` | Vijf werkplekken, bladbediening, broncontrole en PDF/WAV-export |
 | `npm run portable` | Windows-portable bouwen. Gebruikt de gecontroleerde Audiveris- en Poppler-mappen in `.local` |
 
-De lokale muziekproeven voor Antibes en lange oefenlussen draaien als `GC_ANTIBES_PROJECT` en `GC_LONG_PRACTICE_PROJECT` naar de overeenkomstige projectbestanden wijzen. Voor zelftests met meerdere partijen wordt het testbestand via `GC_AUDIT_C2_PROJECT` of de variabele van de gekozen proef ingesteld. Testkopieën, installaties en distributies horen buiten Git.
+De lokale muziekproeven voor Antibes en lange oefenlussen draaien als `GC_ANTIBES_PROJECT` en `GC_LONG_PRACTICE_PROJECT` naar de overeenkomstige projectbestanden wijzen. De proef `--accept-audit-d5` gebruikt `GC_D5_PDF_PROJECT`, een `.guitarist` met vier partijen en een PDF als bron voor de eerste partij. Testkopieën, installaties en distributies horen buiten Git.
 
 ## Architectuur en grenzen
 

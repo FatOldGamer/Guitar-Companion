@@ -1,6 +1,7 @@
 import {renderSheet} from './notation.mjs';
 import {scoreToMidi,scoreToXml} from './export.mjs';
 import {readPdf,scanCanvasBounds} from './scan-preview.mjs';
+import {scoreTheoryBand,scoreTheoryBands} from './score-theory-view.mjs';
 
 const formats={
   pdf:['PDF','pdf','Afdrukken en delen'],
@@ -35,7 +36,9 @@ export function outputFileTitle(title,part){
 
 function makePaper({score,settings}){
   const root=document.createElement('div');
-  renderSheet(root,score,{...settings,editable:false});
+  renderSheet(root,score,{...settings,editable:false},settings.printTheory?{
+    analysisBands:scoreTheoryBands(score),analysisBand:band=>scoreTheoryBand(band,{editable:false,printable:true}),
+  }:{});
   return root;
 }
 
@@ -150,7 +153,7 @@ export function openOutputDialog({parts,activeId,title,suggested='pdf',getPart,a
       report('');submit.disabled=false;return;
     }
     const {settings}=material;
-    $('[data-output-sheet]').textContent=`A4 · ${settings.orientation==='landscape'?'Liggend':'Staand'} · ${settings.measuresPerLine??4} maten per regel (voorkeur) · ${styles[settings.sheetStyle]??'Standaard'}`;
+    $('[data-output-sheet]').textContent=`${settings.paperSize==='letter'?'Letter':'A4'} · ${settings.orientation==='landscape'?'Liggend':'Staand'} · ${settings.measuresPerLine??4} maten per regel (voorkeur) · ${styles[settings.sheetStyle]??'Standaard'}`;
     // Cache the most recent engraving while reviewing page selections.
     await document.fonts.ready;
     if(disposed||job!==revision)return;

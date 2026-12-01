@@ -16,6 +16,7 @@ import {MAX_STAVES,validStaffClef,validStaffClefEdits} from './staff-clefs.mjs';
 import {isWrittenTransposition} from './written-part.mjs';
 import {CLICK_OFFSET_MS} from './practice.mjs';
 import {validPracticeMix} from './practice-mix.mjs';
+import {isTempoLadder} from './practice-tempo-ladder.mjs';
 import {sheetSizes} from './sheet-sizes.mjs';
 
 const finite = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
@@ -51,7 +52,7 @@ function settingsAreValid(settings, measureCount){
     clef:choice(...CLEFS,'G','F','C','TAB'),clefLine:value=>integer(value,1,5),
     writtenOctaveShift:value=>integer(value,-24,24)&&value%12===0,
     entryDrumPitch:value=>integer(value,0,127),
-    notation:choice('both','staff','tab','chords'), orientation:choice('portrait','landscape'),
+    notation:choice('both','staff','tab','chords'), orientation:choice('portrait','landscape'), paperSize:choice('a4','letter'), printTheory:flag,
     chordPosition:choice('above','above-tab'), chordLegend:flag, legendOrder:choice('appearance','alphabetical'), showChords:flag, chordsOnChangeOnly:flag,
     chordGripDisplay:choice('none','inline','overview','both'), chordGripPlacement:choice('above','below'),
     fitPages:value=>integer(value,0,40), ...sheetSizeFields,
@@ -114,7 +115,7 @@ function practiceIsValid(practice){
     instrumentPreset:presetIsValid,
     mix:validPracticeMix,
     bpm:value=>finite(value,15,1000), firstMeasure:value=>integer(value,1,2000), lastMeasure:value=>integer(value,1,2000),
-    tempoPercent:value=>finite(value,20,200), countInBars:value=>integer(value,0,4),
+    tempoPercent:value=>finite(value,20,200), countInBars:value=>integer(value,0,4), tempoLadder:isTempoLadder,
     metronomeNumerator:value=>integer(value,1,32),metronomeDenominator:choice(1,2,4,8,16,32,64),
     clickOffsetMs:value=>integer(value,CLICK_OFFSET_MS.min,CLICK_OFFSET_MS.max),
     instrumentProgram:value=>integer(value,0,127),

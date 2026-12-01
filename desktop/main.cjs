@@ -29,7 +29,7 @@ const entry = path.resolve(__dirname, '../dist/index.html');
 const entryUrl = pathToFileURL(entry).href;
 const limit = 20 * 1024 * 1024;
 const projectLimit = 256 * 1024 * 1024;
-const formats = { project: ['guitarist', 'Guitarist Companion-muziekstuk'], xml: ['musicxml', 'MusicXML'], midi: ['mid', 'MIDI'], pdf: ['pdf', 'PDF'] };
+const formats = { project: ['guitarist', 'Guitarist Companion-muziekstuk'], xml: ['musicxml', 'MusicXML'], midi: ['mid', 'MIDI'], pdf: ['pdf', 'PDF'], wav: ['wav', 'WAV'] };
 const {displayVersion,version}=require('../package.json');
 const publicVersion=displayVersion??version;
 const profile=path.join(app.getPath('appData'),`Guitarist Companion ${publicVersion}`);
@@ -56,7 +56,7 @@ const outputFolders=new Map();
 const recentProjects = createRecentProjects({directory:app.getPath('userData'),readProject:readBounded});
 const localFiles = new Map();
 app.enableSandbox();
-app.setAppUserModelId('nl.guitarist.companion.audit.c');
+app.setAppUserModelId('nl.guitarist.companion.audit.d');
 
 const owns = (object, key) => Object.hasOwn(object, key);
 const within = (root, candidate) => {
@@ -162,12 +162,21 @@ async function saveOutput(kind, title, bytes, projectFileId) {
   return saved;
 }
 
+function validWave(bytes) {
+  return bytes.length>=48&&bytes.subarray(0,4).toString('ascii')==='RIFF'&&bytes.subarray(8,16).toString('ascii')==='WAVEfmt '&&
+    bytes.readUInt32LE(4)===bytes.length-8&&bytes.readUInt32LE(16)===16&&bytes.readUInt16LE(20)===1&&bytes.readUInt16LE(22)===2&&
+    bytes.readUInt32LE(24)>0&&bytes.readUInt32LE(28)===4*bytes.readUInt32LE(24)&&bytes.readUInt16LE(32)===4&&
+    bytes.readUInt16LE(34)===16&&bytes.subarray(36,40).toString('ascii')==='data'&&bytes.readUInt32LE(40)===bytes.length-44&&
+    (bytes.length-44)%4===0;
+}
+
 function exportBytes(kind,value) {
-  if (!['pdf','xml','midi'].includes(kind)) throw Error('Dit uitvoerformaat is onbekend.');
-  const bytes=fileBytes(value,kind==='pdf'?64*1024*1024:limit);
+  if (!['pdf','xml','midi','wav'].includes(kind)) throw Error('Dit uitvoerformaat is onbekend.');
+  const bytes=fileBytes(value,kind==='pdf'||kind==='wav'?64*1024*1024:limit);
   if (kind==='pdf'&&bytes.subarray(0,5).toString('ascii')!=='%PDF-') throw Error('Het PDF-bestand is ongeldig.');
   if (kind==='midi'&&bytes.subarray(0,4).toString('ascii')!=='MThd') throw Error('Het MIDI-bestand is ongeldig.');
   if (kind==='xml'&&!/<score-partwise\b/.test(bytes.subarray(0,512).toString('utf8'))) throw Error('Het MusicXML-bestand is ongeldig.');
+  if (kind==='wav'&&!validWave(bytes)) throw Error('Het WAV-bestand is ongeldig.');
   return bytes;
 }
 

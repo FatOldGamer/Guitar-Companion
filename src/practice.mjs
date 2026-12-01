@@ -5,6 +5,7 @@ import { practiceTempoPoints, scoreTempoPoints, tempoAt, tempoSeconds, tempoBeat
 import { performedNoteExpression } from './note-expression.mjs';
 import { practiceExpressionEvents } from './practice-expression-events.mjs';
 import { applyPracticeHairpins } from './practice-tone-effects.mjs';
+import { applyTempoLadder, createPracticeRoundClock, tempoLadderSettings } from './practice-tempo-ladder.mjs';
 
 const EPS = 1e-7;
 const MAX_BARS = 10000;
@@ -354,7 +355,7 @@ export function readManualHits(text) {
 /** Build one shared clock for accompaniment, clicks and listening cues. */
 export const CLICK_OFFSET_MS=Object.freeze({min:-30,max:50,default:0});
 
-export function planPractice(source,{partId,harmonyPart,firstMeasure=1,lastMeasure,bpm,tempoPercent=100,countInBars=0,metronomeNumerator,metronomeDenominator,clickOffsetMs=CLICK_OFFSET_MS.default,loops=1,streamRepeats=false,mode,scope='part',manualHits,tempoEdits=[],beatRange}={}) {
+export function planPractice(source,{partId,harmonyPart,firstMeasure=1,lastMeasure,bpm,tempoPercent=100,countInBars=0,metronomeNumerator,metronomeDenominator,clickOffsetMs=CLICK_OFFSET_MS.default,loops=1,streamRepeats=false,mode,scope='part',manualHits,tempoEdits=[],beatRange,tempoLadder}={}) {
   const part=sourcePart(source,partId), measures=measuresOf(source,part);
   const score=timingForPart(source,part);
   const instrument=instrumentDefinition(part);
@@ -407,7 +408,7 @@ export function planPractice(source,{partId,harmonyPart,firstMeasure=1,lastMeasu
   const sequence=performedBarClocks(measures,points,visits);
   // Transport reuses a single cycle. Small explicit plans still expose their
   // unfolded events to callers that inspect a short performance timeline.
-  let compact=loops===null||loops>MAX_MATERIALIZED_REPEATS||streamRepeats&&loops>1;
+  let compact=loops===null||loops>MAX_MATERIALIZED_REPEATS||(streamRepeats||tempoLadderSettings(tempoLadder).enabled)&&loops>1;
   let time=0;
   for (let loop=1;loop<=(compact?1:loops);loop++) {
     for(const track of sourceTracks)track.previous.clear();
@@ -518,12 +519,13 @@ export function planPractice(source,{partId,harmonyPart,firstMeasure=1,lastMeasu
     });
     playbackNotes=sustainLetRing(playbackNotes,bars,isPercussion);
   }
-  return {partId:part.id,firstMeasure,lastMeasure,bpm:speed,baseBpm,tempoPercent,loops,mode,
+  const plan={partId:part.id,firstMeasure,lastMeasure,bpm:speed,baseBpm,tempoPercent,loops,mode,
     duration:loops===null?Infinity:compact?time*loops:time,...(compact?{cycleDuration:time}:{}),bars,clicks,notes:performed,harmony,
     ...(playbackNotes?{playbackNotes}:{}),cues,countInBars,countInDuration,countInClicks,countInNumerator,countInDenominator,clickOffsetMs,
     ...(ensemble?{scope,tracks}:{}),
     percussion:instrument.percussion,channel:instrument.channel,instrumentProgram:instrument.program,
     instrumentPreset:tracks?.find(track=>track.id===part.id)?.instrumentPreset??instrumentPlaybackPreset(part)};
+  return applyTempoLadder(plan,tempoLadder);
 }
 
 const beatsTooClose = (beat, previous) => beat - previous < EPS;
@@ -637,9 +639,11 @@ export function gradePractice(plan,onsets,{latencyMs=0,signalUncertain=false}={}
   const cuesPerCycle=plan.cues.length;
   const totalCues=cuesPerCycle?cuesPerCycle*(plan.cycleDuration?(plan.loops??Infinity):1):0;
   const assessedCount=Math.min(totalCues,MAX_ANALYSIS_EVENTS);
+  const clock=plan.tempoLadder?createPracticeRoundClock(plan):null;
   const cues=plan.cycleDuration?Array.from({length:assessedCount},(_,i)=>{
     const round=Math.floor(i/cuesPerCycle),cue=plan.cues[i%cuesPerCycle];
-    return {...cue,time:cue.time+round*plan.cycleDuration,loop:cue.loop+round};
+    return {...cue,time:clock?clock.timeForRound(round,cue.time):cue.time+round*plan.cycleDuration,loop:cue.loop+round,
+      ...(clock?{timeScale:clock.scaleForRound(round)}:{})};
   }):plan.cues.slice(0,assessedCount);
   const cutoff=assessedCount<totalCues?cues.at(-1).time+.235:Infinity;
   const heard=onsets.filter(item=>Number.isFinite(item.time)).map(item=>({...item,time:item.time-latencyMs/1000})).filter(item=>item.time<=cutoff).sort((a,b)=>a.time-b.time);
@@ -650,7 +654,7 @@ export function gradePractice(plan,onsets,{latencyMs=0,signalUncertain=false}={}
   let next=0,extra=0;
   const results=cues.map((cue,index)=>{
     const before=cue.time-(cues[index-1]?.time??-Infinity),after=(cues[index+1]?.time??Infinity)-cue.time;
-    const tolerance=clip(24/plan.bpm,.075,.235), left=cue.time-Math.min(tolerance,before*.5), right=cue.time+Math.min(tolerance,after*.5);
+    const tolerance=clip(24*(cue.timeScale??1)/plan.bpm,.075,.235), left=cue.time-Math.min(tolerance,before*.5), right=cue.time+Math.min(tolerance,after*.5);
     let match;
     while (next<heard.length && heard[next].time<left-EPS) {if(usable(heard[next])&&!signalUncertain)extra++;next++;}
     while (next<heard.length && heard[next].time<=right+EPS) {
@@ -742,8 +746,8 @@ function firstPracticeEventAfter(events,time) {
 /** Current written harmony and its next appearance on the audible clock. */
 export function practiceHarmonyAt(plan,time) {
   if(!Number.isFinite(time)||time<-(plan.countInDuration??0)||time>=plan.duration)return {current:'',next:''};
-  const round=plan.cycleDuration&&time>=0?Math.floor(time/plan.cycleDuration):0;
-  const localTime=time-round*(plan.cycleDuration??0);
+  const position=practiceRoundPosition(plan,time);
+  const {round,localTime}=position;
   const harmony=plan.harmony??[];
   const first=firstPracticeEventAfter(harmony,localTime);
   let next=first;
@@ -753,7 +757,13 @@ export function practiceHarmonyAt(plan,time) {
   return {current:harmony[first-1]?.symbol??'',next:nextChord?.symbol??''};
 }
 
-export function practicePosition(plan,time) {
+function practiceRoundPosition(plan,time,clock) {
+  if(plan.tempoLadder)return (clock??createPracticeRoundClock(plan)).position(time);
+  const round=plan.cycleDuration&&time>=0?Math.floor(time/plan.cycleDuration):0;
+  return {round,localTime:time-round*(plan.cycleDuration??0),scale:1,percent:plan.tempoPercent};
+}
+
+export function practicePosition(plan,time,clock) {
   if(!Number.isFinite(time))return null;
   if(time<0&&time>=-(plan.countInDuration??0)) {
     const elapsed=time+plan.countInDuration,pulseLength=4/plan.countInDenominator;
@@ -763,13 +773,13 @@ export function practicePosition(plan,time) {
     return {time,duration:plan.duration,visitIndex:-1,measure:0,beat,length:pulseLength*totalPulses,loop:0,pulse:completed%pulseCount+1,pulseCount,pulseLength,pulsePhase:pulseIndex%1,countIn:true,remaining:-time,remainingPulses:Math.max(1,totalPulses-completed)};
   }
   if(time<0 || time>=plan.duration || !plan.bars.length) return null;
-  const round=plan.cycleDuration?Math.floor(time/plan.cycleDuration):0;
-  const localTime=time-round*(plan.cycleDuration??0);
+  const {round,localTime,scale,percent}=practiceRoundPosition(plan,time,clock);
   const visitIndex=Math.max(0,firstPracticeEventAfter(plan.bars,localTime)-1);
   const bar=plan.bars[visitIndex], elapsed=localTime-bar.time;
   const beat=clip(tempoBeatAtSeconds(bar.changes,0,elapsed),0,bar.length);
   const writtenBeat=beat+(bar.startOffset??0),pulseIndex=writtenBeat/bar.pulseLength;
-  return {time,duration:plan.duration,visitIndex,measure:bar.measure,beat:writtenBeat,length:bar.length,loop:bar.loop+round,pulse:Math.floor(pulseIndex+EPS)%(bar.pulseCount??Infinity)+1,pulseCount:bar.pulseCount,pulseLength:bar.pulseLength,pulsePhase:pulseIndex%1};
+  return {time,duration:plan.duration,visitIndex,measure:bar.measure,beat:writtenBeat,length:bar.length,loop:bar.loop+round,pulse:Math.floor(pulseIndex+EPS)%(bar.pulseCount??Infinity)+1,pulseCount:bar.pulseCount,pulseLength:bar.pulseLength,pulsePhase:pulseIndex%1,
+    ...(plan.tempoLadder?{tempoPercent:percent,bpm:tempoAt(bar.changes,beat)/scale}:{})};
 }
 
 /** Time of the sample frame reaching the audio output, on the context clock. */
@@ -907,7 +917,7 @@ export class PracticeSession {
     if(current.context.state!=='closed')current.context.close().catch(()=>{});
   }
 
-  async start(plan,{listen=false,click=true,liveMetronome=false,backing=true,repeat=false,headphones=false,instrumentProgram=plan.instrumentPreset??plan.instrumentProgram??24,mix={},onMicrophone,onLoadProgress,onRangeNotice,onTick,onComplete,onError}={}) {
+  async start(plan,{listen=false,click=true,liveMetronome=false,backing=true,repeat=false,headphones=false,instrumentProgram=plan.instrumentPreset??plan.instrumentProgram??24,mix={},capture,onMicrophone,onLoadProgress,onRangeNotice,onTick,onComplete,onError}={}) {
     this.stop();
     const AudioContext=globalThis.AudioContext||globalThis.webkitAudioContext;
     if(!AudioContext)throw new Error('Audio afspelen is hier niet beschikbaar.');
@@ -935,9 +945,11 @@ export class PracticeSession {
       await Promise.all([resumed,stream]);
       if(this.active!==run)return false;
 
+      const destination=capture?await capture.connect(context):context.destination;
+      if(this.active!==run)return false;
       run.master=context.createGain();
       run.master.gain.value=.55;
-      run.master.connect(context.destination);
+      run.master.connect(destination);
       if(liveMetronome){
         // Keep the clock and queued sources intact when the score click is muted.
         // Count-in clicks connect directly to the master and remain independent.
@@ -987,24 +999,28 @@ export class PracticeSession {
       const countInTicks=plan.countInClicks??[];
       const ticks=[...countInTicks,...(click||liveMetronome?plan.clicks:[])];
       const clickOffset=(plan.clickOffsetMs??CLICK_OFFSET_MS.default)/1000;
-      const clickTime=pulse=>pulse.time+clickOffset;
       const cycle=plan.cycleDuration??plan.duration;
       const period=repeat&&!plan.cycleDuration?Math.max(.02,cycle):cycle;
       const rounds=repeat||plan.loops===null?Infinity:plan.cycleDuration?plan.loops:1;
       const duration=rounds===Infinity?Infinity:plan.duration;
       const positionPlan=plan.cycleDuration&&duration!==plan.duration?{...plan,duration}:plan;
-      const outputEnd=(pulse,offset=0)=>Math.max(duration,pulse?clickTime(pulse)+offset+CLICK_DURATION:0);
+      const clock=plan.tempoLadder?createPracticeRoundClock(plan):null;
+      const roundTime=(round,time)=>clock?clock.timeForRound(round,time):time+round*period;
+      const clickTime=(pulse,round)=>roundTime(round,pulse.time)+clickOffset;
+      const outputEnd=(pulse,round=0)=>Math.max(duration,pulse?clickTime(pulse,round)+CLICK_DURATION:0);
       const countInOutputEnd=outputEnd(countInTicks.at(-1));
-      const scoreOutputEnd=ticks.length>countInTicks.length?outputEnd(ticks.at(-1),(rounds-1)*period):countInOutputEnd;
+      const scoreOutputEnd=ticks.length>countInTicks.length?outputEnd(ticks.at(-1),rounds-1):countInOutputEnd;
+      const captureLead=click||countInTicks.length?Math.min(clickOffset,0):0;
+      capture?.start(frameTime(start-countIn+captureLead),frameTime(start+(click?scoreOutputEnd:countInOutputEnd)));
       let clickIndex=0,noteIndex=0,clickRound=0,noteRound=0;
       const positionAt=time=>{
-        if(!repeat||plan.cycleDuration)return practicePosition(positionPlan,time);
+        if(!repeat||plan.cycleDuration)return practicePosition(positionPlan,time,clock);
         const round=Math.max(0,Math.floor(time/period));
         const position=practicePosition(plan,time-round*period);
         return position&&round?{...position,loop:position.loop+round*plan.loops}:position;
       };
-      const nextClickTime=()=>ticks[clickIndex]?clickTime(ticks[clickIndex])+clickRound*period:Infinity;
-      const nextNoteTime=()=>notes[noteIndex]?notes[noteIndex].time+noteRound*period:Infinity;
+      const nextClickTime=()=>ticks[clickIndex]?clickTime(ticks[clickIndex],clickRound):Infinity;
+      const nextNoteTime=()=>notes[noteIndex]?roundTime(noteRound,notes[noteIndex].time):Infinity;
       const update=()=>{
         if(this.active!==run||run.paused)return;
         try{
@@ -1027,8 +1043,9 @@ export class PracticeSession {
           while(nextNoteTime()<=ahead+(run.instrument?.maxLead??0)){
             const onset=nextNoteTime();
             const note=notes[noteIndex++];
-            run.instrument.schedule(note,frameTime(start+onset),Math.min(.002+note.duration,cycle-note.time+.002),
-              frameTime(start+onset+note.duration));
+            const scale=clock?.scaleForRound(noteRound)??1;
+            run.instrument.schedule(note,frameTime(start+onset),Math.min(.002+note.duration*scale,(cycle-note.time)*scale+.002),
+              frameTime(start+onset+note.duration*scale),scale);
             if(noteIndex===notes.length&&noteRound+1<rounds){noteIndex=0;noteRound++;}
           }
           if(analyser&&time>=0){
@@ -1036,7 +1053,7 @@ export class PracticeSession {
             const heard=monitor.ingest(frame,context.sampleRate,time);
             if(heard&&heard.time>=0&&heard.time<duration&&observations.length<MAX_ANALYSIS_EVENTS)observations.push(heard);
           }
-          if(audible>=(run.clickEnabled?scoreOutputEnd:countInOutputEnd)&&time>=duration+(listen?.12:0)){
+          if(audible>=(run.clickEnabled?scoreOutputEnd:countInOutputEnd)&&time>=duration+(listen?.12:0)&&(!capture||capture.finished)){
             this.stop();
             onTick?.(null);
             onComplete?.(observations,{signalUncertain:listen&&!headphones&&Boolean(run.hadMetronome&&plan.clicks.length||notes.length)});

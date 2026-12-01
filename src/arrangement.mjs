@@ -132,6 +132,15 @@ export function editablePitchRange(part,settings={}) {
   return {min:Math.min(...sounding),max:Math.max(...sounding)+maxFret};
 }
 
+export function noteFretPositions(part,settings,note){
+  const {sounding,maxFret}=openStrings(part,settings);
+  return sounding.flatMap((pitch,index)=>{
+    const string=index+1,fret=note.midi-pitch;
+    return Number.isInteger(fret)&&fret>=0&&fret<=maxFret
+      ? [{string,fret,selected:note.string===string&&note.fret===fret}] : [];
+  });
+}
+
 const fretSpan = positions => {
   const frets=positions.map(position=>position.fret).filter(fret=>fret>0);
   return frets.length?Math.max(...frets)-Math.min(...frets):0;

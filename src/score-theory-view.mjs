@@ -26,10 +26,10 @@ export function scoreTheoryBands(score,reference){
   });
 }
 
-export function scoreTheoryBand({key,partId,rows},{editable=true}={}){
+export function scoreTheoryBand({key,partId,rows},{editable=true,printable=false}={}){
   const band=document.createElement('div');
   band.className='score-theory-band';
-  band.dataset.screenOnly='';
+  if(!printable)band.dataset.screenOnly='';
   if(key){
     const change=document.createElement('span');
     change.className='score-theory-key';

@@ -1,4 +1,4 @@
-appId: nl.guitarist.companion.audit.c
+appId: nl.guitarist.companion.audit.d
 productName: Guitarist Companion
 directories:
   output: release
@@ -18,6 +18,7 @@ files:
   - tests/audit-c1-theory.cjs
   - tests/audit-c2.cjs
   - tests/audit-c3.cjs
+  - tests/audit-d5.cjs
   - tests/navigation-overhaul.cjs
   - tests/project-file-route.cjs
   - tests/blue-moon-fine.cjs
@@ -88,5 +89,5 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6c.5-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.5-Portable.${ext}
   unpackDirName: true

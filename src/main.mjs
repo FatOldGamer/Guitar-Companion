@@ -1,3 +1,8 @@
+import { D5_STATIONS, stationForRibbon, stationLabel, d5Rail, d5PaletteButton, d5WritePanel, d5NoteQuickActions } from './renderer/d5-workspace.mjs';
+import { createSourceWorkspace } from './renderer/d5-source-workspace.mjs';
+import { createD5Practice } from './renderer/d5-practice.mjs';
+import { createD5Output } from './renderer/d5-output.mjs';
+import { createChordWorkspace } from './renderer/d5-chord-workspace.mjs';
 import {createWorkspacePartsPanel} from './renderer/workspace-parts.mjs';
 import './workspace-styles.mjs';
 import { createPageLayout, layoutUnits } from './renderer/page-layout.mjs';
@@ -7,7 +12,7 @@ import { activeLayoutControl, queueSheetFormChange } from './renderer/sheet-form
 import {bindInterfaceAppearance, interfaceScales, interfaceThemes, readInterfaceAppearance, saveInterfaceAppearance} from './interface-appearance.mjs';
 import { normalizeSelection, getSelectionSummary, dominantSheetSelection, itemPracticeRange, mixedChordPreferences, updateChordPreferences, validateChordCells, chordCellsToChordPro, addChordCell, moveChordCell, removeChordCell, validateTempoRows, beatGrid, manualHitsFromGrid } from './workspace-model.mjs';
 import { getSourceDocument, parseChordText, searchMusic, resolveMusicPart, previewMusicPart } from './sources.mjs';
-import { arrangeScore, createArrangementOptions, editablePitchRange, previewWalkdown, transposeChord, pitchClass, parseChord, updateNotePitchOverrides, walkdownsInMeasures, compareChordVoicings } from './arrangement.mjs';
+import { arrangeScore, createArrangementOptions, editablePitchRange, noteFretPositions, previewWalkdown, transposeChord, pitchClass, parseChord, updateNotePitchOverrides, walkdownsInMeasures, compareChordVoicings } from './arrangement.mjs';
 import { instrumentDefinition, instrumentPlaybackPreset, CLEFS } from './instruments.mjs';
 
 import { PracticeSession, planPractice, gradePractice, recordAttempt, summarizeAttempts, readManualHits, performedPracticeMeasures, CLICK_OFFSET_MS } from './practice.mjs';
@@ -43,13 +48,13 @@ import {STAFF_CLEF_CHOICES,staffClefAt,staffCount} from './staff-clefs.mjs';
 import {createWorkspaceDocking} from './workspace-docking.mjs';
 import {DOCK_TOOLS} from './dock-layout.mjs';
 import {harmonyContext,harmonySettingsPatch,harmonyAuditionScore,harmonyPassageNotes} from './harmony-session.mjs';
-import {scoreTheory} from './score-theory.mjs';
+import {describeTheorySelection,scoreTheory} from './score-theory.mjs';
 import {openScoreTheory,scoreTheoryBand,scoreTheoryBands,theoryLevel} from './score-theory-view.mjs';
 import { harmonyRibbonSummary, openHarmonyWorkbench } from './harmony-workbench.mjs';
 import {harmonyTool,harmonyToolAvailability,harmonyToolLabel} from './harmony-tools.mjs';
 import {materializeHarmonyEdit} from './harmony-material.mjs';
 import {blankWorkspaceScore,partTabsMarkup,fileRibbonControls,ribbonTaskMarkup,partSymbol,partDisplayNames,clefDiagram} from './workspace-shell.mjs';
-import {WORKSPACE_AREAS,WORKSPACE_RIBBONS,workspaceTasks} from './neutral-navigation.mjs';
+import {WORKSPACE_RIBBONS,workspaceTasks} from './neutral-navigation.mjs';
 import { createPartsWorkspace, storeActivePart, appendWorkspaceScore, attachWorkspaceSource, getWorkspacePartSource } from './parts-workspace.mjs';
 import {createNoteEntryController,entryCursorMatches} from './note-entry.mjs';
 import {openProgressionWorkbench} from './progression-workbench.mjs';
@@ -1939,26 +1944,215 @@ function outputPanel() {
     <div class="export-actions sheet-export">${action('export-dialog:pdf','PDF exporteren','primary','output')}${action('export-dialog:xml','MusicXML exporteren','','output')}${action('export-dialog:midi','MIDI exporteren','','output')}</div>`;
 }
 
+function activeD5Station(){
+  return state.d5Station??stationForRibbon(state.ribbonTab)??'write';
+}
+
+function activateD5Station(name){
+  const desk=D5_STATIONS.find(row=>row.id===name);
+  if(desk)setRibbon(desk.ribbon);
+}
+
+function renderD5Stage(station){
+  const stage=$('#d5-workspace-content'),slot=$('#d5-original-slot'),region=slot.parentElement;
+  let desk=null, center='';
+  if(station==='chords')center=chordDesk.stage();
+  if(station==='practice')center=d5Practice.stage();
+  if(station==='output')center=d5Output.stage();
+  if(station==='sources'){
+    desk=sourceDesk.view({source:activeSourceScore(),score:state.edited.score,partId:state.edited.part.id,measure:state.measure,
+      readSource:()=>getWorkspacePartSource(workspaceDocument(),state.partId),
+      attached:state.documents?.[state.score.parts.find(part=>part.id===state.partId)?.sourceId]});
+    center=desk.top;
+  }else sourceDesk.unmount();
+  updateChrome(stage,center);
+  const original=desk?.original??'';
+  slot.hidden=!original;
+  region.classList.toggle('d5-source-split',Boolean(original));
+  updateChrome(slot,original);
+  $('#music-sheet').setAttribute('aria-label',desk?.recognized?'Herkende partij':'Partituur');
+  if(desk)void sourceDesk.mount(slot.querySelector('[data-d5-source-original]'),desk);
+  return desk;
+}
+
+function drawD5CompositionTool(entry,{compact=false}={}){
+  const availability=compositionAvailability(entry);
+  if(!availability.enabled)return '';
+  const label=entry.label;
+  const icon=notationIconFor(entry.id,entry.icon);
+  const operation=entry.command.operation,notes=operation?.type==='set-duration'?selectedNotes():[];
+  const pressed=notes.length ? notes.every(note=>Math.abs(note.duration-operation.duration)<1e-7) : compositionPressed(entry);
+  return iconAction(entry.action,label,icon,compact?'':`aria-pressed="${pressed}"`);
+}
+
+
+let d5TheoryScore, d5TheoryData;
+function d5NoteTheory(note){
+  if(d5TheoryScore!==state.edited.score){
+    d5TheoryScore=state.edited.score;
+    d5TheoryData=scoreTheory(d5TheoryScore);
+  }
+  const theory=describeTheorySelection(d5TheoryData,{index:measureAt(note.beat),beat:note.beat,
+    noteIds:note.pitchEditIds??[note.editId],octaveShift:state.settings.octaveShift,percussion:instrumentDefinition(state.edited.part,state.settings).percussion});
+  return theory?.advanced||theory?.beginner||'';
+}
+
+function d5Inspector(station,desk){
+  if(station==='sources')return desk?.panel??'';
+  if(station==='chords')return chordDesk.panel()+d5CardWindowAction();
+  if(station==='practice')return d5Practice.panel();
+  if(station==='output')return d5Output.panel();
+  const notes=selectedNotes(), single=notes.length===1?notes[0]:null;
+  const type=state.activeSelection?.kind, summary=selectionSummary();
+  const instrument=instrumentDefinition(state.edited.part,state.settings);
+  const positions=single&&instrument.guitarCapable
+    ? noteFretPositions(state.edited.part,state.settings,single)
+    : [];
+  const selectionLabel=single
+    ? `Maat ${measureLabel(measureAt(single.beat))} · tel ${d5NoteBeat(single)}`
+    : summary.label;
+  return d5WritePanel({
+    notes,draw:drawD5CompositionTool,positions,selectionLabel,action,iconAction,escape,
+    measureSelected:['measure','line','page','text','clef'].includes(type),
+    chordEditor:type==='chord'&&selectedSheetItem()?sheetSelection():'',
+    cursor:noteEntry.cursor,hasNotes:state.edited.part.notes.length>0,
+    theory:single?d5NoteTheory(single):'',allowPitch:!instrument.percussion,
+  });
+}
+
+function d5NoteBeat(note){
+  const bar=state.edited.score.measures[measureAt(note.beat)];
+  return Number((1+(note.beat-bar.start)*bar.denominator/4).toFixed(2));
+}
+
+function syncD5NoteTools(){
+  const toolbar=$('#d5-note-tools');
+  if(!toolbar)return;
+  toolbar.hidden=true;
+  if(activeD5Station()!=='write'||state.playing||state.busy)return;
+  const notes=selectedNotes();
+  if(notes.length!==1||$('#paper-view').hidden)return;
+  const id=CSS.escape(notes[0].editId);
+  const target=$(`#sheet [data-entry-note-id="${id}"]`)||$(`#sheet [data-note-id="${id}"]`);
+  if(!target)return;
+  const parent=toolbar.parentElement.getBoundingClientRect(), view=$('#paper-view').getBoundingClientRect();
+  const mark=target.getBoundingClientRect();
+  if(mark.bottom<view.top||mark.top>view.bottom||mark.right<view.left||mark.left>view.right)return;
+  updateChrome(toolbar,d5NoteQuickActions(entry=>drawD5CompositionTool(entry,{compact:true}))
+    +iconAction('entry-delete','Noot wissen','nt-delete'));
+  toolbar.hidden=false;
+  const left=Math.round(mark.left-parent.left+mark.width/2-toolbar.offsetWidth/2);
+  toolbar.style.left=Math.min(parent.width-toolbar.offsetWidth-5,Math.max(5,left))+'px';
+  const above=mark.top-parent.top-toolbar.offsetHeight-12;
+  toolbar.style.top=Math.round(above>=view.top-parent.top?above:mark.bottom-parent.top+9)+'px';
+}
+
+function d5CardWindowAction(){
+  if(!docking.supported||!instrumentDefinition(state.edited.part,state.settings).guitarCapable)return '';
+  return `<div class="d5-card-window">${action('d5-card-window','Grepen naast het blad openen','','window-restore')}</div>`;
+}
+
+async function d5ProjectMenu(){
+  const entries=[
+    ['library-search','Muziek zoeken','search'],
+    ['open-project','Bestand openen','project-folder'],
+    ['new-score','Nieuw blad','note-add'],
+    ['parts-manager','Partijen beheren','manage-parts'],
+    ['save-project','Opslaan','save'],
+    ['save-project-as','Opslaan als','save'],
+  ];
+  const choice=await dialog({title:'Stuk',body:`<div class="d5-menu">${entries.map(([id,label,icon])=>`<button class="button" type="submit" value="${id}">${uiIcon(icon)}${label}</button>`).join('')}</div>`,buttons:[['cancel','Sluiten']]});
+  if(choice?.result&&choice.result!=='cancel')await actions(choice.result);
+}
+
+async function d5Settings(){
+  const {scale,theme}=readInterfaceAppearance();
+  await dialog({title:'Instellingen',body:`<div class="d5-settings-dialog">
+    ${select('Thema','interfaceTheme',theme,interfaceThemes)}
+    ${select('Schaal','interfaceScale',scale,interfaceScales.map(value=>[value,`${value}%`]))}
+    </div>`,buttons:[['cancel','Gereed',true]]});
+}
+
+async function d5ExactPitch(){
+  const note=selectedNotes()[0];
+  if(!note||selectedNotes().length!==1)return;
+  const definition=instrumentDefinition(state.edited.part,state.settings);
+  const {min,max}=definition.guitarCapable?editablePitchRange(state.edited.part,state.settings):{min:0,max:127};
+  const pitches=Array.from({length:max-min+1},(_,index)=>[min+index,pitchLabel(min+index)]);
+  const result=await dialog({title:'Toonhoogte',body:select('Toonhoogte','d5Pitch',note.midi,pitches),
+    buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]});
+  if(result?.result==='apply')runNoteOperation({type:'set-note-pitch',midi:Number(result.fields.get('d5Pitch'))});
+}
+
+function d5ChooseNotePosition(name){
+  const notes=selectedNotes();
+  if(notes.length!==1)return;
+  const [,string,fret]=name.split(':').map(Number);
+  const note=notes[0];
+  if(!noteFretPositions(state.edited.part,state.settings,note).some(row=>row.string===string&&row.fret===fret))return;
+  if(note.string!==string||note.fret!==fret)runNoteOperation({type:'set-note-pitch',midi:note.midi,string,fret});
+}
+
+async function d5SourceAction(name){
+  const [,operation,raw]=name.split(':'), index=Number(raw);
+  if(!Number.isInteger(index)||!state.edited.score.measures[index])return;
+  if(operation==='measure'){
+    useSelection({kind:'measure',first:index,last:index,anchor:index},{scroll:true});
+    return;
+  }
+  if(operation==='listen'){
+    stopPractice();
+    const {score,part}=state.edited;
+    await player.start(planPractice(score,{partId:part.id,firstMeasure:index+1,lastMeasure:index+1,loops:1}),
+      {click:false,backing:true,instrumentProgram:mixerPreset(part).id});
+    return;
+  }
+  if(operation==='checked'||operation==='uncheck'){
+    sourceDesk.setChecked(index,operation==='checked');
+    render();
+  }
+}
+
+async function d5Audition(notes,options){
+  if(!notes.length)return;
+  stopPractice();
+  const score=harmonyAuditionScore(notes,options);
+  await player.start(planPractice(score),{click:false,backing:true,instrumentProgram:mixerPreset(state.edited.part).id});
+}
+
+const sourceDesk=createSourceWorkspace();
+
+
 function workspace() {
-  return `<div id="workspace" class="companion-shell" data-workspace>
-    <header class="workspace-header"></header><div id="part-tabs"></div>
+  return `<div id="workspace" class="companion-shell" data-workspace data-station="${activeD5Station()}">
+    <header class="workspace-header">
+      <div class="d5-project"></div><div id="part-tabs"></div>
+      <div class="workspace-top-actions">${d5PaletteButton()}${iconAction('undo','Ongedaan maken','undo')}${iconAction('redo','Opnieuw uitvoeren','redo')}${iconAction('save-project','Opslaan · Ctrl+S','save')}</div>
+    </header>
     <div class="workspace-body">
       <div class="workspace-rail ribbon-primary"></div>
-      <aside class="workspace-tools" aria-label="Werkbalk en oefenen">
-        <div id="edit-side-panel"><div id="ribbon-progression" hidden></div><div id="ribbon-inline-editor"></div><div class="ribbon-tool-actions"></div><section id="tool-panel" class="ribbon-properties inspector-content tool-panel" aria-label="Instellingen in het lint"></section></div>
+      <aside class="workspace-tools" aria-label="Bediening voor de huidige selectie">
+        <div id="edit-side-panel"><div id="ribbon-progression" hidden></div><div id="ribbon-inline-editor"></div><div class="ribbon-tool-actions"></div><section id="tool-panel" class="ribbon-properties inspector-content tool-panel" aria-label="Eigenschappen"></section></div>
         <section id="practice-side-panel" aria-label="Oefenbediening" hidden>
           <section id="practice-mixer" aria-label="Instrumentmixer" hidden></section>
         </section>
       </aside>
-      <nav class="score-outline" aria-label="Structuur van het stuk"></nav>
-      <main id="music-sheet" class="music-canvas sheet-editor" tabindex="-1">
+      <div class="d5-center">
+        <div id="d5-workspace-content"></div>
+        <div class="d5-score-region">
+          <div id="d5-original-slot" hidden></div>
+          <main id="music-sheet" class="music-canvas sheet-editor" aria-label="Partituur" tabindex="-1">
+            <nav class="score-outline" aria-label="Structuur van het stuk" hidden></nav>
         <div class="selection-bar"></div>
         <div class="sheet-tools"><span id="sheet-status" role="status">Partituur</span><div id="c-score-tools"></div><label data-part-sheet-tool>Zoom <select id="zoom"><option value="fit">Paginabreedte</option><option value="work">Werkbreedte</option><option value="page">Hele pagina</option><option value="actual">100%</option><option value="large">125%</option></select></label><label data-part-sheet-tool>Pagina <select id="page-select"></select></label></div>
         <div class="sheet-scroll" id="paper-view"><div id="c-start"></div><div id="c-first-note"></div><div id="sheet" class="sheet-root"></div></div>
         <div class="sheet-scroll" id="ensemble-view" hidden><div id="ensemble-sheet"></div></div>
         <section id="practice-next-system" aria-label="Volgende muziekregel" hidden><header></header><div class="practice-next-score" inert></div></section>
-        <p class="c-key-help" aria-hidden="true"></p>
-      </main>
+            <p class="c-key-help" aria-hidden="true"></p>
+            <div id="d5-note-tools" role="toolbar" aria-label="Snelle nootbewerking" hidden></div>
+          </main>
+        </div>
+      </div>
     </div>
     <div class="practice-console"><div id="c-workspace-status"></div><footer class="transport-bar" aria-label="Oefenen en afspelen"></footer>
       <section id="transport-practice-panel" aria-labelledby="practice-settings-title" hidden></section></div>
@@ -2044,7 +2238,11 @@ function activeKeyLabel(){
   return written===score.key?score.key:`${written} geschreven · ${score.key} klinkend`;
 }
 function workspaceHeader() {
-  return `<div class="workspace-title"><h1>${escape(activeSheetTitle())}</h1><p>${escape(state.edited.part.name)} · ${escape(activeKeyLabel())} · <button class="source-badge" type="button" data-action="inspector:source" title="Bron en controle">${escape(activeSourceLabel())}</button> · <span id="project-state">${state.dirty?'Niet opgeslagen':state.isExample?'Voorbeeld':state.projectName?'Opgeslagen':'Nieuw muziekstuk'}${sheetDrafts.size?' · onvoltooide invoer':''}</span></p></div><div class="workspace-top-actions">${iconAction('open-project','Bestand openen · Ctrl+O','project-folder')}${action('parts-manager','Partijen','','manage-parts')}${iconAction('undo','Ongedaan maken','undo')}${iconAction('edit-history','Bewerkingsgeschiedenis','history')}${iconAction('redo','Opnieuw uitvoeren','redo')}${action('save-project','Opslaan',state.dirty?'amber':'','save').replace('data-action=','title="Opslaan · Ctrl+S" data-action=')}${action('export-dialog','Exporteren','primary','output')}</div>`;
+  const saved=state.dirty?'Niet opgeslagen':state.isExample?'Voorbeeld':state.projectName?'Opgeslagen':'Nieuw muziekstuk';
+  return `<span class="d5-logo" aria-hidden="true">${uiIcon('chords')}</span>
+    ${action('d5-project-menu','Stuk','','project-folder')}
+    <div class="workspace-title"><h1 title="${escape(activeSheetTitle())}">${escape(activeSheetTitle())}</h1>
+    <p id="project-state" title="${escape(activeSourceLabel())}">${saved}${sheetDrafts.size?' · onvoltooide invoer':''}</p></div>`;
 }
 
 const chromeSnapshots=new WeakMap();
@@ -2056,12 +2254,9 @@ function updateChrome(target,html,{preserveValues=false}={}){
 
 function updateWorkspaceHeader(){
   const header=$('.workspace-header');
-  if(!header.querySelector('.workspace-title')){header.innerHTML=workspaceHeader();return;}
-  header.querySelector('h1').textContent=activeSheetTitle();
-  const info=header.querySelector('.workspace-title p');
-  if(info.firstChild?.nodeType===Node.TEXT_NODE)info.firstChild.textContent=`${state.edited.part.name} · ${activeKeyLabel()} · `;
-  const badge=header.querySelector('.source-badge');badge.textContent=activeSourceLabel();
-  const saved=header.querySelector('#project-state');saved.textContent=`${state.dirty?'Niet opgeslagen':state.isExample?'Voorbeeld':state.projectName?'Opgeslagen':'Nieuw muziekstuk'}${sheetDrafts.size?' · onvoltooide invoer':''}`;
+  const project=header?.querySelector('.d5-project');
+  if(!project)return;
+  updateChrome(project,workspaceHeader());
   header.querySelector('[data-action="save-project"]').classList.toggle('amber',state.dirty);
 }
 
@@ -2317,19 +2512,23 @@ function viewPanel(){
 const ribbonNames=WORKSPACE_RIBBONS;
 const areaInspector=area=>notationAreas.has(area)?'measure':area==='chords'?'guitar':area==='output'?'export':area;
 function setRibbon(tab){
+  const before=activeD5Station();
   state.compactPane=true;
-  if(tab==='practice'){state.practicePanelOpen=true;state.selectionMode='measures';render();return;}
-  tab=tab==='notes'?'compose':tab;if(!ribbonNames[tab])return;
+  tab=tab==='notes'?'compose':tab==='practice'?'tempo':tab;
+  if(!ribbonNames[tab])return;
+  state.d5Station=stationForRibbon(tab)??activeD5Station();
+  state.practicePanelOpen=false;
   state.mixerOpen=false;
   state.ribbonCollapsed=false;
   state.ribbonTab=tab;state.view=tab==='layout'?'output':['practice','tempo'].includes(tab)?'practice':'edit';
   state.selectionMode=tab==='chords'?'chords':['practice','tempo'].includes(tab)?'measures':'auto';
   state.inspector=areaInspector(tab);state.panelOpen=true;render();
+  if(before!==activeD5Station()&&$('.workspace-tools'))$('.workspace-tools').scrollTop=0;
 }
 function selectedNotes(){const ids=new Set(state.noteSelection||[]);return state.edited?.part.notes.filter(n=>ids.has(n.editId)||(n.pitchEditIds||[]).some(id=>ids.has(id)))||[];}
 function selectedNoteIds(){return [...new Set(selectedNotes().flatMap(n=>n.pitchEditIds||[n.editId]))];}
 function workspaceTabs(){
-  return `<div class="ribbon-tabs" role="tablist" aria-label="Gereedschappen" aria-orientation="vertical">${WORKSPACE_AREAS.map(({id,label,icon})=>`<button type="button" role="tab" id="tab-${id}" data-tool-tab="${id}" draggable="${DOCK_TOOLS.includes(id)}" class="ribbon-tab" data-action="ribbon:${id}" aria-selected="${state.ribbonTab===id}" tabindex="${state.ribbonTab===id?0:-1}" aria-controls="ribbon-tools" title="${escape(label)}">${uiIcon(icon)}<span>${escape(label)}</span></button>`).join('')}</div><div class="ribbon-fold">${iconAction('toggle-ribbon',state.ribbonCollapsed?'Bediening uitklappen':'Bediening inklappen',state.ribbonCollapsed?'next':'back',`aria-expanded="${!state.ribbonCollapsed}" aria-controls="edit-side-panel"`)}${iconAction('show-workspace-windows','Losse panelen','window-restore')}</div>`;
+  return d5Rail(activeD5Station());
 }
 
 function rememberRibbonTasks(){
@@ -2376,20 +2575,8 @@ function updateWorkspaceTools(){
   if(passage&&(!passage.mount.isConnected||state.ribbonTab!==passage.tab||state.ribbonCollapsed||state.mixerOpen||passage.score!==state.edited.score||passage.partId!==state.partId||passage.selection!==JSON.stringify(state.activeSelection))){
     passage.workbench.close({restoreFocus:false});
   }
-  const rail=$('.ribbon-primary');
-  const previousTab=rail.querySelector('.ribbon-tab[aria-selected="true"]')?.dataset.toolTab;
-  updateChrome(rail,workspaceTabs());
-  const ribbon=$('.ribbon-tool-actions');
-  const panel=$('#tool-panel');
-  const markup=workspaceTools();
-  const legend=ribbon.querySelector('#c-command-legend')?.textContent;
-  if(chromeSnapshots.get(ribbon)!==markup&&ribbon.contains(panel))$('#edit-side-panel').append(panel);
-  updateChrome(ribbon,markup);
-  updateCommandFilter(ribbon);
-  if(legend&&document.activeElement?.closest('#ribbon-tools [data-c-command]'))setCommandLegend(document.activeElement);
-  const slot=ribbon.querySelector('[data-inspector-slot]');
-  if(slot&&panel.parentElement!==slot)slot.append(panel);
-  if(previousTab&&previousTab!==state.ribbonTab)ribbon.closest('.workspace-tools').scrollTop=0;
+  updateChrome($('.ribbon-primary'),workspaceTabs());
+  updateChrome($('.ribbon-tool-actions'),activeD5Station()==='write'?compositionInputView():'');
   const form=$('[data-form="composition-inline"]');
   if(form&&compositionInputRequest.activeForm!==form){
     compositionInputRequest.activeForm=form;
@@ -2876,6 +3063,7 @@ function setPracticeMicStatus(text){
   if(status)status.textContent=statusPracticeMic();
   const checkbox=$('#practice-form [name="listen"]');
   if(checkbox){checkbox.checked=captureMic;checkbox.disabled=state.playing;}
+  d5Practice.syncMic();
 }
 
 function currentPlayTitle(){
@@ -3155,6 +3343,7 @@ function clearPlaybackFrame() {
   playbackFrame=null;
   playbackBeatFrame=null;
   playbackPlan=null;
+  d5Practice.syncFrame(null);
   playbackCursor.clear();
   practiceLookahead.clear();
   updatePracticeWorkspace();
@@ -3164,12 +3353,11 @@ function clearPlaybackFrame() {
 function updatePracticeWorkspace(){
   const body=$('.workspace-body');
   if(!body)return;
-  const practice=state.mixerOpen;
   body.removeAttribute('data-reading');
-  body.toggleAttribute('data-ribbon-collapsed',Boolean(state.ribbonCollapsed));
+  body.removeAttribute('data-ribbon-collapsed');
   body.removeAttribute('data-practice-controls');
-  $('#edit-side-panel').hidden=practice||Boolean(state.ribbonCollapsed);
-  $('#practice-side-panel').hidden=!practice;
+  $('#edit-side-panel').hidden=false;
+  $('#practice-side-panel').hidden=true;
 }
 
 function paintPlaybackFrame(frame,{force=false}={}) {
@@ -3193,15 +3381,19 @@ function paintPlaybackFrame(frame,{force=false}={}) {
 
 function ensurePartSheet(){
   const sheet=$('#sheet'),{score}=state.edited;
+  const printTheory=Boolean(state.settings.printTheory);
+  const showTheory=state.analysisVisible||printTheory;
   if(!sheet)return false;
-  if(renderedSheet===sheet&&renderedScore===score&&renderedSettings===state.settings&&sheet.hasAttribute('data-analysis-layer')===state.analysisVisible)return true;
+  if(renderedSheet===sheet&&renderedScore===score&&renderedSettings===state.settings&&sheet.hasAttribute('data-analysis-layer')===showTheory&&sheet.hasAttribute('data-print-theory')===printTheory)return true;
   try{
     sheetReport=renderSheet(sheet,score,{...state.settings,editable:true},{reuseEngraving:true,
-      ...(state.analysisVisible?{analysisBands:scoreTheoryBands(score),analysisBand:scoreTheoryBand}:{})});
+      ...(showTheory?{analysisBands:scoreTheoryBands(score),
+        analysisBand:band=>scoreTheoryBand(band,{editable:!printTheory,printable:printTheory})}:{})});
     soloSystems=[];
     for(const row of sheet.querySelectorAll('.music-line'))for(const measure of row.querySelectorAll('.music-bar[data-measure-index]'))soloSystems[Number(measure.dataset.measureIndex)]=row;
     renderedSheet=sheet;renderedScore=score;renderedSettings=state.settings;
-    sheet.toggleAttribute('data-analysis-layer',state.analysisVisible);
+    sheet.toggleAttribute('data-analysis-layer',showTheory);
+    sheet.toggleAttribute('data-print-theory',printTheory);
     sheet.dataset.pages=sheetReport.pages;
     $('#page-select').replaceChildren(...Array.from({length:sheetReport.pages},(_,i)=>new Option(String(i+1),String(i+1))));
     state.page=Math.min(sheetReport.pages,state.page);
@@ -3230,7 +3422,8 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
   const anchor=!fresh?paperAnchor():null;
   const previousScroll=fresh?0:$('#paper-view')?.scrollTop||0;
   const panelScroll=$('#tool-panel')?.scrollTop||0;
-  const panelDisclosure=$('#tool-panel')?.dataset.context===state.inspector?inspectorDisclosures($('#tool-panel')):new Map();
+  const station=activeD5Station();
+  const panelDisclosure=$('#tool-panel')?.dataset.context===station?inspectorDisclosures($('#tool-panel')):new Map();
   const existing=$('#workspace');
   if(working){
     syncSelectionDependents();
@@ -3241,7 +3434,11 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
       $('#app').innerHTML=workspace();
       renderedSheet=null;
       const paperView=$('#paper-view'),ensembleView=$('#ensemble-view');
-      paperView.addEventListener('scroll',()=>syncPageNumber(paperView),{passive:true});
+      paperView.addEventListener('scroll',()=>{
+        syncPageNumber(paperView);
+        if(activeD5Station()==='output')d5Output.syncPage();
+        syncD5NoteTools();
+      },{passive:true});
       resizeObserver=new ResizeObserver(()=>{
         cancelAnimationFrame(resizeFrame);
         resizeFrame=requestAnimationFrame(()=>{
@@ -3251,6 +3448,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
             renderEnsembleView(ensembleView);
           }
           if(playbackFrame)paintPlaybackFrame(playbackFrame,{force:true});
+          syncD5NoteTools();
         });
       });
       resizeObserver.observe($('#music-sheet'));
@@ -3262,11 +3460,15 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     for(const control of document.querySelectorAll('[data-part-sheet-tool]'))control.hidden=ensemble;
     updateWorkspaceHeader();
     updateChrome($('#part-tabs'),partTabsMarkup(state.score.parts,state.partId,ensemble,partMonitoring()));
-    $('#workspace').dataset.ribbonTab=state.ribbonTab;
-    updateChrome($('#c-start'),state.offerStart?auditStart(state.recentProjects):'');
+    const shell=$('#workspace');
+    shell.dataset.station=station;
+    shell.dataset.ribbonTab=state.ribbonTab;
+    shell.toggleAttribute('data-d5-practice-focus',station==='practice'&&d5Practice.focused);
+    const desk=renderD5Stage(station);
+    updateChrome($('#c-start'),state.offerStart&&station==='write'&&!noteEntry.cursor?auditStart(state.recentProjects):'');
     const definition=instrumentDefinition(state.edited.part,state.settings);
     const emptyPart=state.edited.part.composed&&!state.edited.part.notes.length&&!state.edited.part.chords.length;
-    updateChrome($('#c-first-note'),emptyPart&&!state.offerStart&&!noteEntry.cursor?emptyEntryGuide(state.settings.notation):'');
+    updateChrome($('#c-first-note'),station==='write'&&emptyPart&&!state.offerStart&&!noteEntry.cursor?emptyEntryGuide(state.settings.notation):'');
     const analysis=action('analysis-toggle','Analyse','','harmony-function').replace('data-action=',`aria-pressed="${state.analysisVisible}" title="Harmonische functies op het blad tonen of verbergen" data-action=`);
     updateChrome($('#c-score-tools'),`<div class="ribbon-group" role="group" aria-label="Lagen op het blad">${Object.values(ribbonLayerButtons(definition)).join('')}${analysis}</div>${iconAction('score-theory','Wat is dit? · Muzikale uitleg bij de selectie','harmony-explain')}${action('toggle-outline','Structuur','','parts').replace('data-action=',`aria-expanded="${state.outlineOpen}" data-action=`)}`);
     updateWorkspaceTools();
@@ -3279,7 +3481,9 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     body.toggleAttribute('data-panel-open',state.panelOpen);
     body.toggleAttribute('data-outline-open',state.outlineOpen);
     updatePracticeWorkspace();
-    updateChrome($('.score-outline'),outlineView());
+    const outline=$('.score-outline');
+    outline.hidden=!state.outlineOpen;
+    updateChrome(outline,state.outlineOpen?outlineView():'');
     const sheet=$('#sheet');
     if(!ensemble||$('#sheet-dialog[open]'))ensurePartSheet();
     if(ensemble)renderEnsembleView(ensembleView);
@@ -3294,8 +3498,11 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     $('#page-select').value=String(state.page);
     if(!ensemble){zoom();paperView.scrollTop=previousScroll;}
     const panel=$('#tool-panel');
-    if(!keepPanel||panel.dataset.context!==state.inspector){
-      const sameContext=panel.dataset.context===state.inspector;panel.innerHTML=workspaceInspector();panel.dataset.context=state.inspector;panel.scrollTop=sameContext?panelScroll:0;
+    if(!keepPanel||panel.dataset.context!==station){
+      const sameContext=panel.dataset.context===station;
+      updateChrome(panel,d5Inspector(station,desk),{preserveValues:true});
+      panel.dataset.context=station;
+      panel.scrollTop=sameContext?panelScroll:0;
       restoreSheetDrafts(panel);
       restoreInspectorDisclosures(panel,panelDisclosure);
     }
@@ -3311,10 +3518,11 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
       updateChrome(practicePanelNode,`<header><strong id="practice-settings-title">Oefeninstellingen</strong>${iconAction('practice-settings-close','Oefeninstellingen sluiten','close')}</header>${practicePanel()}`);
       restoreInspectorDisclosures(practicePanelNode,disclosures);
     }else updateChrome(practicePanelNode,'');
-    const mixer=$('#practice-mixer');
-    mixer.hidden=!state.mixerOpen;
-    mixer.toggleAttribute('data-single',state.score.parts.length===1);
-    if(state.mixerOpen)updateChrome(mixer,mixerView());
+    if(station==='practice') {
+      d5Practice.syncFrame(playbackBeatFrame);
+      d5Practice.syncMic();
+    }
+    if(station==='output')d5Output.syncPage();
     paintBeatPulse();
     syncHistoryControls();
     if(!ensemble){highlight();paintNoteEntryCursor();updateMeasureButton();reportSheetFit();}
@@ -3322,7 +3530,9 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     if(anchor&&renderedSheet&&!ensemble)scrollToMeasure(anchor.measure,anchor.offset);
     syncPageNumber(paperView);
     if(playbackFrame)paintPlaybackFrame(playbackFrame,{force:true});
+    syncD5NoteTools();
   }else{
+    sourceDesk.unmount();
     resizeObserver?.disconnect();renderedSheet=null;
     renderedEnsemble?.report.destroy();
     renderedEnsemble=null;
@@ -3706,6 +3916,15 @@ async function inputGuide() {
 }
 
 async function actions(name, control) {
+  if(name==='mixer-toggle'&&!state.busy){
+    activateD5Station('practice');
+    $('#tool-panel .d5-practice-mixer')?.scrollIntoView({block:'nearest'});
+    return;
+  }
+  if(!state.busy&&['inspector:source','inspector:export'].includes(name)){
+    activateD5Station(name.endsWith('source')?'sources':'output');
+    return;
+  }
   await commandRegistry.run(name, control);
 }
 
@@ -3778,6 +3997,7 @@ async function startPractice() {
         notify(`Noten buiten het opnamebereik · ${counts.join(', ')}`,true);
       },
       onTick(frame) {
+        d5Practice.syncFrame(frame);
         if (!frame) return;
         playbackBeatFrame=frame;
         paintBeatPulse(frame);
@@ -4182,9 +4402,7 @@ document.addEventListener('keydown', event => {
     if(event.key==='F1'){event.preventDefault();openRibbonHelp();return;}
     if((event.ctrlKey||event.metaKey)&&!event.altKey&&event.key.toLowerCase()==='k'){
       event.preventDefault();
-      if(event.shiftKey){openGlobalRibbonSearch().catch(error=>notify(error.message,true));return;}
-      if(state.ribbonCollapsed||state.mixerOpen||!state.compactPane)setRibbon(state.ribbonTab);
-      $('[data-c-filter]')?.focus();return;
+      openGlobalRibbonSearch().catch(error=>notify(error.message,true));return;
     }
     if(event.key==='Escape'&&event.target.matches?.('[data-c-filter]')&&event.target.value){
       event.preventDefault();event.target.value='';event.target.dispatchEvent(new Event('input',{bubbles:true}));return;
@@ -4351,6 +4569,11 @@ document.addEventListener('toggle',event=>{if(event.target.matches?.('dialog'))d
 let toolScoreRef=null,toolScoreRevision=0;
 function toolContext(){if(toolScoreRef!==state.edited?.score){toolScoreRef=state.edited?.score;toolScoreRevision++;}return JSON.stringify([toolScoreRevision,state.partId,selectedNoteIds(),state.selection,state.activeSelection,noteEntry.cursor,Boolean(state.builder),Boolean(document.querySelector('dialog[open]')),state.busy?.initial]);}
 function buildToolPanel(key){
+  if(key==='chords'&&hasPart()){
+    return {html:'<section class="d5-detached-cards">'+chordDesk.reference()+'</section>',
+      selection:selectionSummary().label,appearance:readInterfaceAppearance(),
+      disabled:Boolean(state.busy||document.querySelector('dialog[open]')),dockArea:'ribbon',commandTarget:null};
+  }
   if(!hasPart()||state.builder)return {disabled:true,html:state.builder?'<p>Ga terug naar de bladmuziek om dit gereedschap te gebruiken.</p>':'<p>Open een muziekstuk om dit gereedschap te gebruiken.</p>',selection:state.builder?'Kaarteditor geopend':'Geen actieve partij'};
   const before={inspector:state.inspector,ribbonTab:state.ribbonTab};
   try{state.inspector=areaInspector(key);state.ribbonTab=key;
@@ -4375,7 +4598,8 @@ function buildToolPanel(key){
 const docking=createWorkspaceDocking({api,buildPanel:buildToolPanel,context:toolContext,activate:setRibbon,
   controls:()=>[...document.querySelectorAll('#ribbon-tools input,#ribbon-tools select,#ribbon-tools textarea,#tool-panel input,#tool-panel select,#tool-panel textarea')].filter(field=>!field.matches('[data-c-filter]')),action:actions,render,notify});
 const ribbonDialogs = createRibbonCommandDialogs({
-  $, dialog, docking, escape, hasCommand: id => commandRegistry.has(id), notify, rememberRibbonTasks,
+  $, dialog, docking, escape, hasCommand: d5CommandAllowed, notify, rememberRibbonTasks,
+  stationLabel, executeCommand: actions,
   setCommandLegend, setRibbon, state, workspaceInspector, workspaceTools,
 });
 const { openGlobalRibbonSearch, openRibbonHelp } = ribbonDialogs;
@@ -4391,10 +4615,55 @@ const { mixerPractice, partMonitoring, mixerPreset, mixerView, updatePartMix, mi
     get practiceDraft() { return practiceDraft; },
     $, action, dialog, escape, iconAction, player, render, setDirty, state, syncHistoryControls, workspaceSnapshot,
   });
+const chordDesk=createChordWorkspace({
+  read:()=>({source:state.score,partId:state.partId,edited:state.edited,settings:state.settings,selection:state.selection,measure:state.measure,busy:Boolean(state.busy)}),
+  selectBeat:chooseChord, render, buildBasis:compositionBasis,
+  buildMaterial:(basis,model)=>composerMaterial({basis,model,fromWorkspace:true}),
+  commit:result=>commitComposition(result.score,result.settings,result.practice??state.practice,result.label,{...(result.partStates?{partStates:result.partStates}:{})}),
+  audition:d5Audition, setOptions, notify,
+});
+const d5Practice=createD5Practice({
+  state,readFields:practiceFields,readDestination:practiceDestination,openingTempo,mixerView,practicePanel,tempoPanel,
+  selectRange:selectPracticeRange,stop:stopPractice,run:actions,render,player,
+  commit:label=>{editHistory?.commit(workspaceSnapshot(),{label});setDirty(true);render();},
+  setMic:enabled=>{captureMic=enabled;setPracticeMicStatus('');},
+});
+function d5WavMaterial(range='all'){
+  const setting=state.practice,all=state.score.parts.length>1,score=all?ensemblePracticeScore():state.edited.score;
+  const selection=range==='selection';
+  const plan=planPractice(score,{...setting,mode:'score',partId:state.partId,scope:all?'all':'part',
+    firstMeasure:selection?setting.firstMeasure:1,lastMeasure:selection?setting.lastMeasure:score.measures.length,
+    beatRange:selection?practiceDestination().item??undefined:undefined,bpm:setting.followTempo===false?setting.bpm:undefined,
+    countInBars:0,loops:1,streamRepeats:false});
+  return {plan,hasSelection:Boolean(state.activeSelection||state.loopLocked),
+    instrumentProgram:setting.instrumentPreset??setting.instrumentProgram,
+    mix:Object.fromEntries(state.score.parts.map(part=>[part.id,monitoredPracticeMix(mixerPractice(part.id)?.mix,part.id,state.soloParts)]))};
+}
+const d5Output=createD5Output({
+  state,readPages:()=>[...document.querySelectorAll('#sheet .paper')],setOptions,openPage:openPaperPage,run:actions,
+  exports:()=>exportPanel({formats:false}),wav:d5WavMaterial,stop:stopPractice,api,
+  onWavSaved:file=>{state.exports=[file,...state.exports].slice(0,8);render();notify('WAV opgeslagen · '+file.name);},
+});
+function d5CommandAllowed(name){
+  return commandRegistry.has(name)&&!/^(?:dock-|ribbon-more$|toggle-ribbon$|c-command-list$|toggle-inspector$|show-workspace-windows$)/.test(name);
+}
+
+
 const commandRegistry = createCommandRegistry({
   isBusy: () => Boolean(state.busy),
   onDisabled: setCommandLegend,
   commands: [
+    {prefixes:['station:'],run:name=>activateD5Station(name.slice(8))},
+    {prefixes:['d5-chord:'],run:(name,control)=>chordDesk.handle(name,control)},
+    {prefixes:['d5-source:'],run:d5SourceAction},
+    {prefixes:['d5-note-position:'],run:d5ChooseNotePosition},
+    {ids:['d5-project-menu'],run:d5ProjectMenu},
+    {ids:['d5-settings'],run:d5Settings},
+    {ids:['d5-note-pitch'],run:d5ExactPitch},
+    {ids:['d5-note-listen'],run:()=>d5Audition(selectedNotes().slice(0,1).map(note=>({...note,beat:0})),{tempo:96})},
+    {ids:['d5-card-window'],run:()=>docking.open('chords')},
+    ...d5Practice.routes,
+    ...d5Output.routes,
     ...bindCommandContext(navigationCommands, {
       get editHistory() { return editHistory; },
       $, changeView, dialog, dismissNotice, docking, escape, inspectScoreTheory, manageParts, notify,

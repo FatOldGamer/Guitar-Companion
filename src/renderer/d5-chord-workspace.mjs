@@ -1,0 +1,405 @@
+import { parseHarmonyChord } from '../harmony-theory.mjs';
+import { uiIcon } from '../ui-icons.mjs';
+import {
+  chordAnalysis,
+  chordNotes,
+  chordWorkspaceModel,
+  continuationOptions,
+  continuationTarget,
+  fretToneRows,
+  gripDiagram,
+  gripEdit,
+  previewSymbol,
+  qualityChoices,
+  sameFrets,
+  voicingCandidates,
+  writeContinuation,
+} from './d5-chord-model.mjs';
+
+const escape = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
+  );
+const windowSize = 8;
+const iconButton = (id, label, icon) =>
+  `<button type="button" class="d5-chord-icon" data-action="${id}" aria-label="${escape(label)}" title="${escape(label)}">${uiIcon(icon)}</button>`;
+const message = (text) => `<p class="d5-chord-hint">${escape(text)}</p>`;
+const toneTitle = ({ key, mode }) => (key ? `${key} ${mode === 'minor' ? 'klein' : 'groot'}` : '');
+const roleText = (analysis) => (analysis.role ? `${analysis.label} · ${analysis.role}` : analysis.label);
+
+function chordCell(row, index, active) {
+  const analysis = chordAnalysis(row.chord.symbol, row.tonality);
+  const title = `Maat ${row.measure}, ${row.chord.symbol}${analysis.roleName ? ', ' + analysis.roleName : ''}`;
+  return `<button type="button" class="d5-chord-cell" data-harmony-role="${analysis.role}" data-action="d5-chord:select:${index}"
+    aria-pressed="${index === active}" title="${escape(title)}" aria-label="${escape(title)}">
+    <strong>${escape(row.chord.symbol)}</strong><small>${escape(roleText(analysis))}</small><small class="d5-chord-measure">${escape(row.measure)}</small>
+  </button>`;
+}
+
+function schema(model, offset) {
+  const end = Math.min(offset + windowSize, model.chords.length);
+  const key = toneTitle(model.tonality);
+  const chords = model.chords
+    .slice(offset, end)
+    .map((row, i) => chordCell(row, offset + i, model.current))
+    .join('');
+  return `<section class="d5-chord-surface" aria-labelledby="d5-schema-title">
+    <div class="d5-chord-toolbar"><h2 id="d5-schema-title">Akkoordenschema</h2>${key ? `<span class="d5-key-chip">${escape(key)}</span>` : ''}
+      <div class="d5-chord-legend"><span data-harmony-role="T">T · tonica</span><span data-harmony-role="S">S · subdominant</span><span data-harmony-role="D">D · dominant</span></div>
+      ${model.measures.length < 1500 ? iconButton('d5-chord:measure-add', 'Maat toevoegen', 'plus') : ''}
+    </div>
+    ${chords ? `<div class="d5-chord-strip">${chords}</div>` : message('Kies rechts een akkoord om te beginnen.')}
+    ${
+      model.chords.length > windowSize
+        ? `<div class="d5-chord-pages">
+      ${offset > 0 ? iconButton('d5-chord:page:back', 'Vorige akkoorden', 'back') : ''}
+      <span>${offset + 1}–${end} van ${model.chords.length}</span>
+      ${end < model.chords.length ? iconButton('d5-chord:page:next', 'Volgende akkoorden', 'next') : ''}
+    </div>`
+        : ''
+    }
+  </section>`;
+}
+
+function qualityRow(row, selected) {
+  if (parseHarmonyChord(row.chord.symbol).status !== 'known') return '';
+  const carried = parseHarmonyChord(row.chord.symbol);
+  const choices = qualityChoices.map((quality) => {
+    const current = selected ?? carried.quality;
+    const value = quality || 'maj';
+    return `<button type="button" class="d5-chord-chip" data-action="d5-chord:quality:${value}" aria-pressed="${current === quality}">${value}</button>`;
+  });
+  return `<div class="d5-chord-qualities" aria-label="Akkoordtype" role="group"><strong>${escape(carried.rootName)}</strong>${choices.join('')}</div>`;
+}
+
+const stringY = (index) => 24 + index * 25;
+const fretX = (fret) => (fret === 0 ? 48 : 90 + (fret - 0.5) * 55);
+
+function guitarNeck(symbol, tuning, capo, maxFret, grip) {
+  const frets = (grip?.frets ?? []).filter((value) => value !== null);
+  const fretCount = Math.min(maxFret - capo, Math.max(12, ...frets));
+  if (fretCount < 1) return '';
+  const end = 90 + fretCount * 55;
+  const board = `<rect class="d5-neck-wood" x="90" y="12" width="${end - 90}" height="149" rx="4"/>`;
+  const wires = Array.from({ length: fretCount + 1 }, (_, fret) => {
+    const boundary = 90 + 55 * fret;
+    const number = fret || capo ? `<text x="${fretX(fret)}" y="184" text-anchor="middle">${capo + fret}</text>` : '';
+    return `<path class="d5-neck-wire" d="M${boundary} 12V161" stroke-width="${fret ? '1' : '3'}"/>${number}`;
+  }).join('');
+  const strings = tuning
+    .map(
+      (_, index) =>
+        `<text x="13" y="${stringY(index) + 4}" text-anchor="middle">${6 - index}</text><path class="d5-neck-wire" d="M31 ${stringY(index)}H${end}" stroke-width="${2.1 - index * 0.18}"/>`,
+    )
+    .join('');
+  const markers = fretToneRows(tuning, capo, fretCount, symbol)
+    .map(({ stringIndex, fret, name, degree }) => {
+      const x = fretX(fret),
+        y = stringY(stringIndex),
+        selected = grip?.frets[stringIndex] === fret;
+      return `<g class="d5-neck-marker" data-degree="${degree}"${selected ? ' data-voiced' : ''}>
+      ${selected ? `<circle class="d5-neck-ring" cx="${x}" cy="${y}" r="13"/>` : ''}
+      <circle cx="${x}" cy="${y}" r="9.5"/><text x="${x}" y="${y + 3.8}" text-anchor="middle">${escape(name)}</text>
+    </g>`;
+    })
+    .join('');
+  return `<section class="d5-chord-surface" aria-labelledby="d5-neck-title">
+      <div class="d5-chord-toolbar"><h2 id="d5-neck-title">Gitaarhals</h2>
+      <div class="d5-chord-legend"><span data-tone-degree="1">Grondtoon</span><span data-tone-degree="3">Terts</span><span data-tone-degree="5">Kwint</span></div></div>
+      <div class="d5-neck-scroll"><svg class="d5-neck" viewBox="0 0 ${end + 17} 192" role="img" aria-label="Gitaarhals met de tonen van ${escape(symbol)}">${board}${wires}${strings}${markers}</svg></div>
+    </section>`;
+}
+
+function gripCaption(candidate) {
+  const frets = candidate.frets.filter((value) => Number.isInteger(value) && value > 0);
+  return frets.length ? `Fret ${Math.min(...frets)}` : 'Open';
+}
+
+function gripFrets(candidate) {
+  return `<span class="d5-chord-grip-frets" title="Frets van snaar 6 naar snaar 1">${candidate.frets.map((fret) => fret ?? '×').join(' ')}</span>`;
+}
+
+function grips(symbol, options, chosen, tuning, capo) {
+  if (!options.candidates.length) return message(options.reason || 'Voor deze keuze is geen gitaarhouding berekend.');
+  const cards = options.candidates
+    .map((candidate, index) => {
+      const caption = gripCaption(candidate);
+      const saved = sameFrets(options.pinned, candidate.frets);
+      return `<button type="button" class="d5-chord-grip" aria-pressed="${candidate.id === chosen?.id}" data-action="d5-chord:grip:${index}">
+      ${gripDiagram(symbol, candidate, tuning, capo)}${gripFrets(candidate)}
+      <span>${caption}${saved ? ' · op het blad' : ''}</span>
+    </button>`;
+    })
+    .join('');
+  return `<section class="d5-voicings" aria-labelledby="d5-grips-title"><h2 id="d5-grips-title">Grepen voor ${escape(symbol)}</h2>
+    <div class="d5-chord-grip-grid">${cards}</div></section>`;
+}
+
+function suggestionCard(option, index, target) {
+  const action = `${target.verb} maat ${target.measure}`;
+  return `<li class="d5-chord-next" data-harmony-role="${option.role}">
+    <div><strong>${escape(option.symbol)}</strong><small>${escape(roleText(option))}</small></div>
+    ${iconButton('d5-chord:hear-next:' + index, 'Hoor ' + option.symbol, 'play')}
+    ${iconButton('d5-chord:place:' + index, option.symbol + ' · ' + action, 'plus')}
+  </li>`;
+}
+
+function gripButtons(snapshot, matching) {
+  const { model, options, selected, symbol } = snapshot;
+  const sameSymbol = model.chords.filter(({ chord }) => chord.symbol === model.active?.chord.symbol).length;
+  const hasGripControls = model.guitarCapable && model.active && parseHarmonyChord(symbol).status === 'known';
+  const gripLabel = options.replaceNotes
+    ? 'Vervang noten met greep'
+    : symbol === model.active?.chord.symbol
+      ? 'Plaats greep op het blad'
+      : 'Plaats akkoord en greep';
+  if (!hasGripControls) return '';
+  return `<div class="d5-chord-place">${
+    sameSymbol > 1
+      ? `<button type="button" class="d5-chord-chip"
+        data-action="d5-chord:scope" aria-pressed="${matching}">${matching ? 'Alle gelijke akkoorden' : 'Deze inzet'}</button>`
+      : ''
+  }
+        ${selected ? `<button type="button" class="d5-chord-wide d5-chord-primary" data-action="d5-chord:apply-grip">${uiIcon('check')}${gripLabel}</button>` : ''}
+        ${options.replaceNotes ? message('Deze greep vervangt de bestaande noten binnen het akkoord.') : ''}</div>`;
+}
+
+function inspector(snapshot, matching) {
+  const { model, target, suggestions } = snapshot;
+  const analysis = chordAnalysis(model.active?.chord.symbol, model.tonality);
+  const heading = model.active?.chord.symbol ?? 'Akkoord toevoegen';
+  const key = toneTitle(model.tonality);
+  return `<div class="d5-chord-panel">
+    <section class="d5-chord-surface">
+      <div class="d5-chord-toolbar"><h2>${escape(heading)}</h2>${model.active ? `<span class="d5-chord-hint">${escape(key)}</span>` : ''}</div>
+      ${analysis.roleName ? `<strong class="d5-chord-degree" data-harmony-role="${analysis.role}">${escape(analysis.label)} · ${escape(analysis.roleName)}</strong>` : ''}
+      ${analysis.detail ? message(analysis.detail + '.') : ''}
+      ${analysis.degree ? `<button type="button" class="d5-chord-wide" data-action="d5-chord:hear-current">${uiIcon('play')}Hoor in het schema</button>` : ''}
+      ${gripButtons(snapshot, matching)}
+    </section>
+    ${
+      target && suggestions.length
+        ? `<section class="d5-chord-surface"><h2>${model.active ? 'Wat kan erna?' : 'Begin je schema'}</h2>
+      ${message(`${target.verb} maat ${target.measure}${target.chord ? ' · ' + target.chord.symbol : ''}`)}
+      <ul class="d5-chord-next-list">${suggestions.map((option, index) => suggestionCard(option, index, target)).join('')}</ul></section>`
+        : ''
+    }
+    ${model.guitarCapable ? `<button type="button" class="d5-chord-wide" data-action="progression:cards">${uiIcon('chords')}Akkoordkaarten</button>` : ''}
+  </div>`;
+}
+
+function auditionOptions(snapshot, title) {
+  return {
+    title,
+    tempo: snapshot.data.edited.score.tempo,
+    tuning: snapshot.model.guitarCapable ? snapshot.model.tuning : undefined,
+    capo: snapshot.model.part.capo ?? snapshot.data.settings.capo ?? 0,
+  };
+}
+
+function readSnapshot(read, ui) {
+  const data = read();
+  const model = chordWorkspaceModel(data);
+  if (!model) return null;
+  const key = model.active ? `${data.partId}:${model.active.chord.beat}:${model.active.chord.symbol}` : data.partId;
+  if (ui.draft.key !== key || ui.draft.edited !== data.edited) {
+    ui.draft = { key, edited: data.edited };
+    ui.offset = Math.max(0, Math.floor(model.current / windowSize) * windowSize);
+  }
+  const symbol = model.active ? previewSymbol(model.active, ui.draft.quality) : '';
+  const stamp = [data.edited, data.settings, model.active?.chord.beat, symbol, ui.draft.matching];
+  if (!ui.cached || stamp.some((value, i) => value !== ui.cached.stamp[i])) {
+    ui.cached = { stamp, options: voicingCandidates(data, model, symbol, Boolean(ui.draft.matching)) };
+  }
+  const options = ui.cached.options;
+  const selected =
+    options.candidates.find((candidate) => candidate.id === ui.draft.grip) ??
+    options.candidates.find((candidate) => sameFrets(options.pinned, candidate.frets)) ??
+    options.candidates[0];
+  const target = continuationTarget(model, data.measure);
+  const suggestions = continuationOptions(model.active, model.tonality);
+  return { data, model, symbol, options, selected, target, suggestions };
+}
+
+async function hear(audition, snapshot, symbols) {
+  const notes = chordNotes(symbols);
+  if (notes.length) await audition(notes, auditionOptions(snapshot, symbols.join(' – ')));
+}
+
+function saveModel(services, snapshot, target, symbol, label) {
+  const basis = services.buildBasis();
+  const model = writeContinuation(basis, snapshot.data.partId, target, symbol);
+  const result = services.buildMaterial(basis, model);
+  const guitarWithoutNotes =
+    snapshot.model.guitarCapable && !result.score.parts.find((part) => part.id === snapshot.data.partId)?.notes.length;
+  const settings =
+    label === 'Akkoord plaatsen' && result.settings.mode === 'original' && guitarWithoutNotes
+      ? { ...result.settings, mode: 'accompaniment' }
+      : result.settings;
+  services.commit({ ...result, settings, label });
+}
+
+function chordWrites(ui, services) {
+  const { commit, setOptions } = services;
+  return [
+    [
+      'apply-grip',
+      (snapshot) => {
+        const { data, model, symbol, selected } = snapshot;
+        if (!selected) return;
+        const result = gripEdit(
+          data,
+          model,
+          symbol,
+          selected,
+          ui.draft.matching,
+          Boolean(snapshot.options.replaceNotes),
+        );
+        if (result.patch) setOptions(result.patch);
+        else if (result.changed) commit(result);
+      },
+    ],
+    [
+      'place',
+      (snapshot, argument) => {
+        const option = snapshot.suggestions[Number(argument)];
+        if (snapshot.target && option)
+          saveModel(services, snapshot, snapshot.target, option.symbol, 'Akkoord plaatsen');
+      },
+    ],
+    [
+      'measure-add',
+      (snapshot) => {
+        const { model, data } = snapshot;
+        const index = (model.active?.index ?? data.measure) + 1;
+        saveModel(services, snapshot, { append: true, index }, 'N.C.', 'Maat invoegen');
+      },
+    ],
+  ];
+}
+
+function chordCommands(ui, services) {
+  const { selectBeat, render, audition } = services;
+  return new Map([
+    [
+      'select',
+      ({ model }, argument, event) => {
+        const row = model.chords[Number(argument)];
+        if (row) selectBeat(row.chord.beat, Boolean(event?.shiftKey));
+      },
+    ],
+    [
+      'page',
+      ({ model }, argument) => {
+        ui.offset = Math.max(
+          0,
+          Math.min(ui.offset + (argument === 'next' ? windowSize : -windowSize), model.chords.length - 1),
+        );
+        render();
+      },
+    ],
+    [
+      'quality',
+      (_snapshot, argument) => {
+        const quality = argument === 'maj' ? '' : argument;
+        if (!qualityChoices.includes(quality)) return;
+        ui.draft.quality = quality;
+        ui.draft.grip = undefined;
+        render();
+      },
+    ],
+    [
+      'scope',
+      () => {
+        ui.draft.matching = !ui.draft.matching;
+        render();
+      },
+    ],
+    [
+      'grip',
+      async (snapshot, argument) => {
+        const candidate = snapshot.options.candidates[Number(argument)];
+        if (!candidate) return;
+        ui.draft.grip = candidate.id;
+        render();
+        await audition(
+          candidate.notes.map((note) => ({ ...note, beat: 0, duration: 2 })),
+          auditionOptions(snapshot, snapshot.symbol),
+        );
+      },
+    ],
+    [
+      'hear-current',
+      async (snapshot) => {
+        const { model } = snapshot;
+        const symbols = model.chords
+          .slice(Math.max(0, model.current - 1), model.current + 2)
+          .map(({ chord }) => chord.symbol);
+        await hear(audition, snapshot, symbols);
+      },
+    ],
+    [
+      'hear-next',
+      async (snapshot, argument) => {
+        const option = snapshot.suggestions[Number(argument)];
+        if (option)
+          await hear(audition, snapshot, [snapshot.model.active?.chord.symbol, option.symbol].filter(Boolean));
+      },
+    ],
+    ...chordWrites(ui, services),
+  ]);
+}
+
+function stageView(current, ui) {
+  if (!current) return '<div class="d5-chord-panel"><p>Open een partij om met akkoorden te werken.</p></div>';
+  const { model, symbol, options, selected } = current;
+  const header = schema(model, ui.offset);
+  if (!model.guitarCapable || !model.active || parseHarmonyChord(symbol).status !== 'known')
+    return `<div class="d5-chord-stage">${header}</div>`;
+  const capo = model.part.capo ?? current.data.settings.capo ?? 0;
+  const maxFret = Math.min(24, (current.data.settings.maxFret ?? 24) + capo);
+  return `<div class="d5-chord-stage">${header}${qualityRow(model.active, ui.draft.quality)}
+    ${guitarNeck(symbol, model.tuning, capo, maxFret, selected)}${grips(symbol, options, selected, model.tuning, capo)}</div>`;
+}
+
+function referenceView(current) {
+  if (!current?.model.active) return '<div class="d5-chord-stage"><p>Kies een akkoord in het schema.</p></div>';
+  const { model, symbol, options, selected, data } = current;
+  const { tuning, guitarCapable, part, active } = model;
+  if (!guitarCapable) return '<div class="d5-chord-stage"><p>Kies een gitaarpartij voor de greepkaarten.</p></div>';
+  const capo = part.capo ?? data.settings.capo ?? 0;
+  const maxFret = Math.min(24, (data.settings.maxFret ?? 24) + capo);
+  const diagrams = options.candidates
+    .map(
+      (candidate) =>
+        `<div class="d5-chord-grip d5-chord-reference-grip"${candidate.id === selected?.id ? ' data-voiced' : ''}>
+       ${gripDiagram(symbol, candidate, tuning, capo)}${gripFrets(candidate)}<span>${gripCaption(candidate)}</span></div>`,
+    )
+    .join('');
+  return `<div class="d5-chord-stage"><section class="d5-chord-surface">
+    <strong>${escape(symbol)} · maat ${escape(active.measure)}</strong></section>
+    ${guitarNeck(symbol, tuning, capo, maxFret, selected)}
+    ${diagrams ? `<div class="d5-chord-grip-grid">${diagrams}</div>` : ''}</div>`;
+}
+
+export function createChordWorkspace({ read, ...services }) {
+  const ui = { draft: {}, offset: 0 };
+  const snapshot = () => readSnapshot(read, ui);
+  const commands = chordCommands(ui, services);
+
+  return {
+    stage: () => stageView(snapshot(), ui),
+    reference: () => referenceView(snapshot()),
+    panel() {
+      const current = snapshot();
+      return current ? inspector(current, Boolean(ui.draft.matching)) : '';
+    },
+    async handle(name, _control, event) {
+      const current = snapshot();
+      if (!current || current.data.busy) return;
+      const [, action, argument] = name.split(':');
+      await commands.get(action)?.(current, argument, event);
+    },
+  };
+}

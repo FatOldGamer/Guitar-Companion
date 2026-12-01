@@ -261,7 +261,7 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
         if(route===routes.get(activeId)) this.instrument=instrument=preset;
         return true;
       },
-      schedule(note,onset,duration,scoreEnd) {
+      schedule(note,onset,duration,scoreEnd,timeScale=1) {
         const route=routeFor(note);
         if(!route?.bank)return;
         const {channel,bank}=route,midi=playableKey(bank,note);
@@ -273,8 +273,11 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
         const velocity=recordingNoteVelocity(note,bank);
         const effect=toneEffects.get(note);
         if(effect){
-          const {filter,events}=practiceToneAutomation(effect,end-onset,{recordedVibrato:bank.technique==='vibrato',
-            percussion:bank.isDrum||bank.pitch==='unpitched',effectOffset:note.effectOffset,effectDuration:note.effectDuration});
+          const scaledEffect=timeScale!==1&&effect.practiceGain?{...effect,practiceGain:{...effect.practiceGain,seconds:effect.practiceGain.seconds*timeScale}}:effect;
+          const {filter,events}=practiceToneAutomation(scaledEffect,end-onset,{recordedVibrato:bank.technique==='vibrato',
+            percussion:bank.isDrum||bank.pitch==='unpitched',
+            effectOffset:note.effectOffset===undefined?undefined:note.effectOffset*timeScale,
+            effectDuration:note.effectDuration===undefined?undefined:note.effectDuration*timeScale});
           synth.controllerChange(channel,74,filter,{time:onset});
           for(const event of events){
             const time=Math.round((onset+event.time)*rate)/rate;
@@ -289,9 +292,10 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
         synth.noteOn(channel,midi,velocity,{time:onset});
         synth.noteOff(channel,midi,{time:end});
         const slide=!effect&&bank.id==='tenor-trombone'?slides?.get(note):undefined;
-        if(slide&&duration>=note.duration){
+        if(slide&&duration>=note.duration*timeScale){
           const queued=bentChannels.get(channel).filter(time=>time>=context.currentTime);
-          for(const {time,value} of tenorSlideEvents(slide,end,rate)){
+          const transition=timeScale===1?slide:{...slide,seconds:slide.seconds*timeScale};
+          for(const {time,value} of tenorSlideEvents(transition,end,rate)){
             synth.pitchWheel(channel,value,{time});
             queued.push(time);
           }

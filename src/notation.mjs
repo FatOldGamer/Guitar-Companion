@@ -1259,7 +1259,9 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const previousCache = candidateCache?.key === cacheKey ? candidateCache : null;
   const nextCache = reuseEngraving ? {key:cacheKey,widths:new Map(),rows:new Map()} : null;
   if (!chordOnly && !staff && !tab) throw new Error('Kies een geldige notatieweergave.');
-  const landscape = settings.orientation === 'landscape', paperWidth = landscape ? 1122 : 794, paperHeight = landscape ? 794 : 1122;
+  const landscape = settings.orientation === 'landscape', paperSize = settings.paperSize === 'letter' ? 'letter' : 'a4';
+  const [shortEdge,longEdge] = paperSize === 'letter' ? [816,1056] : [794,1122];
+  const paperWidth = landscape ? longEdge : shortEdge, paperHeight = landscape ? shortEdge : longEdge;
   const margin = Math.max(24, Math.min(100, Number(settings.margin) || 50)), availableWidth = paperWidth - 2 * margin;
   const noteScale = sheetSizeRatio('noteSize',settings.noteSize), staffWidth = sheetSizeRatio('staffWidth',settings.staffWidth), textScale = sheetSizeRatio('textSize',settings.textSize);
   const independentEngraving = ['staffHeight','tabHeight','tabNumberSize'].some(name=>Object.hasOwn(settings,name));
@@ -1354,6 +1356,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const makePaper = scale => {
     const paper = element('article', `paper theme-${style}`);
     paper.dataset.sheetStyle = style;
+    paper.dataset.paperSize = paperSize;
     paper.style.cssText = `--paper-width:${paperWidth}px;--paper-height:${paperHeight}px;--paper-margin:${margin}px;--ink:${theme.ink};--sheet-accent:${theme.accent};--system-gap:${gap}px;--sheet-note-scale:${noteScale};--sheet-staff-width:${staffWidth};--sheet-text-scale:${textScale}`;
     if(theme.textFamily)paper.style.fontFamily=theme.textFamily;
     if (target) {

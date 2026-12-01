@@ -2,7 +2,7 @@
 'use strict';
 
 const outputKinds = /** @type {const} */ (['pdf', 'xml', 'midi']);
-const saveKinds = /** @type {const} */ (['project', ...outputKinds]);
+const saveKinds = /** @type {const} */ (['project', 'wav', ...outputKinds]);
 const toolKeys = Object.freeze(/** @type {const} */ (['chords', 'tempo', 'layout']));
 
 /** @param {unknown} value @param {string} error @returns {Record<string, unknown>} */

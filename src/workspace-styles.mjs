@@ -25,3 +25,7 @@ import './progression-workbench.css';
 import './new-score-ui.css';
 import './interface-appearance.css';
 import './notation-icons.css';
+import './renderer/d5-workspace.css';
+import './renderer/d5-source-workspace.css';
+import './renderer/d5-workplaces.css';
+import './renderer/d5-chord-workspace.css';

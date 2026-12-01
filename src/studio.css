@@ -372,5 +372,9 @@ textarea { resize: vertical; }
   .sheet-editor [data-note-id][role="button"]:is(:hover,:focus-visible,[aria-pressed="true"]) { color: var(--ink); filter: none; }
   .paper button:disabled { opacity: 1; }
   .landscape .paper { page: landscape; }
+  .paper[data-paper-size="letter"] { page: letter-portrait; }
+  .landscape .paper[data-paper-size="letter"] { page: letter-landscape; }
   @page landscape { size: A4 landscape; margin: 0; }
+  @page letter-portrait { size: letter portrait; margin: 0; }
+  @page letter-landscape { size: letter landscape; margin: 0; }
 }

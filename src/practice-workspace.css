@@ -5,7 +5,7 @@
   #sheet [data-select-clef] { pointer-events: bounding-box; cursor: pointer; }
   #sheet [data-select-clef]:hover { outline: 1px solid #5a92c4; outline-offset: 2px; }
   #sheet [data-select-clef]:is([aria-pressed="true"],:focus-visible) { outline: 2px solid #3175bb; outline-offset: 3px; }
-  #workspace .workspace-body {
+  #workspace:not([data-station]) .workspace-body {
     --rail-width: 138px;
     --outline-width: 0px;
     --side-width: clamp(268px, 24vw, 352px);
@@ -13,19 +13,19 @@
     grid-template-columns: var(--rail-width) var(--side-width) var(--outline-width) minmax(0,1fr) !important;
     grid-template-rows: minmax(0,1fr) !important;
   }
-  #workspace .workspace-body[data-outline-open] { --outline-width: 150px; }
-  #workspace .workspace-body[data-reading] { --side-width: 0px; }
-  #workspace .workspace-body[data-ribbon-collapsed]:not([data-practice-controls]) { --side-width: 0px; }
-  #workspace .workspace-body[data-practice-controls] { --side-width: clamp(228px, 24vw, 312px); }
-  #workspace .workspace-body > .workspace-rail {
+  #workspace:not([data-station]) .workspace-body[data-outline-open] { --outline-width: 150px; }
+  #workspace:not([data-station]) .workspace-body[data-reading] { --side-width: 0px; }
+  #workspace:not([data-station]) .workspace-body[data-ribbon-collapsed]:not([data-practice-controls]) { --side-width: 0px; }
+  #workspace:not([data-station]) .workspace-body[data-practice-controls] { --side-width: clamp(228px, 24vw, 312px); }
+  #workspace:not([data-station]) .workspace-body > .workspace-rail {
     grid-area: 1 / 1;
     overflow: auto;
     background: #f8fafc;
     border-right: 1px solid #d7e1ea;
   }
-  #workspace .workspace-body > .score-outline { grid-area: 1 / 3 !important; }
-  #workspace .workspace-body > #music-sheet { grid-area: 1 / 4 !important; }
-  #workspace .workspace-body > .workspace-tools {
+  #workspace:not([data-station]) .workspace-body > .score-outline { grid-area: 1 / 3 !important; }
+  #workspace:not([data-station]) .workspace-body > #music-sheet { grid-area: 1 / 4 !important; }
+  #workspace:not([data-station]) .workspace-body > .workspace-tools {
     grid-area: 1 / 2 !important;
     min-height: 0;
     overflow: auto;
@@ -145,9 +145,9 @@
   #workspace .workspace-tools .tempo-changes .tempo-edit-controls { grid-column: 1; max-height: none; overflow: visible; }
   #workspace .workspace-tools .grip-gallery-overview .grip-gallery { grid-template-columns: repeat(auto-fit,minmax(100px,1fr)); }
   #workspace .workspace-tools .workspace-field-set { max-width: 100%; }
-  #workspace .workspace-body[data-ribbon-expanded]:not([data-reading],[data-practice-controls],[data-ribbon-collapsed]) { --side-width: clamp(300px,30vw,450px); }
-  #workspace .workspace-body[data-ribbon-progression]:not([data-reading],[data-practice-controls],[data-ribbon-collapsed]) { --side-width: clamp(300px,33vw,480px); }
-  #workspace .workspace-body:not([data-reading],[data-practice-controls],[data-ribbon-collapsed]):has(#ribbon-inline-editor > dialog[open]) {
+  #workspace:not([data-station]) .workspace-body[data-ribbon-expanded]:not([data-reading],[data-practice-controls],[data-ribbon-collapsed]) { --side-width: clamp(300px,30vw,450px); }
+  #workspace:not([data-station]) .workspace-body[data-ribbon-progression]:not([data-reading],[data-practice-controls],[data-ribbon-collapsed]) { --side-width: clamp(300px,33vw,480px); }
+  #workspace:not([data-station]) .workspace-body:not([data-reading],[data-practice-controls],[data-ribbon-collapsed]):has(#ribbon-inline-editor > dialog[open]) {
     --side-width: clamp(290px,33vw,480px);
   }
   #ribbon-inline-editor > dialog[open] {
@@ -243,13 +243,13 @@
   .practice-next-score .ensemble-system { min-width: 0; width: max-content; --ensemble-label-width: 110px; }
 
   @media (max-width:1100px) {
-    #workspace .workspace-body { --rail-width: 124px; }
-    #workspace .workspace-body[data-outline-open] { --outline-width: 110px; }
+    #workspace:not([data-station]) .workspace-body { --rail-width: 124px; }
+    #workspace:not([data-station]) .workspace-body[data-outline-open] { --outline-width: 110px; }
     #workspace .workspace-rail .ribbon-tab { padding-inline: 8px; }
     #workspace .workspace-rail .ribbon-tab .ui-icon { width: 19px; height: 19px; }
   }
   @media (max-width:850px) {
-    #workspace .workspace-body { --rail-width: 91px; --side-width: 222px; }
+    #workspace:not([data-station]) .workspace-body { --rail-width: 91px; --side-width: 222px; }
     #workspace .workspace-rail .ribbon-tab { flex-direction: column; align-items: flex-start; min-height: 48px; gap: 3px; }
     #workspace .workspace-rail .ribbon-tab > span { font-size: 11px; }
   }

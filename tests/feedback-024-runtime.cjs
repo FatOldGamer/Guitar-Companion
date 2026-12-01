@@ -41,7 +41,7 @@ var __toESM = (mod2, isNodeMode, target) => (target = mod2 != null ? __create(__
 ));
 var __toCommonJS = (mod2) => __copyProps(__defProp({}, "__esModule", { value: true }), mod2);
 
-// .local/install/node_modules/fast-xml-parser/src/util.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/util.js
 function getAllMatches(string, regex) {
   const matches2 = [];
   let match = regex.exec(string);
@@ -62,7 +62,7 @@ function isExist(v) {
 }
 var nameStartChar, nameChar, nameRegexp, regexName, isName, DANGEROUS_PROPERTY_NAMES, criticalProperties;
 var init_util = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/util.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/util.js"() {
     "use strict";
     nameStartChar = ":A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD";
     nameChar = nameStartChar + "\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
@@ -88,7 +88,7 @@ var init_util = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/validator.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/validator.js
 function validate(xmlData, options) {
   options = Object.assign({}, defaultOptions, options);
   const tags = [];
@@ -434,7 +434,7 @@ function getPositionFromMatch(match) {
 }
 var defaultOptions, doubleQuote, singleQuote;
 var init_validator = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/validator.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/validator.js"() {
     "use strict";
     init_util();
     defaultOptions = {
@@ -447,10 +447,10 @@ var init_validator = __esm({
   }
 });
 
-// .local/install/node_modules/@nodable/entities/src/entities.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@nodable/entities/src/entities.js
 var CURRENCY, XML, COMMON_HTML;
 var init_entities = __esm({
-  ".local/install/node_modules/@nodable/entities/src/entities.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@nodable/entities/src/entities.js"() {
     CURRENCY = {
       cent: "\xA2",
       pound: "\xA3",
@@ -500,7 +500,7 @@ var init_entities = __esm({
   }
 });
 
-// .local/install/node_modules/@nodable/entities/src/EntityDecoder.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@nodable/entities/src/EntityDecoder.js
 function validateEntityName(name) {
   if (name[0] === "#") {
     throw new Error(`[EntityReplacer] Invalid character '#' in entity name: "${name}"`);
@@ -549,7 +549,7 @@ function parseNCRConfig(ncr) {
 }
 var ENTITY_ACTION, SPECIAL_CHARS, LIMIT_TIER_EXTERNAL, LIMIT_TIER_BASE, LIMIT_TIER_ALL, NCR_LEVEL, XML10_ALLOWED_C0, EntityDecoder;
 var init_EntityDecoder = __esm({
-  ".local/install/node_modules/@nodable/entities/src/EntityDecoder.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@nodable/entities/src/EntityDecoder.js"() {
     init_entities();
     ENTITY_ACTION = Object.freeze({
       /** Resolve and expand the entity normally. */
@@ -950,15 +950,15 @@ var init_EntityDecoder = __esm({
   }
 });
 
-// .local/install/node_modules/@nodable/entities/src/index.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@nodable/entities/src/index.js
 var init_src = __esm({
-  ".local/install/node_modules/@nodable/entities/src/index.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@nodable/entities/src/index.js"() {
     init_EntityDecoder();
     init_entities();
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
 function validatePropertyName(propertyName, optionName) {
   if (typeof propertyName !== "string") {
     return;
@@ -1007,7 +1007,7 @@ function normalizeProcessEntities(value2, htmlEntities) {
 }
 var defaultOnDangerousProperty, defaultOptions2, buildOptions;
 var init_OptionsBuilder = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"() {
     init_util();
     defaultOnDangerousProperty = (name) => {
       if (DANGEROUS_PROPERTY_NAMES.includes(name)) {
@@ -1099,10 +1099,10 @@ var init_OptionsBuilder = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
 var METADATA_SYMBOL, XmlNode;
 var init_xmlNode = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"() {
     "use strict";
     if (typeof Symbol !== "function") {
       METADATA_SYMBOL = "@@xmlMetadata";
@@ -1147,10 +1147,10 @@ var init_xmlNode = __esm({
   }
 });
 
-// .local/install/node_modules/xml-naming/src/index.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/xml-naming/src/index.js
 var nameStartChar10, nameChar10, nameStartChar11, nameChar11, buildRegexes, regexes10, regexes11, nameStartCharAscii, nameCharAscii, regexesAscii, getRegexes, qName, PRODUCTIONS, createValidator;
 var init_src2 = __esm({
-  ".local/install/node_modules/xml-naming/src/index.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/xml-naming/src/index.js"() {
     nameStartChar10 = ":A-Za-z_\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u0486\u0488-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD";
     nameChar10 = nameStartChar10 + "\\-\\.\\d\xB7\u0300-\u036F\u203F-\u2040";
     nameStartChar11 = ":A-Za-z_\xC0-\u02FF\u0370-\u037D\u037F-\u0486\u0488-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";
@@ -1201,7 +1201,7 @@ var init_src2 = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 function hasSeq(data, seq, i) {
   for (let j = 0; j < seq.length; j++) {
     if (seq[j] !== data[i + j + 1]) return false;
@@ -1216,7 +1216,7 @@ function validateEntityName2(name, xmlVersion) {
 }
 var DocTypeReader, skipWhitespace;
 var init_DocTypeReader = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"() {
     init_src2();
     DocTypeReader = class {
       constructor(options, xmlVersion) {
@@ -1498,10 +1498,10 @@ var init_DocTypeReader = __esm({
   }
 });
 
-// .local/install/node_modules/anynum/digitTable.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/anynum/digitTable.js
 var SCRIPT_ZEROS, NOT_DIGIT, HIGH_MAP, LOW_MAX, LOW_MIN, TABLE_OFFSET, TABLE_SIZE, TABLE;
 var init_digitTable = __esm({
-  ".local/install/node_modules/anynum/digitTable.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/anynum/digitTable.js"() {
     SCRIPT_ZEROS = [
       // Basic Latin (ASCII) — included for completeness / pass-through
       48,
@@ -1653,7 +1653,7 @@ var init_digitTable = __esm({
   }
 });
 
-// .local/install/node_modules/anynum/anynum.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/anynum/anynum.js
 function anynum(str) {
   if (typeof str !== "string") return str;
   const len = str.length;
@@ -1727,7 +1727,7 @@ function anynum(str) {
 }
 var CHAR_0, CHAR_9, CHAR_MINUS, MINUS_SET, anynum_default;
 var init_anynum = __esm({
-  ".local/install/node_modules/anynum/anynum.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/anynum/anynum.js"() {
     "use strict";
     init_digitTable();
     CHAR_0 = 48;
@@ -1738,7 +1738,7 @@ var init_anynum = __esm({
   }
 });
 
-// .local/install/node_modules/strnum/strnum.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/strnum/strnum.js
 function toNumber(str, options = {}) {
   options = Object.assign({}, consider, options);
   if (!str || typeof str !== "string") return str;
@@ -1861,7 +1861,7 @@ function handleInfinity(str, num, options) {
 }
 var hexRegex, binRegex, octRegex, numRegex, consider, eNotationRegx;
 var init_strnum = __esm({
-  ".local/install/node_modules/strnum/strnum.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/strnum/strnum.js"() {
     init_anynum();
     hexRegex = /^[-+]?0x[a-fA-F0-9]+$/;
     binRegex = /^0b[01]+$/;
@@ -1883,7 +1883,7 @@ var init_strnum = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/ignoreAttributes.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/ignoreAttributes.js
 function getIgnoreAttributesFn(ignoreAttributes) {
   if (typeof ignoreAttributes === "function") {
     return ignoreAttributes;
@@ -1903,14 +1903,14 @@ function getIgnoreAttributesFn(ignoreAttributes) {
   return () => false;
 }
 var init_ignoreAttributes = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/ignoreAttributes.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/ignoreAttributes.js"() {
   }
 });
 
-// .local/install/node_modules/path-expression-matcher/src/Expression.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/Expression.js
 var Expression;
 var init_Expression = __esm({
-  ".local/install/node_modules/path-expression-matcher/src/Expression.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/Expression.js"() {
     Expression = class {
       /**
        * Create a new Expression
@@ -2075,10 +2075,10 @@ var init_Expression = __esm({
   }
 });
 
-// .local/install/node_modules/path-expression-matcher/src/ExpressionSet.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/ExpressionSet.js
 var ExpressionSet;
 var init_ExpressionSet = __esm({
-  ".local/install/node_modules/path-expression-matcher/src/ExpressionSet.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/ExpressionSet.js"() {
     ExpressionSet = class {
       constructor() {
         this._byDepthAndTag = /* @__PURE__ */ new Map();
@@ -2249,10 +2249,10 @@ var init_ExpressionSet = __esm({
   }
 });
 
-// .local/install/node_modules/path-expression-matcher/src/Matcher.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/Matcher.js
 var MatcherView, Matcher;
 var init_Matcher = __esm({
-  ".local/install/node_modules/path-expression-matcher/src/Matcher.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/Matcher.js"() {
     MatcherView = class {
       /**
        * @param {Matcher} matcher - The parent Matcher instance to read from.
@@ -2771,19 +2771,19 @@ var init_Matcher = __esm({
   }
 });
 
-// .local/install/node_modules/path-expression-matcher/src/index.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/index.js
 var init_src3 = __esm({
-  ".local/install/node_modules/path-expression-matcher/src/index.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/path-expression-matcher/src/index.js"() {
     init_Expression();
     init_Matcher();
     init_ExpressionSet();
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/html.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/html.js
 var HTML_PATTERNS, html_default;
 var init_html = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/html.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/html.js"() {
     HTML_PATTERNS = [
       {
         id: "html-script-open",
@@ -2878,10 +2878,10 @@ var init_html = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/xml.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/xml.js
 var XML_PATTERNS, xml_default;
 var init_xml = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/xml.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/xml.js"() {
     XML_PATTERNS = [
       {
         id: "xml-cdata-injection",
@@ -2951,10 +2951,10 @@ var init_xml = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/svg.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/svg.js
 var SVG_PATTERNS, svg_default;
 var init_svg = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/svg.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/svg.js"() {
     SVG_PATTERNS = [
       {
         id: "svg-script-element",
@@ -3028,10 +3028,10 @@ var init_svg = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/sql.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/sql.js
 var SQL_PATTERNS, sql_default;
 var init_sql = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/sql.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/sql.js"() {
     SQL_PATTERNS = [
       {
         id: "sql-block-comment-open",
@@ -3115,10 +3115,10 @@ var init_sql = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/shell.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/shell.js
 var SHELL_PATTERNS, shell_default;
 var init_shell = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/shell.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/shell.js"() {
     SHELL_PATTERNS = [
       {
         id: "shell-path-traversal-unix",
@@ -3218,10 +3218,10 @@ var init_shell = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/redos.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/redos.js
 var REDOS_PATTERNS, redos_default;
 var init_redos = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/redos.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/redos.js"() {
     REDOS_PATTERNS = [
       {
         id: "redos-nested-quantifier-plus",
@@ -3272,10 +3272,10 @@ var init_redos = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/nosql.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/nosql.js
 var sep, NOSQL_PATTERNS, nosql_default;
 var init_nosql = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/nosql.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/nosql.js"() {
     sep = `["'\\s]*:`;
     NOSQL_PATTERNS = [
       // ─── MongoDB $ operator injection ────────────────────────────────────────
@@ -3367,10 +3367,10 @@ var init_nosql = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/log.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/log.js
 var LOG_PATTERNS, log_default;
 var init_log = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/log.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/log.js"() {
     LOG_PATTERNS = [
       // ─── CRLF / newline injection ─────────────────────────────────────────────
       {
@@ -3446,10 +3446,10 @@ var init_log = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/contexts/sql-strict.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/sql-strict.js
 var SQL_STRICT_EXTRA, SQL_STRICT_PATTERNS, sql_strict_default;
 var init_sql_strict = __esm({
-  ".local/install/node_modules/is-unsafe/src/contexts/sql-strict.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/contexts/sql-strict.js"() {
     init_sql();
     SQL_STRICT_EXTRA = [
       {
@@ -3473,7 +3473,7 @@ var init_sql_strict = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/util/decode-entities.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/util/decode-entities.js
 function decodeEntities(input) {
   if (input.indexOf("&") === -1) return input;
   return input.replace(ENTITY_RE, (match, hex, dec, name) => {
@@ -3487,7 +3487,7 @@ function decodeEntities(input) {
 }
 var NAMED, ENTITY_RE;
 var init_decode_entities = __esm({
-  ".local/install/node_modules/is-unsafe/src/util/decode-entities.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/util/decode-entities.js"() {
     NAMED = Object.freeze({
       colon: ":",
       Tab: "	",
@@ -3497,7 +3497,7 @@ var init_decode_entities = __esm({
   }
 });
 
-// .local/install/node_modules/is-unsafe/src/index.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/index.js
 function assertString(value2) {
   if (typeof value2 !== "string") {
     throw new TypeError(
@@ -3558,7 +3558,7 @@ function isUnsafe(value2, context) {
 }
 var VALID_CONTEXTS;
 var init_src4 = __esm({
-  ".local/install/node_modules/is-unsafe/src/index.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/is-unsafe/src/index.js"() {
     init_html();
     init_xml();
     init_sql_strict();
@@ -3597,7 +3597,7 @@ var init_src4 = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
 function extractRawAttributes(prefixedAttrs, options) {
   if (!prefixedAttrs) return {};
   const attrs2 = options.attributesGroupName ? prefixedAttrs[options.attributesGroupName] : prefixedAttrs;
@@ -3952,7 +3952,7 @@ function sanitizeName(name, options) {
 }
 var OrderedObjParser, attrsRegx, parseXml;
 var init_OrderedObjParser = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"() {
     "use strict";
     init_util();
     init_xmlNode();
@@ -4251,7 +4251,7 @@ var init_OrderedObjParser = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/xmlparser/node2json.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/node2json.js
 function stripAttributePrefix(attrs2, prefix) {
   if (!attrs2 || typeof attrs2 !== "object") return {};
   if (!prefix) return attrs2;
@@ -4363,17 +4363,17 @@ function isLeafTag(obj, options) {
 }
 var METADATA_SYMBOL2;
 var init_node2json = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/xmlparser/node2json.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/node2json.js"() {
     "use strict";
     init_xmlNode();
     METADATA_SYMBOL2 = XmlNode.getMetaDataSymbol();
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
 var XMLParser;
 var init_XMLParser = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"() {
     init_OptionsBuilder();
     init_OrderedObjParser();
     init_node2json();
@@ -4444,7 +4444,7 @@ var init_XMLParser = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-builder/src/util.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/util.js
 function valToStr(val) {
   return typeof val === "number" && Object.is(val, -0) ? "-0" : String(val);
 }
@@ -4469,11 +4469,11 @@ function resolveName(name, isAttribute2, options, matcher, validator) {
   return isPI ? "?" + result : result;
 }
 var init_util2 = __esm({
-  ".local/install/node_modules/fast-xml-builder/src/util.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/util.js"() {
   }
 });
 
-// .local/install/node_modules/fast-xml-builder/src/orderedJs2Xml.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/orderedJs2Xml.js
 function detectXmlVersionFromArray(jArray, options) {
   if (!Array.isArray(jArray) || jArray.length === 0) return "1.0";
   const first = jArray[0];
@@ -4715,7 +4715,7 @@ function replaceEntitiesValue2(textValue, options) {
 }
 var EOL;
 var init_orderedJs2Xml = __esm({
-  ".local/install/node_modules/fast-xml-builder/src/orderedJs2Xml.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/orderedJs2Xml.js"() {
     init_src3();
     init_util2();
     init_src2();
@@ -4723,7 +4723,7 @@ var init_orderedJs2Xml = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-builder/src/ignoreAttributes.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/ignoreAttributes.js
 function getIgnoreAttributesFn2(ignoreAttributes) {
   if (typeof ignoreAttributes === "function") {
     return ignoreAttributes;
@@ -4743,11 +4743,11 @@ function getIgnoreAttributesFn2(ignoreAttributes) {
   return () => false;
 }
 var init_ignoreAttributes2 = __esm({
-  ".local/install/node_modules/fast-xml-builder/src/ignoreAttributes.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/ignoreAttributes.js"() {
   }
 });
 
-// .local/install/node_modules/fast-xml-builder/src/fxb.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/fxb.js
 function Builder(options) {
   this.options = Object.assign({}, defaultOptions3, options);
   if (this.options.stopNodes && Array.isArray(this.options.stopNodes)) {
@@ -4835,7 +4835,7 @@ function isAttribute(name) {
 }
 var defaultOptions3;
 var init_fxb = __esm({
-  ".local/install/node_modules/fast-xml-builder/src/fxb.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-builder/src/fxb.js"() {
     "use strict";
     init_orderedJs2Xml();
     init_ignoreAttributes2();
@@ -5205,17 +5205,17 @@ var init_fxb = __esm({
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
 var json2xml_default;
 var init_json2xml = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"() {
     init_fxb();
     init_fxb();
     json2xml_default = Builder;
   }
 });
 
-// .local/install/node_modules/fast-xml-parser/src/fxp.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/fxp.js
 var fxp_exports = {};
 __export(fxp_exports, {
   XMLBuilder: () => json2xml_default,
@@ -5224,7 +5224,7 @@ __export(fxp_exports, {
 });
 var XMLValidator;
 var init_fxp = __esm({
-  ".local/install/node_modules/fast-xml-parser/src/fxp.js"() {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/fast-xml-parser/src/fxp.js"() {
     "use strict";
     init_validator();
     init_XMLParser();
@@ -5235,9 +5235,9 @@ var init_fxp = __esm({
   }
 });
 
-// .local/install/node_modules/@tonejs/midi/build/Midi.js
+// ../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@tonejs/midi/build/Midi.js
 var require_Midi = __commonJS({
-  ".local/install/node_modules/@tonejs/midi/build/Midi.js"(exports2, module2) {
+  "../../../Codex/Guitar Companion/Ontwikkeling/node_modules/@tonejs/midi/build/Midi.js"(exports2, module2) {
     !(function(t2, e) {
       if ("object" == typeof exports2 && "object" == typeof module2) module2.exports = e();
       else if ("function" == typeof define && define.amd) define([], e);
@@ -14552,13 +14552,65 @@ function practiceExpressionEvents(notes, { bars, keyAt, isPercussion = () => fal
   return changed ? result.sort((a, b) => a.time - b.time) : notes;
 }
 
+// src/practice-tempo-ladder.mjs
+var EPS4 = 1e-8;
+var DEFAULT_TEMPO_LADDER = Object.freeze({ enabled: false, step: 5, every: 4, limit: 100 });
+var integerBetween = (value2, min, max) => Number.isInteger(value2) && value2 >= min && value2 <= max;
+function isTempoLadder(value2) {
+  return Boolean(
+    value2 && typeof value2 === "object" && !Array.isArray(value2) && typeof value2.enabled === "boolean" && integerBetween(value2.step, 1, 25) && integerBetween(value2.every, 1, 32) && integerBetween(value2.limit, 20, 200)
+  );
+}
+function tempoLadderSettings(value2) {
+  return isTempoLadder(value2) ? value2 : DEFAULT_TEMPO_LADDER;
+}
+function ladderPercent(initial, ladder, round) {
+  if (!ladder.enabled || round <= 0 || initial >= ladder.limit) return initial;
+  return Math.min(ladder.limit, initial + Math.floor(round / ladder.every) * ladder.step);
+}
+function createPracticeRoundClock(plan) {
+  const cycle = plan.cycleDuration ?? plan.duration;
+  const ladder = tempoLadderSettings(plan.tempoLadder);
+  const start = plan.tempoPercent ?? 100;
+  const stages = [{ round: 0, time: 0, duration: cycle, scale: 1, percent: start }];
+  if (plan.cycleDuration && ladder.enabled) {
+    for (let round = ladder.every; round < (plan.loops ?? Infinity); round += ladder.every) {
+      const previous = stages.at(-1), percent = ladderPercent(start, ladder, round);
+      if (percent === previous.percent) break;
+      const scale = start / percent, time = previous.time + (round - previous.round) * previous.duration;
+      stages.push({ round, time, duration: cycle * scale, scale, percent });
+    }
+  }
+  const stageForRound = (round) => stages.findLast((stage) => stage.round <= round) ?? stages[0];
+  function timeForRound(round, time = 0) {
+    if (round === Infinity) return Infinity;
+    const stage = stageForRound(round);
+    return stage.time + (round - stage.round) * stage.duration + time * stage.scale;
+  }
+  function position(time) {
+    if (time < 0 || !plan.cycleDuration) return { round: 0, localTime: time, scale: 1, percent: start };
+    const stage = stages.findLast((stage2) => stage2.time <= time + EPS4) ?? stages[0];
+    const round = stage.round + Math.floor(Math.max(0, time - stage.time + EPS4) / stage.duration);
+    const localTime = Math.max(0, (time - timeForRound(round)) / stage.scale);
+    return { round, localTime, scale: stage.scale, percent: stage.percent };
+  }
+  return { timeForRound, position, scaleForRound: (round) => stageForRound(round).scale };
+}
+function applyTempoLadder(plan, value2) {
+  const tempoLadder = tempoLadderSettings(value2);
+  if (!plan.cycleDuration || !tempoLadder.enabled || ladderPercent(plan.tempoPercent, tempoLadder, tempoLadder.every) === plan.tempoPercent)
+    return plan;
+  const configured = { ...plan, tempoLadder };
+  return { ...configured, duration: createPracticeRoundClock(configured).timeForRound(plan.loops ?? Infinity) };
+}
+
 // src/practice.mjs
-var EPS4 = 1e-7;
+var EPS5 = 1e-7;
 var MAX_BARS = 1e4;
 var MAX_MATERIALIZED_REPEATS = 12;
 var MATERIALIZED_EVENT_BUDGET = 24e3;
 var clip2 = (value2, low, high) => Math.min(high, Math.max(low, value2));
-var near = (a, b) => Math.abs(a - b) < EPS4;
+var near = (a, b) => Math.abs(a - b) < EPS5;
 var sortedPitches = (pitches2) => [...new Set(pitches2)].sort((a, b) => a - b);
 function sourcePart(score, id) {
   const part = id == null ? score?.parts?.[0] : score?.parts?.find((candidate) => candidate.id === id);
@@ -14577,7 +14629,7 @@ function measuresOf(score, part) {
   if (part.measures?.length) return part.measures;
   if (score.measures?.length) return score.measures;
   const end = (part.notes || []).reduce((value2, note) => Math.max(value2, note.beat + note.duration), 0);
-  const chordsEnd = (part.chords || []).reduce((value2, chord) => Math.max(value2, chord.beat + EPS4), 0);
+  const chordsEnd = (part.chords || []).reduce((value2, chord) => Math.max(value2, chord.beat + EPS5), 0);
   const count2 = Math.max(1, Math.ceil(Math.max(end, chordsEnd) / 4));
   if (!Number.isFinite(count2) || count2 > 2e3) throw new Error("De maatgrenzen van deze partij zijn ongeldig.");
   return Array.from({ length: count2 }, (_, index) => ({ start: index * 4, length: 4, numerator: 4, denominator: 4, label: String(index + 1) }));
@@ -14700,7 +14752,7 @@ function beatsInSeconds(bar, points, continuedTempo) {
   let first = 0, last = points.length - 1;
   while (first < last) {
     const middle = first + last + 1 >> 1;
-    if (points[middle].beat <= bar.start + EPS4) first = middle;
+    if (points[middle].beat <= bar.start + EPS5) first = middle;
     else last = middle - 1;
   }
   const initial = points[first], end = bar.start + bar.length;
@@ -14709,7 +14761,7 @@ function beatsInSeconds(bar, points, continuedTempo) {
   let rampStart = bar.start, rampBpm = initialBpm;
   for (let index = first + 1; points[index]; index++) {
     const point = points[index];
-    if (point.beat < end - EPS4) {
+    if (point.beat < end - EPS5) {
       changes.push({ beat: point.beat - bar.start, bpm: point.bpm, ...point.transition === void 0 ? {} : { transition: point.transition }, ...point.beforeBpm === void 0 ? {} : { beforeBpm: point.beforeBpm } });
       rampStart = point.beat;
       rampBpm = point.bpm;
@@ -14728,10 +14780,10 @@ function indexNotes(measures, notes, limit = 9e4) {
   const sorted = notes.map((note, index) => ({ note, index })).filter(({ note }) => !note.playbackMuted).sort((a, b) => a.note.beat - b.note.beat);
   let cursor = 0, active = [], indexed = 0;
   return measures.map(({ start, length }) => {
-    active = active.filter(({ note }) => note.beat + note.duration > start + EPS4);
-    while (sorted[cursor] && sorted[cursor].note.beat < start + length - EPS4) {
+    active = active.filter(({ note }) => note.beat + note.duration > start + EPS5);
+    while (sorted[cursor] && sorted[cursor].note.beat < start + length - EPS5) {
       const item = sorted[cursor++];
-      if (item.note.beat + item.note.duration > start + EPS4) active.push(item);
+      if (item.note.beat + item.note.duration > start + EPS5) active.push(item);
     }
     indexed += active.length;
     if (indexed > limit * 4) throw new Error("Kies een partij met minder gelijktijdig aangehouden noten.");
@@ -14742,9 +14794,9 @@ function indexPracticeChords(measures, chords) {
   const ordered = (chords ?? []).filter((chord) => Number.isFinite(chord?.beat) && chord.beat >= 0 && typeof chord.symbol === "string" && chord.symbol.trim()).sort((a, b) => a.beat - b.beat);
   let index = 0, previous = "";
   return measures.map((bar) => {
-    while (index < ordered.length && ordered[index].beat < bar.start - EPS4) previous = ordered[index++].symbol;
+    while (index < ordered.length && ordered[index].beat < bar.start - EPS5) previous = ordered[index++].symbol;
     const before = previous, first = index;
-    while (index < ordered.length && ordered[index].beat < bar.start + bar.length - EPS4) previous = ordered[index++].symbol;
+    while (index < ordered.length && ordered[index].beat < bar.start + bar.length - EPS5) previous = ordered[index++].symbol;
     return { before, chords: ordered.slice(first, index) };
   });
 }
@@ -14783,11 +14835,11 @@ function appendSoundingBar(bar, source, { origin, coordinate, previous, priorWri
   for (const { note, index: noteIndex } of source) {
     if (note.omitOnFinalPass && finalVisit) continue;
     const from = Math.max(note.beat, bar.start), to = Math.min(note.beat + note.duration, bar.start + bar.length);
-    if (to <= from + EPS4) continue;
+    if (to <= from + EPS5) continue;
     const beat2 = from - bar.start, onset = origin + coordinate(beat2), length = coordinate(to - bar.start) - coordinate(beat2);
     const key2 = JSON.stringify([note.midi, note.string ?? null, note.staff ?? 1, String(note.voice ?? 1)]);
     const earlier = playedHere.get(key2), preceding = earlier ?? previous.get(key2);
-    const continued = note.beat < from - EPS4, reachesEnd = near(to, bar.start + bar.length);
+    const continued = note.beat < from - EPS5, reachesEnd = near(to, bar.start + bar.length);
     const detached = (source2) => [source2?.articulation, ...Array.isArray(source2?.articulations) ? source2.articulations : []].some((mark2) => ["staccato", "staccatissimo", "detached-legato"].includes(typeof mark2 === "string" ? mark2 : mark2?.type));
     const jumpTie = preceding?.repeatTieTo === measure2 && preceding.sourceMeasure >= measure2 && near(note.beat, bar.start) && !detached(note) && !preceding.detached;
     const ties = preceding && near(preceding.played.time + preceding.played.duration, onset) && (continued && preceding.noteIndex === noteIndex && near(priorWrittenEnd, bar.start) || note.tieEnd && preceding.tieStart && (earlier || near(priorWrittenEnd, bar.start) || Boolean((bar.volta?.length || Number.isInteger(bar.volta)) && bar.start > priorWrittenEnd)) || jumpTie);
@@ -14821,7 +14873,7 @@ function sustainLetRing(notes, bars, isPercussion) {
   let barIndex = bars.length - 1, sectionEnd = bars[barIndex].time + bars[barIndex].duration;
   for (let index = notes.length - 1; index >= 0; index--) {
     const note = notes[index];
-    while (barIndex > 0 && note.time < bars[barIndex].time - EPS4) {
+    while (barIndex > 0 && note.time < bars[barIndex].time - EPS5) {
       const following = bars[barIndex--], prior = bars[barIndex];
       if (following.loop !== prior.loop || !near(following.start, prior.start + prior.length)) sectionEnd = following.time;
     }
@@ -14832,8 +14884,8 @@ function sustainLetRing(notes, bars, isPercussion) {
     const { articulations = [], techniques: techniques2 = [] } = note.expression ?? {};
     if (!articulations.includes("let-ring") || articulations.some((mark2) => releaseArticulations.has(mark2)) || techniques2.some((mark2) => releaseTechniques.has(mark2))) continue;
     const writtenEnd = note.time + note.duration;
-    const end = next < sectionEnd - EPS4 ? next : Math.min(sectionEnd, writtenEnd + 1.5);
-    if (end > writtenEnd + EPS4) sustained.set(index, {
+    const end = next < sectionEnd - EPS5 ? next : Math.min(sectionEnd, writtenEnd + 1.5);
+    if (end > writtenEnd + EPS5) sustained.set(index, {
       ...note,
       duration: end - note.time,
       letRing: true,
@@ -14860,7 +14912,7 @@ function performedScoreTiming(score, partId) {
   return { notes: notes.map(({ time, beat: beatInMeasure, ...note }) => performedNoteExpression({ ...note, beat: time, beatInMeasure })), bars, beatLength: beat2 };
 }
 var CLICK_OFFSET_MS = Object.freeze({ min: -30, max: 50, default: 0 });
-function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasure, bpm, tempoPercent = 100, countInBars = 0, metronomeNumerator, metronomeDenominator, clickOffsetMs = CLICK_OFFSET_MS.default, loops = 1, streamRepeats = false, mode, scope = "part", manualHits, tempoEdits = [], beatRange } = {}) {
+function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasure, bpm, tempoPercent = 100, countInBars = 0, metronomeNumerator, metronomeDenominator, clickOffsetMs = CLICK_OFFSET_MS.default, loops = 1, streamRepeats = false, mode, scope = "part", manualHits, tempoEdits = [], beatRange, tempoLadder } = {}) {
   const part = sourcePart(source, partId), measures = measuresOf(source, part);
   const score = timingForPart(source, part);
   const instrument = instrumentDefinition(part);
@@ -14878,12 +14930,12 @@ function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasu
   if (loops !== null && (!Number.isSafeInteger(loops) || loops < 1)) throw new Error("Vul een positief geheel aantal herhalingen in, of laat het veld leeg.");
   if (measures.length > 2e3 || measures.some((bar, index) => !Number.isFinite(bar.start) || bar.start < 0 || !Number.isFinite(bar.length) || bar.length <= 0 || !Number.isInteger(bar.numerator) || bar.numerator < 1 || bar.numerator > 64 || ![1, 2, 4, 8, 16, 32, 64, 128].includes(bar.denominator) || index > 0 && !near(bar.start, measures[index - 1].start + measures[index - 1].length))) throw new Error("De maatgrenzen of maatsoort zijn ongeldig.");
   const scoreEnd = measures.at(-1).start + measures.at(-1).length;
-  const findMeasure = (beat2) => measures.findIndex((bar) => beat2 >= bar.start - EPS4 && beat2 < bar.start + bar.length - EPS4) + 1;
+  const findMeasure = (beat2) => measures.findIndex((bar) => beat2 >= bar.start - EPS5 && beat2 < bar.start + bar.length - EPS5) + 1;
   const rangeStart = beatRange?.start, rangeEnd = beatRange?.tail ? scoreEnd : beatRange?.end;
   if (beatRange) {
-    if (mode === "manual" || !Number.isFinite(rangeStart) || !Number.isFinite(rangeEnd) || rangeStart < measures[0].start - EPS4 || rangeEnd > scoreEnd + EPS4 || rangeEnd - rangeStart <= EPS4) throw new Error("Kies een geldig bereik van noten of akkoorden.");
+    if (mode === "manual" || !Number.isFinite(rangeStart) || !Number.isFinite(rangeEnd) || rangeStart < measures[0].start - EPS5 || rangeEnd > scoreEnd + EPS5 || rangeEnd - rangeStart <= EPS5) throw new Error("Kies een geldig bereik van noten of akkoorden.");
     firstMeasure = findMeasure(rangeStart);
-    lastMeasure = findMeasure(rangeEnd - 2 * EPS4) || firstMeasure;
+    lastMeasure = findMeasure(rangeEnd - 2 * EPS5) || firstMeasure;
   }
   if (!Number.isInteger(countInBars) || countInBars < 0 || countInBars > 4) throw new Error("Kies nul tot vier maten vooraf tellen.");
   if (!Number.isInteger(clickOffsetMs) || clickOffsetMs < CLICK_OFFSET_MS.min || clickOffsetMs > CLICK_OFFSET_MS.max) throw new Error("Kies een tikverschuiving tussen \u221230 en +50 ms.");
@@ -14892,7 +14944,7 @@ function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasu
   const sourceOffset = beatRange?.tail ? 0 : firstMeasure - 1;
   const passage = measures.slice(sourceOffset, lastMeasure);
   const begins = passage[0].start, ends = passage.at(-1).start + passage.at(-1).length;
-  const notesInPassage = (track) => (track.notes || []).filter((note) => !note || !Number.isFinite(note.beat) || !Number.isFinite(note.duration) || note.beat < ends - EPS4 && note.beat + note.duration > begins + EPS4);
+  const notesInPassage = (track) => (track.notes || []).filter((note) => !note || !Number.isFinite(note.beat) || !Number.isFinite(note.duration) || note.beat < ends - EPS5 && note.beat + note.duration > begins + EPS5);
   const bars = [], clicks = [], notes = [], cues = [], harmony = [], playbackDetails = /* @__PURE__ */ new WeakMap();
   const writtenHarmony = indexPracticeChords(measures, (harmonyPart ?? part).chords);
   const addHarmony = (time2, symbol) => {
@@ -14910,7 +14962,7 @@ function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasu
   const activeTrack = sourceTracks.find((track) => track.part === part);
   const visits = ensemble ? ensemblePerformanceVisits(source, part, measures, score.performanceOrder) : performedMeasureVisits(measures, score.performanceOrder);
   const sequence = performedBarClocks(measures, points, visits);
-  let compact = loops === null || loops > MAX_MATERIALIZED_REPEATS || streamRepeats && loops > 1;
+  let compact = loops === null || loops > MAX_MATERIALIZED_REPEATS || (streamRepeats || tempoLadderSettings(tempoLadder).enabled) && loops > 1;
   let time = 0;
   for (let loop = 1; loop <= (compact ? 1 : loops); loop++) {
     for (const track of sourceTracks) track.previous.clear();
@@ -14922,41 +14974,41 @@ function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasu
       const start = beatRange && !entered ? Math.max(written.start, rangeStart) : written.start;
       const end = beatRange && !beatRange.tail ? Math.min(written.start + written.length, rangeEnd) : written.start + written.length;
       const beforeTail = beatRange?.tail && !reachedStart && measure2 !== firstMeasure;
-      if (beforeTail || !entered && (measure2 < firstMeasure || measure2 > lastMeasure || end - start <= EPS4)) {
+      if (beforeTail || !entered && (measure2 < firstMeasure || measure2 > lastMeasure || end - start <= EPS5)) {
         for (const track of sourceTracks) track.previous.clear();
         priorWrittenEnd = null;
         continue;
       }
       reachedStart = true;
       const startOffset = start - written.start;
-      const trimmed = startOffset > EPS4 || end < written.start + written.length - EPS4;
+      const trimmed = startOffset > EPS5 || end < written.start + written.length - EPS5;
       const bar = trimmed ? { ...written, start, length: end - start } : written;
       const { changes, seconds } = trimmed ? beatsInSeconds({ start: startOffset, length: bar.length }, clock.changes) : clock;
       const duration = seconds(bar.length), pulseLength = 4 / (metronomeDenominator ?? bar.denominator), pulseCount = metronomeNumerator ?? bar.numerator;
-      bars.push({ measure: measure2, start: bar.start, length: bar.length, label: bar.label ?? String(measure2), time, duration, loop, changes, pulseLength, pulseCount, ...startOffset > EPS4 ? { startOffset } : {} });
+      bars.push({ measure: measure2, start: bar.start, length: bar.length, label: bar.label ?? String(measure2), time, duration, loop, changes, pulseLength, pulseCount, ...startOffset > EPS5 ? { startOffset } : {} });
       const harmonyAtMeasure = writtenHarmony[index];
-      const before = harmonyAtMeasure.chords.findLast((chord) => chord.beat < bar.start - EPS4)?.symbol ?? harmonyAtMeasure.before;
-      const chords = startOffset > EPS4 ? harmonyAtMeasure.chords.filter((chord) => chord.beat >= bar.start - EPS4) : harmonyAtMeasure.chords;
-      const startsWithChord = chords.length > 0 && chords[0].beat <= bar.start + EPS4;
+      const before = harmonyAtMeasure.chords.findLast((chord) => chord.beat < bar.start - EPS5)?.symbol ?? harmonyAtMeasure.before;
+      const chords = startOffset > EPS5 ? harmonyAtMeasure.chords.filter((chord) => chord.beat >= bar.start - EPS5) : harmonyAtMeasure.chords;
+      const startsWithChord = chords.length > 0 && chords[0].beat <= bar.start + EPS5;
       if (!startsWithChord && (priorWrittenEnd === null || !near(priorWrittenEnd, bar.start)) && (harmony.at(-1)?.symbol ?? "") !== before) addHarmony(time, before);
       for (const chord of chords) {
-        if (chord.beat >= bar.start + bar.length - EPS4) break;
+        if (chord.beat >= bar.start + bar.length - EPS5) break;
         addHarmony(time + seconds(Math.max(0, chord.beat - bar.start)), chord.symbol);
       }
-      for (let step = Math.max(0, Math.ceil((startOffset - EPS4) / pulseLength)), beat2 = step * pulseLength - startOffset; beat2 < bar.length - EPS4; beat2 = ++step * pulseLength - startOffset) {
+      for (let step = Math.max(0, Math.ceil((startOffset - EPS5) / pulseLength)), beat2 = step * pulseLength - startOffset; beat2 < bar.length - EPS5; beat2 = ++step * pulseLength - startOffset) {
         clicks.push({ time: time + seconds(Math.max(0, beat2)), measure: measure2, beat: step * pulseLength, loop, pulse: step % pulseCount + 1, accent: step % pulseCount === 0 });
       }
       let attacks = /* @__PURE__ */ new Map();
       if (mode === "manual") {
         const hits = Array.isArray(manualHits) ? manualHits : manualHits?.[measure2];
-        if (!Array.isArray(hits) || !hits.length || hits.length > 32 || hits.some((beat2, i) => !Number.isFinite(beat2) || beat2 < 0 || beat2 >= measures[index].length - EPS4 || i > 0 && beatsTooClose(beat2, hits[i - 1]))) {
+        if (!Array.isArray(hits) || !hits.length || hits.length > 32 || hits.some((beat2, i) => !Number.isFinite(beat2) || beat2 < 0 || beat2 >= measures[index].length - EPS5 || i > 0 && beatsTooClose(beat2, hits[i - 1]))) {
           throw new Error(`Vul voor maat ${measure2} oplopende aanslagen binnen de maat in.`);
         }
-        const pitchGroups = Map.groupBy((activeTrack?.written[measure2 - firstMeasure] ?? []).filter(({ note }) => note.beat >= bar.start - EPS4), ({ note }) => note.beat);
+        const pitchGroups = Map.groupBy((activeTrack?.written[measure2 - firstMeasure] ?? []).filter(({ note }) => note.beat >= bar.start - EPS5), ({ note }) => note.beat);
         if (pitchGroups.size && pitchGroups.size !== hits.length) throw new Error(`Maat ${measure2} heeft ${pitchGroups.size} TAB-aanslagen. Vul evenveel tellen in.`);
         const writtenGroups = [...pitchGroups.values()];
         for (const [place, beat2] of hits.entries()) {
-          if (beat2 >= bar.length - EPS4) break;
+          if (beat2 >= bar.length - EPS5) break;
           const pitches2 = (writtenGroups[place] || []).map(({ note }) => note.midi);
           attacks.set(beat2, pitches2);
           for (const midi of pitches2) notes.push({ time: time + seconds(beat2), duration: seconds(Math.min(hits[place + 1] ?? bar.length, bar.length)) - seconds(beat2), measure: measure2, beat: beat2, loop, midi });
@@ -15029,7 +15081,7 @@ function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasu
     });
     playbackNotes = sustainLetRing(playbackNotes, bars, isPercussion);
   }
-  return {
+  const plan = {
     partId: part.id,
     firstMeasure,
     lastMeasure,
@@ -15058,8 +15110,9 @@ function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasu
     instrumentProgram: instrument.program,
     instrumentPreset: tracks?.find((track) => track.id === part.id)?.instrumentPreset ?? instrumentPlaybackPreset(part)
   };
+  return applyTempoLadder(plan, tempoLadder);
 }
-var beatsTooClose = (beat2, previous) => beat2 - previous < EPS4;
+var beatsTooClose = (beat2, previous) => beat2 - previous < EPS5;
 function firstPracticeEventAfter(events, time) {
   let first = 0, last = events.length;
   while (first < last) {
@@ -15069,23 +15122,40 @@ function firstPracticeEventAfter(events, time) {
   }
   return first;
 }
-function practicePosition(plan, time) {
+function practiceRoundPosition(plan, time, clock) {
+  if (plan.tempoLadder) return (clock ?? createPracticeRoundClock(plan)).position(time);
+  const round = plan.cycleDuration && time >= 0 ? Math.floor(time / plan.cycleDuration) : 0;
+  return { round, localTime: time - round * (plan.cycleDuration ?? 0), scale: 1, percent: plan.tempoPercent };
+}
+function practicePosition(plan, time, clock) {
   if (!Number.isFinite(time)) return null;
   if (time < 0 && time >= -(plan.countInDuration ?? 0)) {
     const elapsed2 = time + plan.countInDuration, pulseLength = 4 / plan.countInDenominator;
     const beat3 = elapsed2 * plan.bars[0].changes[0].bpm / 60;
     const pulseCount = plan.countInNumerator, pulseIndex2 = beat3 / pulseLength;
-    const totalPulses = pulseCount * plan.countInBars, completed = Math.floor(pulseIndex2 + EPS4);
+    const totalPulses = pulseCount * plan.countInBars, completed = Math.floor(pulseIndex2 + EPS5);
     return { time, duration: plan.duration, visitIndex: -1, measure: 0, beat: beat3, length: pulseLength * totalPulses, loop: 0, pulse: completed % pulseCount + 1, pulseCount, pulseLength, pulsePhase: pulseIndex2 % 1, countIn: true, remaining: -time, remainingPulses: Math.max(1, totalPulses - completed) };
   }
   if (time < 0 || time >= plan.duration || !plan.bars.length) return null;
-  const round = plan.cycleDuration ? Math.floor(time / plan.cycleDuration) : 0;
-  const localTime = time - round * (plan.cycleDuration ?? 0);
+  const { round, localTime, scale, percent } = practiceRoundPosition(plan, time, clock);
   const visitIndex = Math.max(0, firstPracticeEventAfter(plan.bars, localTime) - 1);
   const bar = plan.bars[visitIndex], elapsed = localTime - bar.time;
   const beat2 = clip2(tempoBeatAtSeconds(bar.changes, 0, elapsed), 0, bar.length);
   const writtenBeat = beat2 + (bar.startOffset ?? 0), pulseIndex = writtenBeat / bar.pulseLength;
-  return { time, duration: plan.duration, visitIndex, measure: bar.measure, beat: writtenBeat, length: bar.length, loop: bar.loop + round, pulse: Math.floor(pulseIndex + EPS4) % (bar.pulseCount ?? Infinity) + 1, pulseCount: bar.pulseCount, pulseLength: bar.pulseLength, pulsePhase: pulseIndex % 1 };
+  return {
+    time,
+    duration: plan.duration,
+    visitIndex,
+    measure: bar.measure,
+    beat: writtenBeat,
+    length: bar.length,
+    loop: bar.loop + round,
+    pulse: Math.floor(pulseIndex + EPS5) % (bar.pulseCount ?? Infinity) + 1,
+    pulseCount: bar.pulseCount,
+    pulseLength: bar.pulseLength,
+    pulsePhase: pulseIndex % 1,
+    ...plan.tempoLadder ? { tempoPercent: percent, bpm: tempoAt(bar.changes, beat2) / scale } : {}
+  };
 }
 
 // src/grip-fingering.mjs
@@ -15124,12 +15194,12 @@ function harmonyNeckRegion(neck2, { capo = 0, maxFret = 24 } = {}) {
 var SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 var FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 var NATURAL2 = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-var EPS5 = 1e-7;
+var EPS6 = 1e-7;
 var NOTE_NAME = "[A-G](?:#{1,2}|b{1,2})?";
 var ROOT = new RegExp("^" + NOTE_NAME);
 var mod = (n, b = 12) => (n % b + b) % b;
 var pitchSort = (a, b) => a - b;
-var near2 = (a, b) => Math.abs(a - b) < EPS5;
+var near2 = (a, b) => Math.abs(a - b) < EPS6;
 var startOf = (measure2) => measure2.beat ?? measure2.start;
 var edit = /* @__PURE__ */ Symbol("score edit");
 var walkdownScan = /* @__PURE__ */ Symbol("walkdown scan");
@@ -15295,7 +15365,7 @@ function fingerPitches(pitches2, tuning, { maxFret = 24, neckPosition = "auto", 
       const travel = positions.reduce((cost2, { str }, index2) => cost2 + (notes[index2].string && notes[index2].string !== str ? 4 : 0), 0);
       const cost = fingeringCost(all, neckPosition, previous) + travel;
       const distance = neckDistance(all, neckPosition);
-      if (distance < bestNeckDistance - EPS5 || near2(distance, bestNeckDistance) && cost < bestCost) {
+      if (distance < bestNeckDistance - EPS6 || near2(distance, bestNeckDistance) && cost < bestCost) {
         bestNeckDistance = distance;
         bestCost = cost;
         best = positions;
@@ -15374,7 +15444,7 @@ function voiceChord(symbol, tuning, settings = {}) {
       const rootPreference = mod(bass) === chord.root ? 0 : previous.length ? 0.45 : 2.5;
       const cost = fingeringCost([...positions, ...fixed], neckPosition, previous) - fullness + openPedals + bassMovement + rootPreference + sorted.filter((position, i) => i && position.midi === sorted[i - 1].midi).length * 1.2;
       const distance = neckDistance([...positions, ...fixed], neckPosition);
-      if ((distance < minNeckDistance - EPS5 || near2(distance, minNeckDistance) && cost < minCost) && minimumGripFingers([...positions, ...fixed]) <= 4) {
+      if ((distance < minNeckDistance - EPS6 || near2(distance, minNeckDistance) && cost < minCost) && minimumGripFingers([...positions, ...fixed]) <= 4) {
         minNeckDistance = distance;
         minCost = cost;
         best = sorted;
@@ -15425,7 +15495,7 @@ function selectedPassage(range) {
 function sliceNotes(notes, begin, end) {
   return notes.flatMap((note) => {
     const first = Math.max(begin, note.beat), last = Math.min(end, note.beat + note.duration);
-    if (last - first <= EPS5) return [];
+    if (last - first <= EPS6) return [];
     if (near2(first, note.beat) && near2(last, note.beat + note.duration)) return [note];
     const { tieStart, tieEnd, technique, ...shape } = note;
     return [{ ...shape, beat: first, duration: last - first }];
@@ -15450,7 +15520,7 @@ function highestMelody(notes) {
     const top = [...active].reduce((best, note) => !best || pitch2(note) > pitch2(best) || pitch2(note) === pitch2(best) && note.beat > best.beat ? note : best, null);
     const duration = (points[index + 1] ?? beat2) - beat2;
     if (previous?.tieStart && fragment && top !== previous && !near2(beat2, previous.beat + previous.duration)) delete fragment.tieStart;
-    if (top && duration > EPS5) {
+    if (top && duration > EPS6) {
       if (previous === top && fragment && near2(fragment.beat + fragment.duration, beat2)) fragment.duration += duration;
       else {
         fragment = { ...top, beat: beat2, duration, ...near2(top.beat, beat2) ? {} : { technique: void 0, tieStart: void 0, tieEnd: void 0 } };
@@ -15654,7 +15724,7 @@ function refingerHeldNotes(active, batch, notes, assigned, finger) {
   const fixed = active.filter(({ index }) => !moving.has(index)).map((item) => item.position);
   const obstacles = movable.map(({ index }) => {
     const note = notes[index];
-    return assigned.filter((prior, i) => prior.string && !moving.has(i) && prior.beat < note.beat + note.duration - EPS5 && prior.beat + prior.duration > note.beat + EPS5);
+    return assigned.filter((prior, i) => prior.string && !moving.has(i) && prior.beat < note.beat + note.duration - EPS6 && prior.beat + prior.duration > note.beat + EPS6);
   });
   const participants = [...movable.map(({ index }) => ({ index, note: notes[index] })), ...batch];
   const positions = finger(participants, fixed, true, (index, { str, fret }) => !obstacles[index]?.some((prior) => prior.string === str || prior.fret > 0 && fret > 0 && Math.abs(prior.fret - fret) > 4));
@@ -15675,7 +15745,7 @@ function fingerTimeline(notes, setup, settings, preserve) {
     const beat2 = sorted[index].note.beat, batch = [];
     while (index < sorted.length && near2(sorted[index].note.beat, beat2)) batch.push(sorted[index++]);
     const ties = active.filter((item) => item.tieStart && near2(item.until, beat2));
-    active = active.filter((item) => item.until > beat2 + EPS5);
+    active = active.filter((item) => item.until > beat2 + EPS6);
     const held = active.map((item) => item.position), pinned = /* @__PURE__ */ new Map();
     for (const row of batch) {
       const { note } = row;
@@ -15735,7 +15805,7 @@ var recipes = Object.freeze({
 });
 function walkdownContext(notes, setup, settings, measureGrid) {
   const repeats = measureGrid.filter((bar) => bar.repeatEnd).map((bar) => startOf(bar) + (bar.length ?? bar.duration));
-  const crossesRepeat = (from, to) => repeats.some((beat2) => beat2 > from + EPS5 && beat2 <= to + EPS5);
+  const crossesRepeat = (from, to) => repeats.some((beat2) => beat2 > from + EPS6 && beat2 <= to + EPS6);
   const bassAt = /* @__PURE__ */ new Map();
   for (const note of notes) if (!bassAt.has(note.beat) || bassAt.get(note.beat).midi > note.midi) bassAt.set(note.beat, note);
   const bass = [...bassAt.values()].sort((a, b) => a.beat - b.beat);
@@ -15814,16 +15884,16 @@ function withoutAuthoredRhythmAccompaniment(notes, spans) {
     let first = 0, last = spans.length;
     while (first < last) {
       const middle = first + last >> 1;
-      if (spans[middle].stop <= note.beat + EPS5) first = middle + 1;
+      if (spans[middle].stop <= note.beat + EPS6) first = middle + 1;
       else last = middle;
     }
     let beat2 = note.beat;
-    for (let i = first; i < spans.length && spans[i].start < end - EPS5; i++) {
+    for (let i = first; i < spans.length && spans[i].start < end - EPS6; i++) {
       const span = spans[i];
-      if (span.start > beat2 + EPS5) result.push(...sliceNotes([note], beat2, span.start));
+      if (span.start > beat2 + EPS6) result.push(...sliceNotes([note], beat2, span.start));
       beat2 = Math.max(beat2, span.stop);
     }
-    if (beat2 < end - EPS5) result.push(...sliceNotes([note], beat2, end));
+    if (beat2 < end - EPS6) result.push(...sliceNotes([note], beat2, end));
     return result;
   });
 }
@@ -15840,13 +15910,13 @@ function buildHarmony(chords, end, setup, settings, melody, candidates, choices,
       continue;
     }
     if (!parseChord(chord.symbol)) continue;
-    while (melodyOffset < melody.length && melody[melodyOffset].beat + melody[melodyOffset].duration <= chord.beat + EPS5) melodyOffset++;
+    while (melodyOffset < melody.length && melody[melodyOffset].beat + melody[melodyOffset].duration <= chord.beat + EPS6) melodyOffset++;
     const active = [];
-    for (let i = melodyOffset; i < melody.length && melody[i].beat < stop - EPS5; i++) if (melody[i].beat + melody[i].duration > chord.beat + EPS5) active.push(melody[i]);
+    for (let i = melodyOffset; i < melody.length && melody[i].beat < stop - EPS6; i++) if (melody[i].beat + melody[i].duration > chord.beat + EPS6) active.push(melody[i]);
     const fixed = active.filter((note) => note.string).map((note) => ({ str: note.string, midi: note.midi, fret: note.fret }));
     const constrained = [...new Map(fixed.map((position) => [position.str, position])).values()];
     const lowestPitch = active.reduce((pitch2, note) => Math.min(pitch2, note.midi), Infinity);
-    const sharedPitchClasses = active.filter((note) => note.beat <= chord.beat + EPS5 && note.beat + note.duration >= stop - EPS5).map((note) => mod(note.midi));
+    const sharedPitchClasses = active.filter((note) => note.beat <= chord.beat + EPS6 && note.beat + note.duration >= stop - EPS6).map((note) => mod(note.midi));
     const localPreferences = effectiveChordPreferences(settings, chord);
     const localDiffers = Object.keys(globalPreferences).some((field) => localPreferences[field] !== globalPreferences[field]);
     const canSound = (position) => fixed.every((other) => other.str !== position.str && other.midi > position.midi && (other.fret === 0 || position.fret === 0 || Math.abs(other.fret - position.fret) <= 4));
@@ -16069,9 +16139,9 @@ function arrangeScore(score, partId, settings = {}) {
     return { ...chord, symbol: transposeChord(changeChordRoot(base, local.root), shift, preferFlats) };
   });
   const selectedNotes = passage ? sliceNotes(notes, passage.startBeat, passage.endBeat) : notes;
-  const selectedChords = passage ? chords.filter((chord) => chord.beat >= passage.startBeat - EPS5 && chord.beat < passage.endBeat - EPS5) : chords;
-  if (passage && (!selectedChords.length || selectedChords[0].beat > passage.startBeat + EPS5)) {
-    const held = chords.findLast((chord) => chord.beat < passage.startBeat - EPS5);
+  const selectedChords = passage ? chords.filter((chord) => chord.beat >= passage.startBeat - EPS6 && chord.beat < passage.endBeat - EPS6) : chords;
+  if (passage && (!selectedChords.length || selectedChords[0].beat > passage.startBeat + EPS6)) {
+    const held = chords.findLast((chord) => chord.beat < passage.startBeat - EPS6);
     if (held) selectedChords.unshift({ ...held, beat: passage.startBeat });
   }
   const hasHarmony = selectedChords.some((chord) => parseChord(chord.symbol));
@@ -16111,8 +16181,8 @@ function arrangeScore(score, partId, settings = {}) {
     notes.reduce((n, note) => Math.max(n, note.beat + note.duration), 0),
     !measures.length && chords.length ? chords.at(-1).beat + 1 : 0
   );
-  if (passage && passage.endBeat > end + EPS5) throw new Error("Het einde van de passage valt buiten de partij.");
-  const applicable = passage ? walkdowns.filter((candidate) => candidate.from.beat >= passage.startBeat - EPS5 && candidate.to.beat < passage.endBeat - EPS5) : walkdowns;
+  if (passage && passage.endBeat > end + EPS6) throw new Error("Het einde van de passage valt buiten de partij.");
+  const applicable = passage ? walkdowns.filter((candidate) => candidate.from.beat >= passage.startBeat - EPS6 && candidate.to.beat < passage.endBeat - EPS6) : walkdowns;
   let generated = [];
   if (harmonyMode) generated = buildHarmony(selectedChords, passage?.endBeat ?? end, setup, options, lead.notes, applicable, context.choices, warnings);
   else if (options.mode === "original") {
@@ -16126,7 +16196,7 @@ function arrangeScore(score, partId, settings = {}) {
   let arrangedNotes = [...lead.notes, ...generated];
   for (const note of arrangedNotes) {
     if (note.role !== "accompaniment") continue;
-    const bar = measures.find((bar2) => note.beat >= bar2.start - EPS5 && note.beat < bar2.start + bar2.length - EPS5);
+    const bar = measures.find((bar2) => note.beat >= bar2.start - EPS6 && note.beat < bar2.start + bar2.length - EPS6);
     if (bar?.referenceOnly) note.playbackMuted = true;
     const instruction = bar?.conditionalHarmonyInstruction;
     if (instruction?.omitOnFinalPass && note.chord === transposeChord(instruction.symbol, shift, options.targetKey.includes("b"))) note.omitOnFinalPass = true;
@@ -16277,7 +16347,7 @@ function retainSourceNotation(part, metadata, warnings = [], { allowWrittenPrese
 // src/staff-clefs.mjs
 var MAX_STAVES = 32;
 var MAX_CLEF_EDITS = 4096;
-var EPS6 = 1e-7;
+var EPS7 = 1e-7;
 var MUSICXML_CLEF_SIGNS = Object.freeze(["G", "F", "C", "percussion", "TAB", "jianpu", "none"]);
 var STAFF_CLEF_CHOICES = Object.freeze([
   Object.freeze(["treble", "G-sleutel"]),
@@ -16306,8 +16376,8 @@ function clefMeasureIndex(measures, beat2) {
   let left = 0, right = measures.length - 1;
   while (left <= right) {
     const middle = left + right >> 1, bar = measures[middle];
-    if (beat2 < bar.start - EPS6) right = middle - 1;
-    else if (beat2 >= bar.start + bar.length - EPS6) left = middle + 1;
+    if (beat2 < bar.start - EPS7) right = middle - 1;
+    else if (beat2 >= bar.start + bar.length - EPS7) left = middle + 1;
     else return middle;
   }
   return -1;
@@ -16316,7 +16386,7 @@ function validStaffClefEdits(edits, part, measures, { requireOnGrid = true } = {
   if (!Array.isArray(edits) || edits.length > MAX_CLEF_EDITS) return false;
   const staves = staffCount(part, measures), lastBeats = /* @__PURE__ */ new Map();
   for (const edit2 of edits) {
-    if (!edit2 || !Number.isInteger(edit2.staff) || edit2.staff < 1 || edit2.staff > staves || !Number.isFinite(edit2.beat) || edit2.beat < 0 || edit2.beat > 5e4 || requireOnGrid && clefMeasureIndex(measures, edit2.beat) < 0 || edit2.clef !== null && !authoredClefs.has(edit2.clef) || edit2.beat <= (lastBeats.get(edit2.staff) ?? -Infinity) + EPS6) return false;
+    if (!edit2 || !Number.isInteger(edit2.staff) || edit2.staff < 1 || edit2.staff > staves || !Number.isFinite(edit2.beat) || edit2.beat < 0 || edit2.beat > 5e4 || requireOnGrid && clefMeasureIndex(measures, edit2.beat) < 0 || edit2.clef !== null && !authoredClefs.has(edit2.clef) || edit2.beat <= (lastBeats.get(edit2.staff) ?? -Infinity) + EPS7) return false;
     lastBeats.set(edit2.staff, edit2.beat);
   }
   return true;
@@ -16415,6 +16485,8 @@ function settingsAreValid(settings, measureCount) {
     entryDrumPitch: (value2) => integer3(value2, 0, 127),
     notation: choice("both", "staff", "tab", "chords"),
     orientation: choice("portrait", "landscape"),
+    paperSize: choice("a4", "letter"),
+    printTheory: flag,
     chordPosition: choice("above", "above-tab"),
     chordLegend: flag,
     legendOrder: choice("appearance", "alphabetical"),
@@ -16498,6 +16570,7 @@ function practiceIsValid(practice) {
     lastMeasure: (value2) => integer3(value2, 1, 2e3),
     tempoPercent: (value2) => finite2(value2, 20, 200),
     countInBars: (value2) => integer3(value2, 0, 4),
+    tempoLadder: isTempoLadder,
     metronomeNumerator: (value2) => integer3(value2, 1, 32),
     metronomeDenominator: choice(1, 2, 4, 8, 16, 32, 64),
     clickOffsetMs: (value2) => integer3(value2, CLICK_OFFSET_MS.min, CLICK_OFFSET_MS.max),

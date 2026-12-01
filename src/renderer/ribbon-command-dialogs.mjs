@@ -15,12 +15,33 @@ function allRibbonCommands(services) {
     template.innerHTML = workspaceTools({ tab: id, commandIndex: true });
     for (const slot of template.content.querySelectorAll('[data-inspector-slot]'))
       slot.innerHTML = workspaceInspector(slot.dataset.inspectorSlot, id);
-    return ribbonCommandIndex(template.content, id, label).filter(({ action }) => hasCommand(action));
+    const controls = new Map(
+      [...template.content.querySelectorAll('button[data-action]')].map((button) => [button.dataset.action, button]),
+    );
+    return ribbonCommandIndex(template.content, id, services.stationLabel?.(id) ?? label)
+      .filter(({ action }) => hasCommand(action))
+      .map((row) => {
+        const control = controls.get(row.action);
+        const reason =
+          control?.disabled || control?.getAttribute('aria-disabled') === 'true'
+            ? control.dataset.cReason || 'Kies een passende selectie om deze opdracht te gebruiken.'
+            : '';
+        return { ...row, control, reason };
+      });
   });
 }
 
-async function showRibbonCommand(services, { tab, action: command }) {
+async function showRibbonCommand(services, { tab, action: command, control, reason }) {
   const { $, docking, notify, rememberRibbonTasks, setCommandLegend, setRibbon, state } = services;
+  if (services.executeCommand) {
+    if (reason) {
+      notify(reason);
+      return;
+    }
+    if (!['view', 'files'].includes(tab)) setRibbon(tab);
+    await services.executeCommand(command, control);
+    return;
+  }
   if (docking.isDetached(tab)) {
     const target = { tab, action: command, serial: ++services.serial };
     services.detachedTarget = target;
@@ -50,12 +71,12 @@ async function openGlobalRibbonSearch(services) {
   const index = allRibbonCommands(services);
   const initial = state.commandFilters.get(state.ribbonTab) ?? '';
   const closed = dialog({
-    title: 'Zoek in alle tabbladen',
+    title: 'Zoek een opdracht',
     body: `<section class="c-global-command-search"><label class="field"><span>Opdracht</span><input type="search" data-c-global-query value="${escape(initial)}" autocomplete="off"></label><p class="c-global-command-count" data-c-global-count role="status"></p><ul class="c-global-command-results" aria-label="Gevonden opdrachten"></ul></section>`,
     buttons: [['cancel', 'Sluiten']],
   });
   const form = $('dialog.modal[open] .c-global-command-search').closest('form');
-  form.closest('dialog').setAttribute('aria-label', 'Zoek in alle tabbladen');
+  form.closest('dialog').setAttribute('aria-label', 'Zoek een opdracht');
   const search = form.querySelector('[data-c-global-query]');
   const count = form.querySelector('[data-c-global-count]');
   const result = form.querySelector('.c-global-command-results');
@@ -66,11 +87,11 @@ async function openGlobalRibbonSearch(services) {
       ? 'Typ de naam van een opdracht.'
       : matches.length
         ? `${matches.length} ${matches.length === 1 ? 'opdracht' : 'opdrachten'}`
-        : 'Geen opdracht gevonden in alle tabbladen.';
+        : 'Geen opdracht gevonden.';
     result.innerHTML = matches
       .map(
-        ({ action, label, tabLabel }, i) =>
-          `<li><button type="submit" class="button" value="match:${i}" data-c-global-result data-command-action="${escape(action)}"><span>${escape(label)}</span><span>${escape(tabLabel)}</span></button></li>`,
+        ({ action, label, tabLabel, reason }, i) =>
+          `<li><button type="submit" class="button" value="match:${i}" data-c-global-result data-command-action="${escape(action)}"${reason ? ' data-d5-unavailable' : ''}><span>${escape(label)}</span><span>${escape(reason || tabLabel)}</span></button></li>`,
       )
       .join('');
     result.scrollTop = 0;
@@ -106,8 +127,7 @@ async function openGlobalRibbonSearch(services) {
 async function openRibbonHelp(services) {
   const { $, dialog, escape, state } = services;
   const shortcuts = [
-    ['Opdracht zoeken in dit tabblad', 'Ctrl+K'],
-    ['Zoeken in alle tabbladen', 'Ctrl+Shift+K'],
+    ['Zoek een opdracht in alle werkplekken', 'Ctrl+K'],
     ['Muziek openen', 'Ctrl+O'],
     ['Opslaan', 'Ctrl+S'],
     ['Opslaan als', 'Ctrl+Shift+S'],
