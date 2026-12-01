@@ -10,6 +10,7 @@ import {inspectCustomGrip} from './custom-grip-model.mjs';
 import {renderSheet} from './notation.mjs';
 import {openStrummingEditor} from './strumming-ui.mjs';
 import {strumSummary} from './strumming.mjs';
+import {captureOpenGripGroups,createGripNavigation,finishGripNavigation,galleryKeyAttributes,gripGroupStatus} from './renderer/grip-gallery-navigation.mjs';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=value=>structuredClone(value),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -77,6 +78,7 @@ export function openProgressionWorkbench(context,actions={}){
   Object.assign(state.options,{gripMode:'smart',neckPosition:Number.isFinite(openingFret)&&openingFret>0?openingFret+capo:'auto'});
   let drag=null,closed=false,calculation=0,pointerButton=false,restoreTrigger=true,mountObserver,gripPicker;
   let cardScroll=0,validatedModel,cardValidation,barKeys=[],regionMarkup,stripObserver;
+  const gripNavigation=createGripNavigation({modal,read:()=>state.arrangementGrips,draw:()=>{state.step='preferences';render();},choose:chooseSuggestedGrip});
   const originalRequest={kind:'progression',version:1,signature:session.signature,range:session.range,category:'cards',model:session.model,options:{preserveMelody:true},variantId:'original'};
   const scope=`Maat ${session.labels[0]}${session.labels.length>1?'–'+session.labels.at(-1):''}`;
   const stop=()=>{try{actions.stop?.();}catch{}};
@@ -252,6 +254,7 @@ export function openProgressionWorkbench(context,actions={}){
   }
   const galleryRange=gallery=>gallery.scope==='part'?'de hele gitaarpartij':cardScope(gallery.cardMeasures);
   const galleryCanApply=gallery=>Boolean((gallery.selected.size||gallery.passage)&&!gallery.busy&&!gallery.pendingInvalid);
+  const galleryCanCompare=gallery=>Boolean(gallery.groups.length&&!gallery.busy&&!gallery.pendingInvalid);
   function galleryRequest(gallery){
     return {kind:'arrangement-grips',version:1,signature:session.signature,range:session.range,passage:gallery.passage,cardMeasures:gallery.cardMeasures,scope:gallery.scope,applyMode:gallery.applyMode,options:{family:state.options.family,neckPosition:state.options.neckPosition,bassMode:state.options.bassMode},choices:[...gallery.selected.values()]};
   }
@@ -263,46 +266,76 @@ export function openProgressionWorkbench(context,actions={}){
     return `<span class="progression-grip-outcome" data-p-grip-outcome>${esc(outcome)}${reasons?` <small>${esc(reasons)}</small>`:''}</span>`;
   }
   function galleryReview(gallery,review){
-    const impact=[review.played||review.diagrams?gripCounts(review):'',gallery.passage?`Kaartwijzigingen in ${cardScope([])}`:''].filter(Boolean).join(' · ');
+    const {played,diagrams}=review;
+    const impact=[played?`${occurrenceCount(played)} ${played===1?'krijgt':'krijgen'} nieuwe noten`:'',
+      diagrams?`${occurrenceCount(diagrams)} ${diagrams===1?'krijgt':'krijgen'} alleen een greepdiagram`:'',
+      gallery.passage?`Kaartwijzigingen in ${cardScope([])}`:''].filter(Boolean).join(' · ');
     return `<div class="progression-change-target" data-p-grip-impact><strong>${esc(partName)} · ${esc(galleryRange(gallery))}</strong><span>${esc(impact||'Kies een greep om te zien wat verandert.')}</span></div>`;
   }
   function galleryFooter(gallery,review,{comparing,canApply,chosenCount}){
     const status=gallery.error||(gallery.pendingInvalid?'Controleer eerst de open kaartwijzigingen.':`${chosenCount} van ${gallery.groups.length} akkoordnamen gekozen`);
     const label=review.played||review.diagrams?`Toepassen: ${gripCounts(review)} · ${galleryRange(gallery)}`:`Toepassen op ${galleryRange(gallery)}`;
+    const applyKey=galleryKeyAttributes(label,'gallery:apply');
     return `<footer class="progression-footer">
       <div role="status" class="progression-status ${gallery.error?'is-error':''}">${esc(status)}</div>
       <div class="progression-footer-actions">
         ${comparing?iconButton('stop','Stoppen','stop'):''}
-        <button type="button" class="button" data-p-action="step:compare" ${canApply?'':'disabled'}>Vergelijken</button>
+        <button type="button" class="button" data-p-action="step:compare" ${galleryCanCompare(gallery)?'':'disabled'}>Vergelijken</button>
         ${select('gripApplyMode','Uitvoering',gallery.applyMode,[['notes','Noten vervangen'],['diagrams','Alleen diagrammen']])}
-        <button type="button" class="button primary progression-grip-apply" data-p-action="arrangement-grips-apply" ${canApply?'':'disabled'}>${uiIcon('check')}<span>${esc(label)}</span></button>
+        <button type="button" class="button primary progression-grip-apply" data-p-action="arrangement-grips-apply" title="${esc(applyKey.title)}" aria-keyshortcuts="${esc(applyKey.aria)}" ${canApply?'':'disabled'}>${uiIcon('check')}<span>${esc(label)}</span></button>
       </div></footer>`;
+  }
+  function galleryNavigationMarkup(gallery){
+    if(gallery.busy||!gallery.groups.length)return '';
+    const labels={open:'Open',chosen:'Gekozen',skipped:'Overgeslagen'};
+    const chips=gallery.groups.map((group,index)=>{
+      const stateName=gripGroupStatus(group,gallery),title=`${group.symbol} · ${labels[stateName]}`;
+      const mark=stateName==='chosen'?'check':stateName==='skipped'?'harmony-omit':'chevron-down';
+      return `<button type="button" class="button" data-p-action="gallery:group:${index}" data-p-grip-state="${stateName}" ${index===gallery.active?'aria-current="true"':''} title="${esc(title)}" aria-label="${esc(title)}">${esc(group.symbol)}${uiIcon(mark)}</button>`;
+    }).join('');
+    const previous=galleryKeyAttributes('Vorig akkoord','gallery:previous');
+    const next=galleryKeyAttributes('Volgend akkoord','gallery:next');
+    return `<nav class="progression-grip-navigation" aria-label="Akkoorden kiezen">
+      <strong data-p-grip-position aria-live="polite">Akkoord ${gallery.active+1} van ${gallery.groups.length}</strong>
+      <div class="progression-grip-chips" aria-label="Akkoordnamen">${chips}</div>
+      <div class="progression-grip-move">
+        ${iconButton('gallery:previous',previous.title,'back',`aria-keyshortcuts="${esc(previous.aria)}" ${gallery.active===0?'disabled':''}`)}
+        <button type="button" class="button" data-p-action="gallery:skip" title="Akkoord overslaan · bestaande greep behouden">Overslaan</button>
+        ${iconButton('gallery:next',next.title,'next-chord',`aria-keyshortcuts="${esc(next.aria)}"`)}
+      </div></nav>`;
+  }
+  function galleryGripCard(group,index,grip,choice,gallery,selected){
+    const pressed=selected?(!selected.custom||selected.existing)&&same(selected.frets,grip.frets):Boolean(grip.configuredCount);
+    const title=`${group.symbol} · ${grip.frets.map(fret=>fret??'×').join(' ')} · Bas ${grip.bassName}${grip.configuredCount?` · Ingesteld bij ${grip.configuredCount}×`:''}`;
+    const keys=galleryKeyAttributes(title,`gallery:choose-${choice+1}`,'gallery:confirm');
+    return `<button type="button" class="button" data-p-action="arrangement-grip:${index}:${choice}" data-p-arrangement-grip aria-pressed="${pressed}" title="${esc(keys.title)}" aria-keyshortcuts="${esc(keys.aria)}" aria-label="${esc(title)}">${renderGripDiagram(group.symbol,grip,gallery.context)}<span>Bas ${esc(grip.bassName)}</span></button>`;
+  }
+  function galleryGripGroup(group,index,gallery,review){
+    const selected=gallery.selected.get(group.id),custom=gallery.custom.get(group.id),open=gallery.open.has(index);
+    const candidates=group.candidates.map((grip,choice)=>galleryGripCard(group,index,grip,choice,gallery,selected)).join('');
+    const existing=group.candidates.filter(grip=>grip.configuredCount);
+    const picked=selected?selected.custom&&!selected.existing?custom:group.candidates.find(grip=>same(grip.frets,selected.frets)):existing.length===1?existing[0]:null;
+    const recap=picked?`<span class="progression-grip-recap" data-p-grip-recap>${renderGripDiagram(group.symbol,picked,gallery.context)}</span>`:'';
+    const customLabel=`Aangepaste greep voor ${group.symbol}`;
+    return `<details data-p-arrangement-group="${index}" ${open?'open':''}>
+      <summary><strong>${esc(group.symbol)}</strong><small>${group.occurrences.length}×</small>${gripGroupOutcome(review.details.get(group.id))}${open?'':recap}${uiIcon(open?'chevron-up':'chevron-down')}</summary>
+      ${group.reason?`<p class="progression-unavailable">${esc(group.reason)}</p>`:''}
+      <div class="progression-song-grip-options">${candidates}${group.occurrences.length?`<button type="button" class="button progression-grip-custom" data-p-action="arrangement-grip-custom:${index}" aria-pressed="${Boolean(selected?.custom&&!selected.existing)}" title="${esc(customLabel)}" aria-label="${esc(customLabel)}">${custom?renderGripDiagram(group.symbol,custom,gallery.context):uiIcon('edit')}<span>Aangepast</span></button>`:''}</div>
+    </details>`;
   }
   function renderArrangementGrips(focus){
     const gallery=state.arrangementGrips;
     const body=modal.querySelector('.progression-body'),previousScroll=body?.scrollTop??0;
-    if(body?.querySelector('[data-p-arrangement-group]'))gallery.open=new Set([...body.querySelectorAll('[data-p-arrangement-group][open]')].map(node=>Number(node.dataset.pArrangementGroup)));
+    captureOpenGripGroups(gallery,body);
     const maxFret=Math.min(24,capo+(gallery.context.settings?.maxFret??24));
-    const chosenCount=gallery.groups.filter(group=>gallery.selected.has(group.id)||group.candidates.some(grip=>grip.configuredCount)).length;
+    const chosenCount=gallery.groups.filter(group=>gripGroupStatus(group,gallery)==='chosen').length;
     const canApply=galleryCanApply(gallery);
     const comparing=state.step==='compare'&&gallery.preview;
     const review=arrangementGripReview(gallery.context,gallery.groups,gallery.selected,state.options,gallery.applyMode);
-    const gripGroups=gallery.groups.map((group,index)=>{
-      const selected=gallery.selected.get(group.id),custom=gallery.custom.get(group.id);
-      const candidates=group.candidates.map((grip,choice)=>{
-        const pressed=selected?(!selected.custom||selected.existing)&&same(selected.frets,grip.frets):Boolean(grip.configuredCount);
-        const title=`${group.symbol} · ${grip.frets.map(fret=>fret??'×').join(' ')} · Bas ${grip.bassName}${grip.configuredCount?` · Ingesteld bij ${grip.configuredCount}×`:''}`;
-        return `<button type="button" class="button" data-p-action="arrangement-grip:${index}:${choice}" data-p-arrangement-grip aria-pressed="${pressed}" title="${esc(title)}" aria-label="${esc(title)}">${renderGripDiagram(group.symbol,grip,gallery.context)}<span>Bas ${esc(grip.bassName)}</span></button>`;
-      }).join('');
-      const customLabel=`Aangepaste greep voor ${group.symbol}`;
-      return `<details data-p-arrangement-group="${index}" ${gallery.open.has(index)?'open':''}>
-        <summary><strong>${esc(group.symbol)}</strong><small>${group.occurrences.length}×</small>${gripGroupOutcome(review.details.get(group.id))}${selected||group.candidates.some(grip=>grip.configuredCount)?uiIcon('check'):''}</summary>
-        ${group.reason?`<p class="progression-unavailable">${esc(group.reason)}</p>`:''}
-        <div class="progression-song-grip-options">${candidates}${group.occurrences.length?`<button type="button" class="button progression-grip-custom" data-p-action="arrangement-grip-custom:${index}" aria-pressed="${Boolean(selected?.custom&&!selected.existing)}" title="${esc(customLabel)}" aria-label="${esc(customLabel)}">${custom?renderGripDiagram(group.symbol,custom,gallery.context):uiIcon('edit')}<span>Aangepast</span></button>`:''}</div>
-      </details>`;
-    }).join('');
+    const gripGroups=gallery.groups.map((group,index)=>galleryGripGroup(group,index,gallery,review)).join('');
     modal.innerHTML=`<header class="progression-header"><div><span class="progression-scope">${esc(partName)} · ${esc(galleryRange(gallery))} · ${occurrenceCount(gallery.total)}</span><h2 id="progression-title">Grepen voorstellen</h2></div><div>${iconButton('arrangement-grips-back','Terug naar kaarten','back')}${iconButton('close','Sluiten zonder toepassen','close')}</div></header>
       ${chordWorkflowMarkup({active:state.step})}
+      ${galleryNavigationMarkup(gallery)}
       <div class="progression-body progression-arrangement-grips">${comparing?`<div class="progression-preview-toolbar"><div role="group" aria-label="Origineel en grepen vergelijken"><button type="button" class="button" aria-pressed="${state.preview==='original'}" data-p-action="preview:original">A · Origineel</button><button type="button" class="button" aria-pressed="${state.preview==='proposal'}" data-p-action="preview:proposal">B · Gekozen grepen</button></div><div role="group" aria-label="Vergelijking beluisteren"><button type="button" class="button" data-p-action="grip-listen-original">Origineel beluisteren</button><button type="button" class="button" data-p-action="grip-listen-choice">Grepen beluisteren</button></div></div><div class="progression-sheet-preview" data-p-sheet></div>`:`<div class="progression-song-grip-filters">
         ${select('neckPosition','Positie op de hals',state.options.neckPosition,[['auto','Vrij'],...Array.from({length:maxFret},(_,i)=>[String(i+1),`Rond fret ${i+1}`])])}
         ${select('family','Greepvorm',state.options.family,[['auto','Vrij'],['open','Open'],['barre','Barré'],['power','Power'],['shell','Shell']])}
@@ -314,7 +347,8 @@ export function openProgressionWorkbench(context,actions={}){
       ${galleryFooter(gallery,review,{comparing,canApply,chosenCount})}`;
     modal.querySelector('.progression-body').scrollTop=previousScroll;
     if(comparing)paintPreview(gallery.preview);
-    restoreFocus(focus,null);actions.rendered?.();
+    if(!finishGripNavigation(gallery,modal))restoreFocus(focus,null);
+    actions.rendered?.();
   }
   function renderGripDiagram(symbol,grip,gripContext){
     return chordGripPreview({symbol,notes:grip.notes.map(note=>({...note,role:'accompaniment'})),tuning:gripContext.edited.part.tuning,capo,diagramOnly:true});
@@ -432,9 +466,11 @@ export function openProgressionWorkbench(context,actions={}){
     if(!changed)pending=null;
     const full=contextWithMaterializedProgression(context,pending?.material),cardMeasures=[...state.selectedBars];
     state.step='preferences';
-    state.arrangementGrips={context:full,cardMeasures,scope:context.wholePart&&!cardMeasures.length?'part':'cards',applyMode:'notes',passage:pending?.request,pendingInvalid:changed&&!pending,groups:[],total:0,selected:new Map(),custom:new Map(),open:new Set([0])};
+    state.arrangementGrips={context:full,cardMeasures,scope:context.wholePart&&!cardMeasures.length?'part':'cards',applyMode:'notes',passage:pending?.request,pendingInvalid:changed&&!pending,groups:[],total:0,selected:new Map(),custom:new Map(),active:0,open:new Set([0]),skipped:new Set()};
     await calculateArrangementGrips();
-    modal.querySelector('[name="neckPosition"]')?.focus({preventScroll:true});
+    if(closed||!state.arrangementGrips)return;
+    if(state.arrangementGrips.groups.length)gripNavigation.show(0);
+    else modal.querySelector('[name="neckPosition"]')?.focus({preventScroll:true});
   }
   function chooseCardGrip(bar,index,trigger){
     if(!flushFields()){render();return;}
@@ -457,9 +493,28 @@ export function openProgressionWorkbench(context,actions={}){
         gallery.preview=null;
         gallery.custom.set(group.id,grip);
         gallery.selected.set(group.id,{id:group.id,frets,custom:true});
-        gallery.error='';render();
-        modal.querySelector(`[data-p-action="arrangement-grip-custom:${index}"]`)?.focus({preventScroll:true});
+        gallery.skipped.delete(group.id);
+        gallery.error='';gripNavigation.advance(index);
       }});
+  }
+  function chooseSuggestedGrip(action,{confirmed=false}={}){
+    const [,index,choice]=action.split(':').map(Number),gallery=state.arrangementGrips;
+    const group=gallery.groups[index],grip=group?.candidates[choice];
+    if(!grip||gallery.busy)return;
+    const selected=gallery.selected.get(group.id);
+    gallery.error='';gallery.preview=null;
+    const sameChoice=selected&&(!selected.custom||selected.existing)&&same(selected.frets,grip.frets);
+    if(sameChoice&&!confirmed){
+      gallery.selected.delete(group.id);
+      gripNavigation.show(index,{choice});return;
+    }
+    if(grip.configuredCount){
+      const checked=validateArrangementCustomGrip(gallery.context,group,grip.frets,state.options);
+      if(!checked.candidate){gallery.error=checked.error;gripNavigation.show(index,{choice});return;}
+    }
+    gallery.selected.set(group.id,{id:group.id,frets:grip.frets,...(grip.configuredCount?{custom:true,existing:true}:{})});
+    gallery.skipped.delete(group.id);
+    gripNavigation.advance(index);
   }
   function pickGrip({symbol,frets=Array(6).fill(null),trigger,gripContext,rules={},arrangement=false,allowReset=false,onChoose}){
     const picker=document.createElement('dialog');gripPicker=picker;
@@ -525,7 +580,7 @@ export function openProgressionWorkbench(context,actions={}){
     const gallery=state.arrangementGrips;
     if(gallery){
       if(step==='compare'){
-        if(!galleryCanApply(gallery)){gallery.error='Kies eerst een greep om te vergelijken.';render();return;}
+        if(!galleryCanCompare(gallery))return;
         gallery.preview=await actions.materialize?.(galleryRequest(gallery));
         state.preview='proposal';gallery.error='';
       }
@@ -584,7 +639,7 @@ export function openProgressionWorkbench(context,actions={}){
     if(node.name==='gripApplyMode'&&state.arrangementGrips){
       state.arrangementGrips.applyMode=node.value;
       state.arrangementGrips.preview=null;
-      if(state.step==='compare')state.step='grips';
+      if(state.step==='compare')state.step='preferences';
       stop();render({focus:node.name});return;
     }
     if(node.name==='allowChromatic')state.options[node.name]=node.checked;
@@ -595,6 +650,12 @@ export function openProgressionWorkbench(context,actions={}){
     calculate({focus:node.name});
   });
   modal.addEventListener('click',async event=>{
+    const summary=event.target.closest('[data-p-arrangement-group] > summary');
+    if(summary&&state.arrangementGrips){
+      event.preventDefault();
+      const details=summary.parentElement;
+      gripNavigation.show(Number(details.dataset.pArrangementGroup),{close:details.open});return;
+    }
     const button=event.target.closest('button');if(!button||button.disabled)return;pointerButton=false;
     if(button.dataset.pCategory){
       const category=button.dataset.pCategory;
@@ -604,6 +665,7 @@ export function openProgressionWorkbench(context,actions={}){
     if(button.dataset.pChoice){stop();if(state.needsCalculation&&button.dataset.pChoice!=='original'){if(!flushFields()){render();return;}state.needsCalculation=false;await calculate();}state.selected=button.dataset.pChoice;state.explicitOriginal=state.selected==='original';state.error='';render();return;}
     const action=button.dataset.pAction;if(!action)return;
     try{
+      if(action.startsWith('gallery:')&&state.arrangementGrips){gripNavigation.click(action);return;}
       if(action==='close'){close();return;}
       if(action==='whole-part'){
         if(!state.explicitOriginal&&(!flushFields()||hasCardDraft())){
@@ -628,19 +690,7 @@ export function openProgressionWorkbench(context,actions={}){
         if(score)await actions.audition?.(score,{partId:session.partId,range:session.range,firstMeasure:session.first+1,lastMeasure:session.last+1,title:original?'Origineel':'Gekozen grepen'});
         return;
       }
-      if(action.startsWith('arrangement-grip:')){
-        const [,groupIndex,choiceIndex]=action.split(':').map(Number),gallery=state.arrangementGrips;
-        const group=gallery.groups[groupIndex],grip=group.candidates[choiceIndex];
-        const selected=gallery.selected.get(group.id);
-        gallery.error='';gallery.preview=null;
-        if(selected&&(!selected.custom||selected.existing)&&same(selected.frets,grip.frets))gallery.selected.delete(group.id);
-        else if(grip.configuredCount){
-          const checked=validateArrangementCustomGrip(gallery.context,group,grip.frets,state.options);
-          if(checked.candidate)gallery.selected.set(group.id,{id:group.id,frets:grip.frets,custom:true,existing:true});
-          else gallery.error=checked.error;
-        }else gallery.selected.set(group.id,{id:group.id,frets:grip.frets});
-        render();modal.querySelector(`[data-p-action="${action}"]`)?.focus({preventScroll:true});return;
-      }
+      if(action.startsWith('arrangement-grip:')){chooseSuggestedGrip(action);return;}
       if(action.startsWith('arrangement-grip-custom:')){chooseCustomizedArrangementGrip(Number(action.split(':')[1]),button);return;}
       if(action==='listen-original'||action==='listen-proposal'){await audition(action==='listen-original');return;}
       if(action==='compare'||action==='compare-close'){await navigateStep(action==='compare'?'compare':'range');return;}
@@ -704,6 +754,7 @@ export function openProgressionWorkbench(context,actions={}){
     if(inline)event.stopPropagation();
     if(state.arrangementGrips){
       if(event.key==='Escape'){event.preventDefault();modal.querySelector('[data-p-action="arrangement-grips-back"]')?.click();}
+      else if(!gripPicker?.open)gripNavigation.key(event);
       return;
     }
     if(event.key==='Escape'&&state.selectedBars.size){
