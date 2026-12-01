@@ -1,18 +1,21 @@
+import {createWorkspacePartsPanel} from './renderer/workspace-parts.mjs';
 import './workspace-styles.mjs';
+import { createPageLayout, layoutUnits } from './renderer/page-layout.mjs';
+import { createSheetAppearance, sheetScale } from './renderer/sheet-appearance.mjs';
+import { createSheetEditorPreview } from './renderer/sheet-editor-preview.mjs';
+import { activeLayoutControl, queueSheetFormChange } from './renderer/sheet-form-focus.mjs';
 import {bindInterfaceAppearance, interfaceScales, interfaceThemes, readInterfaceAppearance, saveInterfaceAppearance} from './interface-appearance.mjs';
 import { normalizeSelection, getSelectionSummary, dominantSheetSelection, itemPracticeRange, mixedChordPreferences, updateChordPreferences, validateChordCells, chordCellsToChordPro, addChordCell, moveChordCell, removeChordCell, validateTempoRows, beatGrid, manualHitsFromGrid } from './workspace-model.mjs';
-import { importMusic, getSourceDocument, parseChordText, searchMusic, inspectEdition, resolveMusicPart,previewMusicPart } from './sources.mjs';
-import { arrangeScore, createArrangementOptions, editablePitchRange, previewWalkdown, setLayoutOverride, transposeChord, pitchClass, parseChord, updateNotePitchOverrides, walkdownsInMeasures,compareChordVoicings } from './arrangement.mjs';
-import { INSTRUMENTS, playbackPreset, instrumentDefinition, instrumentPlaybackPreset, createInstrumentPart, CLEFS } from './instruments.mjs';
-import {recordingBank} from './recording-library.mjs';
-import {recordingSelector,bindRecordingSelector} from './recording-selector.mjs';
+import { getSourceDocument, parseChordText, searchMusic, resolveMusicPart, previewMusicPart } from './sources.mjs';
+import { arrangeScore, createArrangementOptions, editablePitchRange, previewWalkdown, transposeChord, pitchClass, parseChord, updateNotePitchOverrides, walkdownsInMeasures, compareChordVoicings } from './arrangement.mjs';
+import { instrumentDefinition, instrumentPlaybackPreset, CLEFS } from './instruments.mjs';
+
 import { PracticeSession, planPractice, gradePractice, recordAttempt, summarizeAttempts, readManualHits, performedPracticeMeasures, CLICK_OFFSET_MS } from './practice.mjs';
-import { renderSheet,SHEET_FONTS } from './notation.mjs';
-import { barlineExample, dimensionMark, editorDiagram, editorWindows, gripDisplayExample, gripPlacementExample, layoutScopes, layoutScopeTabs, millimetres, orientationExample, pixels, renderEditorPreview, showLayoutGuide, styleExample } from './editor-preview.mjs';
-import { sheetSizeGroups, sheetSizes, sheetSizeSettings } from './sheet-sizes.mjs';
-import { scoreToXml, scoreToMidi } from './export.mjs';
-import {openOutputDialog} from './output-dialog.mjs';
-import { projectBytes, parseProject, verifyScore } from './project.mjs';
+import { renderSheet } from './notation.mjs';
+import { barlineExample, editorDiagram, editorWindows, layoutScopes, showLayoutGuide } from './editor-preview.mjs';
+import { sheetSizeSettings } from './sheet-sizes.mjs';
+
+import { projectBytes, verifyScore } from './project.mjs';
 import { chordGripPreview,neckPositionPicker,validateGripFingers } from './chord-inspector.mjs';
 import { startInputCheck } from './input-check.mjs';
 import {createEditHistory} from './edit-history.mjs';
@@ -20,48 +23,61 @@ import {rememberSource,sourceReviewIssues} from './source-review.mjs';
 import {openSourceComparison} from './source-comparison.mjs';
 import {reviewFragment} from './score-fragment.mjs';
 import {captureWorkspaceFocus,restoreWorkspaceFocus} from './workspace-focus.mjs';
-import {bindRibbonDisclosureScroll,revealRibbonElement} from './ribbon-disclosure-scroll.mjs';
-import {previewScan} from './scan-preview.mjs';
+import { bindRibbonDisclosureScroll } from './ribbon-disclosure-scroll.mjs';
+
 import {uiIcon,hasUiIcon} from './ui-icons.mjs';
 import {notationIconFor} from './notation-icons.mjs';
-import {CHORD_DURATIONS,createChordBuilder,validateChordBuilder,builderFromText,builderToText,builderToScore,updateBuilderMetadata,updateBuilderChord,insertBuilderBar,moveBuilderBar,removeBuilderBar,insertBuilderChord,removeBuilderChord,moveBuilderChord,splitBuilderChord,chordDurationText,chordDurationBeats} from './chord-builder-model.mjs';
+import { CHORD_DURATIONS, validateChordBuilder, builderFromText, builderToText, updateBuilderMetadata, updateBuilderChord, insertBuilderBar, moveBuilderBar, removeBuilderBar, moveBuilderChord, chordDurationText, chordDurationBeats } from './chord-builder-model.mjs';
 import {tempoLine} from './tempo-line.mjs';
 import {composerChordDegree,composerHeader,composerView,durationChoices,durationGlyph} from './composer-ui.mjs';
-import {openStrummingEditor} from './strumming-ui.mjs';
-import {builderFromScore,applyCompositionEdit,remapArrangementState,compositionToText,mergeCompositionText} from './composition-model.mjs';
+
+import { builderFromScore, compositionToText, mergeCompositionText } from './composition-model.mjs';
 import {changeMeter,repartitionBuilderBars,chordDuration} from './chord-builder-model.mjs';
 import {updateNoteExpressionOverrides,expressionMarkActive,expressionMarkValues,NOTE_DYNAMICS,NOTE_ARTICULATIONS,NOTE_TECHNIQUES,NOTE_FINGERINGS,NOTE_ORNAMENTS,NOTE_EXPRESSION_LABELS} from './note-expression.mjs';
 import {suggestVoicings,scaleNotes,modulationPivots,buildChordSymbol,CHORD_QUALITIES,SCALE_TYPES} from './harmony-explorer.mjs';
 import {scoreTempoPoints,tempoAt} from './tempo-model.mjs';
 import {COMPOSITION_GROUPS,getCompositionTool,compositionToolAvailability} from './composition-tools.mjs';
-import {applyArrangedCompositionOperation,duplicateArrangedCompositionMeasures} from './composition-session.mjs';
+import { applyArrangedCompositionOperation } from './composition-session.mjs';
 import {STAFF_CLEF_CHOICES,staffClefAt,staffCount} from './staff-clefs.mjs';
-import {finalizePartMaterialization} from './materialization-context.mjs';
+
 import {createWorkspaceDocking} from './workspace-docking.mjs';
 import {DOCK_TOOLS} from './dock-layout.mjs';
 import {harmonyContext,harmonySettingsPatch,harmonyAuditionScore,harmonyPassageNotes} from './harmony-session.mjs';
 import {scoreTheory} from './score-theory.mjs';
 import {openScoreTheory,scoreTheoryBand,scoreTheoryBands,theoryLevel} from './score-theory-view.mjs';
-import {harmonyRibbonSummary,openHarmonyPalette,openHarmonyWorkbench} from './harmony-workbench.mjs';
+import { harmonyRibbonSummary, openHarmonyWorkbench } from './harmony-workbench.mjs';
 import {harmonyTool,harmonyToolAvailability,harmonyToolLabel} from './harmony-tools.mjs';
 import {materializeHarmonyEdit} from './harmony-material.mjs';
 import {blankWorkspaceScore,partTabsMarkup,fileRibbonControls,ribbonTaskMarkup,partSymbol,partDisplayNames,clefDiagram} from './workspace-shell.mjs';
 import {WORKSPACE_AREAS,WORKSPACE_RIBBONS,workspaceTasks} from './neutral-navigation.mjs';
-import {createPartsWorkspace,storeActivePart,switchWorkspacePart,addWorkspacePart,duplicateWorkspacePart,reorderWorkspacePart,removeWorkspacePart,deriveGuitarWorkspacePart,appendWorkspaceScore,attachWorkspaceSource,standalonePartProject,getWorkspacePartSource} from './parts-workspace.mjs';
+import { createPartsWorkspace, storeActivePart, appendWorkspaceScore, attachWorkspaceSource, getWorkspacePartSource } from './parts-workspace.mjs';
 import {createNoteEntryController,entryCursorMatches} from './note-entry.mjs';
 import {openProgressionWorkbench} from './progression-workbench.mjs';
-import {CHORD_WORKFLOW_STEPS,chordWorkflowMarkup} from './chord-workflow.mjs';
+import { chordWorkflowMarkup } from './chord-workflow.mjs';
 import {materializeProgressionProposal} from './progression-model.mjs';
 import {parseManualPart} from './manual-score-entry.mjs';
-import {bindInstrumentPicker,bindNewScoreLimits,emptyEntryGuide,instrumentPickerFields,newScoreAudition,newScoreFields,newScoreSettings,newScoreTuning,scoreKeyOptions} from './new-score-ui.mjs';
+import {emptyEntryGuide,scoreKeyOptions} from './new-score-ui.mjs';
 import {writtenInterval,writtenKeyName,writtenToSounding} from './written-part.mjs';
 import {validatePerformanceOrder} from './navigation.mjs';
 import {createPlaybackCursor} from './playback-cursor.mjs';
 import {compactEnsembleHeight,renderEnsembleSheet} from './ensemble-sheet.mjs';
-import {practiceMix, monitoredPracticeMix} from './practice-mix.mjs';
-import {practiceEqView,bindPracticeEq,practiceEqSummary} from './practice-eq-ui.mjs';
+import { monitoredPracticeMix } from './practice-mix.mjs';
+
 import {createPracticeLookahead} from './practice-lookahead.mjs';
-import {auditStart,ribbonCommand,tabReadability,filterRibbonCommands,describeRibbonCommand,ribbonCommandIndex,searchRibbonCommands,findRibbonCommand,ribbonLegendShowsScore,updateRibbonLegend} from './audit-c-workspace.mjs';
+import { auditStart, ribbonCommand, filterRibbonCommands, describeRibbonCommand, ribbonLegendShowsScore, updateRibbonLegend } from './audit-c-workspace.mjs';
+
+import { createRibbonCommandDialogs } from './renderer/ribbon-command-dialogs.mjs';
+import { createWorkspaceMixer } from './renderer/workspace-mixer.mjs';
+import { createProjectFiles } from './renderer/project-files.mjs';
+import { compositionBasis as buildCompositionBasis, composerMaterial as buildComposerMaterial } from './renderer/composer-material.mjs';
+import { bindCommandContext, createCommandRegistry } from './renderer/command-registry.ts';
+import { navigationCommands } from './renderer/navigation-commands.mjs';
+import { notationCommands } from './renderer/notation-commands.mjs';
+import { practiceCommands } from './renderer/practice-commands.mjs';
+import { filesCommands } from './renderer/files-commands.mjs';
+import { guitarCommands } from './renderer/guitar-commands.mjs';
+import { composerCommands } from './renderer/composer-commands.mjs';
+import { layoutCommands } from './renderer/layout-commands.mjs';
 
 bindInterfaceAppearance();
 bindRibbonDisclosureScroll(document);
@@ -130,10 +146,6 @@ const iconAction = (name,label,icon,extra='',title=label) => `<button type="butt
 const group = (title, content, open = false) => `<details class="tool-group" ${open ? 'open' : ''}><summary>${escape(title)}<span aria-hidden="true">+</span></summary><div class="tool-body">${content}</div></details>`;
 const field = (label, name, value, type = 'text', extra = '') => `<label class="field"><span>${escape(label)}</span><input name="${name}" type="${type}" value="${escape(value)}" ${extra}></label>`;
 const input = (label, name, value, min, max, step = 1) => field(label, name, value, 'number', `min="${min}" max="${max}" step="${step}" required`);
-function recordingDetails(recording){
-  const noteName=midi=>`${['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][midi%12]}${Math.floor(midi/12)-1}`;
-  return recording?.source?`<details class="inspector-section recording-details"><summary>Speelwijze en opname</summary><p>${escape(recording.excitation)}</p><p class="hint">${escape([recording.pitch!=='unpitched'?`Opnamebereik ${recording.range.map(noteName).join('–')}`:'',recording.source.name].filter(Boolean).join(' · '))}</p></details>`:'';
-}
 const select = (label, name, value, list) => `<label class="field"><span>${escape(label)}</span><select name="${name}">${options(list).map(([id,text]) => `<option value="${escape(id)}" ${String(value) === String(id) ? 'selected' : ''}>${escape(text)}</option>`).join('')}</select></label>`;
 const check = (label, name, checked, disabled=false) => `<label class="check"><input name="${name}" type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${escape(label)}</span></label>`;
 const get = (form, name) => String(new FormData(form).get(name) ?? '').trim();
@@ -144,7 +156,6 @@ const partReady = () => hasPart() && !state.pending;
 const playablePart = part => part && Boolean(part.composed===true || part.notes.length || part.chords.some(chord => parseChord(chord.symbol)));
 const pitchNames = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const pitchLabel = midi => `${pitchNames[midi%12]}${Math.floor(midi/12)-1}`;
-const sheetScale = Object.fromEntries(sheetSizes.map(({name,min,max})=>[name,[min,max]]));
 const sheetDrafts = new Map();
 const sheetDraftForms = new Set(['sheet','layout','note-pitch','chord-symbol','measure-markup','edit-settings']);
 const autoLayoutForms = new Set(['layout','layout-line','layout-page']);
@@ -624,147 +635,6 @@ function updateTaskProgress(){
   const stop=$('#busy-strip [data-action="practice-stop"]');if(stop&&!state.playing){stop.disabled=true;stop.textContent='Afspelen gestopt';}
 }
 
-function filePicker() {
-  if (api) return api.chooseFile();
-  return new Promise(resolve => {
-    const chooser = document.createElement('input');
-    chooser.type = 'file';
-    chooser.accept = '.guitarist,.json,.gp,.gp3,.gp4,.gp5,.gp6,.gp7,.gp8,.gpx,.mxl,.musicxml,.xml,.mid,.midi,.txt,.tab,.cho,.chopro,.chordpro,.pdf,.png,.jpg,.jpeg,.tif,.tiff';
-    chooser.addEventListener('change', () => resolve(chooser.files[0] ?? null), { once:true });
-    chooser.addEventListener('cancel', () => resolve(null), { once:true });
-    chooser.click();
-  });
-}
-
-async function acceptOpenFile(file) {
-  if(file?.localFileId)await api?.acceptOpenFile?.(file.localFileId);
-}
-
-async function openProjectFile(file) {
-  const saved=parseProject(file.bytes??new Uint8Array(await file.arrayBuffer()));
-  return startProject(saved.score,saved.partId,saved,{sourceFile:file});
-}
-
-async function chooseScan(file,initialPages='') {
-  const name=typeof file==='string'?file:file.name;
-  const pdf = /\.pdf$/i.test(name);
-  const info = await api?.info();
-  if (!info?.omr) throw new Error('Lokale notenherkenning is in deze uitvoering niet beschikbaar.');
-  if(pdf&&typeof file==='object'){
-    const result=await previewScan(file,{inspectPdf:data=>api.inspectPdf(data),initialPages});
-    return result?{recognize:data=>api.recognize(data),pages:result.pages}:null;
-  }
-  const decision = await dialog({ title:'Een partituur herkennen', body:`<p>${escape(name)} wordt lokaal gelezen. Controleer de herkende noten aan het origineel.</p>${pdf ? field('Pagina’s (leeg betekent allemaal)', 'pages', initialPages, 'text', 'placeholder="1-3, 5"') : ''}`, buttons:[['cancel','Annuleren'],['scan','Noten herkennen',true]] });
-  if (!decision) return null;
-  return { recognize:data => api.recognize(data), pages:String(decision.fields.get('pages') || '').trim() };
-}
-
-function showImportFailure(error,name){
-  state.importFailure={name,message:error.message||String(error)};
-  render();
-}
-
-async function openChosenFile(){
-  state.importMode=null;
-  let file;
-  try{file=await filePicker();}
-  catch(error){state.retryImport=null;showImportFailure(error);return;}
-  await openLocal(file);
-}
-
-async function openLocal(file,{previousPages=''}={}) {
-  if (!file) return;
-  state.retryImport=()=>openLocal(file,{previousPages});state.importFailure=null;
-  try{
-    if(file.project||/\.guitarist$/i.test(file.name||'')){
-      if(state.importMode!=='append'){await openProjectFile(file);return;}
-      const saved=parseProject(file.bytes??new Uint8Array(await file.arrayBuffer()));
-      adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),saved),{label:'Zelfstandige partij toevoegen'});
-      await acceptOpenFile(file);return;
-    }
-    const isScan=/\.(pdf|png|jpe?g|tiff?)$/i.test(file.name);
-    const scan=isScan?await chooseScan(file,previousPages):{};
-    if(!scan){notify('Geannuleerd. Je project is ongewijzigd.');return;}
-    if(clearUnchosenSource())render();
-    state.retryImport=()=>openLocal(file,{previousPages:scan.pages??''});
-    await task(async context=>{
-      const score=await importMusic(file,{...context,...scan});
-      context.signal.throwIfAborted();
-      if(!score)return 'Geannuleerd. Je project is ongewijzigd.';
-      state.importScore=score;state.importSource=isScan?{name:file.name,bytes:file.bytes??new Uint8Array(await file.arrayBuffer())}:undefined;
-      if(!await chooseImported(score))return 'Je project is ongewijzigd.';
-      await acceptOpenFile(file);
-      return state.pending?'Muziek ingelezen. Kies je partij.':'Muziek ingelezen. Kies je partij of druk op Spelen.';
-    },isScan?'Noten herkennen…':'Muziek inladen…',true,{recognizing:isScan,importName:file.name});
-  }catch(error){
-    showImportFailure(error,file.name);
-  }
-}
-
-async function runSave(kind,{saveAs=false}={}) {
-  if(state.builder){if(kind==='project')return saveBuilderProject({saveAs});notify('Open dit schema in de werkruimte om te exporteren.',true);return;}
-  if (!hasPart()) return;
-  let completed=false;
-  await task(async () => {
-    const title=kind==='project'?workspaceSaveTitle():activeSheetTitle();
-    const model={...state.edited.score,title};
-    if (kind === 'pdf') {
-      if (!ensurePartSheet()) throw new Error('Het blad is nog niet beschikbaar.');
-      if (!api) { window.print(); return; }
-      const saved = await api.printPdf({ title });
-      if(!saved?.canceled)state.exports=[saved,...state.exports].slice(0,8);
-      return saved?.canceled ? 'PDF-export geannuleerd.' : `PDF bewaard · ${saved.name}`;
-    }
-    const bytes = kind === 'project' ? projectBytes(state.score, state.partId, state.settings, state.practice,workspaceDocument().partStates,state.documents) : kind === 'xml' ? scoreToXml(model) : scoreToMidi(model);
-    if (api) {
-      const saved = await api.save({ kind, title, bytes, projectFileId:kind==='project'&&!saveAs?state.projectFileId:undefined });
-      if (saved?.canceled) return 'Opslaan geannuleerd.';
-      if (kind === 'project') {state.projectFileId=saved.projectFileId;state.projectName=title;state.isExample=false;setDirty(false);}
-      completed=true;
-      if (kind === 'project') await refreshRecents();
-      state.exports=[saved,...state.exports].slice(0,8);
-      return `Bewaard · ${saved.name}`;
-    }
-    const url = URL.createObjectURL(new Blob([bytes]));
-    const a = document.createElement('a'); a.href = url; a.download = `${title}.${{ project:'guitarist', xml:'musicxml', midi:'mid' }[kind]}`; a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1200);
-    if (kind === 'project') {state.projectName=title;state.isExample=false;setDirty(false);}
-    completed=true;
-    return 'Bestand gereed.';
-  }, kind === 'pdf' ? 'PDF maken…' : 'Bestand opslaan…', false);
-  return completed;
-}
-
-function exportDialog(format='pdf'){
-  if(state.builder||!hasPart())return;
-  const activeId=state.partId,score=state.score;
-  const names=partDisplayNames(score.parts);
-  const parts=score.parts.map((part,index)=>({id:part.id,name:names[index]}));
-  const getPart=id=>{
-    const index=score.parts.findIndex(part=>part.id===id);
-    if(index<0)throw Error('Kies een bestaande partij.');
-    const settings=id===activeId?state.settings:state.partStates[id]?.settings;
-    const edited=id===activeId?state.edited:arrangeScore(score,id,settings);
-    return {name:parts[index].name,score:{...edited.score,title:settings?.title||edited.score.title},settings:settings??{}};
-  };
-  openOutputDialog({parts,activeId,title:workspaceSaveTitle(),suggested:format,getPart,api,
-    showLayout:id=>{
-      if(id&&id!==state.partId)adoptPartsWorkspace(switchWorkspacePart(workspaceDocument(),id),{changed:false});
-      setRibbon('layout');openSheetDialog('layout',{inRibbon:true});
-    },
-    onSaved(files,label,error){
-      state.exports=[...files.slice(0,8),...state.exports].slice(0,8);
-      render();
-      const count=files.length,first=files[0];
-      notify(error||(!count?'Afdrukvenster geopend.':count===1?`${label} opgeslagen · ${first.name}`:`${count} ${label}-bestanden opgeslagen.`),Boolean(error),{
-        actions:first?.fileId?[...(count===1?[['saved-open:0','Open bestand']]:[]),['saved-folder:0','Toon map']]:[],
-      });
-    },
-    onClose:()=>docking.rendered(),
-  });
-  docking.rendered();
-}
-
 const request = api ? async(url, { type = 'json',signal } = {}) => {
   signal?.throwIfAborted();const requestId=crypto.randomUUID(),cancel=()=>{api.cancelRequest?.({requestId}).catch(()=>{});};
   signal?.addEventListener('abort',cancel,{once:true});
@@ -783,7 +653,6 @@ function groupedResults(rows=[]) {
   for(const row of rows){const key=String(row.title||'').trim().toLocaleLowerCase('nl');if(!groups.has(key))groups.set(key,{...row,editions:[]});groups.get(key).editions.push(row);}
   return [...groups.values()];
 }
-
 
 function chordBuilderView() {
   const b=state.builder;b.canonicalText=b.fromWorkspace?compositionToText(b.model):builderToText(b.model);
@@ -1224,29 +1093,14 @@ const noteEntry=createNoteEntryController({
   },
   onError:error=>notify(error.message||String(error),true),
 });
-function compositionBasis(){
-  const original=arrangeScore(state.score,state.partId,{...state.settings,mode:'original'}),basis=structuredClone(state.score);
-  const oldKey=basis.key;
-  for(const part of basis.parts)if(part.id!==state.partId&&part.key===undefined)part.key=oldKey;
-  const active=basis.parts.find(p=>p.id===state.partId),composed=structuredClone(original.part);
-  Object.assign(active,composed,{chords:structuredClone(state.edited.part.chords)});basis.measures=structuredClone(state.edited.score.measures);if(active.measures)active.measures=structuredClone(basis.measures);
-  basis.key=state.edited.score.key;basis.tempo=state.edited.score.tempo;basis.tempoMap=structuredClone(state.edited.score.tempoMap||[]);
-  if(state.edited.score.performanceOrder)basis.performanceOrder=[...state.edited.score.performanceOrder];else delete basis.performanceOrder;
-  return finalizePartMaterialization(state.score,basis,state.partId,state.edited.score);
+function compositionBasis() {
+  return buildCompositionBasis(state);
 }
-function composerMaterial(b,{settings=state.settings}={}){
-  if(!b.fromWorkspace){const score=builderToScore(b.model),partId=score.parts[0].id;return {score,partId,settings:{...defaults(score,partId),mode:'accompaniment',family:'open',sheetStyle:'acoustic',notation:'both'},practice:{...defaultPractice,bpm:score.tempo,lastMeasure:score.measures.length}};}
-  const applied=applyCompositionEdit(b.basis,state.partId,b.model,{insertInAllParts:true});
-  const part=applied.score.parts.find(row=>row.id===state.partId);
-  const baseSettings={...settings,tempo:part.tempo??applied.score.tempo,targetKey:part.key??applied.score.key,tempoOverrides:[],noteOverrides:(settings.noteOverrides||[]).filter(row=>!row.id.startsWith('source:')),chordSymbolOverrides:[],chordRootOverrides:[],measureOverrides:[],expressionOverrides:(settings.expressionOverrides||[]).filter(row=>!row.id.startsWith('source:'))};
-  const remapped=remapArrangementState({settings:baseSettings,practice:state.practice},applied.mapping).state;
-  const partStates={...state.partStates};
-  for(const [id,mapping] of applied.partMappings??[])if(id!==state.partId&&partStates[id]){
-    const row=partStates[id];
-    partStates[id]={...row,...remapArrangementState({settings:row.settings,practice:row.practice},mapping).state};
-  }
-  return {score:applied.score,partId:state.partId,settings:remapped.settings,practice:remapped.practice,partStates};
+
+function composerMaterial(builder,{settings=state.settings}={}) {
+  return buildComposerMaterial(state,builder,{settings,defaults,defaultPractice});
 }
+
 function openComposer(){
   if(!hasPart())return;stopPractice();
   const basis=compositionBasis(),model=builderFromScore(basis,state.partId);
@@ -1344,273 +1198,36 @@ function renderLibraryOverlay(){
   if(!modal.open){modal.showModal();body.querySelector('#search-title,.recent-project,.part-card:not(:disabled)')?.focus({preventScroll:true});}
 }
 
-async function chooseInstrumentPart({title,confirm,parts,existing=null,newScore=false}){
-  const definition=existing?instrumentDefinition(existing):null;
-  const program=definition?.percussion?-1:definition?.program??24;
-  const clefs=new Map([['treble','G-sleutel'],['bass','F-sleutel'],['alto','C-sleutel · alt'],['tenor','C-sleutel · tenor'],['percussion','Slagwerksleutel']]);
-  const suggestedName=program=>{
-    const percussion=program===-1;
-    const base=percussion?'Drums':program>=24&&program<=31?'Gitaar':INSTRUMENTS[program].name;
-    const count=parts.filter(part=>{
-      const instrument=instrumentDefinition(part);
-      return instrument.percussion===percussion&&(percussion||instrument.program===program);
-    }).length;
-    return `${base} ${count+1}`;
-  };
-  const waiting=dialog({title,body:`<fieldset class="gc-part-fields"><legend>Partij</legend>${instrumentPickerFields(program)}<div class="gc-instrument-filters"><div class="part-identity">${select('Sleutel','partClef',definition?.clef||'',[['','Volgens instrument'],...clefs])}<div data-clef-visual role="img"></div></div>${field('Naam van de partij','partName',existing?.name||'','text','maxlength="100"')}</div></fieldset>${newScore?newScoreFields():''}`,buttons:[['cancel','Annuleren'],['apply',confirm,true]]});
-  const form=document.querySelector('dialog.modal:last-of-type form');
-  const {partProgram,partClef,partName,newScoreTuning:tuningField}=form.elements;
-  let chosenClef=partClef.value;
-  const updateSuggestion=()=>{
-    const program=Number(partProgram.value),percussion=program===-1;
-    const suggested=instrumentDefinition({program:percussion?0:program,percussion}).clef;
-    partClef.options[0].textContent=`Volgens instrument · ${clefs.get(suggested)}`;
-    for(const option of partClef.options)option.disabled=percussion&&option.value!==''&&option.value!=='percussion';
-    partClef.value=percussion&&chosenClef!=='percussion'?'':chosenClef;
-    partName.placeholder=suggestedName(program);
-    const clef=partClef.value||suggested,preview=form.querySelector('[data-clef-visual]');
-    preview.innerHTML=clefDiagram(clef);
-    preview.setAttribute('aria-label',clefs.get(clef));
-    form.querySelector('[data-part-visual]').innerHTML=partSymbol({program:percussion?0:program,percussion});
-    if(tuningField){tuningField.disabled=percussion||program<24||program>31;tuningField.closest('[data-gc-tuning]').hidden=tuningField.disabled;}
-  };
-  partClef.addEventListener('change',()=>{chosenClef=partClef.value;updateSuggestion();});
-  bindInstrumentPicker(form,updateSuggestion);
-  const readPart=fields=>{
-    const selectedProgram=Number(fields.get('partProgram')),percussion=selectedProgram===-1,p=percussion?0:selectedProgram;
-    const name=String(fields.get('partName')||'').trim()||suggestedName(selectedProgram);
-    const kind=percussion?'drums':p>=24&&p<=31?'guitar':p>=32&&p<=39||p===43?'bass':'other',sameKind=existing?.instrument===kind;
-    return {name,program:p,percussion,instrument:kind,clef:fields.get('partClef')||undefined,
-      tuning:sameKind?existing.tuning:kind==='guitar'&&newScore?newScoreTuning(fields.get('newScoreTuning')):undefined,
-      writtenOctaveShift:sameKind?definition.writtenOctaveShift:kind==='guitar'?12:0};
-  };
-  const listen=form.querySelector('[data-new-score-listen]'),status=form.querySelector('[data-new-score-listen-status]');
-  if(newScore)bindNewScoreLimits(form);
-  const stop=listen?bindDialogAudition(listen,status,()=>{
-    const fields=new FormData(form),firstInstrument=readPart(fields);
-    const score=newScoreAudition(blankWorkspaceScore({...newScoreSettings(fields),firstInstrument}));
-    return {score,options:{click:!firstInstrument.percussion,backing:true,instrumentProgram:instrumentPlaybackPreset(firstInstrument)}};
-  }):null;
-  const result=await waiting;
-  stop?.();
-  if(!result)return;
-  return {...readPart(result.fields),...(newScore?{music:newScoreSettings(result.fields)}:{})};
-}
-
-async function configurePart(partId){
-  const existing=partId?state.score.parts.find(p=>p.id===partId):null;
-  const config=await chooseInstrumentPart({title:existing?'Instrumentpartij aanpassen':'Instrumentpartij toevoegen',confirm:existing?'Wijzigen':'Partij toevoegen',parts:state.score.parts,existing});
-  if(!config)return;
-  const {instrument:kind,program:p}=config;
-  if(!existing){adoptPartsWorkspace(addWorkspacePart(workspaceDocument(),config),{label:'Instrumentpartij toevoegen'});return;}
-  const next=workspaceDocument(),index=next.score.parts.findIndex(part=>part.id===partId),replacement=createInstrumentPart({...existing,...config,measures:existing.measures||next.score.measures});
-  if(kind!=='other')delete replacement.notationTransposition;
-  next.score=structuredClone(next.score);next.score.parts[index]=replacement;
-  const old=next.partStates[partId],sound=instrumentPlaybackPreset(replacement);next.partStates={...next.partStates,[partId]:{...old,settings:{...old.settings,clef:instrumentDefinition(replacement).clef,writtenOctaveShift:instrumentDefinition(replacement).writtenOctaveShift,...(!instrumentDefinition(replacement).tabCapable?{notation:'staff',mode:'original'}:{})},practice:{...old.practice,instrumentProgram:p,instrumentPreset:typeof sound==='string'?sound:`0:0:${sound}:0`}}};
-  if(next.partId===partId){next.settings=next.partStates[partId].settings;next.practice=next.partStates[partId].practice;}
-  adoptPartsWorkspace(next,{label:'Instrumentpartij aanpassen'});
-}
-
-async function manageParts(){
-  const names=partDisplayNames(state.score.parts);
-  const rows=state.score.parts.map((part,i)=>{
-    const id=escape(encodeURIComponent(part.id)),name=escape(names[i]);
-    const button=(operation,label,icon,disabled=false)=>`<button type="submit" class="button" value="${operation}:${id}" aria-label="${label} · ${name}" ${disabled?'disabled':''}>${uiIcon(icon)}${label}</button>`;
-    const instrument=instrumentDefinition(part);
-    return `<div class="part-manager-row c-part-manager-row"><button type="submit" class="button" value="switch:${id}" ${part.id===state.partId?'data-current':''}>${partSymbol(part)}${name}</button><div class="part-manager-actions">
-      ${button('edit','Aanpassen','edit')}${button('duplicate','Dupliceren','copy')}
-      ${instrument.guitarCapable||instrument.percussion?'':button('guitar','Gitaarversie','harmony-grip')}
-      ${button('up','Omhoog','pitch-up',i===0)}${button('down','Omlaag','pitch-down',i===state.score.parts.length-1)}
-      ${button('remove','Verwijderen','close',state.score.parts.length<2)}</div></div>`;
-  }).join('');
-  const result=await dialog({title:'Partijen en muziekbladen',body:`<div class="part-manager-list">${rows}</div><p class="hint">Elke partij bewaart haar eigen muziek, sleutel, opmaak en bron.</p>`,buttons:[['cancel','Gereed'],['import','PDF of partij toevoegen'],['add','Instrument toevoegen',true]]});
-  if(!result)return;
-  if(result.result==='add')return configurePart();if(result.result==='import')return actions('part-import');
-  const [operation,...tail]=result.result.split(':'),id=decodeURIComponent(tail.join(':'));
-  if(operation==='switch')return actions('part-switch:'+encodeURIComponent(id));
-  if(operation==='edit')await configurePart(id);
-  if(operation==='duplicate')adoptPartsWorkspace(duplicateWorkspacePart(workspaceDocument(),id),{label:'Partij dupliceren'});
-  if(operation==='guitar')adoptPartsWorkspace(deriveGuitarWorkspacePart(workspaceDocument(),id),{label:'Gitaarversie toevoegen'});
-  if(operation==='up'||operation==='down'){
-    adoptPartsWorkspace(reorderWorkspacePart(workspaceDocument(),id,operation==='up'?-1:1),{label:'Partij verplaatsen'});
-    return manageParts();
-  }
-  if(operation==='remove'){
-    const part=state.score.parts.find(row=>row.id===id);
-    if(!part||state.score.parts.length<2)return;
-    const approve=await dialog({title:'Partij verwijderen?',body:`<p>${escape(part.name)} wordt uit dit muziekstuk verwijderd. Je kunt deze bewerking ongedaan maken.</p>`,buttons:[['cancel','Behouden',true],['remove','Verwijderen']]});
-    if(approve?.result!=='remove')return manageParts();
-    state.soloParts.delete(id);
-    adoptPartsWorkspace(removeWorkspacePart(workspaceDocument(),id),{label:'Partij verwijderen'});
-    notify(`${part.name} verwijderd`,false,{actions:[['undo','Ongedaan maken']]});
-  }
-}
-
-async function saveCurrentPart(){
-  const project=standalonePartProject(workspaceDocument()),part=project.score.parts[0],bytes=projectBytes(project.score,project.partId,project.settings,project.practice,project.partStates,project.documents);
-  if(api){const saved=await api.save({kind:'project',title:part.name,bytes});if(!saved.canceled){state.exports=[saved,...state.exports].slice(0,8);notify('Zelfstandige partij bewaard · '+saved.name);}return;}
-  const url=URL.createObjectURL(new Blob([bytes])),a=document.createElement('a');a.href=url;a.download=part.name+'.guitarist';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
-}
-
-function partsView() {
-  const pending=state.pending,current=pending?.choices?null:pending?.score||state.score;
-  const choices=pending?.choices||(current?.parts||[]).map(item=>({...item,kind:'part',available:playablePart(item)}));
-  const known=choices.map((item,index)=>({item,index})).filter(({item})=>item.kind==='part');
-  const unread=choices.map((item,index)=>({item,index})).filter(({item})=>item.kind!=='part');
-  const title=escape(current?.title||state.edition?.title||'Je muziek');
-  const names=partDisplayNames(known.map(({item})=>item));
-  const parts=known.map(({item,index},i)=>`<button type="button" class="part-card" data-action="part:${index}" ${item.available===false?'disabled':''}>
-    ${partSymbol(item)}<span><strong>${escape(names[i])}</strong>${item.sourceName?`<small>${escape(item.sourceName)}</small>`:''}</span>
-    ${hasPart()&&item.id===state.partId?uiIcon('check'):uiIcon('next')}</button>`).join('');
-  const files=unread.map(({item,index})=>`<article class="entry-card part-source-card">
-    ${action('part:'+index,item.filename||item.name||(item.needsRecognition?'Bekijk PDF':'Bekijk partijen'),'','score-preview')}
-    <small>${item.requiresConsent?'Andere uitgave · vraagt eerst jouw instemming':item.needsRecognition?'PDF · partijen herkennen':'Muziekbestand · partijen openen'}</small>
-    ${item.sourceName?`<small>${escape(item.sourceName)}</small>`:''}</article>`).join('');
-  return `<section class="part-picker"><div class="entry-header"><div><h1>${title}</h1></div>${hasPart()?action('cancel-part','Terug naar huidige muziek','','back'):action('back-source','Terug','','back')}</div>
-    ${known.length?`<h2 class="sr-only">Beschikbare partijen</h2><div class="part-list">${parts}</div>`:''}
-    ${unread.length?`<section class="unread-sources"><h2>Bronbestanden</h2>${files}</section>`:''}
-    ${!choices.length?'<p>Er zijn nog geen speelbare partijen gelezen. Open een andere bron of je eigen bestand.</p>':''}
-    ${pending?.issues?.length?`<details><summary>Welke bronnen konden niet volledig worden gelezen?</summary><ul>${pending.issues.map(issue=>`<li>${escape(issue.message||issue)}</li>`).join('')}</ul></details>`:''}</section>`;
-}
+const {chooseInstrumentPart,configurePart,manageParts,saveCurrentPart,partsView}=createWorkspacePartsPanel({
+  action,adoptPartsWorkspace,api,bindDialogAudition,dialog,escape,field,notify,playablePart,select,workspaceDocument,
+  getPartContext:()=>({score:state.score,partId:state.partId,pending:state.pending,edition:state.edition,hasSelectedPart:hasPart()}),
+  rememberExport:saved=>{state.exports=[saved,...state.exports].slice(0,8);},
+  removeSoloPart:id=>state.soloParts.delete(id),
+  runAction:actions,
+});
 
 const keys = ['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const families = [['auto','Automatisch'],['open','Open akkoorden'],['barre','Barré'],['power','Powerchords'],['shell','Shell voicings']];
 const genres = [['any','Alle genres'],['rock','Rock'],['acoustic','Acoustic'],['jazz','Jazz'],['blues','Blues'],['classical','Klassiek']];
 
-const layoutUnits = { margin:[24,100], systemGap:[7,34] };
-
-function layoutContext() {
-  const papers = [...document.querySelectorAll('#sheet .paper')];
-  const selected = layoutSelection?.measure;
-  let row = selected == null ? null : $(`#sheet .music-bar[data-measure-index="${selected}"]`)?.closest('.music-line');
-  const page = row ? papers.indexOf(row.closest('.paper'))+1 : Math.min(layoutSelection?.page ?? state.page,papers.length) || 1;
-  const paper = papers[page-1];
-  row ??= paper?.querySelector('.music-line');
-  return { page, pages:papers.length, row, first:row ? Number(row.dataset.rowStart) : null, measures:row?.children.length ?? 0, rows:paper?.querySelectorAll('.music-line').length ?? 0 };
-}
-
-function layoutDistance(label,name) {
-  const [min,max] = layoutUnits[name].map(value=>millimetres(value));
-  return `<label class="field"><span>${label}</span><span class="layout-distance"><input name="${name}" type="number" value="${millimetres(state.settings[name]).toFixed(1)}" min="${min}" max="${max}" step="0.1" required aria-describedby="layout-units"><span aria-hidden="true">mm</span></span></label>`;
-}
-
-function layoutState(id,custom,text) {
-  return `<p id="${id}" class="layout-origin"${custom ? ' data-custom' : ''}>${text || (custom ? 'Eigen instelling' : 'Volgt de standaardindeling')}</p>`;
-}
-
-function layoutControls() {
-  const o = state.settings;
-  const {page,pages,row,first,measures,rows} = layoutContext();
-  const line = o.lineOverrides.find(item=>item.startMeasure === first);
-  const customPage = !o.fitPages && o.pageOverrides.find(item=>item.page === page);
-  const ownBreak = o.lineBreaks?.includes(first);
-  const breakOptions = Array.from({length:Math.max(0,measures-1)},(_,i)=>[first+i+1,`Maat ${measureLabel(first+i+1)}`]);
-  const split = breakOptions.some(([index])=>index===layoutSelection.split) ? layoutSelection.split : breakOptions[0]?.[0];
-  const lineFit = line?.count > measures ? `Gevraagd: ${line.count}. Er passen ${measures} maten op deze regel met deze indeling.` :
-    row?.dataset.rowScale ? `Deze regel staat op ${Math.round(Number(row.dataset.rowScale)*100)}% om binnen de marge te passen.` : '';
-  const reset = (name,label,enabled) => `<button type="button" class="button text-button" data-action="${name}" ${enabled ? '' : 'disabled'}>${escape(label)}</button>`;
-  const scope = layoutSelection.scope;
-  const panel = id => `id="layout-panel-${id}" class="editor-layout-panel" role="tabpanel" aria-labelledby="layout-scope-${id}" ${scope!==id?'hidden':''}`;
-  const captions = {sheet:String(pages),page:`${page}/${pages}`,line:first==null ? '–' : escape(measures===1 ? measureLabel(first) : `${measureLabel(first)}–${measureLabel(first+measures-1)}`)};
-  return `${layoutScopeTabs(scope,captions)}
-  <form data-form="layout" ${panel('sheet')}>
-    <div class="fields">${input('Maten per regel','measuresPerLine',o.measuresPerLine,1,32)}${select('Max. regels per pagina','rowsPerPage',o.rowsPerPage,[['auto','Automatisch'],...Array.from({length:32},(_,i)=>String(i+1))])}</div>
-    <div class="fields">${layoutDistance('Paginamarge','margin')}${layoutDistance('Ruimte tussen muzieksystemen','systemGap')}</div>
-    <span id="layout-units" hidden>Millimeters</span>
-  </form>
-  <form data-form="layout-line" ${panel('line')}>
-    <p id="layout-selected-line" class="layout-target" aria-live="polite">${first == null ? 'Kies een muziekregel in het voorbeeld' : `Geselecteerde regel · ${escape(measureRangeLabel(first,first+measures-1).replace(/^Maten /,'Maat '))}`}</p>
-    ${first == null ? '' : `${layoutState('layout-line-state',Boolean(line || ownBreak))}
-    ${input('Maten op deze regel','count',line?.count ?? measures,1,32)}
-    <p id="layout-line-result" class="hint" role="status">${lineFit}</p>
-    ${reset('reset-line',`Herstel standaard voor regel vanaf maat ${measureLabel(first)}`,Boolean(line || ownBreak))}
-    ${breakOptions.length ? `<div class="layout-break">${select('Regel afbreken vóór','breakMeasure',split,breakOptions)}${action('layout-break',`Nieuwe regel vanaf maat ${measureLabel(split)}`)}</div>` : ''}
-    ${ownBreak && !line ? reset('remove-layout-break',`Verwijder regelafbreking vóór maat ${measureLabel(first)}`,true) : ''}`}
-  </form>
-  <form data-form="layout-page" ${panel('page')}>
-    <p class="layout-target">Geselecteerde pagina · ${page}</p>
-    ${layoutState('layout-page-state',Boolean(customPage),o.fitPages ? 'Volgt het vaste aantal pagina’s' : '')}
-    ${select('Kies een pagina','page',page,Array.from({length:pages},(_,i)=>[i+1,`Pagina ${i+1}`]))}
-    <fieldset ${o.fitPages || !rows ? 'disabled' : ''}>${input('Aantal regels op deze pagina','count',customPage?.count ?? (rows || 1),1,32)}
-    <p id="layout-page-result" class="hint" role="status">${customPage?.count > rows ? `Gevraagd: ${customPage.count}. Er staan ${rows} regels op deze pagina.` : ''}</p>
-    ${reset('reset-page',`Herstel standaard voor pagina ${page}`,Boolean(customPage))}</fieldset>
-    ${o.fitPages ? '<p class="hint">Kies Automatisch bij paginavulling in Weergave en afmetingen om afzonderlijke pagina’s aan te passen.</p>' : !rows ? '<p class="hint">Op deze pagina staan alleen akkoordgrepen.</p>' : ''}
-  </form>`;
-}
-
-function activeLayoutControl() {
-  const active = document.activeElement;
-  const panel = active?.closest('#sheet-dialog, #tool-panel');
-  if (!panel?.contains(active)) return null;
-  const base = `#${panel.id}`;
-  if (active.id?.startsWith('layout-scope-')) return `${base} #${CSS.escape(active.id)}`;
-  if (active.dataset.sheetChoice) return `${base} [data-sheet-choice="${CSS.escape(active.dataset.sheetChoice)}"]`;
-  if (active.dataset.measureMark) return `${base} [data-measure-mark="${CSS.escape(active.dataset.measureMark)}"]`;
-  if (active.name && active.form?.dataset.form) {
-    return `${base} [data-form="${CSS.escape(active.form.dataset.form)}"] [name="${CSS.escape(active.name)}"]`;
-  }
-  if (active.name && active.form?.id) return `${base} #${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]`;
-  if (active.dataset.action) return `${base} [data-action="${CSS.escape(active.dataset.action)}"]`;
-  return null;
-}
-
-function updateLayout(form, name) {
-  const type = form.dataset.form;
-  const control = form.elements[name];
-  if (!control.validity.valid) {
-    control.reportValidity();
-    return;
-  }
-  const o = state.settings;
-  if (type === 'layout') {
-    if (!form.checkValidity()) return;
-    const values = {};
-    for (const name of ['measuresPerLine','rowsPerPage',...Object.keys(layoutUnits)]) {
-      const value = get(form,name);
-      if (Object.hasOwn(layoutUnits,name)) {
-        if (Number(value) === millimetres(o[name])) continue;
-        const [min,max] = layoutUnits[name];
-        values[name] = Math.max(min,Math.min(max,pixels(Number(value))));
-      } else values[name] = value === 'auto' ? 'auto' : Number(value);
-    }
-    if (Object.entries(values).some(([key,value])=>o[key] !== value)) setOptions(values,{layoutOnly:true,draftForm:form});
-    return;
-  }
-  const line = type === 'layout-line';
-  if (line && name === 'breakMeasure') {
-    selectLayoutBreak(Number(control.value));
-    return;
-  }
-  if (!line && name === 'page') {
-    selectLayoutPage(Number(control.value));
-    return;
-  }
-  const {first,page,measures,rows} = layoutContext();
-  const index = line ? first : page;
-  const key = line ? 'lineOverrides' : 'pageOverrides';
-  const anchor = line ? 'startMeasure' : 'page';
-  const count = Number(control.value);
-  const oldCount = o[key].find(row=>row[anchor] === index)?.count;
-  if (index == null || count === (oldCount ?? (line ? measures : rows))) return;
-  if (line) layoutSelection.measure = state.measure = index;
-  else Object.assign(layoutSelection,{page,measure:null,split:null});
-  setOptions({[key]:setLayoutOverride(o[key],anchor,index,count)},{layoutOnly:true,
-    ...(line ? {focusMeasure:index} : {focusPage:index})});
-}
+const { layoutContext, layoutControls, updateLayout } = createPageLayout({
+  readSheet: () => $('#sheet'),
+  readSettings: () => state.settings,
+  readSelection: () => layoutSelection,
+  readPage: () => state.page,
+  widgets: { action, escape, get, input, select },
+  labels: { measureLabel, measureRangeLabel },
+  edits: {
+    setMeasure: index => { state.measure = index; },
+    selectBreak: selectLayoutBreak, selectPage: selectLayoutPage, setOptions,
+  },
+});
 
 function queueLayoutChange(form, name) {
-  setTimeout(()=>{
-    if (!form.isConnected || state.busy) return;
-    const focus = activeLayoutControl();
-    try {
-      if (form.dataset.form === 'sheet') applySheetStyle(form);
-      else updateLayout(form,name);
-    } catch (error) {
-      notify(error.message,true);
-    } finally {
-      if (!form.isConnected && focus) $(focus)?.focus({preventScroll:true});
-    }
-  },0);
+  queueSheetFormChange(form, () => {
+    if (form.dataset.form === 'sheet') applySheetStyle(form);
+    else updateLayout(form,name);
+  }, () => state.busy, notify);
 }
 
 function measureAt(beat) {
@@ -1908,99 +1525,14 @@ function practiceFromSheet() {
   }
 }
 
-function sheetSlider(label, name, value) {
-  const [min,max] = sheetScale[name];
-  const {step} = sheetSizes.find(item=>item.name===name);
-  return `<div class="sheet-slider" data-size-control="${name}">
-    <label for="sheet-size-${name}">${label}</label>
-    <input id="sheet-size-${name}" type="range" name="${name}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}">
-    <label class="sheet-size-value"><input type="number" data-size-number="${name}" min="${min}" max="${max}" step="${step}" value="${value}" required aria-label="${label} (%)"><span aria-hidden="true">%</span></label>
-  </div>`;
-}
-
-function sheetAppearance() {
-  const o = state.settings;
-  const layer = (name,label,mark,active)=>`<label class="editor-layer"><input type="checkbox" name="${name}" ${active?'checked':''}><b aria-hidden="true">${mark}</b><span>${label}</span></label>`;
-  return `<form id="sheet-layout"><fieldset class="c-tab-presets"><legend>Leesbaarheid</legend><div>${action('tab-size:normal','Normaal')}${action('tab-size:large','Groot')}${action('tab-size:extra','Extra groot')}</div></fieldset><fieldset class="layer-options"><legend>Op het blad</legend>
-    ${layer('showNotes','Noten','♩',['both','staff'].includes(o.notation))}
-    ${layer('showTab','TAB','TAB',['both','tab'].includes(o.notation))}
-    ${layer('showChords','Akkoorden','C⁷',o.notation==='chords'||o.showChords)}
-    </fieldset>${select('Aantal pagina’s','fitPages',o.fitPages,[[0,'Automatisch'],...Array.from({length:40},(_,i)=>[i+1,String(i+1)])])}
-    <p id="size-selection-status" class="layout-target" role="status"></p>
-    <div class="sheet-size-groups">${sheetSizeGroups.map(([id,title,entries])=>`<details class="size-group" data-size-group="${id}" ${id === 'notation' ? 'open' : ''}><summary><span aria-hidden="true">${dimensionMark(id)}</span>${title}</summary><div>
-      ${id === 'base' ? '<p class="hint">De basisgrootte vermenigvuldigt alle tekstgroottes. De horizontale ruimte bepaalt hoeveel paginabreedte de muziek gebruikt.</p>' : ''}
-      ${entries.map(([name,label])=>sheetSlider(label,name,o[name] ?? 100)).join('')}
-    </div></details>`).join('')}</div></form>`;
-}
-
-function syncSizeControls() {
-  const form = $('#sheet-layout');
-  const o = state.settings;
-  form.elements.showNotes.checked = ['both','staff'].includes(o.notation);
-  form.elements.showTab.checked = ['both','tab'].includes(o.notation);
-  form.elements.showChords.checked = o.notation === 'chords' || o.showChords;
-  form.elements.fitPages.value = o.fitPages;
-  for (const {name} of sheetSizes) {
-    const value = o[name] ?? 100;
-    form.elements[name].value = value;
-    const number = form.querySelector(`[data-size-number="${name}"]`);
-    if (document.activeElement !== number) number.value = value;
-  }
-}
-
-function selectSize(name,{fromPreview=false} = {}) {
-  if (!sizePreview || !Object.hasOwn(sheetScale,name)) return;
-  sizePreview.selected = name;
-  const field = $(`#sheet-layout [name="${name}"]`);
-  if (!field) return;
-  field.closest('details').open = true;
-  for (const item of document.querySelectorAll('[data-size-control]')) {
-    item.toggleAttribute('data-size-active',item.dataset.sizeControl === name);
-  }
-  if (fromPreview) field.focus({preventScroll:true});
-  field.closest('.sheet-slider').scrollIntoView({block:'nearest'});
-  const firstPage = ['titleSize','subtitleSize','formSize','legendTitleSize'].includes(name);
-  if (firstPage) sizePreview.page = 1;
-  else if (name === 'headingSize' && Number($('#sheet').dataset.pages) > 1 && sizePreview.page === 1) sizePreview.page = 2;
-  refreshEditorPreview();
-}
-
-function sheetVisualChoices(label,name,value,options,illustration) {
-  return `<fieldset class="editor-visual-choices"><legend>${label}</legend><div class="editor-visual-choice-grid">
-    ${options.map(([id,title])=>`<button type="button" data-sheet-choice="${name}:${id}" aria-pressed="${id===value}">${illustration(id)}<span>${title}</span></button>`).join('')}
-    </div><div hidden>${select(label,name,value,options)}</div></fieldset>`;
-}
-
-function sheetStyleControls() {
-  const o = state.settings;
-  const display = o.chordGripDisplay ?? (o.chordLegend ? 'overview' : 'none');
-  return `<form data-form="sheet">
-    ${sheetVisualChoices('Bladstijl','sheetStyle',o.sheetStyle,[['standard','Standaard'],...genres.slice(1)],styleExample)}
-    ${sheetVisualChoices('Papier','orientation',o.orientation,[['portrait','Staand'],['landscape','Liggend']],orientationExample)}
-    ${sheetVisualChoices('Akkoordgrepen','chordGripDisplay',display,[['none','Geen'],['inline','Bij akkoorden'],['overview','Overzicht'],['both','Allebei']],gripDisplayExample)}
-    ${check('Akkoordnamen en grepen alleen bij wisselingen','chordsOnChangeOnly',o.chordsOnChangeOnly)}
-    ${sheetVisualChoices('Greep bij akkoord','chordGripPlacement',o.chordGripPlacement ?? 'below',[['above','Boven'],['below','Onder']],gripPlacementExample)}
-    ${select('Volgorde akkoordoverzicht','legendOrder',o.legendOrder,[['appearance','Volgorde in het stuk'],['alphabetical','A–Z']])}
-    <details class="editor-style-text" data-editor-details="title"><summary><b aria-hidden="true">Aa</b> Titel en lettertypen</summary><div>
-      ${field('Titel','title',o.title,'text','maxlength="100" placeholder="Titel van de partij"')}
-      ${field('Ondertitel','subtitle',o.subtitle,'text','maxlength="120"')}
-      <fieldset><legend>Lettertypen</legend>${select('Titel','titleFont',o.titleFont??'',[['','Stijlstandaard'],...SHEET_FONTS])}${select('Tekst','textFont',o.textFont??'',[['','Stijlstandaard'],...SHEET_FONTS])}${select('Akkoorden','chordFont',o.chordFont??'',[['','Stijlstandaard'],...SHEET_FONTS])}</fieldset>
-    </div></details>
-  </form>`;
-}
-
-function applySheetStyle(form) {
-  const names = ['sheetStyle','orientation','title','subtitle','chordGripDisplay','chordGripPlacement','legendOrder','titleFont','textFont','chordFont'];
-  const values = Object.fromEntries(names.map(name=>[name,get(form,name)]));for(const key of ['titleFont','textFont','chordFont'])if(!values[key])values[key]=undefined;
-  const o = state.settings;
-  const current = {...o,chordGripDisplay:o.chordGripDisplay ?? (o.chordLegend ? 'overview' : 'none'),chordGripPlacement:o.chordGripPlacement ?? 'below'};
-  const changesOnly = form.elements.chordsOnChangeOnly.checked;
-  if (changesOnly !== Boolean(o.chordsOnChangeOnly)) values.chordsOnChangeOnly = changesOnly;
-  if (!Object.keys(values).some(name=>values[name] !== current[name])) return;
-  const focus = activeLayoutControl();
-  setOptions(values,{layoutOnly:true,draftForm:form});
-  if (focus) $(focus)?.focus({preventScroll:true});
-}
+const { sheetAppearance, sheetStyleControls, syncSizeControls, selectSize, applySheetStyle } = createSheetAppearance({
+  readSettings: () => state.settings,
+  readPreview: () => sizePreview,
+  refresh: () => refreshEditorPreview(),
+  setOptions,
+  widgets: { action, check, field, get, select },
+  styles: [['standard', 'Standaard'], ...genres.slice(1)],
+});
 
 function selectedSheetItem() {
   const item = state.sheetItem;
@@ -2255,42 +1787,14 @@ function selectLayoutRow(measure) {
   refreshSheetDialog();
 }
 
-function refreshEditorPreview() {
-  const window = $('#sheet-dialog[open]');
-  if (!window) return;
-  const kind = window.dataset.sheetWindow;
-  const range = kind === 'measures' ? state.measureSpan ?? [state.measure,state.measure] : null;
-  const layout = kind === 'layout' ? layoutContext() : null;
-  if (kind === 'dimensions') sizePreview.page = Math.min(Number($('#sheet').dataset.pages)||1,sizePreview.page);
-  const page = layout?.page ?? (kind === 'dimensions' ? sizePreview.page : kind === 'style' ? 1 : Math.max(1,state.page));
-  if (layout) {
-    $('#layout-previous-page').disabled = page <= 1;
-    $('#layout-next-page').disabled = page >= layout.pages;
-    for (const button of window.querySelectorAll('[data-action^="layout-preview:"]')) {
-      button.setAttribute('aria-pressed',String(button.dataset.action.endsWith(`:${layoutSelection.zoom}`)));
-    }
-  }
-  if (kind === 'dimensions') {
-    const pages = Number($('#sheet').dataset.pages) || 1;
-    $('#dimensions-previous-page').disabled = page <= 1;
-    $('#dimensions-next-page').disabled = page >= pages;
-    const select = $('#dimensions-page-select');
-    if (select.options.length !== pages) select.replaceChildren(...Array.from({length:pages},(_,i)=>new Option(`Pagina ${i+1}`,String(i+1))));
-    select.value = String(page);
-    for (const button of window.querySelectorAll('[data-action^="dimensions-preview:"]')) {
-      button.setAttribute('aria-pressed',String(button.dataset.action.endsWith(`:${sizePreview.zoom}`)));
-    }
-  }
-  renderEditorPreview($('#editor-preview'),$('#sheet'),{page,range,layout:layout && {
-    first:layoutSelection.scope==='line'?layout.first:null, picked:layoutSelection.split ?? layoutSelection.measure ?? layout.first,
-    mode:layoutSelection.zoom, scope:layoutSelection.scope, guide:layoutSelection.guide, label:measureRangeLabel,
-  },sizes:kind === 'dimensions' ? sizePreview : null,fitPage:kind==='style'});
-  $('#editor-preview-label').textContent = range ? measureRangeLabel(...range) : `Pagina ${page} van ${sheetReport?.pages ?? page}`;
-  if (kind === 'dimensions' && sizePreview.selected) {
-    const size = sheetSizes.find(item=>item.name===sizePreview.selected);
-    $('#size-selection-status').textContent = $('#editor-preview [data-size-active]') ? size.label : `${size.label} · Dit onderdeel staat niet op deze pagina.`;
-  }
-}
+const refreshEditorPreview = createSheetEditorPreview({
+  readPage: () => state.page,
+  readMeasureRange: () => state.measureSpan ?? [state.measure, state.measure],
+  readLayout: () => ({ context: layoutContext(), selection: layoutSelection }),
+  readSizes: () => sizePreview,
+  readReport: () => sheetReport,
+  measureRangeLabel,
+});
 
 function refreshSheetDialog() {
   const window = $('#sheet-dialog[open]');
@@ -3400,141 +2904,6 @@ function transportView() {
   </div>`;
 }
 
-function mixerPractice(partId) {
-  return partId===state.partId?state.practice:state.partStates[partId]?.practice;
-}
-
-function partMonitoring(){
-  return new Map(state.score.parts.map(part=>{
-    const raw=practiceMix(mixerPractice(part.id)?.mix),solo=state.soloParts.has(part.id);
-    const suppressed=!raw.muted&&monitoredPracticeMix(raw,part.id,state.soloParts).muted;
-    return [part.id,{muted:raw.muted,volume:raw.volume,solo,suppressed}];
-  }));
-}
-
-function mixerPreset(part) {
-  const p=mixerPractice(part.id);
-  return playbackPreset(p?.instrumentPreset??p?.instrumentProgram??instrumentPlaybackPreset(part));
-}
-
-const panLabel=value=>value===0?'Midden':`${value<0?'Links':'Rechts'} ${Math.abs(value)}%`;
-function mixRange(id,kind,label,value,min,max,shown){
-  return `<label class="mixer-slider"><span>${label}</span><input type="range" min="${min}" max="${max}" step="1" value="${value}" data-mix-id="${id}" data-mix-field="${kind}" aria-label="${label}" aria-valuetext="${shown}"><output>${shown}</output></label>`;
-}
-
-function mixerView() {
-  const monitor=partMonitoring();
-  return state.score.parts.map(part=>{
-    const id=escape(encodeURIComponent(part.id)),name=escape(part.name),preset=mixerPreset(part);
-    const sample=escape(recordingBank(preset)?.name??preset.name);
-    const {volume,pan,muted}=practiceMix(mixerPractice(part.id)?.mix);
-    const {solo,suppressed}=monitor.get(part.id);
-    return `<section class="mixer-row" data-mixer-row="${id}" ${muted||suppressed?'data-muted':''} ${part.id===state.partId?'data-active-part':''}>
-      <div class="mixer-row-heading">${partSymbol(part)}<div><strong title="${name}">${name}</strong><small title="${sample}">${sample}</small></div>
-        ${iconAction('mix-mute:'+id,`Dempen · ${part.name}`,muted||suppressed?'mute':'volume',`aria-pressed="${muted}"`)}
-        <button type="button" class="button" data-action="mix-solo:${id}" aria-pressed="${solo}" aria-label="Solo · ${name}" title="Solo · ${name}">S</button>
-      </div>
-      ${mixRange(id,'volume','Volume',volume,0,200,`${volume}%`)}${mixRange(id,'pan','Balans',pan,-100,100,panLabel(pan))}
-      <div class="c-mixer-bottom">${action('mix-properties:'+id,'Klank','','settings')}<small>${muted?'Gedempt':suppressed?'Stil door solo':solo?'Solo':''}</small></div>
-    </section>`;
-  }).join('');
-}
-
-function updatePartMix(partId,patch,{commit=true,label='Instrumentmix wijzigen'}={}) {
-  const p=mixerPractice(partId);
-  if(!p)return;
-  p.mix={...practiceMix(p.mix),...patch};
-  player.changePartMix(partId,monitoredPracticeMix(p.mix,partId,state.soloParts));
-  if(commit){editHistory?.commit(workspaceSnapshot(),{label});setDirty(true);syncHistoryControls();}
-}
-
-function mixSliderChanged(control,commit) {
-  const {mixId,mixField:key}=control.dataset,value=control.valueAsNumber;
-  if(!mixId||state.busy||!Number.isFinite(value)||!['volume','pan'].includes(key))return;
-  const shown=key==='volume'?`${value}%`:panLabel(value);
-  const id=CSS.escape(mixId);
-  for(const field of document.querySelectorAll(`[data-mix-id="${id}"][data-mix-field="${key}"]`)){
-    if(field!==control)field.value=value;
-    field.nextElementSibling.textContent=shown;
-    field.setAttribute('aria-valuetext',shown);
-  }
-  if(key==='volume'){
-    const tab=$(`[data-part-volume="${id}"]`);
-    if(tab)tab.textContent=shown;
-  }
-  updatePartMix(decodeURIComponent(mixId),{[key]:value},{commit,label:key==='volume'?'Partijvolume wijzigen':'Balans wijzigen'});
-}
-
-async function partVolume(partId){
-  const part=state.score.parts.find(row=>row.id===partId);
-  if(!part)return;
-  const {volume,pan}=practiceMix(mixerPractice(partId)?.mix),id=escape(encodeURIComponent(partId));
-  const waiting=dialog({title:`Volume en balans · ${part.name}`,body:`<div class="c-part-volume">${mixRange(id,'volume','Volume',volume,0,200,`${volume}%`)}${mixRange(id,'pan','Balans',pan,-100,100,panLabel(pan))}</div>`,buttons:[['cancel','Gereed',true]]});
-  const modal=document.querySelector('dialog.modal:last-of-type');
-  modal?.addEventListener('input',event=>{if(event.target.matches('[data-mix-field]'))mixSliderChanged(event.target,false);});
-  modal?.addEventListener('change',event=>{if(event.target.matches('[data-mix-field]'))mixSliderChanged(event.target,true);});
-  await waiting;
-}
-
-async function mixerProperties(partId) {
-  const part=state.score.parts.find(row=>row.id===partId);
-  if(!part)return;
-  const current=mixerPreset(part),mix=practiceMix(mixerPractice(partId)?.mix);
-  const waiting=dialog({title:`Klank · ${part.name}`,body:`<div data-mixer-properties>${recordingSelector(current.id,{details:recordingDetails(recordingBank(current))})}<div class="sample-preview"><button type="button" class="button icon-button" data-sample-play aria-label="Beluister de geselecteerde opname" title="Beluister opname" ${state.playing?'disabled':''}>${uiIcon('volume')}</button><span data-sample-status role="status"></span></div><details class="eq-disclosure" data-eq-disclosure><summary><span data-eq-miniature>${practiceEqSummary(mix)}</span>Equalizer</summary>${practiceEqView(mix)}</details></div>`,buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]});
-  const modal=document.querySelector('dialog.modal:last-of-type');
-  modal.classList.add('mixer-properties-modal');
-  const samplePlayer=new PracticeSession(),sampleStatus=modal.querySelector('[data-sample-status]'),sampleButton=modal.querySelector('[data-sample-play]');
-  const showSampleState=(playing,message='')=>{
-    sampleButton.setAttribute('aria-pressed',String(playing));
-    sampleButton.setAttribute('aria-label',playing?'Luistervoorbeeld stoppen':'Beluister de geselecteerde opname');
-    sampleButton.innerHTML=uiIcon(playing?'stop':'volume');sampleStatus.textContent=message;
-  };
-  showSampleState(false);
-  bindRecordingSelector(modal,{onPresetChange:id=>{
-    samplePlayer.stop();showSampleState(false);
-    modal.querySelector('[data-sample-details]').innerHTML=recordingDetails(recordingBank(id));
-  }});
-  sampleButton.addEventListener('click',async()=>{
-    if(state.playing)return;
-    if(samplePlayer.active){samplePlayer.stop();showSampleState(false);return;}
-    const id=modal.querySelector('[data-recording-selector] [name="instrumentPreset"]').value,bank=recordingBank(id);
-    const unpitched=bank?.pitch==='unpitched',pitch=unpitched?(bank.playbackKey??bank.keys?.[0]??38):Math.min(bank?.range[1]??127,Math.max(bank?.range[0]??0,60));
-    const score=harmonyAuditionScore([{midi:pitch,beat:0,duration:1.2}],{tempo:100});
-    if(unpitched)Object.assign(score.parts[0],{instrument:'drums',percussion:true,channel:9});
-    showSampleState(true,bank?.name??playbackPreset(id).name);
-    try{await samplePlayer.start(planPractice(score),{click:false,instrumentProgram:id,onComplete:()=>showSampleState(false),onError:error=>showSampleState(false,error.message)});}
-    catch(error){if(modal.open&&sampleButton.getAttribute('aria-pressed')==='true')showSampleState(false,error.message);}
-  });
-  const session=player.active;
-  const editor=bindPracticeEq(modal,mix,{onPreview:patch=>{
-    modal.querySelector('[data-eq-miniature]').innerHTML=practiceEqSummary({...mix,...patch});
-    if(session&&player.active===session)player.changePartMix(partId,patch);
-  }});
-  const result=await waiting;
-  samplePlayer.stop();
-  editor.dispose();
-  const patch=editor.patch();
-  const restorePreview=()=>{
-    if(session&&player.active===session&&Object.keys(patch).length){
-      player.changePartMix(partId,{eq:mix.eq,preampDb:mix.preampDb});
-    }
-  };
-  if(!result||state.score.parts.find(row=>row.id===partId)!==part){restorePreview();return;}
-  const preset=playbackPreset(result.fields.get('instrumentPreset'));
-  if(preset.id===current.id&&!Object.keys(patch).length)return;
-  if(preset.id!==current.id){
-    try{await player.changePartProgram(partId,preset.id);}
-    catch(error){restorePreview();throw error;}
-    if(state.score.parts.find(row=>row.id===partId)!==part)return;
-    const p=mixerPractice(partId);
-    if(!p)return;
-    p.instrumentPreset=preset.id;p.instrumentProgram=preset.program;
-    if(partId===state.partId)delete practiceDraft.instrumentPreset;
-  }
-  updatePartMix(partId,patch);
-  render();
-}
-
 function syncPauseControl() {
   if(!hasPart())return;
   const paused=player.paused,label=paused?'Verder spelen':'Pauzeren';
@@ -4291,7 +3660,6 @@ async function transportPlay() {
   await startPractice();
 }
 
-
 function syncBuilderInput(control) {
   const b=state.builder;if(!b)return;
   const before=JSON.stringify(b.model),beforeDraft=b.textDraft;
@@ -4337,526 +3705,8 @@ async function inputGuide() {
   await choice;controller.abort();check?.stop();
 }
 
-function allRibbonCommands(){
-  const areas=[...WORKSPACE_AREAS].sort((a,b)=>Number(b.id===state.ribbonTab)-Number(a.id===state.ribbonTab));
-  const template=document.createElement('template');
-  return areas.flatMap(({id,label})=>{
-    template.innerHTML=workspaceTools({tab:id,commandIndex:true});
-    for(const slot of template.content.querySelectorAll('[data-inspector-slot]'))slot.innerHTML=workspaceInspector(slot.dataset.inspectorSlot,id);
-    return ribbonCommandIndex(template.content,id,label);
-  });
-}
-
-let detachedCommandTarget, commandTargetSerial=0;
-async function showRibbonCommand({tab,action:command}){
-  if(docking.isDetached(tab)){
-    const target={tab,action:command,serial:++commandTargetSerial};
-    detachedCommandTarget=target;
-    try{await docking.open(tab);}
-    finally{if(detachedCommandTarget===target)detachedCommandTarget=null;}
-    return;
-  }
-  state.commandFilters.delete(tab);
-  setRibbon(tab);
-  const target=findRibbonCommand($('#ribbon-tools'),command);
-  if(target){
-    rememberRibbonTasks();
-    target.focus({preventScroll:true});
-    revealRibbonElement(target);
-    setCommandLegend(target);
-  }else{
-    $('#ribbon-tools [data-c-filter]')?.focus({preventScroll:true});
-    notify('Deze opdracht is bij de huidige selectie niet beschikbaar.');
-  }
-}
-
-async function openGlobalRibbonSearch(){
-  const index=allRibbonCommands();
-  const initial=state.commandFilters.get(state.ribbonTab)??'';
-  const closed=dialog({title:'Zoek in alle tabbladen',body:`<section class="c-global-command-search"><label class="field"><span>Opdracht</span><input type="search" data-c-global-query value="${escape(initial)}" autocomplete="off"></label><p class="c-global-command-count" data-c-global-count role="status"></p><ul class="c-global-command-results" aria-label="Gevonden opdrachten"></ul></section>`,buttons:[['cancel','Sluiten']]});
-  const form=$('dialog.modal[open] .c-global-command-search').closest('form');
-  form.closest('dialog').setAttribute('aria-label','Zoek in alle tabbladen');
-  const search=form.querySelector('[data-c-global-query]');
-  const count=form.querySelector('[data-c-global-count]');
-  const result=form.querySelector('.c-global-command-results');
-  let matches=[];
-  function updateResults(){
-    matches=searchRibbonCommands(index,search.value);
-    count.textContent=!search.value.trim()?'Typ de naam van een opdracht.':matches.length?`${matches.length} ${matches.length===1?'opdracht':'opdrachten'}`:'Geen opdracht gevonden in alle tabbladen.';
-    result.innerHTML=matches.map(({action,label,tabLabel},i)=>`<li><button type="submit" class="button" value="match:${i}" data-c-global-result data-command-action="${escape(action)}"><span>${escape(label)}</span><span>${escape(tabLabel)}</span></button></li>`).join('');
-    result.scrollTop=0;
-  }
-  search.addEventListener('input',updateResults);
-  search.addEventListener('keydown',event=>{
-    if(event.isComposing)return;
-    const first=result.querySelector('button');
-    if(event.key==='Enter'){event.preventDefault();if(first)form.requestSubmit(first);}
-    if(event.key==='ArrowDown'&&first){event.preventDefault();first.focus();}
-  });
-  result.addEventListener('keydown',event=>{
-    if(!['ArrowDown','ArrowUp'].includes(event.key))return;
-    const buttons=[...result.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);
-    if(index<0)return;
-    event.preventDefault();
-    (event.key==='ArrowDown'?buttons[index+1]??buttons[index]:buttons[index-1]??search).focus();
-  });
-  updateResults();
-  search.focus({preventScroll:true});
-  const chosen=await closed;
-  const match=matches[Number(chosen?.result.split(':')[1])];
-  if(match)await showRibbonCommand(match);
-}
-
-async function openRibbonHelp(){
-  const shortcuts=[
-    ['Opdracht zoeken in dit tabblad','Ctrl+K'],['Zoeken in alle tabbladen','Ctrl+Shift+K'],['Muziek openen','Ctrl+O'],['Opslaan','Ctrl+S'],['Opslaan als','Ctrl+Shift+S'],
-    ['Ongedaan maken','Ctrl+Z'],['Opnieuw uitvoeren','Ctrl+Y'],['Alle noten selecteren','Ctrl+A'],
-    ['Selectie wissen','Escape'],['Spelen of pauzeren','Spatie'],['Noot invoegen op de notenbalk','1'],
-    ['Noot omhoog of omlaag','↑ / ↓'],['Fret invullen in TAB','0–9'],['Geselecteerde noot wissen','Delete / Backspace'],
-  ];
-  const listenButtons=[
-    ['length','Halve, kwart- en achtste noot','duration'],
-    ['attack','Gewoon, staccato, tenuto','staccato'],
-    ['trill','Gewoon, met triller','trill'],
-  ];
-  const preview=duration=>({midi:64,beat:0,duration});
-  const examples={
-    length:[preview(2),{...preview(1),beat:2.5},{...preview(.5),beat:4}],
-    attack:[0,1.25,2.5].map((beat,index)=>({...preview(1),beat,expression:index?{articulations:[index===1?'staccato':'tenuto']}:undefined})),
-    trill:[preview(1),{...preview(1),beat:1.75,expression:{ornaments:['trill']}}],
-  };
-  const closed=dialog({title:'Hulp en sneltoetsen',body:`<section class="c-help"><dl>${shortcuts.map(([label,keys])=>`<dt>${escape(label)}</dt><dd><kbd>${escape(keys)}</kbd></dd>`).join('')}</dl><h3>Luister naar het verschil</h3><div class="c-help-examples">${listenButtons.map(([id,label,icon])=>`<button type="button" class="button" data-c-listen="${id}">${uiIcon(icon)}${escape(label)}</button>`).join('')}</div><p data-c-help-status role="status"></p></section>`,buttons:[['cancel','Gereed',true]]});
-  const modal=$('dialog.modal[open]:last-of-type'),status=modal?.querySelector('[data-c-help-status]');
-  let listening;
-  for(const button of modal?.querySelectorAll('[data-c-listen]')??[])button.addEventListener('click',async()=>{
-    if(state.playing){status.textContent='Pauzeer het stuk om een voorbeeld te beluisteren.';return;}
-    listening??=new PracticeSession();
-    status.textContent='Voorbeeld afspelen…';
-    try{
-      await listening.start(planPractice(harmonyAuditionScore(examples[button.dataset.cListen],{tempo:96})),{
-        click:false,backing:true,onComplete:()=>{status.textContent='';},onError:error=>{status.textContent=error.message;},
-      });
-    }catch(error){status.textContent=error.message;}
-  });
-  await closed;
-  listening?.stop();
-}
-
-async function actions(name,control) {
-  if(control?.getAttribute?.('aria-disabled')==='true'){setCommandLegend(control);return;}
-  if(name==='notice-dismiss'){dismissNotice();return;}
-  if(name==='analysis-toggle'){state.analysisVisible=!state.analysisVisible;render();return;}
-  if(name==='score-theory'){inspectScoreTheory(control);return;}
-  if(name==='show-target'){const index=state.activeSelection?.first;if(index!=null){scrollToMeasure(index);$('#music-sheet')?.focus({preventScroll:true});}return;}
-  if(name==='c-focus-score'){
-    if(state.compactPane&&matchMedia('(max-width:899px)').matches){
-      state.compactPane=false;
-      $('.workspace-body')?.removeAttribute('data-c-pane-open');
-    }
-    $('#music-sheet')?.focus({preventScroll:true});
-    return;
-  }
-  if(name==='c-keyboard-help'){await openRibbonHelp();return;}
-  if(name==='c-search-all'){await openGlobalRibbonSearch();return;}
-  if(name==='c-command-list'){
-    state.commandList=!state.commandList;
-    setRibbonPreference('display',state.commandList?'list':'raster');
-    render();
-    $('#ribbon-tools [data-action="c-command-list"]')?.focus({preventScroll:true});
-    return;
-  }
-  if(name==='edit-history'){
-    const labels=editHistory?.undoLabels??[];
-    if(!labels.length)return;
-    const selected=await dialog({title:'Bewerkingsgeschiedenis',body:`<p>Kies een bewerking om die en de latere stappen ongedaan te maken.</p><ol class="c-history-list">${labels.map((label,index)=>`<li><button class="button" type="submit" value="${index+1}">${escape(label)}</button></li>`).join('')}</ol>`,buttons:[['cancel','Sluiten']]});
-    if(selected){const restored=editHistory.undo(Number(selected.result));if(restored){restoreWorkspace(restored);notify('Hersteld tot vóór '+labels[Number(selected.result)-1]);}}
-    return;
-  }
-  if(name.startsWith('harmony-tool:')){openHarmonyTool(name.slice(13),{inRibbon:state.ribbonTab==='chords'&&Boolean(control?.closest?.('#edit-side-panel'))});return;}
-  if(name.startsWith('harmony-group:')){
-    const mount=state.ribbonTab==='chords'&&control?.closest?.('#ribbon-tools')?$('#ribbon-inline-editor'):null;
-    openHarmonyPalette(name.slice(14),currentHarmonyContext(),{open:id=>openHarmonyTool(id,{inRibbon:Boolean(mount)}),...(mount?{show:editor=>showRibbonEditor(editor,mount)}:{}),close:()=>docking.rendered()});return;
-  }
-  if(name.startsWith('harmony-select:')){state.selectionMode=name.endsWith('notes')?'auto':'chords';state.ribbonTab='chords';state.inspector='guitar';render();return;}
-  if(name.startsWith('dock-')){await docking.command(name);return;}
-  if(name==='composition-inline-close'){closeCompositionInput();return;}
-  if(name==='toggle-ribbon'){state.ribbonCollapsed=!state.ribbonCollapsed;render();return;}
-  if(name.startsWith('composition-tool:')){await runCompositionTool(name.slice(17));return;}
-  if(name==='compose-staff-clef'){await openStaffClefEditor();return;}
-  if(['compose-insert-note','compose-transpose','compose-tuplet','compose-key','compose-navigation'].includes(name)){await compositionDialog(name);return;}
-  if(name==='compose-duplicate-measures'){const range=state.activeSelection;if(!range)return;const result=duplicateArrangedCompositionMeasures(state.score,state.partId,state.edited,state.settings,state.practice,Array.from({length:range.last-range.first+1},(_,i)=>range.first+i));commitComposition(result.score,result.settings,result.practice,result.label);useSelection({kind:'measure',first:result.measureIndices[0],last:result.measureIndices.at(-1),anchor:result.measureIndices[0]},{inspector:'measure'});return;}
-  if(['compose-tempo-point','compose-tempo-ramp','compose-tempo-percent','compose-count-in'].includes(name)){await composeTempoForm(name.slice(8));return;}
-  if(name==='composition-select-all-notes'){selectScoreNotes(state.edited.part.notes);$('#music-sheet')?.focus({preventScroll:true});return;}
-
-  if (name === 'cancel') { if(state.busy){state.busy.status='Annuleren en tijdelijke bestanden opruimen…';state.busy.controller.abort();updateTaskProgress();} api?.cancelRecognition().catch(() => {}); return; }
-  if(name==='import-error-close'){state.importFailure=null;render();return;}
-  if(name==='import-retry'){state.importFailure=null;render();await state.retryImport?.();return;}
-  if(name==='practice-stop'){stopPractice();return;}
-  if (state.busy) return;
-  if(name==='ribbon:practice'||name==='inspector:practice'||name==='practice-settings-close'){
-    state.practicePanelOpen=name!=='practice-settings-close'&&!state.practicePanelOpen;
-    render();
-    $(state.practicePanelOpen?'#transport-practice-panel [data-action="practice-settings-close"]':'.transport-bar [data-action="ribbon:practice"]')?.focus({preventScroll:true});
-    return;
-  }
-  if(name==='mixer-toggle'){state.mixerOpen=!state.mixerOpen;if(state.mixerOpen)state.ribbonCollapsed=false;render();return;}
-  if(name.startsWith('mix-properties:')){await mixerProperties(decodeURIComponent(name.slice(15)));return;}
-  if(name.startsWith('mix-volume:')){await partVolume(decodeURIComponent(name.slice(11)));return;}
-  if(name.startsWith('mix-solo:')){
-    const id=decodeURIComponent(name.slice(9));
-    if(state.soloParts.has(id))state.soloParts.delete(id);else state.soloParts.add(id);
-    for(const part of state.score.parts)player.changePartMix(part.id,monitoredPracticeMix(mixerPractice(part.id)?.mix,part.id,state.soloParts));
-    render({keepPanel:true});return;
-  }
-  if(name.startsWith('mix-mute:')){
-    const id=decodeURIComponent(name.slice(9)),muted=!mixerPractice(id)?.mix?.muted;
-    updatePartMix(id,{muted},{label:muted?'Partij dempen':'Partij weer hoorbaar maken'});
-    render({keepPanel:true});return;
-  }
-  if(name.startsWith('repeat-times:')){setPracticeRepeats(name.endsWith(':infinite')?null:Number(name.slice(13)));return;}
-  if(name==='practice-pause'){
-    if(player.paused)await player.resume();
-    else if(await player.pause()){
-      state.playPosition='Gepauzeerd';
-      for(const position of document.querySelectorAll('#practice-position,#transport-position'))position.textContent=state.playPosition;
-    }
-    syncPauseControl();return;
-  }
-  if(name==='click-alignment'){
-    state.ribbonExpanded=true;
-    revealRibbonTask('tempo:tempo-en-metronoom');
-    setRibbon('tempo');
-    const field=$('#tool-panel [name="clickOffsetMs"]');
-    if(field){field.closest('details').open=true;field.focus();}
-    if(docking.isDetached('tempo'))await docking.command('dock-focus:tempo');
-    return;
-  }
-  if(name==='click-alignment-reset'){
-    const field=$('#tool-panel [name="clickOffsetMs"]');
-    if(field){field.value=CLICK_OFFSET_MS.default;commitTempoControl(field);}
-    return;
-  }
-  if(name==='new-score'){await newEmptyWorkspace();return;}
-  if(name==='library-close'){state.pending=null;state.view='edit';state.importMode=null;render();return;}
-  if(name==='library-search'||name==='library-recent'){state.homeRoute=name==='library-recent'?'recent':'search';state.view='music';render();if(name==='library-search')$('#search-title')?.focus();return;}
-  if(name==='parts-manager'){await manageParts();return;}
-  if(name==='part-add'){await configurePart();return;}
-  if(name==='ensemble-view'){
-    if(state.score.parts.length<2||state.sheetView==='ensemble')return;
-    state.sheetView='ensemble';
-    render();
-    if(!playbackFrame)scrollToMeasure(state.measure);
-    return;
-  }
-  if(name.startsWith('part-switch:')){
-    const id=decodeURIComponent(name.slice(12));
-    const wasEnsemble=state.sheetView==='ensemble';
-    state.sheetView='part';
-    if(wasEnsemble&&id===state.partId){render();return;}
-    adoptPartsWorkspace(switchWorkspacePart(workspaceDocument(),id),{changed:false});return;
-  }
-  if(name==='part-export'){await saveCurrentPart();return;}
-  if(name==='part-source'){await compareSource();return;}
-  if(name==='part-import'){try{state.importMode='append';await openLocal(await filePicker());}finally{state.importMode=null;}return;}
-  if(name==='progression:all-grips'){openProgression('cards',{whole:true,showGrips:true});return;}
-  if(name.startsWith('chord-step:')){
-    const step=name.slice(11);
-    if(CHORD_WORKFLOW_STEPS.some(([id])=>id===step))openProgression('cards',{step});
-    return;
-  }
-  if(name.startsWith('progression:')){openProgression(name==='progression:choose'?undefined:name.slice(12));return;}
-  if(name==='first-note'){
-    const kind=state.settings.notation==='tab'?'tab':'staff',beat=state.edited.score.measures[0].start;
-    if(state.settings.notation==='chords')setOptions({notation:'staff'},{layoutOnly:true});
-    const clef=staffClefAt(state.edited.part,state.edited.score.measures,state.settings,1,beat).clef;
-    noteEntry.select({kind,beat,clef,string:1});
-    noteEntry.handleKey({key:kind==='tab'?'0':'1'});
-    await noteEntry.idle();
-    return;
-  }
-  if(name==='entry-add'||name==='entry-delete'){
-    if(name==='entry-delete'&&selectedNotes().length){runNoteOperation({type:'delete-notes'});return;}
-    if(name==='entry-add'&&noteEntry.cursor?.kind!=='staff')return;
-    noteEntry.handleKey({key:name==='entry-add'?'1':'Delete',preventDefault(){},stopPropagation(){}});await noteEntry.idle();return;
-  }
-  if(name==='selected-text-edit'){await editMeasureField('text');return;}
-  if(name==='manual-score-entry'){await openManualNotes();return;}
-  if(name==='entry-drum-assign'){runNoteOperation({type:'set-note-pitch',midi:state.settings.entryDrumPitch??38});return;}
-  if(name.startsWith('selection-mode:')){const mode=name.split(':')[1];if(mode==='measures'){state.selectionMode='measures';render();}else setRibbon(mode==='chords'?'chords':'compose');return;}
-  if(name==='selection-inversions'){const chords=state.edited.part.chords.filter(row=>state.selection.includes(row.beat));if(chords.length){setOptions({harmonyOverrides:updateChordPreferences(state.settings.harmonyOverrides,state.selection,{inversions:mixedChordPreferences(state.settings,chords).inversions!==true})});}return;}
-  if(name==='selection-play'){if(state.activeSelection){state.loopLocked=false;state.practice.loopLocked=false;syncSelectionDependents();render();}await transportPlay();return;}
-  if(name==='home:search'){state.homeRoute='search';state.view='music';render();$('#search-title')?.focus();return;}
-  if(name.startsWith('music-website:')){
-    const form=$('#search-form');
-    const query=[...new Set(['title','artist','composer','version'].map(key=>form?get(form,key):state.query[key]).filter(Boolean))].join(' ').slice(0,240).trim();
-    if(!query){notify('Vul eerst een nummer of artiest in.',true);$('#search-title')?.focus();return;}
-    const provider=name.split(':')[1];
-    if(api?.openMusicSearch)await api.openMusicSearch({provider,query});
-    else window.open((provider==='songsterr'?'https://www.songsterr.com/?pattern=':'https://imslp.org/index.php?title=Special:Search&search=')+encodeURIComponent(query),'_blank','noopener');
-    return;
-  }
-  if(name==='source-compare'){await compareSource();return;}
-  if(name.startsWith('recent-open:')){await task(async()=>{const file=await api.openRecentProject({fileId:name.slice(12)});return await openProjectFile(file)?'Recent project geopend.':'Je huidige project blijft behouden.';},'Muziekstuk openen…',false);return;}
-  if(name.startsWith('recent-remove:')){const result=await api.removeRecentProject({fileId:name.slice(14)});state.recentProjects=result.items;state.recentWarning=result.warning;render();return;}
-  if(name.startsWith('neck-position:')){const value=name.split(':')[1];changeNeckPosition(value==='auto'?'auto':Number(value),control?.dataset.neckScope);return;}
-  if(name.startsWith('tempo-select:')){state.tempoCursor=Number(name.split(':')[1]);refreshTempoGraph();document.querySelector('[data-action="'+name+'"]')?.focus({preventScroll:true});return;}
-  if(name.startsWith('tempo-add-at:')){addTempoPoint(Number(name.split(':')[1]));return;}
-  if(name==='transport-play'||name==='audition-selection'){await transportPlay();return;}
-  if(name.startsWith('mode:')){const mode=name.split(':')[1];changeView(mode==='layout'?'output':mode);return;}
-  if(name.startsWith('inspector:')){
-    const key=name.split(':')[1];
-    state.inspector=key;
-    state.ribbonTab=({guitar:'chords',walkdowns:'chords',measure:'compose',tempo:'tempo',layout:'layout',export:'output',source:'files',view:'view'})[key]??state.ribbonTab;
-    if(key==='source'||key==='export'){
-      revealRibbonTask(key==='source'?'files:bron':'output:exporteren');
-      if(key==='export'&&state.exports.length)revealRibbonTask('output:uitvoerbestanden');
-      state.ribbonCollapsed=false;state.practicePanelOpen=false;state.mixerOpen=false;
-    }
-    if(key==='measure'&&state.activeSelection?.kind==='chord'&&state.selection.length===1){const row=state.edited.part.chords.find(row=>row.beat===state.selection[0]);if(row)state.sheetItem={kind:'chord',id:row.editId};}
-    state.panelOpen=true;render();return;
-  }
-  if(name==='ribbon-more'){state.ribbonExpanded=!state.ribbonExpanded;state.panelOpen=true;render();return;}
-  if(name==='toggle-inspector'){state.panelOpen=!state.panelOpen;render();return;}
-  if(name==='select-all'){useSelection({kind:'measure',first:0,last:state.edited.score.measures.length-1,anchor:0},{inspector:state.ribbonTab==='chords'?'guitar':state.ribbonTab==='compose'?'measure':state.inspector});return;}
-  if(name==='toggle-outline'){state.outlineOpen=!state.outlineOpen;render();return;}
-  if(name==='show-workspace-windows'){revealRibbonTask('view:werkruimte');setRibbon('view');$('#ribbon-tools details[data-ribbon-task="view:werkruimte"] summary')?.focus();return;}
-  if(name.startsWith('guitar-scope:')){state.guitarScope=name.split(':')[1];state.inspector='guitar';state.panelOpen=true;render();return;}
-  if(name.startsWith('ribbon:')){
-    if(name==='ribbon:tempo'&&control?.closest('#practice-side-panel'))revealRibbonTask('tempo:tempo-en-metronoom');
-    setRibbon(name.split(':')[1]);return;
-  }
-  if(name.startsWith('section:')){const[,first,last]=name.split(':').map(Number);useSelection({kind:'measure',first,last,anchor:first},{scroll:true});return;}
-  if(name==='loop-lock'){state.loopLocked=!state.loopLocked;state.practice.loopLocked=state.loopLocked;syncSelectionDependents();editHistory?.commit(workspaceSnapshot(),{label:state.loopLocked?'Oefenbereik vastzetten':'Oefenbereik loslaten'});setDirty(true);render();return;}
-  if(name.startsWith('guitar-preset:')){setOptions({mode:'accompaniment',family:name.split(':')[1]});notify('Akkoordbegeleiding aangepast. Lokale uitzonderingen blijven behouden.');return;}
-  if(name==='fingers-reset'&&state.selection.length===1){setOptions({fingeringOverrides:(state.settings.fingeringOverrides??[]).filter(row=>row.beat!==state.selection[0])},{layoutOnly:true});return;}
-  if(name==='enable-accompaniment'){setOptions({mode:'accompaniment'});return;}
-  if(name==='arrange-selected-range'&&state.activeSelection){const grid=state.edited.score.measures;setOptions({range:{startBeat:grid[state.activeSelection.first].start,endBeat:grid[state.activeSelection.last].start+grid[state.activeSelection.last].length}});notify('De speelwijze geldt nu alleen voor de geselecteerde passage.');return;}
-  if(name==='arrange-whole'){setOptions({range:null});notify('De speelwijze geldt weer voor de hele partij.');return;}
-  if(name==='local-reset'){setOptions({harmonyOverrides:updateChordPreferences(state.settings.harmonyOverrides,state.selection,{family:null,neckPosition:null,inversions:null})});notify('Selectie volgt de algemene voorkeur.');return;}
-  if(name.startsWith('layer:')){
-    const o=state.settings,part=name.split(':')[1],layers={notes:['staff','both'].includes(o.notation),tab:['tab','both'].includes(o.notation),chords:o.showChords};layers[part]=!layers[part];
-    if(!Object.values(layers).some(Boolean)){notify('Laat minstens één onderdeel zichtbaar.',true);return;}
-    setOptions({notation:layers.notes?layers.tab?'both':'staff':layers.tab?'tab':'chords',showChords:layers.chords},{layoutOnly:true});return;
-  }
-  if(name.startsWith('reading:')){setOptions(name.endsWith('compact')?{noteSize:85,staffHeight:90,tabNumberSize:90,textSize:90,systemGap:10,margin:35}:{noteSize:110,staffHeight:110,tabNumberSize:110,textSize:100,systemGap:18,margin:45},{layoutOnly:true});return;}
-  if(name==='tempo-add'){
-    addTempoPoint(state.tempoCursor??((state.activeSelection?.first??state.measure)+1));return;
-  }
-  if(name.startsWith('tempo-remove:')){const rows=authoredTempoRows().filter((_,i)=>i!==Number(name.split(':')[1]));state.practice.tempoEdits=[];delete practiceDraft.tempoEdits;setOptions({tempoOverrides:rows});return;}
-  if(name.startsWith('tempo-transition:')){
-    const [,index,mode]=name.split(':'),row=$(`[data-tempo-row="${Number(index)}"]`);
-    const transition=row?.querySelector('[data-tempo-field="transition"]');
-    if(transition&&['step','linear'].includes(mode)&&transition.value!==mode){
-      transition.value=mode;
-      for(const choice of row.querySelectorAll('[data-action^="tempo-transition:"]'))choice.setAttribute('aria-pressed',String(choice.dataset.action===name));
-      commitTempoControl(transition);
-    }
-    return;
-  }
-  if(name.startsWith('beat:')){
-    const measure=state.edited.score.measures[state.activeSelection?.first??state.measure],offset=Number(name.split(':')[1]);
-    const current=readManualHits(practiceFields().manual||manualHitsFromGrid(beatGrid(measure).filter(row=>row.main).map(row=>row.offset),measure));
-    const next=current.includes(offset)?current.filter(value=>value!==offset):[...current,offset];
-    if(!next.length){notify('Kies minstens één aanslag.',true);return;}
-    if(state.playing)stopPractice();
-    state.practice.manual=manualHitsFromGrid(next,measure);state.practice.mode='manual';delete practiceDraft.manual;delete practiceDraft.mode;editHistory?.commit(workspaceSnapshot(),{label:'Eigen ritme wijzigen'});setDirty(true);render();return;
-  }
-  if(name==='builder-cancel'){
-    if(!await confirmBuilderLeave())return;
-    const b=state.builder, saved=b?.fromWorkspace?b.savedMaterial:null;
-    stopPractice();state.builder=null;
-    if(hasPart()){state.view='edit';state.ribbonTab='compose';state.inspector='measure';}
-    if(saved){
-      commitComposition(saved.score,saved.settings,saved.practice,'Bewaard akkoordschema toepassen',{partStates:saved.partStates});
-      state.projectFileId=b.projectFileId;state.projectName=workspaceSaveTitle();state.isExample=false;
-    }
-    setDirty(saved?false:state.dirty);render();return;
-  }
-  if(name.startsWith('builder-mode:')){const b=state.builder,mode=name.split(':')[1];if(mode===b.mode)return;if(mode==='cards'&&b.textError){notify('Herstel de tekst eerst: '+b.textError,true);return;}b.mode=mode;if(mode==='text')b.textDraft=b.fromWorkspace?compositionToText(b.model):builderToText(b.model);render();return;}
-  if(name.startsWith('notes-step:')){const amount=Number(name.split(':')[1]),ids=selectedNoteIds();let overrides=state.settings.noteOverrides||[];const done=new Set();for(const note of selectedNotes()){const group=note.pitchEditIds||[note.editId];if(group.some(id=>done.has(id)))continue;overrides=updateNotePitchOverrides(note,overrides,note.midi+amount);group.forEach(id=>done.add(id));}if(ids.length)setOptions({noteOverrides:overrides});return;}
-  if(name==='notes-expression-reset'){const ids=new Set(selectedNoteIds());setOptions({expressionOverrides:(state.settings.expressionOverrides||[]).filter(row=>!ids.has(row.id))});return;}
-  if(name.startsWith('notes-')){await noteChoices(name.slice(6));return;}
-  if(name.startsWith('compose-mark:')){markMeasures(name.split(':')[1]);return;}
-  if(name.startsWith('compose-field:')){await editMeasureField(name.split(':')[1]);return;}
-  if(name==='compose-delete-measures'){await deleteSelectedMeasures();return;}
-  if(name==='compose-meter'){await editSelectedMeter();return;}
-  if(name==='chord-build'){await chordBuilderTool();return;}
-  if(name==='smart-chords'){await smartChords();return;}
-  if(name==='theory-scales'||name==='theory-modulation'){await theoryTool(name.split('-')[1]);return;}
-  if(name==='tempo-original'||name.startsWith('tempo-percent:')){
-    state.practice.tempoPercent=name==='tempo-original'?100:Number(name.split(':')[1]);
-    delete practiceDraft.tempoPercent;
-    if(name==='tempo-original'){
-      state.practice.followTempo=true;
-      state.practice.bpm=state.edited.score.tempo;
-      delete practiceDraft.bpm;
-    }
-    stopPractice();editHistory?.commit(workspaceSnapshot(),{label:'Speelsnelheid wijzigen'});setDirty(true);render();return;
-  }
-  if(name==='tempo-countin'){state.practice.countInBars=(state.practice.countInBars??0)?0:1;editHistory?.commit(workspaceSnapshot(),{label:'Aftellen wijzigen'});setDirty(true);render();return;}
-  if(name==='tempo-click'){applyMetronome(!state.practice.click);return;}
-  if(name==='composer-open'){if(state.activeSelection&&instrumentDefinition(state.edited.part,state.settings).guitarCapable)openProgression('cards');else openComposer();return;}
-  if(name==='compose-add-measure'){insertSelectedMeasure();return;}
-  if(name==='builder-undo'||name==='builder-redo'){composerHistory(name.split('-')[1]);return;}
-  if(name==='builder-stop'){stopPractice();return;}
-  if(name==='builder-rhythm'){await distributeBuilderRhythm();return;}
-  if(name.startsWith('builder-duration:')){const[,bi,ci]=name.split(':').map(Number);await chooseBuilderDuration(bi,ci);return;}
-  if(name.startsWith('builder-strumming:')){
-    const [,bi,ci]=name.split(':').map(Number),row=state.builder.model.bars[bi],chord=row.chords[ci];
-    const at=row.chords.slice(0,ci).reduce((sum,item)=>sum+chordDurationBeats(item.duration),0);
-    const result=await openStrummingEditor({symbol:chord.symbol,duration:chordDurationBeats(chord.duration),at,meter:row.meter,measure:`Maat ${bi+1}`,pattern:chord.strumming});
-    if(result)mutateBuilder(model=>updateBuilderChord(model,bi,ci,{strumming:result.pattern}),'Aanslagpatroon aanpassen');
-    $("[data-action='"+name+"']")?.focus({preventScroll:true});
-    return;
-  }
-  if(name==='builder-add'){mutateBuilder(m=>insertBuilderBar(m));return;}
-  if(name.startsWith('builder-remove:')){mutateBuilder(m=>removeBuilderBar(m,Number(name.split(':')[1])));return;}
-  if(name.startsWith('builder-left:')||name.startsWith('builder-right:')){const index=Number(name.split(':')[1]);mutateBuilder(m=>moveBuilderBar(m,index,index+(name.startsWith('builder-left')?-1:1)));return;}
-  if(name.startsWith('builder-chord-add:')){const bi=Number(name.split(':')[1]);mutateBuilder(m=>m.bars[bi].chords.length?splitBuilderChord(m,bi,m.bars[bi].chords.length-1,'C'):insertBuilderChord(m,bi,0,{symbol:'C',duration:m.bars[bi].meter[0]*4/m.bars[bi].meter[1]}));return;}
-  if(name.startsWith('builder-chord-remove:')){const[,bi,ci]=name.split(':').map(Number);mutateBuilder(m=>removeBuilderChord(m,bi,ci));return;}
-  if(name.startsWith('builder-chord-left:')||name.startsWith('builder-chord-right:')){const[,bi,ci]=name.split(':').map(Number);mutateBuilder(m=>moveBuilderChord(m,bi,ci,bi,ci+(name.startsWith('builder-chord-left')?-1:1)));return;}
-  if(name==='builder-listen'){if(state.builder?.valid)await player.start(planPractice(builderArrangement()),{click:false,backing:true});return;}
-  if(name.startsWith('saved-open:')||name.startsWith('saved-folder:')){const entry=state.exports[Number(name.split(':')[1])];if(entry?.fileId)await api.revealSaved({fileId:entry.fileId,action:name.startsWith('saved-open:')?'open':'folder'});return;}
-  if(name==='clear-filters'){state.query={title:state.query.title};render();$('#search-form').requestSubmit();return;}
-  if(name==='latency-guide'){await inputGuide();return;}
-  if (name === 'sheet-dialog-close') {
-    const window = $('#sheet-dialog');
-    setTimeout(()=>window?.close(),0);
-    return;
-  }
-  if (name.startsWith('sheet-dialog:')) {
-    const kind=name.split(':')[1];
-    if(kind==='enlarge'){
-      const current=$('#sheet-dialog')?.dataset.sheetWindow;
-      if(current)openSheetDialog(current,{enlarged:true});
-      return;
-    }
-    const belongsToRibbon=state.ribbonTab==='layout'||notationAreas.has(state.ribbonTab)&&kind==='measures';
-    openSheetDialog(kind,{inRibbon:belongsToRibbon&&Boolean(control?.closest?.('#ribbon-tools'))});
-    return;
-  }
-  if(name.startsWith('tab-size:')){
-    const preset=tabReadability[name.slice(9)];
-    if(preset)setOptions(preset,{layoutOnly:true});
-    return;
-  }
-  if (name.startsWith('layout-preview:') && layoutSelection) {
-    layoutSelection.zoom = name.split(':')[1];
-    refreshEditorPreview();
-    return;
-  }
-  if (name.startsWith('layout-page:') && layoutSelection) {
-    const page = layoutContext().page + (name.endsWith(':next') ? 1 : -1);
-    setTimeout(()=>{ if (layoutSelection) selectLayoutPage(page); },0);
-    return;
-  }
-  if (name.startsWith('dimensions-preview:') && sizePreview) {
-    sizePreview.zoom = name.split(':')[1];
-    refreshEditorPreview();
-    return;
-  }
-  if (name.startsWith('dimensions-page:') && sizePreview) {
-    const pages = Number($('#sheet').dataset.pages) || 1;
-    sizePreview.page = Math.max(1,Math.min(pages,sizePreview.page+(name.endsWith(':next') ? 1 : -1)));
-    refreshEditorPreview();
-    return;
-  }
-  if (name.startsWith('view:')) {
-    if(name==='view:music'){state.view='edit';setRibbon('files');return;}
-    if(name==='view:parts'&&!state.pending){await manageParts();return;}
-    if (name === 'view:practice' && state.view === 'output' && control?.closest('.work-actions')) practiceFromSheet();
-    changeView(name.split(':')[1]);
-    return;
-  }
-  if(name==='open'||name==='open-project'){await openChosenFile();return;}
-  if (name === 'save-project') { await runSave('project'); return; }
-  if (name === 'save-project-as') { await runSave('project',{saveAs:true}); return; }
-  if(name==='example'){await previewExample();return;}
-  if(name==='resume-current'){changeView('edit');return;}
-  if (name === 'own') {
-    if(!await allowNew())return;
-    stopPractice();state.builder=initializeComposer(createChordBuilder());state.view='music';setDirty(state.dirty);render();
-    return;
-  }
-  if (name === 'cancel-part') { state.pending = null; changeView(hasPart() ? 'edit' : 'music'); return; }
-  if (name === 'back-source') { state.pending = null; changeView('music'); return; }
-  if (name.startsWith('edition:') || name.startsWith('alternative:')) {
-    const [type,n] = name.split(':');
-    const group = state[type==='edition'?'searchGroups':'alternativeGroups']?.[Number(n)];
-    if (!group) return;
-    clearUnchosenSource();state.retryImport=null;
-    await task(async context => {
-      const choices=[],issues=[];
-      for(const row of group.editions){const result=await inspectEdition(row,{request,...context});context.signal.throwIfAborted();choices.push(...result.choices);issues.push(...result.issues);}
-      state.edition = group;
-      state.pending = { choices:[...new Map(choices.map(choice=>[choice.id,choice])).values()], issues };
-      state.view = 'parts';
-    }, 'Beschikbare partijen zoeken…');
-    return;
-  }
-  if (name.startsWith('part:')) { await selectPartAt(Number(name.split(':')[1])); return; }
-  if(name==='export-dialog'||name.startsWith('export-dialog:')){exportDialog(name.split(':')[1]);return;}
-  if (name.startsWith('export-')) { await runSave(name.slice(7)); return; }
-  if(name==='undo'||name==='redo'){const label=name==='undo'?editHistory?.undoLabel:editHistory?.redoLabel;const restored=editHistory?.[name]();if(restored){restoreWorkspace(restored);notify((name==='undo'?'Ongedaan: ':'Opnieuw: ')+label);}return;}
-  if (name.startsWith('note-step:')) {
-    const row = selectedSheetItem();
-    if (row && changeNotePitch(row.midi+Number(name.split(':')[1]))) {
-      $(`[data-action="${name}"]`)?.focus({preventScroll:true});
-    }
-    return;
-  }
-  if (name === 'sheet-item-reset') { resetSheetItem(); return; }
-  if (name === 'measure-reset') {
-    if (updateMeasureSpan($('[data-form="measure-markup"]'),{reset:true})) notify('Bronmarkeringen hersteld.');
-    return;
-  }
-  if (name === 'walkdown-pick' || name === 'walkdown-clear') {
-    const form = $('#walkdown-search');
-    state.walkdownPick = name === 'walkdown-pick' && !state.walkdownPick;
-    state.walkdownAnchor = null;
-    state.walkdownDraft = state.walkdownPick ? {basis:form?get(form,'walkdownBasis'):'both',genre:form?get(form,'walkdownGenre'):state.settings.walkdownGenre} : null;
-    if (name === 'walkdown-clear') state.walkdownSearch = null;
-    render();
-    return;
-  }
-  if (name === 'clear-selection') { useSelection(null); return; }
-  if (name === 'layout-break' && layoutSelection) {
-    const index = Number(control.form.elements.breakMeasure.value);
-    const old = state.settings.lineBreaks ?? [];
-    if (!index || old.includes(index)) return;
-    layoutSelection.measure = state.measure = index;
-    layoutSelection.split = null;
-    setOptions({lineBreaks:[...old,index].sort((a,b)=>a-b)},{layoutOnly:true,focusMeasure:index});
-    return;
-  }
-  if (['reset-line','reset-page','remove-layout-break'].includes(name) && layoutSelection) {
-    const line = name !== 'reset-page';
-    const anchor = line ? 'startMeasure' : 'page';
-    const setting = line ? 'lineOverrides' : 'pageOverrides';
-    const {first,page} = layoutContext();
-    const index = line ? first : page;
-    const old = state.settings[setting];
-    if (index == null) return;
-    const values = { [setting]:setLayoutOverride(old,anchor,index,null) };
-    if (line) {
-      values.lineBreaks = (state.settings.lineBreaks ?? []).filter(item=>item!==index);
-      layoutSelection.measure = state.measure = index;
-      layoutSelection.split = null;
-    } else Object.assign(layoutSelection,{page,measure:null,split:null});
-    setOptions(values,{layoutOnly:true,...(line ? {focusMeasure:index} : {focusPage:index})});
-    return;
-  }
-  if (name.startsWith('walkdown:')) { await showWalkdown(Number(name.split(':')[1])); return; }
-  if (name === 'practice-suggestion') {
-    const hint = summarizeAttempts(state.practice.attempts, { partId:state.edited.part.id }).suggestion;
-    if (hint) {
-      selectPracticeRange(hint.firstMeasure,hint.lastMeasure);
-      state.practice.bpm = hint.bpm;state.practice.followTempo=false;
-      delete practiceDraft.bpm;
-      setDirty(true);
-      useSelection({kind:'measure',first:hint.firstMeasure-1,last:hint.lastMeasure-1,anchor:hint.firstMeasure-1},{inspector:'practice',scroll:true});
-    }
-  }
+async function actions(name, control) {
+  await commandRegistry.run(name, control);
 }
 
 function arrangedPlaybackTracks() {
@@ -5498,7 +4348,6 @@ window.addEventListener('resize',()=>{refreshEditorPreview();fitBuilderPreview()
 document.addEventListener('click',event=>{const summary=event.target.closest?.('#tool-panel details>summary');if(summary&&!summary.parentElement.open&&!docking.isDetached(state.ribbonTab)&&!state.ribbonExpanded){const details=summary.parentElement;setTimeout(()=>{if(details.isConnected&&details.open){state.ribbonExpanded=true;render();}},0);}});
 document.addEventListener('toggle',event=>{if(event.target.matches?.('dialog'))docking.rendered();if(event.target.matches?.('.builder-live-preview')&&event.target.open)updateBuilderPreview();},true);
 
-
 let toolScoreRef=null,toolScoreRevision=0;
 function toolContext(){if(toolScoreRef!==state.edited?.score){toolScoreRef=state.edited?.score;toolScoreRevision++;}return JSON.stringify([toolScoreRevision,state.partId,selectedNoteIds(),state.selection,state.activeSelection,noteEntry.cursor,Boolean(state.builder),Boolean(document.querySelector('dialog[open]')),state.busy?.initial]);}
 function buildToolPanel(key){
@@ -5520,11 +4369,80 @@ function buildToolPanel(key){
     const inspectorSlot=tools?.querySelector('.ribbon-inspector-slot');
     inspectorSlot?.append(inspector);
     const noteCount=selectedNoteIds().length;
-    return {disabled:Boolean(state.busy||document.querySelector('dialog[open]')),dockArea:docking.area(key),html:`${tools?.outerHTML||''}${inspectorSlot?'':inspector.outerHTML}`,selection:noteCount?`${noteCount} geselecteerde ${noteCount===1?'noot':'noten'}`:state.activeSelection?selectionSummary().label:'Hele partij',appearance:readInterfaceAppearance(),commandTarget:detachedCommandTarget?.tab===key?detachedCommandTarget:null};
+    return {disabled:Boolean(state.busy||document.querySelector('dialog[open]')),dockArea:docking.area(key),html:`${tools?.outerHTML||''}${inspectorSlot?'':inspector.outerHTML}`,selection:noteCount?`${noteCount} geselecteerde ${noteCount===1?'noot':'noten'}`:state.activeSelection?selectionSummary().label:'Hele partij',appearance:readInterfaceAppearance(),commandTarget:ribbonDialogs.detachedTarget?.tab===key?ribbonDialogs.detachedTarget:null};
   }finally{Object.assign(state,before);}
 }
 const docking=createWorkspaceDocking({api,buildPanel:buildToolPanel,context:toolContext,activate:setRibbon,
   controls:()=>[...document.querySelectorAll('#ribbon-tools input,#ribbon-tools select,#ribbon-tools textarea,#tool-panel input,#tool-panel select,#tool-panel textarea')].filter(field=>!field.matches('[data-c-filter]')),action:actions,render,notify});
+const ribbonDialogs = createRibbonCommandDialogs({
+  $, dialog, docking, escape, hasCommand: id => commandRegistry.has(id), notify, rememberRibbonTasks,
+  setCommandLegend, setRibbon, state, workspaceInspector, workspaceTools,
+});
+const { openGlobalRibbonSearch, openRibbonHelp } = ribbonDialogs;
+const { filePicker, acceptOpenFile, openProjectFile, chooseScan, openChosenFile, openLocal, runSave, exportDialog } =
+  createProjectFiles({
+    activeSheetTitle, adoptPartsWorkspace, api, chooseImported, clearUnchosenSource, dialog, docking,
+    ensurePartSheet, escape, field, hasPart, notify, openSheetDialog, refreshRecents, render, saveBuilderProject,
+    setDirty, setRibbon, startProject, state, task, workspaceDocument, workspaceSaveTitle,
+  });
+const { mixerPractice, partMonitoring, mixerPreset, mixerView, updatePartMix, mixSliderChanged, partVolume, mixerProperties } =
+  createWorkspaceMixer({
+    get editHistory() { return editHistory; },
+    get practiceDraft() { return practiceDraft; },
+    $, action, dialog, escape, iconAction, player, render, setDirty, state, syncHistoryControls, workspaceSnapshot,
+  });
+const commandRegistry = createCommandRegistry({
+  isBusy: () => Boolean(state.busy),
+  onDisabled: setCommandLegend,
+  commands: [
+    ...bindCommandContext(navigationCommands, {
+      get editHistory() { return editHistory; },
+      $, changeView, dialog, dismissNotice, docking, escape, inspectScoreTheory, manageParts, notify,
+      openGlobalRibbonSearch, openRibbonHelp, practiceFromSheet, render, restoreWorkspace,
+      revealRibbonTask, scrollToMeasure, setRibbon, setRibbonPreference, state, useSelection,
+    }),
+    ...bindCommandContext(notationCommands, {
+      $, changeNotePitch, closeCompositionInput, commitComposition, compositionDialog,
+      deleteSelectedMeasures, editMeasureField, editSelectedMeter, insertSelectedMeasure, markMeasures,
+      noteChoices, noteEntry, notify, openManualNotes, openStaffClefEditor, resetSheetItem,
+      runCompositionTool, runNoteOperation, selectScoreNotes, selectedNoteIds, selectedNotes,
+      selectedSheetItem, setOptions, state, updateMeasureSpan, useSelection,
+    }),
+    ...bindCommandContext(practiceCommands, {
+      get editHistory() { return editHistory; },
+      get practiceDraft() { return practiceDraft; },
+      $, addTempoPoint, applyMetronome, authoredTempoRows, commitTempoControl, composeTempoForm, docking,
+      inputGuide, mixerPractice, mixerProperties, notify, partVolume, player, practiceFields,
+      refreshTempoGraph, render, revealRibbonTask, selectPracticeRange, setDirty, setOptions,
+      setPracticeRepeats, setRibbon, state, stopPractice, syncPauseControl, syncSelectionDependents,
+      transportPlay, updatePartMix, useSelection, workspaceSnapshot,
+    }),
+    ...bindCommandContext(filesCommands, {
+      get playbackFrame() { return playbackFrame; },
+      $, adoptPartsWorkspace, allowNew, api, changeView, clearUnchosenSource, compareSource,
+      configurePart, filePicker, get, hasPart, initializeComposer, manageParts, newEmptyWorkspace, notify,
+      openChosenFile, openLocal, openProjectFile, previewExample, render, request, runSave,
+      saveCurrentPart, scrollToMeasure, selectPartAt, setDirty, state, stopPractice, task,
+      updateTaskProgress, workspaceDocument,
+    }),
+    ...bindCommandContext(guitarCommands, {
+      $, changeNeckPosition, chordBuilderTool, currentHarmonyContext, docking, get, notify, openComposer,
+      openHarmonyTool, openProgression, render, setOptions, showRibbonEditor, showWalkdown, smartChords,
+      state, theoryTool,
+    }),
+    ...bindCommandContext(composerCommands, {
+      $, builderArrangement, chooseBuilderDuration, commitComposition, composerHistory,
+      confirmBuilderLeave, distributeBuilderRhythm, hasPart, mutateBuilder, notify, player, render,
+      setDirty, state, stopPractice, workspaceSaveTitle,
+    }),
+    ...bindCommandContext(layoutCommands, {
+      get layoutSelection() { return layoutSelection; },
+      get sizePreview() { return sizePreview; },
+      $, api, exportDialog, layoutContext, notationAreas, notify, openSheetDialog, refreshEditorPreview,
+      runSave, selectLayoutPage, setOptions, state,
+    }),
+  ],
+});
 api?.onRecognitionProgress?.(event=>{
   if(!state.busy)return;
   state.busy.recognizing=true;state.busy.phase=event.phase;

@@ -41,7 +41,7 @@ var __toESM = (mod2, isNodeMode, target) => (target = mod2 != null ? __create(__
 ));
 var __toCommonJS = (mod2) => __copyProps(__defProp({}, "__esModule", { value: true }), mod2);
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/util.js
+// .local/install/node_modules/fast-xml-parser/src/util.js
 function getAllMatches(string, regex) {
   const matches2 = [];
   let match = regex.exec(string);
@@ -62,7 +62,7 @@ function isExist(v) {
 }
 var nameStartChar, nameChar, nameRegexp, regexName, isName, DANGEROUS_PROPERTY_NAMES, criticalProperties;
 var init_util = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/util.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/util.js"() {
     "use strict";
     nameStartChar = ":A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD";
     nameChar = nameStartChar + "\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
@@ -88,7 +88,7 @@ var init_util = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/validator.js
+// .local/install/node_modules/fast-xml-parser/src/validator.js
 function validate(xmlData, options) {
   options = Object.assign({}, defaultOptions, options);
   const tags = [];
@@ -434,7 +434,7 @@ function getPositionFromMatch(match) {
 }
 var defaultOptions, doubleQuote, singleQuote;
 var init_validator = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/validator.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/validator.js"() {
     "use strict";
     init_util();
     defaultOptions = {
@@ -447,10 +447,10 @@ var init_validator = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/@nodable/entities/src/entities.js
+// .local/install/node_modules/@nodable/entities/src/entities.js
 var CURRENCY, XML, COMMON_HTML;
 var init_entities = __esm({
-  "../../../Codex/Guitar Companion/node_modules/@nodable/entities/src/entities.js"() {
+  ".local/install/node_modules/@nodable/entities/src/entities.js"() {
     CURRENCY = {
       cent: "\xA2",
       pound: "\xA3",
@@ -500,7 +500,7 @@ var init_entities = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/@nodable/entities/src/EntityDecoder.js
+// .local/install/node_modules/@nodable/entities/src/EntityDecoder.js
 function validateEntityName(name) {
   if (name[0] === "#") {
     throw new Error(`[EntityReplacer] Invalid character '#' in entity name: "${name}"`);
@@ -549,7 +549,7 @@ function parseNCRConfig(ncr) {
 }
 var ENTITY_ACTION, SPECIAL_CHARS, LIMIT_TIER_EXTERNAL, LIMIT_TIER_BASE, LIMIT_TIER_ALL, NCR_LEVEL, XML10_ALLOWED_C0, EntityDecoder;
 var init_EntityDecoder = __esm({
-  "../../../Codex/Guitar Companion/node_modules/@nodable/entities/src/EntityDecoder.js"() {
+  ".local/install/node_modules/@nodable/entities/src/EntityDecoder.js"() {
     init_entities();
     ENTITY_ACTION = Object.freeze({
       /** Resolve and expand the entity normally. */
@@ -950,15 +950,15 @@ var init_EntityDecoder = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/@nodable/entities/src/index.js
+// .local/install/node_modules/@nodable/entities/src/index.js
 var init_src = __esm({
-  "../../../Codex/Guitar Companion/node_modules/@nodable/entities/src/index.js"() {
+  ".local/install/node_modules/@nodable/entities/src/index.js"() {
     init_EntityDecoder();
     init_entities();
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
+// .local/install/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
 function validatePropertyName(propertyName, optionName) {
   if (typeof propertyName !== "string") {
     return;
@@ -1007,7 +1007,7 @@ function normalizeProcessEntities(value2, htmlEntities) {
 }
 var defaultOnDangerousProperty, defaultOptions2, buildOptions;
 var init_OptionsBuilder = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"() {
     init_util();
     defaultOnDangerousProperty = (name) => {
       if (DANGEROUS_PROPERTY_NAMES.includes(name)) {
@@ -1099,10 +1099,10 @@ var init_OptionsBuilder = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
+// .local/install/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
 var METADATA_SYMBOL, XmlNode;
 var init_xmlNode = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"() {
     "use strict";
     if (typeof Symbol !== "function") {
       METADATA_SYMBOL = "@@xmlMetadata";
@@ -1147,10 +1147,10 @@ var init_xmlNode = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/xml-naming/src/index.js
+// .local/install/node_modules/xml-naming/src/index.js
 var nameStartChar10, nameChar10, nameStartChar11, nameChar11, buildRegexes, regexes10, regexes11, nameStartCharAscii, nameCharAscii, regexesAscii, getRegexes, qName, PRODUCTIONS, createValidator;
 var init_src2 = __esm({
-  "../../../Codex/Guitar Companion/node_modules/xml-naming/src/index.js"() {
+  ".local/install/node_modules/xml-naming/src/index.js"() {
     nameStartChar10 = ":A-Za-z_\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u0486\u0488-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD";
     nameChar10 = nameStartChar10 + "\\-\\.\\d\xB7\u0300-\u036F\u203F-\u2040";
     nameStartChar11 = ":A-Za-z_\xC0-\u02FF\u0370-\u037D\u037F-\u0486\u0488-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}";
@@ -1201,7 +1201,7 @@ var init_src2 = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
+// .local/install/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 function hasSeq(data, seq, i) {
   for (let j = 0; j < seq.length; j++) {
     if (seq[j] !== data[i + j + 1]) return false;
@@ -1216,7 +1216,7 @@ function validateEntityName2(name, xmlVersion) {
 }
 var DocTypeReader, skipWhitespace;
 var init_DocTypeReader = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"() {
     init_src2();
     DocTypeReader = class {
       constructor(options, xmlVersion) {
@@ -1498,10 +1498,10 @@ var init_DocTypeReader = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/anynum/digitTable.js
+// .local/install/node_modules/anynum/digitTable.js
 var SCRIPT_ZEROS, NOT_DIGIT, HIGH_MAP, LOW_MAX, LOW_MIN, TABLE_OFFSET, TABLE_SIZE, TABLE;
 var init_digitTable = __esm({
-  "../../../Codex/Guitar Companion/node_modules/anynum/digitTable.js"() {
+  ".local/install/node_modules/anynum/digitTable.js"() {
     SCRIPT_ZEROS = [
       // Basic Latin (ASCII) — included for completeness / pass-through
       48,
@@ -1653,7 +1653,7 @@ var init_digitTable = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/anynum/anynum.js
+// .local/install/node_modules/anynum/anynum.js
 function anynum(str) {
   if (typeof str !== "string") return str;
   const len = str.length;
@@ -1727,7 +1727,7 @@ function anynum(str) {
 }
 var CHAR_0, CHAR_9, CHAR_MINUS, MINUS_SET, anynum_default;
 var init_anynum = __esm({
-  "../../../Codex/Guitar Companion/node_modules/anynum/anynum.js"() {
+  ".local/install/node_modules/anynum/anynum.js"() {
     "use strict";
     init_digitTable();
     CHAR_0 = 48;
@@ -1738,7 +1738,7 @@ var init_anynum = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/strnum/strnum.js
+// .local/install/node_modules/strnum/strnum.js
 function toNumber(str, options = {}) {
   options = Object.assign({}, consider, options);
   if (!str || typeof str !== "string") return str;
@@ -1861,7 +1861,7 @@ function handleInfinity(str, num, options) {
 }
 var hexRegex, binRegex, octRegex, numRegex, consider, eNotationRegx;
 var init_strnum = __esm({
-  "../../../Codex/Guitar Companion/node_modules/strnum/strnum.js"() {
+  ".local/install/node_modules/strnum/strnum.js"() {
     init_anynum();
     hexRegex = /^[-+]?0x[a-fA-F0-9]+$/;
     binRegex = /^0b[01]+$/;
@@ -1883,7 +1883,7 @@ var init_strnum = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/ignoreAttributes.js
+// .local/install/node_modules/fast-xml-parser/src/ignoreAttributes.js
 function getIgnoreAttributesFn(ignoreAttributes) {
   if (typeof ignoreAttributes === "function") {
     return ignoreAttributes;
@@ -1903,14 +1903,14 @@ function getIgnoreAttributesFn(ignoreAttributes) {
   return () => false;
 }
 var init_ignoreAttributes = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/ignoreAttributes.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/ignoreAttributes.js"() {
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/Expression.js
+// .local/install/node_modules/path-expression-matcher/src/Expression.js
 var Expression;
 var init_Expression = __esm({
-  "../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/Expression.js"() {
+  ".local/install/node_modules/path-expression-matcher/src/Expression.js"() {
     Expression = class {
       /**
        * Create a new Expression
@@ -2075,10 +2075,10 @@ var init_Expression = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/ExpressionSet.js
+// .local/install/node_modules/path-expression-matcher/src/ExpressionSet.js
 var ExpressionSet;
 var init_ExpressionSet = __esm({
-  "../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/ExpressionSet.js"() {
+  ".local/install/node_modules/path-expression-matcher/src/ExpressionSet.js"() {
     ExpressionSet = class {
       constructor() {
         this._byDepthAndTag = /* @__PURE__ */ new Map();
@@ -2249,10 +2249,10 @@ var init_ExpressionSet = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/Matcher.js
+// .local/install/node_modules/path-expression-matcher/src/Matcher.js
 var MatcherView, Matcher;
 var init_Matcher = __esm({
-  "../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/Matcher.js"() {
+  ".local/install/node_modules/path-expression-matcher/src/Matcher.js"() {
     MatcherView = class {
       /**
        * @param {Matcher} matcher - The parent Matcher instance to read from.
@@ -2771,19 +2771,19 @@ var init_Matcher = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/index.js
+// .local/install/node_modules/path-expression-matcher/src/index.js
 var init_src3 = __esm({
-  "../../../Codex/Guitar Companion/node_modules/path-expression-matcher/src/index.js"() {
+  ".local/install/node_modules/path-expression-matcher/src/index.js"() {
     init_Expression();
     init_Matcher();
     init_ExpressionSet();
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/html.js
+// .local/install/node_modules/is-unsafe/src/contexts/html.js
 var HTML_PATTERNS, html_default;
 var init_html = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/html.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/html.js"() {
     HTML_PATTERNS = [
       {
         id: "html-script-open",
@@ -2878,10 +2878,10 @@ var init_html = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/xml.js
+// .local/install/node_modules/is-unsafe/src/contexts/xml.js
 var XML_PATTERNS, xml_default;
 var init_xml = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/xml.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/xml.js"() {
     XML_PATTERNS = [
       {
         id: "xml-cdata-injection",
@@ -2951,10 +2951,10 @@ var init_xml = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/svg.js
+// .local/install/node_modules/is-unsafe/src/contexts/svg.js
 var SVG_PATTERNS, svg_default;
 var init_svg = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/svg.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/svg.js"() {
     SVG_PATTERNS = [
       {
         id: "svg-script-element",
@@ -3028,10 +3028,10 @@ var init_svg = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/sql.js
+// .local/install/node_modules/is-unsafe/src/contexts/sql.js
 var SQL_PATTERNS, sql_default;
 var init_sql = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/sql.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/sql.js"() {
     SQL_PATTERNS = [
       {
         id: "sql-block-comment-open",
@@ -3115,10 +3115,10 @@ var init_sql = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/shell.js
+// .local/install/node_modules/is-unsafe/src/contexts/shell.js
 var SHELL_PATTERNS, shell_default;
 var init_shell = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/shell.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/shell.js"() {
     SHELL_PATTERNS = [
       {
         id: "shell-path-traversal-unix",
@@ -3218,10 +3218,10 @@ var init_shell = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/redos.js
+// .local/install/node_modules/is-unsafe/src/contexts/redos.js
 var REDOS_PATTERNS, redos_default;
 var init_redos = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/redos.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/redos.js"() {
     REDOS_PATTERNS = [
       {
         id: "redos-nested-quantifier-plus",
@@ -3272,10 +3272,10 @@ var init_redos = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/nosql.js
+// .local/install/node_modules/is-unsafe/src/contexts/nosql.js
 var sep, NOSQL_PATTERNS, nosql_default;
 var init_nosql = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/nosql.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/nosql.js"() {
     sep = `["'\\s]*:`;
     NOSQL_PATTERNS = [
       // ─── MongoDB $ operator injection ────────────────────────────────────────
@@ -3367,10 +3367,10 @@ var init_nosql = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/log.js
+// .local/install/node_modules/is-unsafe/src/contexts/log.js
 var LOG_PATTERNS, log_default;
 var init_log = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/log.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/log.js"() {
     LOG_PATTERNS = [
       // ─── CRLF / newline injection ─────────────────────────────────────────────
       {
@@ -3446,10 +3446,10 @@ var init_log = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/sql-strict.js
+// .local/install/node_modules/is-unsafe/src/contexts/sql-strict.js
 var SQL_STRICT_EXTRA, SQL_STRICT_PATTERNS, sql_strict_default;
 var init_sql_strict = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/contexts/sql-strict.js"() {
+  ".local/install/node_modules/is-unsafe/src/contexts/sql-strict.js"() {
     init_sql();
     SQL_STRICT_EXTRA = [
       {
@@ -3473,7 +3473,7 @@ var init_sql_strict = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/util/decode-entities.js
+// .local/install/node_modules/is-unsafe/src/util/decode-entities.js
 function decodeEntities(input) {
   if (input.indexOf("&") === -1) return input;
   return input.replace(ENTITY_RE, (match, hex, dec, name) => {
@@ -3487,7 +3487,7 @@ function decodeEntities(input) {
 }
 var NAMED, ENTITY_RE;
 var init_decode_entities = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/util/decode-entities.js"() {
+  ".local/install/node_modules/is-unsafe/src/util/decode-entities.js"() {
     NAMED = Object.freeze({
       colon: ":",
       Tab: "	",
@@ -3497,7 +3497,7 @@ var init_decode_entities = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/is-unsafe/src/index.js
+// .local/install/node_modules/is-unsafe/src/index.js
 function assertString(value2) {
   if (typeof value2 !== "string") {
     throw new TypeError(
@@ -3558,7 +3558,7 @@ function isUnsafe(value2, context) {
 }
 var VALID_CONTEXTS;
 var init_src4 = __esm({
-  "../../../Codex/Guitar Companion/node_modules/is-unsafe/src/index.js"() {
+  ".local/install/node_modules/is-unsafe/src/index.js"() {
     init_html();
     init_xml();
     init_sql_strict();
@@ -3597,7 +3597,7 @@ var init_src4 = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
+// .local/install/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
 function extractRawAttributes(prefixedAttrs, options) {
   if (!prefixedAttrs) return {};
   const attrs2 = options.attributesGroupName ? prefixedAttrs[options.attributesGroupName] : prefixedAttrs;
@@ -3952,7 +3952,7 @@ function sanitizeName(name, options) {
 }
 var OrderedObjParser, attrsRegx, parseXml;
 var init_OrderedObjParser = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"() {
     "use strict";
     init_util();
     init_xmlNode();
@@ -4251,7 +4251,7 @@ var init_OrderedObjParser = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/node2json.js
+// .local/install/node_modules/fast-xml-parser/src/xmlparser/node2json.js
 function stripAttributePrefix(attrs2, prefix) {
   if (!attrs2 || typeof attrs2 !== "object") return {};
   if (!prefix) return attrs2;
@@ -4270,7 +4270,7 @@ function prettify(node, options, matcher, readonlyMatcher) {
   return compress(node, options, matcher, readonlyMatcher);
 }
 function compress(arr, options, matcher, readonlyMatcher) {
-  let text2;
+  let text4;
   const compressedObj = {};
   for (let i = 0; i < arr.length; i++) {
     const tagObj = arr[i];
@@ -4283,8 +4283,8 @@ function compress(arr, options, matcher, readonlyMatcher) {
       matcher.push(property, rawAttrs);
     }
     if (property === options.textNodeName) {
-      if (text2 === void 0) text2 = tagObj[property];
-      else text2 += "" + tagObj[property];
+      if (text4 === void 0) text4 = tagObj[property];
+      else text4 += "" + tagObj[property];
     } else if (property === void 0) {
       continue;
     } else if (tagObj[property]) {
@@ -4322,9 +4322,9 @@ function compress(arr, options, matcher, readonlyMatcher) {
       }
     }
   }
-  if (typeof text2 === "string") {
-    if (text2.length > 0) compressedObj[options.textNodeName] = text2;
-  } else if (text2 !== void 0) compressedObj[options.textNodeName] = text2;
+  if (typeof text4 === "string") {
+    if (text4.length > 0) compressedObj[options.textNodeName] = text4;
+  } else if (text4 !== void 0) compressedObj[options.textNodeName] = text4;
   return compressedObj;
 }
 function propName(obj) {
@@ -4363,17 +4363,17 @@ function isLeafTag(obj, options) {
 }
 var METADATA_SYMBOL2;
 var init_node2json = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/node2json.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/xmlparser/node2json.js"() {
     "use strict";
     init_xmlNode();
     METADATA_SYMBOL2 = XmlNode.getMetaDataSymbol();
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
+// .local/install/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
 var XMLParser;
 var init_XMLParser = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"() {
     init_OptionsBuilder();
     init_OrderedObjParser();
     init_node2json();
@@ -4444,7 +4444,7 @@ var init_XMLParser = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/util.js
+// .local/install/node_modules/fast-xml-builder/src/util.js
 function valToStr(val) {
   return typeof val === "number" && Object.is(val, -0) ? "-0" : String(val);
 }
@@ -4469,11 +4469,11 @@ function resolveName(name, isAttribute2, options, matcher, validator) {
   return isPI ? "?" + result : result;
 }
 var init_util2 = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/util.js"() {
+  ".local/install/node_modules/fast-xml-builder/src/util.js"() {
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/orderedJs2Xml.js
+// .local/install/node_modules/fast-xml-builder/src/orderedJs2Xml.js
 function detectXmlVersionFromArray(jArray, options) {
   if (!Array.isArray(jArray) || jArray.length === 0) return "1.0";
   const first = jArray[0];
@@ -4516,9 +4516,9 @@ function arrToStr(arr, options, indentation, matcher, stopNodeExpressions, qName
   }
   if (!Array.isArray(arr)) {
     if (arr !== void 0 && arr !== null) {
-      let text2 = valToStr(arr);
-      text2 = replaceEntitiesValue2(text2, options);
-      return text2;
+      let text4 = valToStr(arr);
+      text4 = replaceEntitiesValue2(text4, options);
+      return text4;
     }
     return "";
   }
@@ -4715,7 +4715,7 @@ function replaceEntitiesValue2(textValue, options) {
 }
 var EOL;
 var init_orderedJs2Xml = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/orderedJs2Xml.js"() {
+  ".local/install/node_modules/fast-xml-builder/src/orderedJs2Xml.js"() {
     init_src3();
     init_util2();
     init_src2();
@@ -4723,7 +4723,7 @@ var init_orderedJs2Xml = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/ignoreAttributes.js
+// .local/install/node_modules/fast-xml-builder/src/ignoreAttributes.js
 function getIgnoreAttributesFn2(ignoreAttributes) {
   if (typeof ignoreAttributes === "function") {
     return ignoreAttributes;
@@ -4743,11 +4743,11 @@ function getIgnoreAttributesFn2(ignoreAttributes) {
   return () => false;
 }
 var init_ignoreAttributes2 = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/ignoreAttributes.js"() {
+  ".local/install/node_modules/fast-xml-builder/src/ignoreAttributes.js"() {
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/fxb.js
+// .local/install/node_modules/fast-xml-builder/src/fxb.js
 function Builder(options) {
   this.options = Object.assign({}, defaultOptions3, options);
   if (this.options.stopNodes && Array.isArray(this.options.stopNodes)) {
@@ -4803,22 +4803,22 @@ function detectXmlVersionFromObj(jObj, options) {
   }
   return "1.0";
 }
-function processTextOrObjNode(object3, key2, level, matcher, qNameValidator) {
-  const attrValues = this.extractAttributes(object3);
+function processTextOrObjNode(object2, key2, level, matcher, qNameValidator) {
+  const attrValues = this.extractAttributes(object2);
   matcher.push(key2, attrValues);
   const isStopNode = this.checkStopNode(matcher);
   if (isStopNode) {
-    const rawContent = this.buildRawContent(object3, matcher.getDepth());
-    const attrStr = this.buildAttributesForStopNode(object3);
+    const rawContent = this.buildRawContent(object2, matcher.getDepth());
+    const attrStr = this.buildAttributesForStopNode(object2);
     matcher.pop();
     return this.buildObjectNode(rawContent, key2, attrStr, level);
   }
-  const result = this.j2x(object3, level + 1, matcher, qNameValidator);
+  const result = this.j2x(object2, level + 1, matcher, qNameValidator);
   matcher.pop();
   if (key2[0] === "?") {
     return this.buildTextValNode("", key2, result.attrStr, level, matcher);
-  } else if (object3[this.options.textNodeName] !== void 0 && Object.keys(object3).length === 1) {
-    return this.buildTextValNode(object3[this.options.textNodeName], key2, result.attrStr, level, matcher);
+  } else if (object2[this.options.textNodeName] !== void 0 && Object.keys(object2).length === 1) {
+    return this.buildTextValNode(object2[this.options.textNodeName], key2, result.attrStr, level, matcher);
   } else {
     return this.buildObjectNode(result.val, key2, result.attrStr, level);
   }
@@ -4835,7 +4835,7 @@ function isAttribute(name) {
 }
 var defaultOptions3;
 var init_fxb = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-builder/src/fxb.js"() {
+  ".local/install/node_modules/fast-xml-builder/src/fxb.js"() {
     "use strict";
     init_orderedJs2Xml();
     init_ignoreAttributes2();
@@ -5205,17 +5205,17 @@ var init_fxb = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
+// .local/install/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
 var json2xml_default;
 var init_json2xml = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"() {
     init_fxb();
     init_fxb();
     json2xml_default = Builder;
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/fxp.js
+// .local/install/node_modules/fast-xml-parser/src/fxp.js
 var fxp_exports = {};
 __export(fxp_exports, {
   XMLBuilder: () => json2xml_default,
@@ -5224,7 +5224,7 @@ __export(fxp_exports, {
 });
 var XMLValidator;
 var init_fxp = __esm({
-  "../../../Codex/Guitar Companion/node_modules/fast-xml-parser/src/fxp.js"() {
+  ".local/install/node_modules/fast-xml-parser/src/fxp.js"() {
     "use strict";
     init_validator();
     init_XMLParser();
@@ -5235,9 +5235,9 @@ var init_fxp = __esm({
   }
 });
 
-// ../../../Codex/Guitar Companion/node_modules/@tonejs/midi/build/Midi.js
+// .local/install/node_modules/@tonejs/midi/build/Midi.js
 var require_Midi = __commonJS({
-  "../../../Codex/Guitar Companion/node_modules/@tonejs/midi/build/Midi.js"(exports2, module2) {
+  ".local/install/node_modules/@tonejs/midi/build/Midi.js"(exports2, module2) {
     !(function(t2, e) {
       if ("object" == typeof exports2 && "object" == typeof module2) module2.exports = e();
       else if ("function" == typeof define && define.amd) define([], e);
@@ -6145,6 +6145,229 @@ __export(feedback_024_runtime_entry_exports, {
 });
 module.exports = __toCommonJS(feedback_024_runtime_entry_exports);
 
+// src/core/music-model.ts
+var meters = [1, 2, 4, 8, 16, 32, 64, 128];
+var maxMeasures = 1500;
+var maxParts = 128;
+var maxBeat = 5e4;
+function isDataRecord(value2) {
+  return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
+}
+function finite(value2, min, max) {
+  return typeof value2 === "number" && Number.isFinite(value2) && value2 >= min && value2 <= max;
+}
+function integer(value2, min, max) {
+  return finite(value2, min, max) && Number.isInteger(value2);
+}
+function text(value2) {
+  return typeof value2 === "string" && value2.length <= 1e3;
+}
+function validateMeasureGridShape(values) {
+  const error2 = "De bron bevat een ongeldige maatindeling.";
+  if (!Array.isArray(values) || !values.length || values.length > maxMeasures) throw new Error(error2);
+  let end = 0;
+  for (const bar of values) {
+    if (!isDataRecord(bar) || !finite(bar.start, 0, maxBeat) || !finite(bar.length, 0.01, 256) || !integer(bar.numerator, 1, 64) || !integer(bar.denominator, 1, 128) || !meters.includes(bar.denominator) || Math.abs(bar.start - end) >= 1e-7) {
+      throw new Error(error2);
+    }
+    end = bar.start + bar.length;
+  }
+}
+function validNote(value2) {
+  return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && finite(value2.duration, 1e-5, 5e3) && integer(value2.midi, 0, 127);
+}
+function validChord(value2) {
+  return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && text(value2.symbol);
+}
+function validTempoMark(value2) {
+  return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && finite(value2.bpm, 15, 1e3) && (!Object.hasOwn(value2, "transition") || value2.transition === "step" || value2.transition === "linear") && (!Object.hasOwn(value2, "beforeBpm") || value2.transition === "linear" && finite(value2.beforeBpm, 15, 1e3));
+}
+function arrayOf(value2, test) {
+  if (!Array.isArray(value2)) return false;
+  for (const item of value2) {
+    if (!test(item)) return false;
+  }
+  return true;
+}
+function validatePartShape(input, ids, boundary) {
+  if (!isDataRecord(input) || !text(input.id) || ids.has(input.id) || !text(input.name) || !Array.isArray(input.notes) || !Array.isArray(input.chords)) {
+    throw new Error("De bron bevat een ongeldige partij.");
+  }
+  if (boundary === "project" && (input.notes.length > 9e4 || input.chords.length > 25e3)) {
+    throw new Error("De bron bevat een ongeldige partij.");
+  }
+  ids.add(input.id);
+  if (!arrayOf(input.notes, validNote) || !arrayOf(input.chords, validChord)) {
+    throw new Error("De bron bevat ongeldige noten of akkoorden.");
+  }
+  if (Object.hasOwn(input, "composed") && typeof input.composed !== "boolean") {
+    throw new Error("De compositie bevat een ongeldige stem of stokrichting.");
+  }
+  if (input.sourceId !== void 0 && !text(input.sourceId)) {
+    throw new Error("De bronverwijzing van een partij ontbreekt.");
+  }
+  if (input.measures != null) validateMeasureGridShape(input.measures);
+  if (Object.hasOwn(input, "tempoMap") && !arrayOf(input.tempoMap, validTempoMark)) {
+    throw new Error("De tempogegevens van de partij zijn ongeldig.");
+  }
+}
+function validateImportBudget(parts) {
+  if (!parts.some((part) => part.notes.length || part.chords.length || part.composed === true)) {
+    throw new Error("Er zijn geen leesbare noten of akkoorden gevonden.");
+  }
+  if (parts.reduce((sum, part) => sum + part.notes.length + part.chords.length, 0) > 5e4) {
+    throw new Error("Gebruik maximaal 128 partijen en 50.000 noten of akkoorden per bestand.");
+  }
+}
+function validateScoreMetadataShape(input) {
+  if (Object.hasOwn(input, "warnings") && (!arrayOf(input.warnings, text) || input.warnings.length > 1e3)) {
+    throw new Error("De bron bevat ongeldige meldingen.");
+  }
+  if (input.tempoMap != null && (!arrayOf(input.tempoMap, validTempoMark) || input.tempoMap.length > 1e4)) {
+    throw new Error("De bron bevat ongeldige tempogegevens.");
+  }
+}
+function validateScoreShape(input, boundary = "project") {
+  const unsupported = "De bron bevat geen ondersteunde partituur.";
+  if (!isDataRecord(input) || !text(input.title) || !finite(input.tempo, 15, 1e3) || !Array.isArray(input.measures) || !Array.isArray(input.parts)) {
+    throw new Error(unsupported);
+  }
+  if (boundary === "project" && (!input.parts.length || !input.measures.length || input.measures.length > maxMeasures)) {
+    throw new Error(unsupported);
+  }
+  if (input.parts.length > maxParts) {
+    throw new Error(
+      boundary === "import" ? "Gebruik maximaal 128 partijen en 50.000 noten of akkoorden per bestand." : unsupported
+    );
+  }
+  const ids = /* @__PURE__ */ new Set();
+  const parts = [];
+  for (const part of input.parts) {
+    validatePartShape(part, ids, boundary);
+    parts.push(part);
+  }
+  if (boundary === "import") validateImportBudget(parts);
+  validateMeasureGridShape(input.measures);
+  validateScoreMetadataShape(input);
+}
+function validatedImportScore(input) {
+  validateScoreShape(input, "import");
+  return input;
+}
+
+// src/core/project-boundary.ts
+function readOptional(value2, field, predicate, error2) {
+  if (!Object.hasOwn(value2, field)) return void 0;
+  const input = value2[field];
+  if (!predicate(input)) throw new Error(error2);
+  return input;
+}
+function text2(value2) {
+  return typeof value2 === "string" && value2.length <= 1e3;
+}
+function validDocument(value2) {
+  if (!isDataRecord(value2) || !text2(value2.name) || typeof value2.base64 !== "string") return false;
+  const bytes = value2.base64;
+  if (!bytes.length || bytes.length > 28 * 1024 * 1024 || bytes.length % 4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(bytes))
+    return false;
+  const padding = bytes.endsWith("==") ? 2 : bytes.endsWith("=") ? 1 : 0;
+  if (bytes.length / 4 * 3 - padding > 20 * 1024 * 1024) return false;
+  if (Object.hasOwn(value2, "sha256") && (typeof value2.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(value2.sha256)))
+    return false;
+  return !Object.hasOwn(value2, "mime") || text2(value2.mime);
+}
+function readDocuments(value2) {
+  const hasDocuments = Object.hasOwn(value2, "documents");
+  if (!hasDocuments) return void 0;
+  const documents = value2.documents;
+  if (!isDataRecord(documents) || Object.keys(documents).length > 128) {
+    throw new Error("De bronverzameling is ongeldig.");
+  }
+  const entries = [];
+  for (const [id, document2] of Object.entries(documents)) {
+    if (!id || id.length > 180 || !validDocument(document2)) {
+      throw new Error("Een opgeslagen bronbestand is ongeldig.");
+    }
+    entries.push([id, document2]);
+  }
+  return Object.fromEntries(entries);
+}
+function validPartState(state, measureCount, validation) {
+  if (!isDataRecord(state)) return false;
+  if (Object.hasOwn(state, "settings") && (!isDataRecord(state.settings) || !validation.settingsAreValid(state.settings, measureCount)))
+    return false;
+  return !Object.hasOwn(state, "practice") || isDataRecord(state.practice) && validation.practiceIsValid(state.practice);
+}
+function readPartStates(value2, score, validation) {
+  if (!Object.hasOwn(value2, "partStates")) return void 0;
+  const error2 = "De partijinstellingen zijn ongeldig.";
+  const states = value2.partStates;
+  if (!isDataRecord(states) || Object.keys(states).length > 128) throw new Error(error2);
+  const entries = [];
+  for (const [id, state] of Object.entries(states)) {
+    const part = score.parts.find((part2) => part2.id === id);
+    if (!part || !validPartState(state, (part.measures ?? score.measures).length, validation)) {
+      throw new Error(error2);
+    }
+    entries.push([id, state]);
+  }
+  return Object.fromEntries(entries);
+}
+function selectedPart(partId, parts) {
+  const selected = parts.find((part) => part.id === partId);
+  if (!selected || !(selected.notes.length || selected.chords.length || selected.composed === true)) {
+    throw new Error("De gekozen partij ontbreekt in het project.");
+  }
+  return selected;
+}
+function readProjectRecord(value2, validation) {
+  if (!isDataRecord(value2) || value2.kind !== "guitarist-companion" || value2.version !== 1) {
+    throw new Error("Dit is geen ondersteund Guitarist Companion-project.");
+  }
+  const score = validation.verifyScore(value2.score);
+  const selected = selectedPart(value2.partId, score.parts);
+  const measureCount = (selected.measures ?? score.measures).length;
+  const settings = readOptional(
+    value2,
+    "settings",
+    (input) => isDataRecord(input) && validation.settingsAreValid(input, measureCount),
+    "De projectinstellingen zijn ongeldig."
+  ) ?? {};
+  const practice = readOptional(
+    value2,
+    "practice",
+    (input) => isDataRecord(input) && validation.practiceIsValid(input),
+    "De oefeninstellingen zijn ongeldig."
+  );
+  const partStates = readPartStates(value2, score, validation);
+  const documents = readDocuments(value2);
+  for (const part of score.parts) {
+    if (part.sourceId !== void 0 && (!documents || !Object.hasOwn(documents, part.sourceId))) {
+      throw new Error("De bronverwijzing van een partij ontbreekt.");
+    }
+  }
+  return {
+    ...value2,
+    kind: value2.kind,
+    version: value2.version,
+    score,
+    partId: selected.id,
+    settings,
+    ...practice === void 0 ? {} : { practice },
+    ...partStates === void 0 ? {} : { partStates },
+    ...documents === void 0 ? {} : { documents }
+  };
+}
+function readProjectBytes(bytes, validation) {
+  let value2;
+  try {
+    value2 = JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    throw new Error("Dit projectbestand kan niet worden gelezen.");
+  }
+  return readProjectRecord(value2, validation);
+}
+
 // src/navigation.mjs
 var NAVIGATION_MODES = ["fine", "coda", "end"];
 var MAX_PERFORMANCE_MEASURES = 1e4;
@@ -6165,8 +6388,8 @@ function navigationCommand(bar) {
   if (bar?.dalSegno) return { kind: "dalSegno", mode: bar.dalSegno };
   return null;
 }
-function parseNavigationWords(text2) {
-  const words = String(text2 ?? "").trim();
+function parseNavigationWords(text4) {
+  const words = String(text4 ?? "").trim();
   const match = /^(?:(D\s*\.?\s*C\s*\.?)|(D\s*\.?\s*S\s*\.?)|(Da\s+Capo)|(Dal\s+Segno))(?:\s+(?:al|to)\s+(Fine|Coda))?\s*[.!]?$/i.exec(words);
   if (!match) return null;
   return { kind: match[1] || match[3] ? "daCapo" : "dalSegno", mode: match[5]?.toLowerCase() ?? "end" };
@@ -13527,7 +13750,7 @@ var recording_gain_default = {
 // src/recording-gain.mjs
 var gains = new Map(Object.entries(recording_gain_default).map(([id, level]) => [id, 10 ** (level / 20)]));
 
-// src/tempo-model.mjs
+// src/core/tempo.ts
 var EPS3 = 1e-7;
 var validTransition = (value2) => value2 === void 0 || value2 === "step" || value2 === "linear";
 var mark = (beat2, bpm, transition, extra = {}) => ({ beat: beat2, bpm, ...transition === void 0 ? {} : { transition }, ...extra });
@@ -13538,7 +13761,10 @@ function scoreTempoPoints(score) {
   for (const row of score.tempoMap ?? []) {
     if (!row || !Number.isFinite(row.beat) || row.beat < 0 || !Number.isFinite(row.bpm) || row.bpm <= 0 || !validTransition(row.transition) || row.beforeBpm !== void 0 && (!Number.isFinite(row.beforeBpm) || row.beforeBpm <= 0 || row.transition !== "linear"))
       throw new Error("Een bronwisseling heeft geen geldige positie, overgang of tempo.");
-    points.set(row.beat, mark(row.beat, row.bpm, row.transition, row.beforeBpm === void 0 ? {} : { beforeBpm: row.beforeBpm }));
+    points.set(
+      row.beat,
+      mark(row.beat, row.bpm, row.transition, row.beforeBpm === void 0 ? {} : { beforeBpm: row.beforeBpm })
+    );
   }
   return [...points.values()].sort((a, b) => a.beat - b.beat);
 }
@@ -13566,7 +13792,8 @@ function segmentSeconds(bpm, slope, beats) {
   return Math.abs(slope) < 1e-12 ? beats * 60 / bpm : 60 / slope * Math.log1p(slope * beats / bpm);
 }
 function tempoSeconds(points, from, to) {
-  if (!points?.length || ![from, to].every((value2) => Number.isFinite(value2) && value2 >= 0)) throw new Error("Het tempobereik is ongeldig.");
+  if (!points?.length || ![from, to].every((value2) => Number.isFinite(value2) && value2 >= 0))
+    throw new Error("Het tempobereik is ongeldig.");
   if (to < from) return -tempoSeconds(points, to, from);
   let beat2 = from, time = 0, index = pointIndex(points, from);
   while (beat2 < to) {
@@ -13579,43 +13806,85 @@ function tempoSeconds(points, from, to) {
   return time;
 }
 function tempoBeatAtSeconds(points, from, seconds) {
-  if (!points?.length || !Number.isFinite(from) || from < 0 || !Number.isFinite(seconds) || seconds < 0) throw new Error("De tijdpositie is ongeldig.");
+  if (!points?.length || !Number.isFinite(from) || from < 0 || !Number.isFinite(seconds) || seconds < 0)
+    throw new Error("De tijdpositie is ongeldig.");
   let beat2 = from, remaining = seconds, index = pointIndex(points, from);
   while (true) {
     const next = points[index + 1], slope = slopeAt(points, index);
     const bpm = points[index].bpm + slope * (beat2 - points[index].beat);
     const available = next ? segmentSeconds(bpm, slope, next.beat - beat2) : Infinity;
-    if (remaining <= available || !next) return beat2 + (Math.abs(slope) < 1e-12 ? remaining * bpm / 60 : bpm / slope * Math.expm1(remaining * slope / 60));
+    if (remaining <= available || !next)
+      return beat2 + (Math.abs(slope) < 1e-12 ? remaining * bpm / 60 : bpm / slope * Math.expm1(remaining * slope / 60));
     remaining -= available;
     beat2 = next.beat;
     index++;
   }
 }
-function practiceTempoPoints(score, { measures = score.measures, firstMeasure = 1, bpm, tempoPercent = 100, tempoEdits = [] } = {}) {
-  const source = scoreTempoPoints(score), initialBeat = measures?.[firstMeasure - 1]?.start;
-  if (!Number.isFinite(initialBeat)) throw new Error("Kies een bestaande beginmaat voor het tempo.");
-  const initialTempo = tempoAt(source, initialBeat), baseBpm = bpm ?? initialTempo;
-  if (!Number.isFinite(baseBpm) || baseBpm <= 0 || bpm !== void 0 && (baseBpm < 15 || baseBpm > 1e3)) throw new Error("Kies een oefentempo tussen 15 en 1.000 BPM.");
-  if (!Number.isFinite(tempoPercent) || tempoPercent < 20 || tempoPercent > 200) throw new Error("Kies een oefensnelheid tussen 20 en 200 procent.");
+var inPracticeRange = (value2) => Number.isFinite(value2) && value2 >= 15 && value2 <= 1e3;
+function validatePracticeOptions(baseBpm, explicitBpm, tempoPercent, tempoEdits) {
+  if (!Number.isFinite(baseBpm) || baseBpm <= 0 || explicitBpm !== void 0 && !inPracticeRange(baseBpm))
+    throw new Error("Kies een oefentempo tussen 15 en 1.000 BPM.");
+  if (!Number.isFinite(tempoPercent) || tempoPercent < 20 || tempoPercent > 200)
+    throw new Error("Kies een oefensnelheid tussen 20 en 200 procent.");
   if (!Array.isArray(tempoEdits) || tempoEdits.length > 64) throw new Error("Kies maximaal 64 eigen tempowisselingen.");
-  const factor = tempoPercent / 100, scale = baseBpm / initialTempo * factor;
-  const changed = new Map(source.map((row) => [row.beat, { ...row, bpm: row.bpm * scale, ...row.beforeBpm === void 0 ? {} : { beforeBpm: row.beforeBpm * scale }, kind: "source" }]));
-  const activeIndex = pointIndex(source, initialBeat), exact = source[activeIndex].beat === initialBeat;
-  const initialTransition = exact ? source[activeIndex].transition : source[activeIndex + 1]?.transition === "linear" ? "linear" : void 0;
-  changed.set(initialBeat, mark(initialBeat, baseBpm * factor, initialTransition, { kind: "start", ...exact && source[activeIndex].beforeBpm !== void 0 ? { beforeBpm: source[activeIndex].beforeBpm * scale } : {} }));
+}
+function applyPracticeTempoEdits(changed, tempoEdits, measures, factor) {
   const visited = /* @__PURE__ */ new Set();
   for (const row of tempoEdits) {
-    if (!row || !Number.isInteger(row.measure) || !measures[row.measure - 1] || visited.has(row.measure) || !Number.isFinite(row.bpm) || row.bpm < 15 || row.bpm > 1e3 || !validTransition(row.transition) || row.beforeBpm !== void 0 && (!Number.isFinite(row.beforeBpm) || row.beforeBpm < 15 || row.beforeBpm > 1e3 || row.transition !== "linear"))
+    if (!row || !Number.isInteger(row.measure) || !measures[row.measure - 1] || visited.has(row.measure) || !inPracticeRange(row.bpm) || !validTransition(row.transition) || row.beforeBpm !== void 0 && (!inPracticeRange(row.beforeBpm) || row.transition !== "linear"))
       throw new Error("Kies voor elke tempowisseling een eigen bestaande maat, een overgang en 15\u20131.000 BPM.");
     visited.add(row.measure);
     const beat2 = measures[row.measure - 1].start;
-    changed.set(beat2, mark(beat2, row.bpm * factor, row.transition, { kind: "practice", ...row.beforeBpm === void 0 ? {} : { beforeBpm: row.beforeBpm * factor } }));
+    changed.set(
+      beat2,
+      mark(beat2, row.bpm * factor, row.transition, {
+        kind: "practice",
+        ...row.beforeBpm === void 0 ? {} : { beforeBpm: row.beforeBpm * factor }
+      })
+    );
   }
-  return { speed: baseBpm * factor, baseBpm, tempoPercent, points: [...changed.values()].sort((a, b) => a.beat - b.beat) };
 }
-function expandTempoMap(points, { endBeat = points?.at(-1)?.beat ?? 0, step = 0.125 } = {}) {
+function practiceTempoPoints(score, { measures = score.measures, firstMeasure = 1, bpm, tempoPercent = 100, tempoEdits = [] } = {}) {
+  const source = scoreTempoPoints(score), initialBeat = measures?.[firstMeasure - 1]?.start;
+  if (!measures || initialBeat === void 0 || !Number.isFinite(initialBeat))
+    throw new Error("Kies een bestaande beginmaat voor het tempo.");
+  const initialTempo = tempoAt(source, initialBeat), baseBpm = bpm ?? initialTempo;
+  validatePracticeOptions(baseBpm, bpm, tempoPercent, tempoEdits);
+  const factor = tempoPercent / 100, scale = baseBpm / initialTempo * factor;
+  const changed = new Map(
+    source.map((row) => [
+      row.beat,
+      {
+        ...row,
+        bpm: row.bpm * scale,
+        ...row.beforeBpm === void 0 ? {} : { beforeBpm: row.beforeBpm * scale },
+        kind: "source"
+      }
+    ])
+  );
+  const activeIndex = pointIndex(source, initialBeat), exact = source[activeIndex].beat === initialBeat;
+  const initialTransition = exact ? source[activeIndex].transition : source[activeIndex + 1]?.transition === "linear" ? "linear" : void 0;
+  changed.set(
+    initialBeat,
+    mark(initialBeat, baseBpm * factor, initialTransition, {
+      kind: "start",
+      ...exact && source[activeIndex].beforeBpm !== void 0 ? { beforeBpm: source[activeIndex].beforeBpm * scale } : {}
+    })
+  );
+  applyPracticeTempoEdits(changed, tempoEdits, measures, factor);
+  return {
+    speed: baseBpm * factor,
+    baseBpm,
+    tempoPercent,
+    points: [...changed.values()].sort((a, b) => a.beat - b.beat)
+  };
+}
+function validateTempoExpansion(points, endBeat, step) {
   if (!Array.isArray(points) || !points.length || !Number.isFinite(endBeat) || endBeat < points[0].beat || !Number.isFinite(step) || step <= 0)
     throw new Error("De tempolijn voor export is ongeldig.");
+}
+function expandTempoMap(points, { endBeat = points?.at(-1)?.beat ?? 0, step = 0.125 } = {}) {
+  validateTempoExpansion(points, endBeat, step);
   const expanded = /* @__PURE__ */ new Map();
   for (let index = 0; index < points.length && points[index].beat <= endBeat + EPS3; index++) {
     const point = points[index], next = points[index + 1];
@@ -13848,8 +14117,8 @@ function chordResult({ symbol, root, bass = null, formula, quality = "", ambiguo
 function parseHarmonyChord(value2) {
   const original = String(value2 ?? "").trim();
   if (/^(?:N\.?\s*C\.?|geen akkoord|R|X)$/i.test(original)) return { ...unknownChord(original, ""), status: "none", explanation: "Geen aangeduide harmonie. Dit is geen stilzwijgend C-akkoord." };
-  let text2 = pitchText(original).replace(/Δ/g, "maj").replace(/[−–]/g, "m").replace(/°|º/g, "dim").replace(/ø/g, "halfDim").replace(/\s/g, "");
-  const match = text2.match(/^([A-Ga-g](?:#+|b+|x)?)(.*)$/);
+  let text4 = pitchText(original).replace(/Δ/g, "maj").replace(/[−–]/g, "m").replace(/°|º/g, "dim").replace(/ø/g, "halfDim").replace(/\s/g, "");
+  const match = text4.match(/^([A-Ga-g](?:#+|b+|x)?)(.*)$/);
   if (!match) return unknownChord(original);
   let root, bass = null;
   try {
@@ -14871,7 +15140,7 @@ var GUITAR_TUNINGS = Object.freeze({
   "open-g": Object.freeze([38, 43, 50, 55, 59, 62])
 });
 var spell = (value2, preferFlats = false) => (preferFlats ? FLAT : SHARP)[mod(value2)];
-var normalize = (text2) => String(text2 ?? "").trim().replaceAll("\u266D", "b").replaceAll("\u266F", "#");
+var normalize = (text4) => String(text4 ?? "").trim().replaceAll("\u266D", "b").replaceAll("\u266F", "#");
 function pitchClass2(name) {
   const match = /^([A-G])((?:#{1,2}|b{1,2})?)$/.exec(normalize(name));
   if (!match) throw new Error(`Onbekende toon ${name}.`);
@@ -15077,9 +15346,9 @@ function voiceChord(symbol, tuning, settings = {}) {
   const visited = /* @__PURE__ */ new Set();
   const last = maxFret || 1;
   for (let anchor = 1; anchor <= last; anchor++) {
-    let visit = function(index, positions) {
+    let visit2 = function(index, positions) {
       if (index < ranges.length) {
-        for (const position of ranges[index]) visit(index + 1, position ? [...positions, position] : positions);
+        for (const position of ranges[index]) visit2(index + 1, position ? [...positions, position] : positions);
         return;
       }
       if (!positions.length || positions.length + fixed.length > 6 || fretSpan([...positions, ...fixed]) > 4) return;
@@ -15111,13 +15380,14 @@ function voiceChord(symbol, tuning, settings = {}) {
         best = sorted;
       }
     };
+    var visit = visit2;
     const ranges = tuning.map((open, string) => {
       if (reserved.has(string + 1)) return [null];
       const frets = family2 === "barre" ? [] : [0];
       for (let fret = anchor; fret <= Math.min(anchor + 3, maxFret); fret++) frets.push(fret);
       return [null, ...frets.filter((fret) => allowed.has(mod(open + fret)) && open + fret < lowestPitch && !fixedPitches.has(open + fret)).map((fret) => ({ str: string + 1, fret, midi: open + fret }))];
     });
-    visit(0, []);
+    visit2(0, []);
   }
   return best;
 }
@@ -15928,11 +16198,11 @@ function validateCompositionEdits(input) {
   const fail = () => {
     throw new Error("De compositiebewerking bevat ongeldige of te grote bronkoppelingen.");
   };
-  const object3 = (item) => item !== null && typeof item === "object" && !Array.isArray(item);
-  const integer3 = (item, max) => Number.isInteger(item) && item >= 0 && item <= max;
+  const object2 = (item) => item !== null && typeof item === "object" && !Array.isArray(item);
+  const integer4 = (item, max) => Number.isInteger(item) && item >= 0 && item <= max;
   const number = (item, max = 5e4) => Number.isFinite(item) && item >= 0 && item <= max;
   const array = (items, max, test) => Array.isArray(items) && items.length <= max && items.every(test);
-  const fractionPair = (item) => Array.isArray(item) && item.length === 2 && integer3(item[0], Number.MAX_SAFE_INTEGER) && Number.isInteger(item[1]) && item[1] > 0 && item[1] <= 65536;
+  const fractionPair = (item) => Array.isArray(item) && item.length === 2 && integer4(item[0], Number.MAX_SAFE_INTEGER) && Number.isInteger(item[1]) && item[1] > 0 && item[1] <= 65536;
   let nodes = 0;
   function json(item, depth = 0) {
     if (++nodes > 2e6 || depth > 48) fail();
@@ -15950,23 +16220,23 @@ function validateCompositionEdits(input) {
       for (const value2 of item) json(value2, depth + 1);
       return;
     }
-    if (!object3(item) || Object.keys(item).length > 1e3) fail();
+    if (!object2(item) || Object.keys(item).length > 1e3) fail();
     for (const [key2, value2] of Object.entries(item)) {
       if (key2.length > 1e3 || ["__proto__", "prototype", "constructor"].includes(key2)) fail();
       json(value2, depth + 1);
     }
   }
   function record(row, depth = 0) {
-    if (depth > 32 || !object3(row) || row.kind !== "derived-composition" || row.outputVerified !== false || !object3(row.sourceIdentity)) fail();
-    if (![null, void 0].includes(row.sourceIdentity.origin) && !object3(row.sourceIdentity.origin) || ![null, void 0].includes(row.sourceIdentity.recognition) && !object3(row.sourceIdentity.recognition)) fail();
-    if (!array(row.sourceMeasureToEdited, 1500, (index) => index === null || integer3(index, 1499)) || !array(row.editedMeasureToSource, 1500, (index) => index === null || integer3(index, 1499))) fail();
+    if (depth > 32 || !object2(row) || row.kind !== "derived-composition" || row.outputVerified !== false || !object2(row.sourceIdentity)) fail();
+    if (![null, void 0].includes(row.sourceIdentity.origin) && !object2(row.sourceIdentity.origin) || ![null, void 0].includes(row.sourceIdentity.recognition) && !object2(row.sourceIdentity.recognition)) fail();
+    if (!array(row.sourceMeasureToEdited, 1500, (index) => index === null || integer4(index, 1499)) || !array(row.editedMeasureToSource, 1500, (index) => index === null || integer4(index, 1499))) fail();
     if (!row.sourceMeasureToEdited.length || !row.editedMeasureToSource.length) fail();
     for (const [index, mapped] of row.sourceMeasureToEdited.entries()) if (mapped !== null && row.editedMeasureToSource[mapped] !== index) fail();
     for (const [index, mapped] of row.editedMeasureToSource.entries()) if (mapped !== null && row.sourceMeasureToEdited[mapped] !== index) fail();
-    if (!array(row.intervals, 1500, (span) => object3(span) && (span.sourceIndex === null || integer3(span.sourceIndex, 1499)) && integer3(span.editedIndex, 1499) && (span.sourceStart === null || number(span.sourceStart)) && (span.sourceLength === null || number(span.sourceLength, 256)) && number(span.editedStart) && number(span.editedLength, 256) && span.editedLength > 0 && fractionPair(span.editedStartFraction) && fractionPair(span.editedLengthFraction) && ["keep", "scale"].includes(span.strategy))) fail();
+    if (!array(row.intervals, 1500, (span) => object2(span) && (span.sourceIndex === null || integer4(span.sourceIndex, 1499)) && integer4(span.editedIndex, 1499) && (span.sourceStart === null || number(span.sourceStart)) && (span.sourceLength === null || number(span.sourceLength, 256)) && number(span.editedStart) && number(span.editedLength, 256) && span.editedLength > 0 && fractionPair(span.editedStartFraction) && fractionPair(span.editedLengthFraction) && ["keep", "scale"].includes(span.strategy))) fail();
     const deleted = row.deleted;
-    const archived = (entry, max) => object3(entry) && integer3(entry.sourceIndex, max) && object3(entry.event);
-    if (!object3(deleted) || !array(deleted.measures, 1500, (entry) => object3(entry) && integer3(entry.sourceIndex, 1499) && object3(entry.measure)) || !array(deleted.parts, 128, (part) => object3(part) && typeof part.partId === "string" && part.partId.length <= 1e3 && array(part.notes, 9e4, (entry) => archived(entry, 89999)) && array(part.chords, 25e3, (entry) => archived(entry, 24999)) && (part.unpitchedNotes === void 0 || array(part.unpitchedNotes, 9e4, (entry) => archived(entry, 89999)))) || !array(deleted.tempoMap, 1e4, (entry) => archived(entry, 9999))) fail();
+    const archived = (entry, max) => object2(entry) && integer4(entry.sourceIndex, max) && object2(entry.event);
+    if (!object2(deleted) || !array(deleted.measures, 1500, (entry) => object2(entry) && integer4(entry.sourceIndex, 1499) && object2(entry.measure)) || !array(deleted.parts, 128, (part) => object2(part) && typeof part.partId === "string" && part.partId.length <= 1e3 && array(part.notes, 9e4, (entry) => archived(entry, 89999)) && array(part.chords, 25e3, (entry) => archived(entry, 24999)) && (part.unpitchedNotes === void 0 || array(part.unpitchedNotes, 9e4, (entry) => archived(entry, 89999)))) || !array(deleted.tempoMap, 1e4, (entry) => archived(entry, 9999))) fail();
     if (row.previous !== void 0) record(row.previous, depth + 1);
   }
   json(input);
@@ -15976,11 +16246,11 @@ function validateCompositionEdits(input) {
 }
 
 // src/source-notation.mjs
-var integer = (value2, min, max) => Number.isInteger(value2) && value2 >= min && value2 <= max;
+var integer2 = (value2, min, max) => Number.isInteger(value2) && value2 >= min && value2 <= max;
 var object = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
-var atSource = (row) => object(row) && integer(row.measure, 0, 1499) && Number.isFinite(row.beat) && row.beat >= 0 && row.beat <= 256 && (!Object.hasOwn(row, "staff") || integer(row.staff, 1, 128));
+var atSource = (row) => object(row) && integer2(row.measure, 0, 1499) && Number.isFinite(row.beat) && row.beat >= 0 && row.beat <= 256 && (!Object.hasOwn(row, "staff") || integer2(row.staff, 1, 128));
 function validSourceNotation(value2) {
-  return object(value2) && value2.version === 1 && ["concert", "source-octave", "written-preset"].includes(value2.display) && Object.keys(value2).every((key2) => ["version", "display", "transpositions", "clefOctaves"].includes(key2)) && Array.isArray(value2.transpositions) && value2.transpositions.length <= 5e3 && value2.transpositions.every((row) => atSource(row) && Object.keys(row).every((key2) => ["measure", "beat", "staff", "diatonic", "chromatic", "octaveChange"].includes(key2)) && integer(row.chromatic, -48, 48) && integer(row.octaveChange, -4, 4) && Math.abs(row.chromatic + 12 * row.octaveChange) <= 48 && (!Object.hasOwn(row, "diatonic") || integer(row.diatonic, -35, 35))) && Array.isArray(value2.clefOctaves) && value2.clefOctaves.length <= 5e3 && value2.clefOctaves.every((row) => atSource(row) && Object.keys(row).every((key2) => ["measure", "beat", "staff", "octaveChange"].includes(key2)) && integer(row.octaveChange, -4, 4));
+  return object(value2) && value2.version === 1 && ["concert", "source-octave", "written-preset"].includes(value2.display) && Object.keys(value2).every((key2) => ["version", "display", "transpositions", "clefOctaves"].includes(key2)) && Array.isArray(value2.transpositions) && value2.transpositions.length <= 5e3 && value2.transpositions.every((row) => atSource(row) && Object.keys(row).every((key2) => ["measure", "beat", "staff", "diatonic", "chromatic", "octaveChange"].includes(key2)) && integer2(row.chromatic, -48, 48) && integer2(row.octaveChange, -4, 4) && Math.abs(row.chromatic + 12 * row.octaveChange) <= 48 && (!Object.hasOwn(row, "diatonic") || integer2(row.diatonic, -35, 35))) && Array.isArray(value2.clefOctaves) && value2.clefOctaves.length <= 5e3 && value2.clefOctaves.every((row) => atSource(row) && Object.keys(row).every((key2) => ["measure", "beat", "staff", "octaveChange"].includes(key2)) && integer2(row.octaveChange, -4, 4));
 }
 function sourceWrittenPreset(metadata) {
   const rows2 = metadata?.transpositions, first = rows2?.[0];
@@ -16108,42 +16378,41 @@ var sheetSizes = sheetSizeGroups.flatMap(([group3, , entries]) => entries.map(([
 var sizeByName = new Map(sheetSizes.map((size) => [size.name, size]));
 
 // src/project.mjs
-var finite = (value2, min, max) => Number.isFinite(value2) && value2 >= min && value2 <= max;
-var text = (value2) => typeof value2 === "string" && value2.length <= 1e3;
-var object2 = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
-var integer2 = (value2, min, max) => Number.isInteger(value2) && value2 >= min && value2 <= max;
+var finite2 = (value2, min, max) => Number.isFinite(value2) && value2 >= min && value2 <= max;
+var text3 = (value2) => typeof value2 === "string" && value2.length <= 1e3;
+var integer3 = (value2, min, max) => Number.isInteger(value2) && value2 >= min && value2 <= max;
 var choice = (...values) => (value2) => values.includes(value2);
 var flag = (value2) => typeof value2 === "boolean";
-var beat = (value2) => finite(value2, 0, 5e4);
+var beat = (value2) => finite2(value2, 0, 5e4);
 var family = choice("auto", "open", "barre", "power", "shell");
-var neck = (value2) => value2 === "auto" || integer2(value2, 1, 21);
+var neck = (value2) => value2 === "auto" || integer3(value2, 1, 21);
 var key = (value2) => typeof value2 === "string" && /^[A-G](?:[#♯]{1,2}|[b♭]{1,2})?$/.test(value2);
 var sheetSizeFields = Object.fromEntries(sheetSizes.map(({ name, min, max, step }) => [
   name,
-  (value2) => finite(value2, min, max) && (step !== 1 || Number.isInteger(value2))
+  (value2) => finite2(value2, min, max) && (step !== 1 || Number.isInteger(value2))
 ]));
 function optional(row, field, test) {
   return !Object.hasOwn(row, field) || test(row[field]);
 }
-var rows = (limit, valid) => (value2) => Array.isArray(value2) && value2.length <= limit && value2.every((item) => object2(item) && valid(item));
+var rows = (limit, valid) => (value2) => Array.isArray(value2) && value2.length <= limit && value2.every((item) => isDataRecord(item) && valid(item));
 var uniqueBy = (items, field) => new Set(items.map((item) => item[field])).size === items.length;
 function settingsAreValid(settings, measureCount) {
-  if (!object2(settings)) return false;
+  if (!isDataRecord(settings)) return false;
   const shape = {
     mode: choice("original", "melody", "accompaniment", "combined"),
     targetKey: key,
-    tempo: (value2) => finite(value2, 15, 1e3),
-    capo: (value2) => integer2(value2, 0, 12),
-    maxFret: (value2) => integer2(value2, 0, 24),
+    tempo: (value2) => finite2(value2, 15, 1e3),
+    capo: (value2) => integer3(value2, 0, 12),
+    maxFret: (value2) => integer3(value2, 0, 24),
     family,
     neckPosition: neck,
     inversions: flag,
-    tempoOverrides: (value2) => rows(64, (item) => integer2(item.measure, 1, measureCount) && finite(item.bpm, 15, 1e3) && optional(item, "transition", choice("step", "linear")) && optional(item, "beforeBpm", (value3) => finite(value3, 15, 1e3)) && (!Object.hasOwn(item, "beforeBpm") || item.transition === "linear"))(value2) && uniqueBy(value2, "measure"),
-    tuning: (value2) => choice("source", "standard", "drop-d", "dadgad", "open-g")(value2) || Array.isArray(value2) && value2.length >= 1 && value2.length <= 12 && value2.every((note) => integer2(note, 0, 127)),
+    tempoOverrides: (value2) => rows(64, (item) => integer3(item.measure, 1, measureCount) && finite2(item.bpm, 15, 1e3) && optional(item, "transition", choice("step", "linear")) && optional(item, "beforeBpm", (value3) => finite2(value3, 15, 1e3)) && (!Object.hasOwn(item, "beforeBpm") || item.transition === "linear"))(value2) && uniqueBy(value2, "measure"),
+    tuning: (value2) => choice("source", "standard", "drop-d", "dadgad", "open-g")(value2) || Array.isArray(value2) && value2.length >= 1 && value2.length <= 12 && value2.every((note) => integer3(note, 0, 127)),
     clef: choice(...CLEFS, "G", "F", "C", "TAB"),
-    clefLine: (value2) => integer2(value2, 1, 5),
-    writtenOctaveShift: (value2) => integer2(value2, -24, 24) && value2 % 12 === 0,
-    entryDrumPitch: (value2) => integer2(value2, 0, 127),
+    clefLine: (value2) => integer3(value2, 1, 5),
+    writtenOctaveShift: (value2) => integer3(value2, -24, 24) && value2 % 12 === 0,
+    entryDrumPitch: (value2) => integer3(value2, 0, 127),
     notation: choice("both", "staff", "tab", "chords"),
     orientation: choice("portrait", "landscape"),
     chordPosition: choice("above", "above-tab"),
@@ -16153,32 +16422,32 @@ function settingsAreValid(settings, measureCount) {
     chordsOnChangeOnly: flag,
     chordGripDisplay: choice("none", "inline", "overview", "both"),
     chordGripPlacement: choice("above", "below"),
-    fitPages: (value2) => integer2(value2, 0, 40),
+    fitPages: (value2) => integer3(value2, 0, 40),
     ...sheetSizeFields,
-    sheetStyle: text,
-    title: text,
-    subtitle: text,
+    sheetStyle: text3,
+    title: text3,
+    subtitle: text3,
     titleFont: choice("DM Sans", "Manrope", "Arial", "Georgia", "Times New Roman", "Consolas"),
     textFont: choice("DM Sans", "Manrope", "Arial", "Georgia", "Times New Roman", "Consolas"),
     chordFont: choice("DM Sans", "Manrope", "Arial", "Georgia", "Times New Roman", "Consolas"),
-    measuresPerLine: (value2) => integer2(value2, 1, 32),
-    rowsPerPage: (value2) => value2 === "auto" || integer2(value2, 1, 32),
-    margin: (value2) => finite(value2, 24, 100),
-    systemGap: (value2) => finite(value2, 7, 34),
-    walkdownGenre: text,
-    annotations: rows(2e3, (item) => integer2(item.measure, 0, 1999) && text(item.text)),
-    sections: rows(2e3, (item) => integer2(item.measure, 0, 1999) && text(item.text)),
-    lineBreaks: (value2) => Array.isArray(value2) && value2.length < measureCount && value2.every((index) => integer2(index, 1, measureCount - 1)) && new Set(value2).size === value2.length,
-    lineOverrides: (value2) => rows(2e3, (item) => integer2(item.startMeasure, 0, measureCount - 1) && integer2(item.count, 1, 32))(value2) && uniqueBy(value2, "startMeasure"),
-    pageOverrides: (value2) => rows(2e3, (item) => integer2(item.page, 1, 2e3) && integer2(item.count, 1, 32))(value2) && uniqueBy(value2, "page"),
+    measuresPerLine: (value2) => integer3(value2, 1, 32),
+    rowsPerPage: (value2) => value2 === "auto" || integer3(value2, 1, 32),
+    margin: (value2) => finite2(value2, 24, 100),
+    systemGap: (value2) => finite2(value2, 7, 34),
+    walkdownGenre: text3,
+    annotations: rows(2e3, (item) => integer3(item.measure, 0, 1999) && text3(item.text)),
+    sections: rows(2e3, (item) => integer3(item.measure, 0, 1999) && text3(item.text)),
+    lineBreaks: (value2) => Array.isArray(value2) && value2.length < measureCount && value2.every((index) => integer3(index, 1, measureCount - 1)) && new Set(value2).size === value2.length,
+    lineOverrides: (value2) => rows(2e3, (item) => integer3(item.startMeasure, 0, measureCount - 1) && integer3(item.count, 1, 32))(value2) && uniqueBy(value2, "startMeasure"),
+    pageOverrides: (value2) => rows(2e3, (item) => integer3(item.page, 1, 2e3) && integer3(item.count, 1, 32))(value2) && uniqueBy(value2, "page"),
     chordRootOverrides: rows(5e3, (item) => beat(item.beat) && key(item.root)),
-    noteOverrides: (value2) => rows(9e4, (item) => text(item.id) && item.id.length > 0 && integer2(item.shift, -127, 127))(value2) && uniqueBy(value2, "id"),
-    chordSymbolOverrides: (value2) => rows(25e3, (item) => text(item.id) && item.id.length > 0 && typeof item.symbol === "string" && item.symbol.trim().length > 0 && item.symbol.length <= 60 && optional(item, "transposition", (value3) => integer2(value3, -6, 5)))(value2) && uniqueBy(value2, "id"),
-    measureOverrides: (value2) => rows(measureCount, (item) => integer2(item.measure, 0, measureCount - 1) && optional(item, "beginBarline", choice("single", "double", "none")) && optional(item, "endBarline", choice("single", "double", "final", "none")) && optional(item, "breakMark", flag) && optional(item, "repeatStart", flag) && optional(item, "coda", flag) && optional(item, "toCoda", flag) && optional(item, "repeatEnd", (value3) => value3 === 0 || integer2(value3, 2, 16)) && optional(item, "volta", (value3) => Array.isArray(value3) && value3.length <= 16 && value3.every((pass) => integer2(pass, 1, 16)) && new Set(value3).size === value3.length) && optional(item, "endingText", validEndingText) && ["sectionLetter", "sectionName", "text"].every((field) => optional(item, field, (value3) => typeof value3 === "string" && value3.length <= 120)))(value2) && uniqueBy(value2, "measure"),
+    noteOverrides: (value2) => rows(9e4, (item) => text3(item.id) && item.id.length > 0 && integer3(item.shift, -127, 127))(value2) && uniqueBy(value2, "id"),
+    chordSymbolOverrides: (value2) => rows(25e3, (item) => text3(item.id) && item.id.length > 0 && typeof item.symbol === "string" && item.symbol.trim().length > 0 && item.symbol.length <= 60 && optional(item, "transposition", (value3) => integer3(value3, -6, 5)))(value2) && uniqueBy(value2, "id"),
+    measureOverrides: (value2) => rows(measureCount, (item) => integer3(item.measure, 0, measureCount - 1) && optional(item, "beginBarline", choice("single", "double", "none")) && optional(item, "endBarline", choice("single", "double", "final", "none")) && optional(item, "breakMark", flag) && optional(item, "repeatStart", flag) && optional(item, "coda", flag) && optional(item, "toCoda", flag) && optional(item, "repeatEnd", (value3) => value3 === 0 || integer3(value3, 2, 16)) && optional(item, "volta", (value3) => Array.isArray(value3) && value3.length <= 16 && value3.every((pass) => integer3(pass, 1, 16)) && new Set(value3).size === value3.length) && optional(item, "endingText", validEndingText) && ["sectionLetter", "sectionName", "text"].every((field) => optional(item, field, (value3) => typeof value3 === "string" && value3.length <= 120)))(value2) && uniqueBy(value2, "measure"),
     harmonyOverrides: rows(5e3, (item) => beat(item.startBeat) && beat(item.endBeat) && item.startBeat <= item.endBeat && optional(item, "family", family) && optional(item, "inversions", flag) && optional(item, "neckPosition", neck) && optional(item, "inherit", (value2) => Array.isArray(value2) && value2.length <= 3 && new Set(value2).size === value2.length && value2.every((field) => preferenceFields.includes(field)))),
     harmonyContexts: validHarmonyContexts,
-    fingeringOverrides: (value2) => rows(5e3, (item) => beat(item.beat) && Array.isArray(item.fingers) && item.fingers.length === 6 && item.fingers.every((finger) => integer2(finger, 0, 4)))(value2) && uniqueBy(value2, "beat"),
-    voicingOverrides: (value2) => rows(5e3, (item) => beat(item.beat) && Array.isArray(item.frets) && item.frets.length === 6 && item.frets.every((fret) => fret === null || integer2(fret, 0, 24)))(value2) && uniqueBy(value2, "beat"),
+    fingeringOverrides: (value2) => rows(5e3, (item) => beat(item.beat) && Array.isArray(item.fingers) && item.fingers.length === 6 && item.fingers.every((finger) => integer3(finger, 0, 4)))(value2) && uniqueBy(value2, "beat"),
+    voicingOverrides: (value2) => rows(5e3, (item) => beat(item.beat) && Array.isArray(item.frets) && item.frets.length === 6 && item.frets.every((fret) => fret === null || integer3(fret, 0, 24)))(value2) && uniqueBy(value2, "beat"),
     expressionOverrides: (value2) => {
       try {
         validateNoteExpressionOverrides(value2);
@@ -16187,29 +16456,29 @@ function settingsAreValid(settings, measureCount) {
         return false;
       }
     },
-    walkdownChoices: rows(5e3, (item) => text(item.id) && choice("apply", "skip")(item.action) && optional(item, "variant", (value2) => value2 === null || text(value2)) && optional(item, "texture", choice("notes", "chords", "combined"))),
-    range: (value2) => value2 === null || object2(value2) && beat(value2.startBeat) && beat(value2.endBeat) && value2.startBeat < value2.endBeat
+    walkdownChoices: rows(5e3, (item) => text3(item.id) && choice("apply", "skip")(item.action) && optional(item, "variant", (value2) => value2 === null || text3(value2)) && optional(item, "texture", choice("notes", "chords", "combined"))),
+    range: (value2) => value2 === null || isDataRecord(value2) && beat(value2.startBeat) && beat(value2.endBeat) && value2.startBeat < value2.endBeat
   };
   return Object.entries(shape).every(([field, test]) => optional(settings, field, test));
 }
-var count = (value2) => integer2(value2, 0, 1e5);
+var count = (value2) => integer3(value2, 0, 1e5);
 var practiceMode = choice("score", "metronome", "manual");
 var attemptShape = {
-  when: text,
-  partId: text,
+  when: text3,
+  partId: text3,
   mode: practiceMode,
-  bpm: (value2) => finite(value2, 3, 2e3),
-  firstMeasure: (value2) => integer2(value2, 1, 2e3),
-  lastMeasure: (value2) => integer2(value2, 1, 2e3),
+  bpm: (value2) => finite2(value2, 3, 2e3),
+  firstMeasure: (value2) => integer3(value2, 1, 2e3),
+  lastMeasure: (value2) => integer3(value2, 1, 2e3),
   matched: count,
   uncertain: count,
   different: count,
   missed: count,
   extra: count,
   total: count,
-  offsetMs: (value2) => value2 === null || finite(value2, -1e3, 1e3),
-  timingErrorMs: (value2) => value2 === null || finite(value2, 0, 1e3),
-  issues: rows(2e3, (item) => integer2(item.measure, 1, 2e3) && ["early", "late", "different", "missed"].every((field) => optional(item, field, count)))
+  offsetMs: (value2) => value2 === null || finite2(value2, -1e3, 1e3),
+  timingErrorMs: (value2) => value2 === null || finite2(value2, 0, 1e3),
+  issues: rows(2e3, (item) => integer3(item.measure, 1, 2e3) && ["early", "late", "different", "missed"].every((field) => optional(item, field, count)))
 };
 var presetIsValid = (value2) => {
   try {
@@ -16220,39 +16489,39 @@ var presetIsValid = (value2) => {
   }
 };
 function practiceIsValid(practice) {
-  if (!object2(practice)) return false;
+  if (!isDataRecord(practice)) return false;
   const shape = {
     instrumentPreset: presetIsValid,
     mix: validPracticeMix,
-    bpm: (value2) => finite(value2, 15, 1e3),
-    firstMeasure: (value2) => integer2(value2, 1, 2e3),
-    lastMeasure: (value2) => integer2(value2, 1, 2e3),
-    tempoPercent: (value2) => finite(value2, 20, 200),
-    countInBars: (value2) => integer2(value2, 0, 4),
-    metronomeNumerator: (value2) => integer2(value2, 1, 32),
+    bpm: (value2) => finite2(value2, 15, 1e3),
+    firstMeasure: (value2) => integer3(value2, 1, 2e3),
+    lastMeasure: (value2) => integer3(value2, 1, 2e3),
+    tempoPercent: (value2) => finite2(value2, 20, 200),
+    countInBars: (value2) => integer3(value2, 0, 4),
+    metronomeNumerator: (value2) => integer3(value2, 1, 32),
     metronomeDenominator: choice(1, 2, 4, 8, 16, 32, 64),
-    clickOffsetMs: (value2) => integer2(value2, CLICK_OFFSET_MS.min, CLICK_OFFSET_MS.max),
-    instrumentProgram: (value2) => integer2(value2, 0, 127),
+    clickOffsetMs: (value2) => integer3(value2, CLICK_OFFSET_MS.min, CLICK_OFFSET_MS.max),
+    instrumentProgram: (value2) => integer3(value2, 0, 127),
     loops: (value2) => value2 === null || Number.isSafeInteger(value2) && value2 >= 1,
     loopCountSet: flag,
     loopLocked: flag,
     followTempo: flag,
-    latencyMs: (value2) => finite(value2, -300, 400),
-    manual: text,
+    latencyMs: (value2) => finite2(value2, -300, 400),
+    manual: text3,
     mode: practiceMode,
     click: flag,
     backing: flag,
-    tempoEdits: rows(64, (item) => integer2(item.measure, 1, 2e3) && finite(item.bpm, 15, 1e3) && optional(item, "transition", choice("step", "linear"))),
-    attempts: rows(100, (item) => text(item.partId) && finite(item.bpm, 3, 2e3) && ["matched", "uncertain", "different", "missed"].every((field) => count(item[field])) && Object.entries(attemptShape).every(([field, test]) => optional(item, field, test)))
+    tempoEdits: rows(64, (item) => integer3(item.measure, 1, 2e3) && finite2(item.bpm, 15, 1e3) && optional(item, "transition", choice("step", "linear"))),
+    attempts: rows(100, (item) => text3(item.partId) && finite2(item.bpm, 3, 2e3) && ["matched", "uncertain", "different", "missed"].every((field) => count(item[field])) && Object.entries(attemptShape).every(([field, test]) => optional(item, field, test)))
   };
   return Object.entries(shape).every(([field, test]) => optional(practice, field, test));
 }
 function verifyScore(score, { archived = false } = {}) {
-  if (!score || !text(score.title) || !finite(score.tempo, 15, 1e3) || !Array.isArray(score.measures) || !score.measures.length || score.measures.length > 1500 || !Array.isArray(score.parts) || !score.parts.length || score.parts.length > 128) throw new Error("De bron bevat geen ondersteunde partituur.");
-  verifyMeasureGrid(score.measures);
+  validateScoreShape(score);
+  verifyMeasureMetadata(score.measures);
   if (Object.hasOwn(score, "noteCompositionEdits")) {
     const record = score.noteCompositionEdits;
-    if (!object2(record) || record.version !== 1 || !text(record.partId) || !object2(record.originalPart) || record.originalPart.id !== record.partId || !Array.isArray(record.originalPart.notes) || !Array.isArray(record.originalPart.chords) || !Array.isArray(record.operations) || record.operations.length > 200 || record.operations.some((row) => !object2(row) || !text(row.type) || !integer2(row.notes, 0, 9e4) || !Array.isArray(row.measures) || row.measures.some((index) => !integer2(index, 0, 1499))) || JSON.stringify(record).length > 12e6) throw Error("Het archief van de nootbewerkingen is ongeldig.");
+    if (!isDataRecord(record) || record.version !== 1 || !text3(record.partId) || !isDataRecord(record.originalPart) || record.originalPart.id !== record.partId || !Array.isArray(record.originalPart.notes) || !Array.isArray(record.originalPart.chords) || !Array.isArray(record.operations) || record.operations.length > 200 || record.operations.some((row) => !isDataRecord(row) || !text3(row.type) || !integer3(row.notes, 0, 9e4) || !Array.isArray(row.measures) || row.measures.some((index) => !integer3(index, 0, 1499))) || JSON.stringify(record).length > 12e6) throw Error("Het archief van de nootbewerkingen is ongeldig.");
     verifyScore({ title: "Oorspronkelijke partij", tempo: score.tempo, measures: score.measures, parts: [record.originalPart] }, { archived: true });
     if (Object.hasOwn(record, "originalParts")) {
       if (!Array.isArray(record.originalParts) || record.originalParts.length > 127) throw Error("Het partijenarchief is ongeldig.");
@@ -16261,19 +16530,15 @@ function verifyScore(score, { archived = false } = {}) {
   }
   if (Object.hasOwn(score, "compositionEdits")) validateCompositionEdits(score.compositionEdits);
   if (Object.hasOwn(score, "performanceOrder")) validatePerformanceOrder(score.performanceOrder, score.measures.length);
-  const ids = /* @__PURE__ */ new Set();
   for (const part of score.parts) {
-    if (!object2(part) || !text(part.id) || ids.has(part.id) || !text(part.name) || !Array.isArray(part.notes) || !Array.isArray(part.chords) || part.notes.length > 9e4 || part.chords.length > 25e3) throw new Error("De bron bevat een ongeldige partij.");
-    ids.add(part.id);
-    if (!optional(part, "program", (value2) => integer2(value2, 0, 127)) || !optional(part, "midiProgram", (value2) => integer2(value2, 0, 127)) || !optional(part, "channel", (value2) => integer2(value2, 0, 15)) || !optional(part, "percussion", flag) || !optional(part, "independent", flag) || !optional(part, "clef", choice(...CLEFS, "G", "F", "C", "TAB")) || !optional(part, "clefLine", (value2) => integer2(value2, 1, 5)) || !optional(part, "staves", (value2) => integer2(value2, 1, MAX_STAVES)) || !optional(part, "tuning", (value2) => Array.isArray(value2) && value2.length >= 1 && value2.length <= 12 && value2.every((n) => integer2(n, 0, 127))) || !optional(part, "writtenOctaveShift", (v) => integer2(v, -24, 24) && v % 12 === 0) || !optional(part, "defaultDrumPitch", (v) => integer2(v, 0, 127)) || !optional(part, "sourceNotation", validSourceNotation)) throw Error("De instrumentgegevens van de partij zijn ongeldig.");
+    if (!optional(part, "program", (value2) => integer3(value2, 0, 127)) || !optional(part, "midiProgram", (value2) => integer3(value2, 0, 127)) || !optional(part, "channel", (value2) => integer3(value2, 0, 15)) || !optional(part, "percussion", flag) || !optional(part, "independent", flag) || !optional(part, "clef", choice(...CLEFS, "G", "F", "C", "TAB")) || !optional(part, "clefLine", (value2) => integer3(value2, 1, 5)) || !optional(part, "staves", (value2) => integer3(value2, 1, MAX_STAVES)) || !optional(part, "tuning", (value2) => Array.isArray(value2) && value2.length >= 1 && value2.length <= 12 && value2.every((n) => integer3(n, 0, 127))) || !optional(part, "writtenOctaveShift", (v) => integer3(v, -24, 24) && v % 12 === 0) || !optional(part, "defaultDrumPitch", (v) => integer3(v, 0, 127)) || !optional(part, "sourceNotation", validSourceNotation)) throw Error("De instrumentgegevens van de partij zijn ongeldig.");
     if (!optional(part, "notationTransposition", isWrittenTransposition)) throw Error("De geschreven instrumenttranspositie is ongeldig.");
-    if (!optional(part, "composed", flag) || part.notes.some((note) => !optional(note, "stem", choice("up", "down", "none", "double")))) throw Error("De compositie bevat een ongeldige stem of stokrichting.");
-    if (part.measures != null) verifyMeasureGrid(part.measures);
+    if (part.notes.some((note) => !optional(note, "stem", choice("up", "down", "none", "double")))) throw Error("De compositie bevat een ongeldige stem of stokrichting.");
+    if (part.measures != null) verifyMeasureMetadata(part.measures);
     if (!optional(part, "staffClefEdits", (edits) => validStaffClefEdits(edits, part, part.measures ?? score.measures, { requireOnGrid: !archived || Boolean(part.measures) }))) throw Error("De bewerkte sleutels van de partij zijn ongeldig.");
     if (Object.hasOwn(part, "performanceOrder")) validatePerformanceOrder(part.performanceOrder, (part.measures ?? score.measures).length);
     if (Object.hasOwn(score, "performanceOrder") && part.measures && !part.independent && !Object.hasOwn(part, "performanceOrder")) validatePerformanceOrder(score.performanceOrder, part.measures.length);
-    if (Object.hasOwn(part, "tempoMap") && (!Array.isArray(part.tempoMap) || part.tempoMap.some((p) => !p || !beat(p.beat) || !finite(p.bpm, 15, 1e3) || !optional(p, "transition", choice("step", "linear")) || !optional(p, "beforeBpm", (v) => finite(v, 15, 1e3)) || Object.hasOwn(p, "beforeBpm") && p.transition !== "linear"))) throw Error("De tempogegevens van de partij zijn ongeldig.");
-    if (part.notes.some((note) => !note || !finite(note.beat, 0, 5e4) || !finite(note.duration, 1e-5, 5e3) || !Number.isInteger(note.midi) || !finite(note.midi, 0, 127)) || part.chords.some((chord) => !chord || !finite(chord.beat, 0, 5e4) || !text(chord.symbol) || !optional(chord, "strumming", validStrumming) || !optional(chord, "strummingMaterialized", flag) || !optional(chord, "authoredGrip", (grip) => object2(grip) && text(grip.symbol) && grip.symbol.length <= 1e3 && integer2(grip.capo, 0, 12) && Array.isArray(grip.tuning) && grip.tuning.length === 6 && grip.tuning.every((pitch2) => integer2(pitch2, 0, 127)) && Array.isArray(grip.frets) && grip.frets.length === 6 && grip.frets.some(Number.isInteger) && grip.frets.every((fret) => fret === null || integer2(fret, 0, 24 - grip.capo))))) throw new Error("De bron bevat ongeldige noten of akkoorden.");
+    if (part.chords.some((chord) => !optional(chord, "strumming", validStrumming) || !optional(chord, "strummingMaterialized", flag) || !optional(chord, "authoredGrip", (grip) => isDataRecord(grip) && text3(grip.symbol) && grip.symbol.length <= 1e3 && integer3(grip.capo, 0, 12) && Array.isArray(grip.tuning) && grip.tuning.length === 6 && grip.tuning.every((pitch2) => integer3(pitch2, 0, 127)) && Array.isArray(grip.frets) && grip.frets.length === 6 && grip.frets.some(Number.isInteger) && grip.frets.every((fret) => fret === null || integer3(fret, 0, 24 - grip.capo))))) throw new Error("De bron bevat ongeldige noten of akkoorden.");
     for (const note of part.notes) if (Object.hasOwn(note, "beams")) validateBeamMetadata(note.beams);
     for (const note of part.notes) validatePhraseData(note, (part.measures ?? score.measures).length);
     for (const note of part.notes) if (Object.hasOwn(note, "expression")) {
@@ -16281,54 +16546,20 @@ function verifyScore(score, { archived = false } = {}) {
       noteExpressionBendTarget(note);
     }
   }
-  if (!optional(score, "warnings", (value2) => Array.isArray(value2) && value2.length <= 1e3 && value2.every(text))) throw new Error("De bron bevat ongeldige meldingen.");
-  if (score.tempoMap != null && (!Array.isArray(score.tempoMap) || score.tempoMap.length > 1e4 || score.tempoMap.some((mark2) => !mark2 || !finite(mark2.beat, 0, 5e4) || !finite(mark2.bpm, 15, 1e3) || !optional(mark2, "transition", choice("step", "linear")) || !optional(mark2, "beforeBpm", (value2) => finite(value2, 15, 1e3)) || Object.hasOwn(mark2, "beforeBpm") && mark2.transition !== "linear"))) throw new Error("De bron bevat ongeldige tempogegevens.");
   return score;
 }
-function verifyMeasureGrid(measures) {
+function verifyMeasureMetadata(measures) {
   const error2 = () => new Error("De bron bevat een ongeldige maatindeling.");
-  if (!Array.isArray(measures) || !measures.length || measures.length > 1500) throw error2();
-  let end = 0;
   for (const bar of measures) {
-    if (!object2(bar)) throw error2();
     validateEndingText(bar);
-    if (!optional(bar, "sourceMeasureIndex", (value2) => value2 === null || integer2(value2, 0, 1499)) || !optional(bar, "compositionInserted", flag)) throw error2();
-    if (!beat(bar.start) || !finite(bar.length, 0.01, 256) || Math.abs(bar.start - end) >= 1e-7 || !integer2(bar.numerator, 1, 64) || ![1, 2, 4, 8, 16, 32, 64, 128].includes(bar.denominator)) throw error2();
+    if (!optional(bar, "sourceMeasureIndex", (value2) => value2 === null || integer3(value2, 0, 1499)) || !optional(bar, "compositionInserted", flag)) throw error2();
     if (!optional(bar, "staffClefs", (changes) => Array.isArray(changes) && changes.length <= 256 && changes.every((change) => validStaffClef(change, bar.length)))) throw error2();
     validateFineOffset(bar);
-    end = bar.start + bar.length;
   }
 }
+var projectValidation = { verifyScore, settingsAreValid, practiceIsValid };
 function parseProject(bytes) {
-  let value2;
-  try {
-    value2 = JSON.parse(new TextDecoder().decode(bytes));
-  } catch {
-    throw new Error("Dit projectbestand kan niet worden gelezen.");
-  }
-  return validateProjectRecord(value2);
-}
-function validateProjectRecord(value2) {
-  if (value2?.kind !== "guitarist-companion" || value2.version !== 1) throw new Error("Dit is geen ondersteund Guitarist Companion-project.");
-  verifyScore(value2.score);
-  const selected = value2.score.parts.find((part) => part.id === value2.partId);
-  if (!selected || !(selected.notes.length || selected.chords.length || selected.composed === true)) throw new Error("De gekozen partij ontbreekt in het project.");
-  if (!optional(value2, "settings", (settings) => settingsAreValid(settings, (selected.measures ?? value2.score.measures).length))) throw new Error("De projectinstellingen zijn ongeldig.");
-  if (!optional(value2, "practice", practiceIsValid)) throw new Error("De oefeninstellingen zijn ongeldig.");
-  if (Object.hasOwn(value2, "partStates")) {
-    if (!object2(value2.partStates) || Object.keys(value2.partStates).length > 128) throw Error("De partijinstellingen zijn ongeldig.");
-    for (const [id, state] of Object.entries(value2.partStates)) {
-      const part = value2.score.parts.find((p) => p.id === id);
-      if (!part || !object2(state) || !optional(state, "settings", (s) => settingsAreValid(s, (part.measures ?? value2.score.measures).length)) || !optional(state, "practice", practiceIsValid)) throw Error("De partijinstellingen zijn ongeldig.");
-    }
-  }
-  if (Object.hasOwn(value2, "documents")) {
-    if (!object2(value2.documents) || Object.keys(value2.documents).length > 128) throw Error("De bronverzameling is ongeldig.");
-    for (const [id, document2] of Object.entries(value2.documents)) if (!id || id.length > 180 || !object2(document2) || !text(document2.name) || typeof document2.base64 !== "string" || !document2.base64.length || document2.base64.length > 28 * 1024 * 1024 || document2.base64.length % 4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(document2.base64) || document2.base64.length / 4 * 3 - (document2.base64.endsWith("==") ? 2 : document2.base64.endsWith("=") ? 1 : 0) > 20 * 1024 * 1024 || !optional(document2, "sha256", (v) => typeof v === "string" && /^[a-f0-9]{64}$/.test(v)) || !optional(document2, "mime", text)) throw Error("Een opgeslagen bronbestand is ongeldig.");
-  }
-  for (const part of value2.score.parts) if (part.sourceId !== void 0 && (!text(part.sourceId) || !value2.documents?.[part.sourceId])) throw Error("De bronverwijzing van een partij ontbreekt.");
-  value2.settings ??= {};
-  return value2;
+  return readProjectBytes(bytes, projectValidation);
 }
 function projectRecord(score, partId, settings, practice, partStates, documents) {
   const used = new Set(score.parts.map((p) => p.sourceId).filter(Boolean));
@@ -16342,11 +16573,11 @@ function validateWorkspaceProject({ score, partId, settings, practice, partState
   const { documents: kept, ...record } = projectRecord(score, partId, settings, practice, partStates, documents);
   const normalized = JSON.parse(JSON.stringify(record));
   if (kept !== void 0) normalized.documents = Object.fromEntries(Object.entries(kept).map(([id, document2]) => {
-    if (!object2(document2)) return [id, document2];
+    if (!isDataRecord(document2)) return [id, document2];
     const { base64, ...metadata } = document2;
     return [id, { ...JSON.parse(JSON.stringify(metadata)), base64 }];
   }));
-  return validateProjectRecord(normalized);
+  return readProjectRecord(normalized, projectValidation);
 }
 
 // src/composition-operations.mjs
@@ -26516,12 +26747,6 @@ function rhythmicGrid(end, changes = []) {
   }
   return output;
 }
-function checkScore(score) {
-  if (!score.parts.some((part) => part.notes.length || part.chords.length || part.composed === true)) throw new Error("Er zijn geen leesbare noten of akkoorden gevonden.");
-  if (!score.measures.length || score.measures.some((bar) => bar.start > 5e4 || bar.length > 256) || score.tempoMap.length > 1e4) throw new Error("Kies een fragment met een ondersteunde maatindeling.");
-  if (score.parts.length > MAX_PARTS || score.parts.reduce((sum, part) => sum + part.notes.length + part.chords.length, 0) > MAX_NOTES) throw new Error("Gebruik maximaal 128 partijen en 50.000 noten of akkoorden per bestand.");
-  return score;
-}
 function instrumentOf(name, program, percussion = false) {
   if (percussion || /\b(?:drums?|perc(?:ussion)?|slagwerk|batterie)\b/i.test(name)) return "drums";
   if (program >= 32 && program <= 39 || program !== 43 && /\b(?:bass|basgitaar)\b/i.test(name) && !/bass\s+(?:clarinet|trombone)/i.test(name)) return "bass";
@@ -26696,12 +26921,12 @@ function reconcileWrittenDirections(part, directions, grid, metadataState, warni
 }
 async function xmlTree(input) {
   if (input.length > MAX_BYTES) throw new Error("Kies een kleiner MusicXML-bestand.");
-  const text2 = input.replace(/<!DOCTYPE\s+[\w:-]+(?:\s+(?:PUBLIC|SYSTEM)\s+(?:"[^"<>]*"|'[^'<>]*')(?:\s+(?:"[^"<>]*"|'[^'<>]*'))?)?\s*>/gi, "");
-  if (/<!DOCTYPE|<!ENTITY/i.test(text2)) throw new Error("Een MusicXML-bestand mag geen eigen documenttype of entiteiten defini\xEBren.");
+  const text4 = input.replace(/<!DOCTYPE\s+[\w:-]+(?:\s+(?:PUBLIC|SYSTEM)\s+(?:"[^"<>]*"|'[^'<>]*')(?:\s+(?:"[^"<>]*"|'[^'<>]*'))?)?\s*>/gi, "");
+  if (/<!DOCTYPE|<!ENTITY/i.test(text4)) throw new Error("Een MusicXML-bestand mag geen eigen documenttype of entiteiten defini\xEBren.");
   const { XMLParser: XMLParser2, XMLValidator: XMLValidator2 } = await Promise.resolve().then(() => (init_fxp(), fxp_exports));
-  const valid = XMLValidator2.validate(text2);
+  const valid = XMLValidator2.validate(text4);
   if (valid !== true) throw new Error(`MusicXML is ongeldig bij regel ${valid.err.line}.`);
-  return new XMLParser2({ preserveOrder: true, ignoreAttributes: false, attributeNamePrefix: "", parseTagValue: false, processEntities: true }).parse(text2);
+  return new XMLParser2({ preserveOrder: true, ignoreAttributes: false, attributeNamePrefix: "", parseTagValue: false, processEntities: true }).parse(text4);
 }
 var qualityByKind = {
   major: "",
@@ -26833,8 +27058,8 @@ function readMeasureDirection(event, details, cursor, divisions) {
     return;
   }
   const [field, tag] = measureDirections[kind] ?? ["section", "rehearsal"];
-  const text2 = clean(types.map((type) => textAt(type, tag)).find(Boolean));
-  if (text2) details[field] ??= text2;
+  const text4 = clean(types.map((type) => textAt(type, tag)).find(Boolean));
+  if (text4) details[field] ??= text4;
 }
 function readChordShorthand(event) {
   const id = attrs(event).id;
@@ -27297,10 +27522,10 @@ function musicXmlBars(partEntries, catalog, score, recognizedPdf, sourcePages = 
   score.tempo = tempos.get(0) ?? score.tempo;
   score.tempoMap = [{ beat: 0, bpm: score.tempo }, ...[...tempos].filter(([beat2]) => beat2 > 0).sort(([a], [b]) => a - b).map(([beat2, bpm]) => ({ beat: beat2, bpm }))];
   score.warnings.push(...warnings);
-  return checkScore(score);
+  return score;
 }
-async function parseMusicXml(text2, { name = "Partituur.musicxml", recognizedPdf = false, sourcePages = [] } = {}) {
-  const tree = await xmlTree(String(text2));
+async function parseMusicXml(text4, { name = "Partituur.musicxml", recognizedPdf = false, sourcePages = [] } = {}) {
+  const tree = await xmlTree(String(text4));
   const root = child(tree, "score-partwise");
   if (!root) throw new Error("Kies MusicXML in het score-partwise-formaat.");
   const score = newScore(name, "MusicXML", textAt(child(root, "work"), "work-title") || textAt(root, "movement-title"));
@@ -27418,7 +27643,7 @@ async function parseMusicXml(text2, { name = "Partituur.musicxml", recognizedPdf
       result.warnings.push("De extra uitvoeringsroute van Guitarist Companion is ongeldig en is overgeslagen. De geschreven MusicXML-muziek is behouden.");
     }
   }
-  return result;
+  return validatedImportScore(result);
 }
 async function parseMidi(bytes, { name = "Partituur.mid" } = {}) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -27440,8 +27665,8 @@ async function parseMidi(bytes, { name = "Partituur.mid" } = {}) {
     score.key = key2.scale === "minor" ? minorKeys[fifths] : keys[fifths];
     score.mode = key2.scale;
   }
-  const meters = /* @__PURE__ */ new Map();
-  for (const time of file.header.timeSignatures) if (meterIsValid(...time.timeSignature)) meters.set(time.ticks / ppq, time.timeSignature);
+  const meters2 = /* @__PURE__ */ new Map();
+  for (const time of file.header.timeSignatures) if (meterIsValid(...time.timeSignature)) meters2.set(time.ticks / ppq, time.timeSignature);
   let end = 0, count2 = 0;
   for (const [index, track] of file.tracks.entries()) {
     if (!track.notes.length) continue;
@@ -27453,8 +27678,8 @@ async function parseMidi(bytes, { name = "Partituur.mid" } = {}) {
     score.parts.push({ id: `midi-track-${index + 1}`, name: title, instrument: instrumentOf(title, track.instrument.number, track.channel === 9), program: track.instrument.number, channel: track.channel, percussion: track.channel === 9, notes, chords: [] });
     end = Math.max(end, track.durationTicks / ppq, (track.endOfTrackTicks || 0) / ppq);
   }
-  score.measures = rhythmicGrid(end, [...meters].sort(([a], [b]) => a - b).map(([beat2, meter]) => ({ beat: beat2, meter })));
-  return checkScore(score);
+  score.measures = rhythmicGrid(end, [...meters2].sort(([a], [b]) => a - b).map(([beat2, meter]) => ({ beat: beat2, meter })));
+  return validatedImportScore(score);
 }
 function applyMeasureKeys(bars, changes) {
   return changes.size ? bars.map((bar, index) => changes.has(index) ? { ...bar, ...changes.get(index) } : bar) : bars;
@@ -27463,7 +27688,7 @@ function applyMeasureKeys(bars, changes) {
 // src/parts-workspace.mjs
 var clone = (v) => structuredClone(v);
 var MAX_SOURCE = 20 * 1024 * 1024;
-var own2 = (object3, key2) => Object.hasOwn(object3, key2);
+var own2 = (object2, key2) => Object.hasOwn(object2, key2);
 function freshId(parts, base = "part") {
   const used = new Set(parts.map((p) => p.id));
   let id = String(base).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 100) || "part", n = 2;

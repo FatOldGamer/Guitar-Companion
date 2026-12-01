@@ -2,16 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {arrangeScore,createArrangementOptions} from '../src/arrangement.mjs';
-import {builderFromScore,applyCompositionEdit,remapArrangementState,compositionToText,mergeCompositionText} from '../src/composition-model.mjs';
-import {insertBuilderBar,removeBuilderBar,changeMeter,builderToScore} from '../src/chord-builder-model.mjs';
+import {builderFromScore,compositionToText,mergeCompositionText} from '../src/composition-model.mjs';
+import {insertBuilderBar,removeBuilderBar,changeMeter} from '../src/chord-builder-model.mjs';
 import {projectBytes,parseProject} from '../src/project.mjs';
 import {scoreTempoPoints,tempoAt} from '../src/tempo-model.mjs';
 import {performedPracticeMeasures} from '../src/practice.mjs';
 import {validateTempoRows} from '../src/workspace-model.mjs';
-import {finalizePartMaterialization} from '../src/materialization-context.mjs';
+import {compositionBasis,composerMaterial} from '../src/renderer/composer-material.mjs';
 
-// Exercise the real root orchestration functions without starting Electron,
-// mounting a DOM, or maintaining a second implementation of the workflow.
+// Tempo controls still live in the workspace shell. Exercise them without Electron.
 const main=await fs.readFile(new URL('../src/main.mjs',import.meta.url),'utf8');
 function declaration(name){
   const start=main.indexOf(`function ${name}(`);
@@ -20,10 +19,11 @@ function declaration(name){
   assert.ok(end>start,`Missing function boundary ${name}`);
   return main.slice(start,end+2);
 }
-function rootFlow(state){
-  return new Function('state','arrangeScore','applyCompositionEdit','remapArrangementState','builderToScore','defaults','defaultPractice','finalizePartMaterialization',
-    `${declaration('compositionBasis')}\n${declaration('composerMaterial')}\nreturn {compositionBasis,composerMaterial};`)
-    (state,arrangeScore,applyCompositionEdit,remapArrangementState,builderToScore,createArrangementOptions,{},finalizePartMaterialization);
+function rootFlow(state) {
+  return {
+    compositionBasis: () => compositionBasis(state),
+    composerMaterial: builder => composerMaterial(state,builder,{defaults:createArrangementOptions,defaultPractice:{}}),
+  };
 }
 function source(){
   const measures=Array.from({length:3},(_,index)=>({start:index*4,length:4,numerator:4,denominator:4,label:String(index+1),sourcePage:1}));

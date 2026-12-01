@@ -4,7 +4,7 @@ Een zelfstandige Windows-app voor gitaar en arrangementen met meerdere instrumen
 
 ## Gebruiken
 
-Start `release/Guitarist-Companion-0.5.25-Portable/Guitarist-Companion-0.5.25-Portable.exe`. De toepassing opent met een leeg bewerkbaar muziekblad. Kies links een werkbalk en klap de bijbehorende taak open om de knopgroepen te zien. **Werkmap** bevat openen, zoeken, nieuw muziekstuk, partijen en bronnen, en bewaren. **Arrangement** en **Gitaar** bevatten muziekbewerking en gitaargereedschap. Gebruik **Afspelen** voor tempo en oefeninstellingen, **Blad** voor vormgeving en export, en **Beeld** voor zichtbare notatie en vensters. De vaste snelkoppelingen staan boven en onder het blad. Meerdere catalogusbronnen van hetzelfde stuk staan onder één zoekresultaat.
+Start het portable bestand uit de gewenste map onder `Versies`. De toepassing opent met een leeg bewerkbaar muziekblad. Gebruik **Muziek** om te zoeken, bestanden te openen of een blad te maken. **Noten**, **Maten**, **Uitdrukking** en **Akkoorden** bevatten muziekbewerking en gitaargereedschap. Gebruik **Afspelen** voor oefenen, **Blad** voor opmaak, **Uitvoer** voor export en **Weergave** voor interface-instellingen en losse vensters. Meerdere catalogusbronnen van hetzelfde stuk staan onder één zoekresultaat.
 
 Klik in de notenbalk op de gewenste plek en druk **1** om een noot toe te voegen. **↑/↓** verplaatsen een noot één diatonische stap; **Delete** of **0** verwijderen deze. Klik in TAB op een snaar en toets de fret in; snel achtereen **1**, **2** geeft fret 12. **0** is daar een open snaar en **Delete** verwijdert. **Ctrl+Z/Ctrl+Y** herstellen bewerkingen. Een instappositie is ook met Tab bereikbaar.
 
@@ -40,7 +40,7 @@ Versie 0.2.2 vangt uitsluitend EPIPE-fouten van afgesloten stdout/stderr op voor
 
 ## Bouwen
 
-Gebruik een gratis opensource-editor zoals VSCodium en Node.js 22.12 of hoger. De app is een nieuw JavaScript-project. De muzieklogica, Windows-schil, interface en tests zijn voor dit project geschreven. Het oude Partituur Studio-project dient als functieoverzicht. De bibliotheken en de herkenningsbundel zijn onafhankelijk uit hun officiële distributie opgehaald.
+Gebruik een gratis opensource-editor zoals VSCodium en Node.js 22.18 of hoger. De app gebruikt JavaScript en TypeScript op Electron en Vite. De actuele architectuur en controlecommando’s staan in [AGENTS.md](AGENTS.md). De muzieklogica, Windows-schil, interface en tests zijn voor dit project geschreven. Het oude Partituur Studio-project dient als functieoverzicht. De bibliotheken en de herkenningsbundel zijn onafhankelijk uit hun officiële distributie opgehaald.
 
 ```powershell
 npm ci --no-audit --no-fund

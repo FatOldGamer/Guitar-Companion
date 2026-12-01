@@ -22,4 +22,19 @@ export default [
       }],
     },
   },
+  {
+    files: ['src/core/**/*.ts'],
+    rules: {
+      'no-restricted-syntax': ['error', { selector: 'TSAnyKeyword', message: 'Valideer onbekende gegevens met unknown.' }],
+    },
+  },
+  {
+    files: ['src/renderer/**/*.mjs'],
+    languageOptions: {
+      globals: Object.fromEntries([
+        'Blob', 'CSS', 'FormData', 'Option', 'URL', 'document', 'matchMedia', 'setTimeout', 'structuredClone', 'window',
+      ].map(name => [name, 'readonly'])),
+    },
+    rules: { 'no-undef': 'error' },
+  },
 ];
