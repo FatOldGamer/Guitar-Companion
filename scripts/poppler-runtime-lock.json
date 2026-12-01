@@ -1,0 +1,4809 @@
+{
+  "schema": "guitarist-companion-poppler-runtime-v1",
+  "version": "26.11.0",
+  "build": "h466caf0_1",
+  "entry": "Library/bin/pdftoppm.exe",
+  "origin": "Exact conda-forge win-64 packages; archive and contained DLL hashes verified before extraction.",
+  "files": [
+    {
+      "path": "Library/bin/brotlicommon.dll",
+      "bytes": 137728,
+      "sha256": "fceb6655fc49c5196eb35196223dc776ebadcf739d31f11599e276050da301f3"
+    },
+    {
+      "path": "Library/bin/brotlidec.dll",
+      "bytes": 52224,
+      "sha256": "c55bc6e9bc80e1e226c16469e06c0b7edd20f881d3960faa5c0d02a92a5f3d6d"
+    },
+    {
+      "path": "Library/bin/charset.dll",
+      "bytes": 12800,
+      "sha256": "4983c202d0424ad6e271741fb9453b7a833bb1697854bc37046db39618234f14"
+    },
+    {
+      "path": "Library/bin/deflate.dll",
+      "bytes": 177664,
+      "sha256": "6e3ddf8a9c567e31580aa381f058987c70848d2aead885e6d93edcf577aa68d4"
+    },
+    {
+      "path": "Library/bin/freetype.dll",
+      "bytes": 684032,
+      "sha256": "7a7fb5cf51bfab4f6b640c1850fc6371e9650c111f20af08a20479186d9058b5"
+    },
+    {
+      "path": "Library/bin/glib-2.0-0.dll",
+      "bytes": 1360896,
+      "sha256": "c11457bf8257f4d9997735fb2040dbb982414f11570fe92a5ae41ad2b3095d52"
+    },
+    {
+      "path": "Library/bin/graphite2.dll",
+      "bytes": 131072,
+      "sha256": "e477faad350b1641f08d4d20acd92dc5568a9b8edb34400d5fe436d3bf26b044"
+    },
+    {
+      "path": "Library/bin/harfbuzz-subset.dll",
+      "bytes": 1716224,
+      "sha256": "bc52295086d76f29ef58d7a821ed97c0019e0e5151771377513ac0654cfa2384"
+    },
+    {
+      "path": "Library/bin/harfbuzz.dll",
+      "bytes": 1391104,
+      "sha256": "3ae3a9f9f61f2652cfc2171952d5f6c9cf62ac8cdc2a066a81a51cb83338f638"
+    },
+    {
+      "path": "Library/bin/iconv.dll",
+      "bytes": 1086464,
+      "sha256": "4fe67a10b7455892ac546d79bc0b2ab2e3483135495255ea2c31d2c794c28e38"
+    },
+    {
+      "path": "Library/bin/icudt78.dll",
+      "bytes": 33110528,
+      "sha256": "18dd8e1881c5d378de868f8f2c2309d95d3f6757ef40868b76657e7a1f061a51"
+    },
+    {
+      "path": "Library/bin/icuuc78.dll",
+      "bytes": 2728448,
+      "sha256": "af525f3cb120014ded7c1b5c346ea00a5a488dee5d17b18e0172b6421e730737"
+    },
+    {
+      "path": "Library/bin/intl-8.dll",
+      "bytes": 224256,
+      "sha256": "19b198c14e5d54f3dd7b966f09458cc31566d9f2406c64ffc13b4386ce92ee6e"
+    },
+    {
+      "path": "Library/bin/jpeg8.dll",
+      "bytes": 695808,
+      "sha256": "0a5c1178b599856420b9afe3d9eb53e43ba83031123f3b72700d925023a752d5"
+    },
+    {
+      "path": "Library/bin/lcms2.dll",
+      "bytes": 583680,
+      "sha256": "604f26a5b125f7afed01606b2e459e4d072836851cebfcb4eae795ad4e98f8ed"
+    },
+    {
+      "path": "Library/bin/Lerc.dll",
+      "bytes": 542720,
+      "sha256": "76d43b04971621d196451044536a25d8f449558f47b111979bca72e9ad48a0df"
+    },
+    {
+      "path": "Library/bin/libcrypto-3-x64.dll",
+      "bytes": 7203840,
+      "sha256": "7ff26fb03c914b87e22f55c6abed6eda0bfbfc628f9c1f1fde67993ddf1f8d47"
+    },
+    {
+      "path": "Library/bin/libcurl.dll",
+      "bytes": 808448,
+      "sha256": "de5bbb95bfb356bb2f8e94582f09f2ff348f2234e48954ff1485e0eda6b145cb"
+    },
+    {
+      "path": "Library/bin/liblzma.dll",
+      "bytes": 188416,
+      "sha256": "8439ed3564a8dbbf6355e29c92e88fdf1f6dee096504149fc051104155c868a9"
+    },
+    {
+      "path": "Library/bin/libpng16.dll",
+      "bytes": 198656,
+      "sha256": "d4547a7b9f58e4525be0e8b16cb688e16f314ad8e199456c7217dc8835ad4152"
+    },
+    {
+      "path": "Library/bin/libssh2.dll",
+      "bytes": 260608,
+      "sha256": "69c35872dae1ed72e67388a4c64d51004dd15fc1be0901b2025da721d1496bb4"
+    },
+    {
+      "path": "Library/bin/msvcp140.dll",
+      "bytes": 643512,
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+    },
+    {
+      "path": "Library/bin/openjp2.dll",
+      "bytes": 360448,
+      "sha256": "5d11a0abfa2b679c22f0d91df66bd2abc83acb6988b050ad9e75ea0b0025e2b0"
+    },
+    {
+      "path": "Library/bin/pcre2-8.dll",
+      "bytes": 606720,
+      "sha256": "8c951f2bd00f5f439bc8757455938d842e97931ff09280d6792834dcb9051bdb"
+    },
+    {
+      "path": "Library/bin/pdftoppm.exe",
+      "bytes": 51200,
+      "sha256": "f11db8d383f3b68b00c56dd77d390e994e8fa81fd5ccee3c6fb9aa6902a8bc27"
+    },
+    {
+      "path": "Library/bin/poppler.dll",
+      "bytes": 6968832,
+      "sha256": "6d8b9ef43d1d41efb17068223d69c5d8630a4ca319b6361891b82540c4959450"
+    },
+    {
+      "path": "Library/bin/psl-5.dll",
+      "bytes": 77312,
+      "sha256": "24a1963f1684f342fbd2740c498cddd8f4dbf12846414d2b95637a1a24f86ba1"
+    },
+    {
+      "path": "Library/bin/tiff.dll",
+      "bytes": 504320,
+      "sha256": "5bbc407ccdeacf98e6126051c5a5f181991eb228a1d9486bd4999b49ed9d91a6"
+    },
+    {
+      "path": "Library/bin/vcruntime140.dll",
+      "bytes": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7"
+    },
+    {
+      "path": "Library/bin/vcruntime140_1.dll",
+      "bytes": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e"
+    },
+    {
+      "path": "Library/bin/zlib.dll",
+      "bytes": 90624,
+      "sha256": "f4f26ea6300c8449daad4650915e01ac80aafc6ca8b73a50be450f1fb66cdd63"
+    },
+    {
+      "path": "Library/bin/zstd.dll",
+      "bytes": 657408,
+      "sha256": "fcc1dc71b7df5489e37a78abab9c31d763570d55e93c67f388058c41c0d7b8df"
+    },
+    {
+      "path": "notices/graphite2/about.json",
+      "bytes": 553,
+      "sha256": "f9ae5bac0db3b593f7dd8a75a45ac4419f211f44e9b20e2de00c8735ae3ea2e6"
+    },
+    {
+      "path": "notices/graphite2/hash_input.json",
+      "bytes": 170,
+      "sha256": "26d9ae48fa8464463eb2f7bb1e9dff43f20b978de2b17e55e19e7054eea63537"
+    },
+    {
+      "path": "notices/graphite2/index.json",
+      "bytes": 322,
+      "sha256": "9a85c2a518f36d576ea431e9df7ed374872b0f00a2e08b3fcc6978cdbb9479f0"
+    },
+    {
+      "path": "notices/graphite2/licenses/COPYING",
+      "bytes": 1235,
+      "sha256": "2c272829ff23f182c8bf7ea12fedea69b0ae148663123ed5240c117cb129c9c1"
+    },
+    {
+      "path": "notices/graphite2/paths.json",
+      "bytes": 2233,
+      "sha256": "545294c0d1ed725a2e6846ca0e492ca2e8bda93a7ac13de97d4e7eebf66eb1ec"
+    },
+    {
+      "path": "notices/graphite2/recipe/001-graphite2-1.3.12-win64.patch",
+      "bytes": 1463,
+      "sha256": "8617a2c67a733a555edac7990c7dadeeef6c7e3ab5649083770f0531c9103fa4"
+    },
+    {
+      "path": "notices/graphite2/recipe/002-graphite2-1.2.1-pkgconfig.patch",
+      "bytes": 683,
+      "sha256": "602804e7618194ddd8ef0a78205720e52ddcfafbc5a9dbad63f7220bb2b848e3"
+    },
+    {
+      "path": "notices/graphite2/recipe/003-graphite2-1.3.13-staticbuild.patch",
+      "bytes": 2649,
+      "sha256": "ed6970c6b1209651c45e1f44416680a5def0f467ef593e6da48a47d8dc4b690d"
+    },
+    {
+      "path": "notices/graphite2/recipe/004-graphite2-1.3.12-dllimport-fix.patch",
+      "bytes": 3427,
+      "sha256": "df88d39d78c97d2831f14d6552039c30f5017cc314ff60b1826f29b29607c203"
+    },
+    {
+      "path": "notices/graphite2/recipe/build.bat",
+      "bytes": 314,
+      "sha256": "4a0a995d7510c67b159a43a4b1ca1f10a3d1d2d56acc19f62b23ba430cc16945"
+    },
+    {
+      "path": "notices/graphite2/recipe/build.sh",
+      "bytes": 511,
+      "sha256": "79f1a3a47c83c8c796e8d4ef9ddb58c8cd6f3d9018e5e0d98c7e9a832e86a94d"
+    },
+    {
+      "path": "notices/graphite2/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/graphite2/recipe/recipe.yaml",
+      "bytes": 1777,
+      "sha256": "ba5ca0a04ddd43a2c2ecd5ecb185cec7616d39821470d9a1bada1f0e85388572"
+    },
+    {
+      "path": "notices/graphite2/recipe/rendered_recipe.yaml",
+      "bytes": 27408,
+      "sha256": "104f541069aa9ee98c2e2fcb87241a72dfb53f7bd3740aa70441eb7986ca7128"
+    },
+    {
+      "path": "notices/graphite2/recipe/variant_config.yaml",
+      "bytes": 140,
+      "sha256": "c78b03c0b7393b51d9850ee35aa90c15e02048316238e7fc102ecff8919bf1f1"
+    },
+    {
+      "path": "notices/icu/about.json",
+      "bytes": 613,
+      "sha256": "8d3b24b10ff7bd03dd639df73c43874d34603c85b95888a90ca0d012a63f5e87"
+    },
+    {
+      "path": "notices/icu/hash_input.json",
+      "bytes": 170,
+      "sha256": "26d9ae48fa8464463eb2f7bb1e9dff43f20b978de2b17e55e19e7054eea63537"
+    },
+    {
+      "path": "notices/icu/index.json",
+      "bytes": 300,
+      "sha256": "707f5f16f7a583a8a13f2d224d4101fd2acf45f41d673b0cf0239d09f171e14f"
+    },
+    {
+      "path": "notices/icu/licenses/LICENSE",
+      "bytes": 27718,
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+    },
+    {
+      "path": "notices/icu/paths.json",
+      "bytes": 56400,
+      "sha256": "b0d40d141a87d76af387f2ec12553e40fa9da0b5ebcab9baa30c433bfae8bfdb"
+    },
+    {
+      "path": "notices/icu/recipe/build.bat",
+      "bytes": 1822,
+      "sha256": "673158574aa22dffc2ec1637cac7af2ae0113406b5d18e038a6576ef034c7b53"
+    },
+    {
+      "path": "notices/icu/recipe/build.sh",
+      "bytes": 2945,
+      "sha256": "2355d58841b377ec03cf0a75eb775cc2b0da1fe80e60cf38dacadab73f827135"
+    },
+    {
+      "path": "notices/icu/recipe/conda_build_config.yaml",
+      "bytes": 258,
+      "sha256": "ae32437ac05fcba248ec3d0cdb231b9c3437878d1b8babda72423be26fe4eaa2"
+    },
+    {
+      "path": "notices/icu/recipe/de.txt",
+      "bytes": 30469,
+      "sha256": "a7e461856d33a158fc6120d7077303eeea77e0dccc7e17052843c2c805b95811"
+    },
+    {
+      "path": "notices/icu/recipe/gb-18030-2000.ucm",
+      "bytes": 703836,
+      "sha256": "13e6e0bafc659635ffe7b4aae833b68d9a63ca37cea02d10f3d7f20d746dab31"
+    },
+    {
+      "path": "notices/icu/recipe/icu-config.patch",
+      "bytes": 343,
+      "sha256": "33e45c34d54a8dda36289b12710f736044c4d9fc4d8d4d6295ac0a6d33e7b3e0"
+    },
+    {
+      "path": "notices/icu/recipe/icu4c-4_9_1-mingw-w64-mkdir-compatibility.patch",
+      "bytes": 493,
+      "sha256": "7cbbf20e3d015d0a9e81c3c0b2598848c71d09e0b9a5cf20540cf35a1183e2a3"
+    },
+    {
+      "path": "notices/icu/recipe/mach-port-t.patch",
+      "bytes": 667,
+      "sha256": "ed7d471c67396a168bfa9f9ee016490a1046c2fb038cc1b63b937611a8bb1e0e"
+    },
+    {
+      "path": "notices/icu/recipe/no-libm-pkgconfig-win.patch",
+      "bytes": 589,
+      "sha256": "8fa778cd10673fbfeeb76adb645faf8f6aa3d38b6a2fda1d31b3ca70693ced33"
+    },
+    {
+      "path": "notices/icu/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/icu/recipe/recipe.yaml",
+      "bytes": 2108,
+      "sha256": "1a89bc76b57bfd9aa498f7d7b1fb14a4346868855a57ebb80ee681eaeb626bb7"
+    },
+    {
+      "path": "notices/icu/recipe/rendered_recipe.yaml",
+      "bytes": 72008,
+      "sha256": "ec5010a9f615fca2baf9ad62cc50671e9ba4946e319b66daa934dd13fbfab610"
+    },
+    {
+      "path": "notices/icu/recipe/run_test.bat",
+      "bytes": 423,
+      "sha256": "1eab005579f6124e773eac0b6a3636903ff5e5ab35aec53e92c4b4c091ed7591"
+    },
+    {
+      "path": "notices/icu/recipe/run_test.sh",
+      "bytes": 749,
+      "sha256": "8491d25b0f73eab20b0659b356e777c3069c7ec53a794c134cb43c14d3f5d951"
+    },
+    {
+      "path": "notices/icu/recipe/test.c",
+      "bytes": 138,
+      "sha256": "3fc343516d013978f3378ebf659ff566d80a956801bf5ef85b0b7f0a60ad1667"
+    },
+    {
+      "path": "notices/icu/recipe/variant_config.yaml",
+      "bytes": 140,
+      "sha256": "c78b03c0b7393b51d9850ee35aa90c15e02048316238e7fc102ecff8919bf1f1"
+    },
+    {
+      "path": "notices/lcms2/about.json",
+      "bytes": 12111,
+      "sha256": "37681e495d20e808b5e009aa9fd8d9410e7706ef5c90d74af03b21156f0fa2e4"
+    },
+    {
+      "path": "notices/lcms2/hash_input.json",
+      "bytes": 188,
+      "sha256": "b4161a7a5b16f649c07ce1d3db6b829b4d22a55cf25606c42a84145e7c282530"
+    },
+    {
+      "path": "notices/lcms2/index.json",
+      "bytes": 415,
+      "sha256": "8d1b24d3127df89b7af200ad6da1c60f83e63e7b917f7f9bb9ed6beb4a232572"
+    },
+    {
+      "path": "notices/lcms2/licenses/LICENSE",
+      "bytes": 1080,
+      "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31"
+    },
+    {
+      "path": "notices/lcms2/paths.json",
+      "bytes": 2201,
+      "sha256": "d589e466ca8dda25a6b9074c435a0b13604baa84ea71371b366c8e89ed420bd0"
+    },
+    {
+      "path": "notices/lcms2/recipe/bld.bat",
+      "bytes": 1931,
+      "sha256": "9b45334f8885e46af3f76de916db9fe551384966f3588ad7908b8c1eeef4270c"
+    },
+    {
+      "path": "notices/lcms2/recipe/build.sh",
+      "bytes": 477,
+      "sha256": "44708927106e3e13a9cf870de5633e0c2b8b0763230127d91c01c776ec6c7c3b"
+    },
+    {
+      "path": "notices/lcms2/recipe/conda_build_config.yaml",
+      "bytes": 675,
+      "sha256": "7594e02f91af75938cc2de0e46abfb4d9b624418fa2d95a0b8a5438c94bda63d"
+    },
+    {
+      "path": "notices/lcms2/recipe/meta.yaml",
+      "bytes": 2347,
+      "sha256": "cd829bd96eafa10aa37df109659d43029f3ed0224b0d659e73e919f2a7916503"
+    },
+    {
+      "path": "notices/lcms2/recipe/meta.yaml.template",
+      "bytes": 1328,
+      "sha256": "441e0dd3c81a32b4779b9b70ca60ce4c023c6827b5f9ceb8b85388fb427dd142"
+    },
+    {
+      "path": "notices/lcms2/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/lcms2/recipe/win_jpegturbo.patch",
+      "bytes": 7370,
+      "sha256": "f396b209ee4d984569d73c1d37471cac59d270f49b087994ae68c63ed6043b00"
+    },
+    {
+      "path": "notices/lerc/about.json",
+      "bytes": 12429,
+      "sha256": "37d4ad1424743cb4c3ceb92d4b0b4bc7e5083cd95bfec2e91a5691ed6ed3e742"
+    },
+    {
+      "path": "notices/lerc/hash_input.json",
+      "bytes": 170,
+      "sha256": "8c56d2d7b4b51e84720ae4f94520d3e9fe231d52a933c7e251031bbc56bbc99a"
+    },
+    {
+      "path": "notices/lerc/index.json",
+      "bytes": 355,
+      "sha256": "8c5ea3bd028c12733ec3185bdb2c5015437e7fa782beee64fd56e54d86cbd65d"
+    },
+    {
+      "path": "notices/lerc/licenses/LICENSE",
+      "bytes": 9198,
+      "sha256": "77a8b761727c75e2167b15bfdf61b2c0bcf8792271228bebe80779106ad00671"
+    },
+    {
+      "path": "notices/lerc/paths.json",
+      "bytes": 1170,
+      "sha256": "8bd09a72537ce5bffa410743c008e619ca2c67b091234070a4898ddb7d2bf864"
+    },
+    {
+      "path": "notices/lerc/recipe/bld.bat",
+      "bytes": 338,
+      "sha256": "cbb7363f095c80c1c61e3d9d7c0af38e66805c636a1141139d588c8309227abd"
+    },
+    {
+      "path": "notices/lerc/recipe/build.sh",
+      "bytes": 249,
+      "sha256": "3651b381c78a24dcd7a85e842cecb99cf87bd83b69c7773c2ca637838d5185a6"
+    },
+    {
+      "path": "notices/lerc/recipe/conda_build_config.yaml",
+      "bytes": 638,
+      "sha256": "0edebf6405c04da21211f5fb0de8151c6d925c40896979dd8aaa26a1757a17b4"
+    },
+    {
+      "path": "notices/lerc/recipe/meta.yaml",
+      "bytes": 2444,
+      "sha256": "a3981306da8b740af26c5037a6d418320839401f9ff5f01d32086f06463a2bb4"
+    },
+    {
+      "path": "notices/lerc/recipe/meta.yaml.template",
+      "bytes": 1584,
+      "sha256": "5de09144b14d598be910ef05e57f1dabc4abf7a33631f696cc338935a97739d0"
+    },
+    {
+      "path": "notices/lerc/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libbrotlicommon/about.json",
+      "bytes": 12118,
+      "sha256": "28c12138001ef02d7738945364700c29757094835de883c1b1355ad20815d8cb"
+    },
+    {
+      "path": "notices/libbrotlicommon/hash_input.json",
+      "bytes": 154,
+      "sha256": "13a8bd5ae847a8ade7444574612ffcec0565e65eb672aea8ae0165f0d76ee0ca"
+    },
+    {
+      "path": "notices/libbrotlicommon/index.json",
+      "bytes": 328,
+      "sha256": "d5cfd3f3582a9780318c02d7ff30da7298a76d674e4cae6fb942d53c80020b2a"
+    },
+    {
+      "path": "notices/libbrotlicommon/licenses/LICENSE",
+      "bytes": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+    },
+    {
+      "path": "notices/libbrotlicommon/paths.json",
+      "bytes": 1858,
+      "sha256": "b8e8f7be6e11755f8d23eb00dab464ddf795c58ffd3700ae94350a30682f7d65"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/conda_build_config.yaml",
+      "bytes": 718,
+      "sha256": "96fb5450505a3f97a66cf3763ce405af2419edac897df59d9c7182e545f696ab"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/install_library.bat",
+      "bytes": 1491,
+      "sha256": "6b797a5a9cbf8f47bb06b5c59b9570a2de460d9e804dcd67b6d6760d0cd7f41a"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/meta.yaml",
+      "bytes": 2093,
+      "sha256": "86b2d78059f1711bc2eebdc50c6ccb1a0196fd699b55324f31ea49e79a39fea0"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/bld.bat",
+      "bytes": 531,
+      "sha256": "eacc923a7ff2421ff8d9feed86a0b2410b3fc528ecc7a86d0a38bf3fea520e0a"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/build.sh",
+      "bytes": 477,
+      "sha256": "4853eb32c33b549921b7715e9aaa07f9e3d27b6990b05e213a6594bafa30a8c2"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/install_library.bat",
+      "bytes": 1491,
+      "sha256": "6b797a5a9cbf8f47bb06b5c59b9570a2de460d9e804dcd67b6d6760d0cd7f41a"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/install_library.sh",
+      "bytes": 656,
+      "sha256": "91af8e9489555cf1a41e81022806631d01d314377af260068d80dfcdf34d20a6"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/install_python.bat",
+      "bytes": 129,
+      "sha256": "e36f876729d6009dc1c1cb74f5e2c63df81f490fd5fbba34e68f694618af1121"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/install_python.sh",
+      "bytes": 28,
+      "sha256": "e04fd8b52e893fa76d36c77df0f8fe13f03fd0a117a6df06057d91d61d786aca"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/meta.yaml",
+      "bytes": 7058,
+      "sha256": "5b3b3c513d7ed0840c5f685ed444febc6ba4fffa967359a6ed213fa6703919a0"
+    },
+    {
+      "path": "notices/libbrotlicommon/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libbrotlidec/about.json",
+      "bytes": 12118,
+      "sha256": "28c12138001ef02d7738945364700c29757094835de883c1b1355ad20815d8cb"
+    },
+    {
+      "path": "notices/libbrotlidec/hash_input.json",
+      "bytes": 180,
+      "sha256": "c500afaff27eb9f679ae6e2e231cde1b77e39c44fd53a8feffd605594dea5776"
+    },
+    {
+      "path": "notices/libbrotlidec/index.json",
+      "bytes": 366,
+      "sha256": "f34320bed35d28607037faa7e6bd699f8d4d002eb1ce85c3c52d6d387f84720d"
+    },
+    {
+      "path": "notices/libbrotlidec/licenses/LICENSE",
+      "bytes": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+    },
+    {
+      "path": "notices/libbrotlidec/paths.json",
+      "bytes": 776,
+      "sha256": "6d02ac1100b503f8db975f2ed43ffe45025c08fd3fa067f4bd1a08fdb09dd790"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/conda_build_config.yaml",
+      "bytes": 718,
+      "sha256": "96fb5450505a3f97a66cf3763ce405af2419edac897df59d9c7182e545f696ab"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/install_library.bat",
+      "bytes": 1491,
+      "sha256": "6b797a5a9cbf8f47bb06b5c59b9570a2de460d9e804dcd67b6d6760d0cd7f41a"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/meta.yaml",
+      "bytes": 2158,
+      "sha256": "a5cf729dda4e1719a30f70fbf9127eb2efc0278ecd36ecf6b2cb427574ed3f40"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/bld.bat",
+      "bytes": 531,
+      "sha256": "eacc923a7ff2421ff8d9feed86a0b2410b3fc528ecc7a86d0a38bf3fea520e0a"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/build.sh",
+      "bytes": 477,
+      "sha256": "4853eb32c33b549921b7715e9aaa07f9e3d27b6990b05e213a6594bafa30a8c2"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/install_library.bat",
+      "bytes": 1491,
+      "sha256": "6b797a5a9cbf8f47bb06b5c59b9570a2de460d9e804dcd67b6d6760d0cd7f41a"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/install_library.sh",
+      "bytes": 656,
+      "sha256": "91af8e9489555cf1a41e81022806631d01d314377af260068d80dfcdf34d20a6"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/install_python.bat",
+      "bytes": 129,
+      "sha256": "e36f876729d6009dc1c1cb74f5e2c63df81f490fd5fbba34e68f694618af1121"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/install_python.sh",
+      "bytes": 28,
+      "sha256": "e04fd8b52e893fa76d36c77df0f8fe13f03fd0a117a6df06057d91d61d786aca"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/meta.yaml",
+      "bytes": 7058,
+      "sha256": "5b3b3c513d7ed0840c5f685ed444febc6ba4fffa967359a6ed213fa6703919a0"
+    },
+    {
+      "path": "notices/libbrotlidec/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libcurl/about.json",
+      "bytes": 12482,
+      "sha256": "175c7c5be8cb4f1afe17ad88ebd43b7b36a0adf33222bd140fb692018a1b785a"
+    },
+    {
+      "path": "notices/libcurl/hash_input.json",
+      "bytes": 219,
+      "sha256": "2c7cb89559a5b1b522a66dd9b9980f3ccf32904025de0f16dcc7560741eb0d85"
+    },
+    {
+      "path": "notices/libcurl/index.json",
+      "bytes": 479,
+      "sha256": "b2d2376591217f64105986e21eec05d99437011a6684e3dae2c287bd7788b76e"
+    },
+    {
+      "path": "notices/libcurl/licenses/COPYING",
+      "bytes": 1088,
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+    },
+    {
+      "path": "notices/libcurl/paths.json",
+      "bytes": 3314,
+      "sha256": "1382b5516bac6bbd410c6c07f3ca0226f0624819d3881217dbc79ff4f07e4af4"
+    },
+    {
+      "path": "notices/libcurl/recipe/conda_build_config.yaml",
+      "bytes": 696,
+      "sha256": "b4f6828489b414203f74bc8084206a19714ace687f62fc50bf1487dd05119f9c"
+    },
+    {
+      "path": "notices/libcurl/recipe/meta.yaml",
+      "bytes": 2186,
+      "sha256": "03e4fd736c1c605d395526f7b66b4b8e05fabfee56de05a52a434c7fea2decdc"
+    },
+    {
+      "path": "notices/libcurl/recipe/parent/bld.bat",
+      "bytes": 2217,
+      "sha256": "3f6d6bdd7f178a331abaa62e77a8260dbaa3a569ecd7043b264ff41652dc0260"
+    },
+    {
+      "path": "notices/libcurl/recipe/parent/build.sh",
+      "bytes": 895,
+      "sha256": "add9d2d7e1f59523431efab07e296340344ae81e8705c5a46bd05f1787d126de"
+    },
+    {
+      "path": "notices/libcurl/recipe/parent/meta.yaml",
+      "bytes": 4704,
+      "sha256": "efaabaffbe2f516948bbd3167b307e1fec7e46fb3f02992cd09b320b643187e2"
+    },
+    {
+      "path": "notices/libcurl/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libdeflate/about.json",
+      "bytes": 12160,
+      "sha256": "80143285d64fb81314f73b1bec1b5a6b6d188b33895115c2fd8bfb3647f04883"
+    },
+    {
+      "path": "notices/libdeflate/hash_input.json",
+      "bytes": 150,
+      "sha256": "8410bdcf59432c452b08780c419db419b726802c78938c19da38eae1041672c0"
+    },
+    {
+      "path": "notices/libdeflate/index.json",
+      "bytes": 322,
+      "sha256": "1b701c503e348b6d2bbadcc980850607ec73e335a2c637de0bc05c3bf631589c"
+    },
+    {
+      "path": "notices/libdeflate/licenses/COPYING",
+      "bytes": 1078,
+      "sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a"
+    },
+    {
+      "path": "notices/libdeflate/paths.json",
+      "bytes": 2357,
+      "sha256": "84a691ecd4a270e61cb98ae2a57adff6b5ecd2bc03846655341b15b75349ab5b"
+    },
+    {
+      "path": "notices/libdeflate/recipe/bld.bat",
+      "bytes": 376,
+      "sha256": "18188c5902c6df4519ca364b6cebabecd8c95a1950016dc985f8a4756a950ad4"
+    },
+    {
+      "path": "notices/libdeflate/recipe/build.sh",
+      "bytes": 179,
+      "sha256": "aa5841fb23c87bb0ea54c4df3ced3917deae5790bf60d59ef709629bd2b01a2d"
+    },
+    {
+      "path": "notices/libdeflate/recipe/conda_build_config.yaml",
+      "bytes": 647,
+      "sha256": "cfd14d4285fe76e4f249ce71a7a40d5b2e9bbccf265042ca15e27bf73bb2942c"
+    },
+    {
+      "path": "notices/libdeflate/recipe/meta.yaml",
+      "bytes": 2265,
+      "sha256": "edc59dd2bc769474fcdae3f7bdd079e145338c437e3b9218ca37142f070e0764"
+    },
+    {
+      "path": "notices/libdeflate/recipe/meta.yaml.template",
+      "bytes": 1181,
+      "sha256": "6c84a2b5e9c1fd29d98cf9140afa666b152644ade539f71cacdd36519bc6c342"
+    },
+    {
+      "path": "notices/libdeflate/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libfreetype6/about.json",
+      "bytes": 12399,
+      "sha256": "387e962a4eed953c13157cdc878bd06ba950e2edb983836076d275e34619e29c"
+    },
+    {
+      "path": "notices/libfreetype6/hash_input.json",
+      "bytes": 181,
+      "sha256": "5d80a01a02e13c4ad48c5cf9ad03ef796e0da78fb7c0be6a71df7bb8f0dd08ca"
+    },
+    {
+      "path": "notices/libfreetype6/index.json",
+      "bytes": 456,
+      "sha256": "a836ede695c17517553033812ff408c532ecea413404d39025387dada376e132"
+    },
+    {
+      "path": "notices/libfreetype6/licenses/FTL.TXT",
+      "bytes": 6743,
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+    },
+    {
+      "path": "notices/libfreetype6/licenses/GPLv2.TXT",
+      "bytes": 17994,
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18"
+    },
+    {
+      "path": "notices/libfreetype6/licenses/LICENSE.TXT",
+      "bytes": 2149,
+      "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+    },
+    {
+      "path": "notices/libfreetype6/paths.json",
+      "bytes": 252,
+      "sha256": "beff4e800bf47c15335e78b62bb8aa6b5fb4deb951edbb1e7c07bd07302938f1"
+    },
+    {
+      "path": "notices/libfreetype6/recipe/conda_build_config.yaml",
+      "bytes": 668,
+      "sha256": "42df1a21cd8d8733046e1538e1adbd20e916da46fd59099cf9778701ae96224f"
+    },
+    {
+      "path": "notices/libfreetype6/recipe/meta.yaml",
+      "bytes": 1590,
+      "sha256": "9a09d20c0855b719fe5cd4577e0d90be57f288051f432f32e1441bdf29781a6a"
+    },
+    {
+      "path": "notices/libfreetype6/recipe/parent/bld.bat",
+      "bytes": 1129,
+      "sha256": "6b54cdd9192aa602d2fcdcd86c953584a82431cf8b152a16a224feb1ea1efd56"
+    },
+    {
+      "path": "notices/libfreetype6/recipe/parent/build.sh",
+      "bytes": 928,
+      "sha256": "9880b79b92b4ab21a2bcb60803249be8b58ddb1513e7a48e8340b4d138539e58"
+    },
+    {
+      "path": "notices/libfreetype6/recipe/parent/conda_build_config.yaml",
+      "bytes": 80,
+      "sha256": "bc4ed5d52d3152415c5b67dae72f62045bb2d02beae178df7cbd088c9fa7cfa0"
+    },
+    {
+      "path": "notices/libfreetype6/recipe/parent/meta.yaml",
+      "bytes": 5011,
+      "sha256": "334760a4bce422805b64ef49b2dbf81cc246fda8069adbb11df61ffd63f7cd0d"
+    },
+    {
+      "path": "notices/libfreetype6/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libglib/about.json",
+      "bytes": 687,
+      "sha256": "8b3bf9a8d343e8d54fe6d44849cc068e70cdb7b2cedd8fb71adf50da2a81e58b"
+    },
+    {
+      "path": "notices/libglib/hash_input.json",
+      "bytes": 229,
+      "sha256": "08796adaa604f989a7140791de7f39020eac795436a157e74eaa148f602dd80a"
+    },
+    {
+      "path": "notices/libglib/index.json",
+      "bytes": 514,
+      "sha256": "06d790bc1b9f3ec74f72ada5e3a278ec602b3a05e29fb957e8cac1305489f5f4"
+    },
+    {
+      "path": "notices/libglib/licenses/LICENSES/LGPL-2.1-or-later.txt",
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb"
+    },
+    {
+      "path": "notices/libglib/paths.json",
+      "bytes": 96003,
+      "sha256": "d75b20199a851bcb2f5a243d3038c3bb681b6c98eb023d1e8a3c02f9de2b8577"
+    },
+    {
+      "path": "notices/libglib/recipe/build.bat",
+      "bytes": 1985,
+      "sha256": "305a66f2261164ede330521b798b91b7e08818bb3cef31768627f116baedd5b2"
+    },
+    {
+      "path": "notices/libglib/recipe/build.sh",
+      "bytes": 6439,
+      "sha256": "8723930d41d72435ccee992f2589b366aa3107ee73c51e7f12d14ba0e7509d4d"
+    },
+    {
+      "path": "notices/libglib/recipe/install.bat",
+      "bytes": 3527,
+      "sha256": "7c8a3ac8e5e9286300d403dfcb63bdad8f93837f0a1eb668b1d2f6c03d57efb5"
+    },
+    {
+      "path": "notices/libglib/recipe/install.sh",
+      "bytes": 3846,
+      "sha256": "14f9b59df5965d8651720f6638d475c573e97b456dcbcd59604b19f6ba7092a9"
+    },
+    {
+      "path": "notices/libglib/recipe/patches/0001-Remove-hard-coded-paths.patch",
+      "bytes": 1352,
+      "sha256": "58c954e5fd696906a4fb7543302a38e207f919260d9d2e25fc0c7ba6c564bd40"
+    },
+    {
+      "path": "notices/libglib/recipe/patches/0002-crossplatform-test-tweaks.patch",
+      "bytes": 7190,
+      "sha256": "798945a991ec0fd9ba6a6e6be45d374676e2ff243523985cd5cb50f4f78d5bbc"
+    },
+    {
+      "path": "notices/libglib/recipe/patches/0003-Attempt-to-mask-out-qemu-failing-tests.patch",
+      "bytes": 2240,
+      "sha256": "b543c8d361c0e237b3678f6f74d2e12d2d26283805d558fa8f5ecf22dc064f04"
+    },
+    {
+      "path": "notices/libglib/recipe/patches/0004-Manually-link-with-libiconv-whenever-we-use-libintl..patch",
+      "bytes": 2865,
+      "sha256": "d7954174c9a10e1314212b59615dd70a562a5cc8870d8bd1a4d1231dba863316"
+    },
+    {
+      "path": "notices/libglib/recipe/patches/0005-Increase-some-test-timeouts.patch",
+      "bytes": 769,
+      "sha256": "ac1c1ae53666a3dc4e617ee213fb38655a76ef211f92c1c163debd791f6ba4a3"
+    },
+    {
+      "path": "notices/libglib/recipe/patches/0006-Skip-flaky-tests-on-linux64-CI.patch",
+      "bytes": 2025,
+      "sha256": "bc2707de9b08fd64c1218e54e0c4212f7d19f74e076941bc575c98648ea20375"
+    },
+    {
+      "path": "notices/libglib/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libglib/recipe/recipe.yaml",
+      "bytes": 11492,
+      "sha256": "f3c6705f1575cdfbbc606d1eb83c9117bd16c85103e8dc7622e5f788cfb74405"
+    },
+    {
+      "path": "notices/libglib/recipe/rendered_recipe.yaml",
+      "bytes": 86598,
+      "sha256": "a902b668de96275550daabcba62e7cfc040773b630a9ec2cf81b7f92b79c07b2"
+    },
+    {
+      "path": "notices/libglib/recipe/scripts/activate.sh",
+      "bytes": 129,
+      "sha256": "dc80b6e91af1d457691a19ea87828c00f7279803f0ac663ce958ab907e78f94d"
+    },
+    {
+      "path": "notices/libglib/recipe/scripts/deactivate.sh",
+      "bytes": 251,
+      "sha256": "eb2db1734b1fd3148bbff061b37d8d265f8720b41165c0193a1b75a0e3614426"
+    },
+    {
+      "path": "notices/libglib/recipe/test-win.bat",
+      "bytes": 1300,
+      "sha256": "0cdc28ffda5170ffa28959f13f066519c83fb44c2617549ea4bf0add73852753"
+    },
+    {
+      "path": "notices/libglib/recipe/test.c",
+      "bytes": 216,
+      "sha256": "0a70e6721a5bd490134537b97c56db1aed8a84e65169987f34b7a289c7751cbd"
+    },
+    {
+      "path": "notices/libglib/recipe/variant_config.yaml",
+      "bytes": 187,
+      "sha256": "35ca60a8b4b774ae21daa3542534bc9b204b52380d274e21d6f3362f1d7a5ded"
+    },
+    {
+      "path": "notices/libharfbuzz/about.json",
+      "bytes": 12406,
+      "sha256": "ec76e6ad0b5133f726d5408188816b66f0e892801ed11c3e3c64b9497cc67f13"
+    },
+    {
+      "path": "notices/libharfbuzz/hash_input.json",
+      "bytes": 276,
+      "sha256": "2aff106587da5323bad83d51476d7f8187c01b9b77bf2e9353fc923293588ab6"
+    },
+    {
+      "path": "notices/libharfbuzz/index.json",
+      "bytes": 603,
+      "sha256": "9d14a8797437a86df5518dd93a3c5fa82c4b078a6d2cb086a1417d5216d16e36"
+    },
+    {
+      "path": "notices/libharfbuzz/licenses/COPYING",
+      "bytes": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+    },
+    {
+      "path": "notices/libharfbuzz/paths.json",
+      "bytes": 1974,
+      "sha256": "039092859240bda381e8794f8612b129998880f74a88bddc2030f09b65777f74"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/conda_build_config.yaml",
+      "bytes": 714,
+      "sha256": "03e79fed71f74aad5695fc1b0508eed11fe248f96678f712044dbfdbf6bb3004"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/install_pkg.bat",
+      "bytes": 118,
+      "sha256": "9661db810da5061711809eaf9ad85187defd20d348db2a94017b904d216a5ae4"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/meta.yaml",
+      "bytes": 4987,
+      "sha256": "385f326d155d8cc7fe8de1b56082a902d71751f148cebb9b1cfe3757c8dd5f9d"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/bld.bat",
+      "bytes": 530,
+      "sha256": "a4db4ad7511ccd316a796e016e1068d5edf444a9d10213a50d6afa6366cbb39b"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/build.sh",
+      "bytes": 3689,
+      "sha256": "9c8f78c0e70de2e66c5d8843a348d9a7687fc73d43f62408fd858fa7c4064c26"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/install_pkg.bat",
+      "bytes": 118,
+      "sha256": "9661db810da5061711809eaf9ad85187defd20d348db2a94017b904d216a5ae4"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/install_pkg.sh",
+      "bytes": 767,
+      "sha256": "ff120e615bb815a1f8defdc0a23372d121837757dce92b0bf1e60e3bc7b15636"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/meta.yaml",
+      "bytes": 5963,
+      "sha256": "8f68dfd5ae74337f1e41d8cb822d57aaa94aebd0d1978f6bc09b6066a93d09d1"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/patches/0001-Revert-meson-fix-generating-introspection.patch",
+      "bytes": 814,
+      "sha256": "356f26cb49efa4a71c74cda7c4306f264292860361b96b5fb627758738f136fe"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libharfbuzz/recipe/parent/run_test.py",
+      "bytes": 156,
+      "sha256": "a76499aebc19015f314e0ab118d77d527d81b0a680a01508a0968e63c365b06f"
+    },
+    {
+      "path": "notices/libiconv/about.json",
+      "bytes": 12494,
+      "sha256": "fcd9ed69b0039678659440a9dc8c1f69af1577cc29e1498b3f1814121de4cb0b"
+    },
+    {
+      "path": "notices/libiconv/hash_input.json",
+      "bytes": 145,
+      "sha256": "49cb139f8890cb10178f01584ecea394bcabe7e2133ec71e1da8065c0405b84e"
+    },
+    {
+      "path": "notices/libiconv/index.json",
+      "bytes": 330,
+      "sha256": "4e0ebd6397feaf0d3482fd85e12c6d9438c9175e5ea2bd058f5c6ffb21ea74bc"
+    },
+    {
+      "path": "notices/libiconv/licenses/COPYING.LIB",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    {
+      "path": "notices/libiconv/paths.json",
+      "bytes": 1486,
+      "sha256": "1625bcb27244a93ee92d5afbf864ccd9f4bb95f3b408913e27a0e80760f0048a"
+    },
+    {
+      "path": "notices/libiconv/recipe/conda_build_config.yaml",
+      "bytes": 642,
+      "sha256": "6d1f48dd917bea3cf90063f8eed29e182dbd86dcf984de7f866594e5debd1587"
+    },
+    {
+      "path": "notices/libiconv/recipe/install.bat",
+      "bytes": 301,
+      "sha256": "4742e7eec31aff93feac2a9436de736e2024f28d4b634f086f9b91e62322809c"
+    },
+    {
+      "path": "notices/libiconv/recipe/meta.yaml",
+      "bytes": 2661,
+      "sha256": "b2f43a529a82a8d1c3c2d99daf91bcbae0b6f07787d44b572199dd4178139313"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/bld.bat",
+      "bytes": 320,
+      "sha256": "a679c82d9334dfbb8b96067b0304c00f175ba7d6328e952004a344f9e309f753"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/build.sh",
+      "bytes": 640,
+      "sha256": "927b8422d6a68b47134c639c28eb36e46b6f575a2b2d6f0dab56340842aeb36b"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/CMakeLists.txt.patch",
+      "bytes": 2472,
+      "sha256": "e57ef6b173a3158f8cf8f0ab3bef50234feadbc01b7e4fd849687348f4b39a14"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/conda_build_config.yaml",
+      "bytes": 41,
+      "sha256": "edda29eb47d36e65eba65ce785b037f250fad8072313b23c5209fad072297771"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/config.h.patch",
+      "bytes": 32988,
+      "sha256": "1744fbb2ac3a9dcebd7d3336720c530b8b7046ea0234c5981a022d93cd067ab6"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/configure.cmake.patch",
+      "bytes": 13551,
+      "sha256": "1ac9507ee0b5da7ae318c64ba536ead55544c579120e768fc4cd9c751cc37d9e"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/glibc.patch",
+      "bytes": 579,
+      "sha256": "e1d9338b87e933202059a1dd5a5751bc7cb8ca315569ccf9d185f9947de68922"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/install.bat",
+      "bytes": 301,
+      "sha256": "4742e7eec31aff93feac2a9436de736e2024f28d4b634f086f9b91e62322809c"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/install.sh",
+      "bytes": 797,
+      "sha256": "4ad4390d0f714744dafec34be9be4b13a89f76b786d6709624f5c7e126e2c613"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/meta.yaml",
+      "bytes": 4931,
+      "sha256": "f6e971d192d3948758505031c8f3a12b484ba2c70344f161b69c5614230bf732"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libiconv/recipe/parent/utf_8_mac.patch",
+      "bytes": 79940,
+      "sha256": "1f522172809a154e54f77b21636f2e0e883c990f58d0f4c869f35cb0dbbcde64"
+    },
+    {
+      "path": "notices/libintl/about.json",
+      "bytes": 12340,
+      "sha256": "3baedfe10074838f40f466e696b3bd68577dad78ad543cfe31351ad9ce569e5b"
+    },
+    {
+      "path": "notices/libintl/hash_input.json",
+      "bytes": 97,
+      "sha256": "82ad5a3c365a763d8bbb3fa7dec158aace1af4f64c6dc906eca6fef67e57bb74"
+    },
+    {
+      "path": "notices/libintl/index.json",
+      "bytes": 281,
+      "sha256": "48d6279491252b3825b19f53ec7ff1c6ea08025816e4f5e803a95c7ac46d0b45"
+    },
+    {
+      "path": "notices/libintl/licenses/COPYING",
+      "bytes": 35151,
+      "sha256": "e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b"
+    },
+    {
+      "path": "notices/libintl/paths.json",
+      "bytes": 250,
+      "sha256": "9b0e58f46728930e6808a8c95b37aae6c42a22e48271505dd38401da2806f696"
+    },
+    {
+      "path": "notices/libintl/recipe/conda_build_config.yaml",
+      "bytes": 642,
+      "sha256": "f1916d3bf33f5cb8a25491dcf71bf1e8b544f2fd5f87ae52b5073c4c32c662b4"
+    },
+    {
+      "path": "notices/libintl/recipe/install-libintl.bat",
+      "bytes": 186,
+      "sha256": "1de47270073769d68e66d5c462b3e45cb2dd02d6f1d3ef0a616a2429fd1379e5"
+    },
+    {
+      "path": "notices/libintl/recipe/meta.yaml",
+      "bytes": 3818,
+      "sha256": "0dbaaebd4d9b2928a72188b858b97db2abbab3f452905970525cc02654cb2ece"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/.gitattributes",
+      "bytes": 41,
+      "sha256": "57c7bf2af6de270b69151bfb2a64bc4bb0168c847a9bd4f7893f5b44b476c727"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0001-Mark-v-snprintf-as-available.patch",
+      "bytes": 3159,
+      "sha256": "8e3e2e1c9ea2c072d8873616ef83b96a4b51754354b26b06fd240ff141c0cbc9"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0002-Prevent-libtool-from-worrying-about-dependent-librar.patch",
+      "bytes": 3101,
+      "sha256": "4e4f312eab021053198c30f1f7e907c2775374ffa0fa37ee11fcb9d5d2a1b1be"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0003-Fix-some-DLL-export-markings-in-libintl.patch",
+      "bytes": 3019,
+      "sha256": "758928833321c9bc27d16ac341aa2e11526c1ef2dbce8df7baf8a69b0c205a32"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0004-Fix-quoting-when-invoking-windres.patch",
+      "bytes": 5824,
+      "sha256": "66d88b2caadf757152959fb03fb65df74a0ffcbb942129c5d1823d3603899e00"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0005-CXXLD-is-not-a-thing.patch",
+      "bytes": 4190,
+      "sha256": "f5afc61865dd8eacafeba4c4bd2fb55257bed4564e0c37d79080e88d53f1ea67"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0006-Work-around-Unixisms-in-libgettextpo.patch",
+      "bytes": 1816,
+      "sha256": "468a3e9c8a9a0ba9a94a85ed5b104b49935c5e3bf85e2ea2cb3e9bfabd2c197f"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0007-Add-missing-extern-C-protectors.patch",
+      "bytes": 3079,
+      "sha256": "a5fc6336f0ea611dc4d3a099a5e13bf3991f4dcf0853464ab0ce18ac82174fca"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/0008-Avoid-close-inconsistencies.patch",
+      "bytes": 2189,
+      "sha256": "581314f85865f64d17f5f3ca5a27413273b333ee36a79d63a723a28cbf265d43"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/an.po",
+      "bytes": 5041,
+      "sha256": "900db47b89f06fdf2629b429bbf9fb4f15ab4b76acd7fadaf1ea5a8d03df8d8f"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/ar-lib",
+      "bytes": 5992,
+      "sha256": "25ceaba6edd9774f1f054e31ea4db18230ddafc2972b479459485052ed5f6e35"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/bld.bat",
+      "bytes": 1154,
+      "sha256": "6e6e5ea9933f8decd50782667d344b9b36284b7434c04cca71f7afcf333ba33e"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/build.sh",
+      "bytes": 3364,
+      "sha256": "db8717de6d2d1055fefc58398647b4238f870da1a5f4547554506240d6d9a072"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/compile",
+      "bytes": 7468,
+      "sha256": "b9d466688825b666a0c37c0787848e461e72b1c5bf3ff342560dd8898bda300d"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-asprintf-devel.bat",
+      "bytes": 569,
+      "sha256": "3d60cb7e3ce4fb12df6d147384ed2a89889f7b723fc6f311c4dd00fd9a647cce"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-asprintf-devel.sh",
+      "bytes": 348,
+      "sha256": "b23c37c8aad0b68911d15e19faf5cd6869011bb83f128b8e356e42fcb7a357be"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-asprintf.bat",
+      "bytes": 197,
+      "sha256": "d8688165399ee73d647a3a86e99364995bfc88d1a3fbab740afb3b3e23799ff6"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-asprintf.sh",
+      "bytes": 262,
+      "sha256": "eac8b460e3efeb28c5da91061a2196cc8807d40274952b79e1c470ecbfb058ab"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-gettext.bat",
+      "bytes": 1182,
+      "sha256": "62257d151539fba896a894ba15fc5bcf1272fdcc146967520ed9a9fd6bb97410"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-gettext.sh",
+      "bytes": 384,
+      "sha256": "a22069ed77282f5ab8ad66520ef7ea240e382a47e85744480b059b95cfa7dee7"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libgettextpo-devel.bat",
+      "bytes": 539,
+      "sha256": "136e5216419b844a33bd4f5671487e73e88fe02a5b1bdf639301b78140ad4783"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libgettextpo-devel.sh",
+      "bytes": 350,
+      "sha256": "db5f2086820dd20143b0752041044d93f39a2c93c2d0b8333992b0650e788e42"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libgettextpo.bat",
+      "bytes": 197,
+      "sha256": "68b2b2524d76833fd500817f28c1e403e0dff3cc035dea9f75df64b0da11b863"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libgettextpo.sh",
+      "bytes": 262,
+      "sha256": "84a7e7af0ed2f80c8e3b1a12bb99adf61a38ed3da630838299b020065ae94376"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libintl-devel.bat",
+      "bytes": 511,
+      "sha256": "5518569fb29d7b1b3332027b9276fd5d87dee67e27016f0ed04532638bb299a8"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libintl-devel.sh",
+      "bytes": 342,
+      "sha256": "2d427417b08139356a49055aad139fa7589e455b82fe6f804a2e902c01533c94"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libintl.bat",
+      "bytes": 186,
+      "sha256": "1de47270073769d68e66d5c462b3e45cb2dd02d6f1d3ef0a616a2429fd1379e5"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/install-libintl.sh",
+      "bytes": 240,
+      "sha256": "e9a79f2d7b32ee5315bd42eb4b63ab165be9ec344388b1deef60db12b6398d97"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/meta.yaml",
+      "bytes": 18070,
+      "sha256": "b11cba89ca250713d1cc36167ac8389c69c71c7ef36660e7b05116b181992889"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/msvcpp.sh",
+      "bytes": 148,
+      "sha256": "d441dc2fdda4a4a997cac6673a6d7456ba7ae2c5323bf2f5d0c219151094451b"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libintl/recipe/parent/windres-rc.sh",
+      "bytes": 1216,
+      "sha256": "9c38dbe56efb5b2468ac33f69e2f35da403890e0b3c69cc7d2153897fb4ec3b8"
+    },
+    {
+      "path": "notices/libjpeg-turbo/about.json",
+      "bytes": 12100,
+      "sha256": "cdc85a51b6c6ffe2b0bd4af45ff598a42a7439f04063ced2a14f59b326b97959"
+    },
+    {
+      "path": "notices/libjpeg-turbo/hash_input.json",
+      "bytes": 125,
+      "sha256": "0f4e008b6fd4fb67e339f96c74c6817a06e30a59d4413f562c7c8ec2fd42db15"
+    },
+    {
+      "path": "notices/libjpeg-turbo/index.json",
+      "bytes": 397,
+      "sha256": "bc1efc758e8056c903d706041af07759a3b2795b8a0d4d1d380df74eef53fc1e"
+    },
+    {
+      "path": "notices/libjpeg-turbo/licenses/LICENSE.md",
+      "bytes": 6077,
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+    },
+    {
+      "path": "notices/libjpeg-turbo/paths.json",
+      "bytes": 7628,
+      "sha256": "2cf13ca345d96ebbbd1ecb587942256ecb1aad66e41392fa5bb359f8d3c31933"
+    },
+    {
+      "path": "notices/libjpeg-turbo/recipe/bld.bat",
+      "bytes": 387,
+      "sha256": "ebddf6779e6db02c1804639ce3b84366a5ccb47b9768fde9c13e3133bc282400"
+    },
+    {
+      "path": "notices/libjpeg-turbo/recipe/build.sh",
+      "bytes": 1469,
+      "sha256": "ad02bb0358e7b81b71dc4c0514001cf79bbe8d9a3b6630dd1946769953e0309c"
+    },
+    {
+      "path": "notices/libjpeg-turbo/recipe/conda_build_config.yaml",
+      "bytes": 627,
+      "sha256": "f0a5f1443ebd99957dfc246e597e60c58a84933ba09cb74d7dbcc0a8fbabb36b"
+    },
+    {
+      "path": "notices/libjpeg-turbo/recipe/meta.yaml",
+      "bytes": 2491,
+      "sha256": "d900559cba96f0d4b61e86652ece5563fa3f705138def4d443731ddc983d5ef5"
+    },
+    {
+      "path": "notices/libjpeg-turbo/recipe/meta.yaml.template",
+      "bytes": 937,
+      "sha256": "489eff58967e6c53d781ff5b7d047040153cdc3dee6c31c33aa233b90223bb5b"
+    },
+    {
+      "path": "notices/libjpeg-turbo/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libjpeg-turbo/recipe/testorig.jpg",
+      "bytes": 5770,
+      "sha256": "acc6ec555d41d15b368320edaa3b20958ee6fa97cb6e4a18d1213d5ae8bec73b"
+    },
+    {
+      "path": "notices/liblzma/about.json",
+      "bytes": 12426,
+      "sha256": "34b0ef6cb26ebe15e4780d918f4df4794b5797122ad75188b1c639d8f919e6d4"
+    },
+    {
+      "path": "notices/liblzma/hash_input.json",
+      "bytes": 125,
+      "sha256": "6609ddc0b2ed6faec0dfd4181230e14471ec09d9dc77a8399972295f1ef5554c"
+    },
+    {
+      "path": "notices/liblzma/index.json",
+      "bytes": 364,
+      "sha256": "a02c2fc737e5fb82be717cebd85414ccf8ef4665d29829514b9bb7b9be2f9267"
+    },
+    {
+      "path": "notices/liblzma/licenses/COPYING",
+      "bytes": 3119,
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
+    },
+    {
+      "path": "notices/liblzma/licenses/COPYING.0BSD",
+      "bytes": 607,
+      "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1"
+    },
+    {
+      "path": "notices/liblzma/paths.json",
+      "bytes": 251,
+      "sha256": "6bbf8a60b22fb5e091da11500be01fb169c420c9fc802fba4974d2411a3fe7e4"
+    },
+    {
+      "path": "notices/liblzma/recipe/conda_build_config.yaml",
+      "bytes": 627,
+      "sha256": "503f4045463e2427ea108c7b62f4a761b548400a1388e352d419fd5a27c550fa"
+    },
+    {
+      "path": "notices/liblzma/recipe/install-liblzma.bat",
+      "bytes": 179,
+      "sha256": "ebdc706351fe2d98e677b1023fcfb550c5c24903e17c529c30ea8b4ee9b24e90"
+    },
+    {
+      "path": "notices/liblzma/recipe/meta.yaml",
+      "bytes": 1709,
+      "sha256": "8658bbd7efe80056b9504e40a60843147d4d324f9c357213de9a730cb282b5cc"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/bld-static.bat",
+      "bytes": 477,
+      "sha256": "43876f3f8788598a2084e267c26196f47375d7562aef28c8f0b762e14f0be13b"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/bld.bat",
+      "bytes": 316,
+      "sha256": "651eb943501092ade80ee8d0d040726221416dcc76484a8cf75755e744e7d3ed"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/build.sh",
+      "bytes": 398,
+      "sha256": "af1cedec9d96709a5581e2ffd1f7aa60553256b50bd995c7e8ff8bd7d137a175"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/CMakeLists.txt",
+      "bytes": 13140,
+      "sha256": "6fdc6ec6a5fac0090cc3efbe384d1255c549f3447060e8f7676d35088dc94671"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/conda_build_config.yaml",
+      "bytes": 120,
+      "sha256": "9ea3505f6042bd412c13a21eaf209c48e605796313b8b38cb40c28c4b2a8919e"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/install-liblzma.bat",
+      "bytes": 179,
+      "sha256": "ebdc706351fe2d98e677b1023fcfb550c5c24903e17c529c30ea8b4ee9b24e90"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/install-liblzma.sh",
+      "bytes": 222,
+      "sha256": "8f0f0639ccfc90b8733162d8cf1d921c4c0c48c2868d8bc403f84d899f0b559a"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/install.bat",
+      "bytes": 393,
+      "sha256": "fdd79012b0dbcbc93294f25acb7f640c216c65fa6c06114a882c6e2f377a6d3f"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/install.sh",
+      "bytes": 762,
+      "sha256": "f3ec283ad47eca210868c7b2fd9a5e6cb65a698f2e02024b8a67021e3266c6b1"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/meta.yaml",
+      "bytes": 10496,
+      "sha256": "e64d00522c43fe862092dece06f934836bb2807577408dca99c6c4d45770fc91"
+    },
+    {
+      "path": "notices/liblzma/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libpng/about.json",
+      "bytes": 785,
+      "sha256": "7dc3d80647860fd6a40fce5ddcd2270f76946dedc7b783f9c5e8643d943e98e5"
+    },
+    {
+      "path": "notices/libpng/hash_input.json",
+      "bytes": 157,
+      "sha256": "269a0136de94955f2dcf2e948528316a6d2a6b843e1d800708e7f1fb8008f5d3"
+    },
+    {
+      "path": "notices/libpng/index.json",
+      "bytes": 352,
+      "sha256": "99c4f3a3efb7f7c16061c06cdddaad5732acfadde8cac7edae25fb8d0cbed941"
+    },
+    {
+      "path": "notices/libpng/licenses/LICENSE",
+      "bytes": 5345,
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+    },
+    {
+      "path": "notices/libpng/paths.json",
+      "bytes": 5621,
+      "sha256": "332ffeef684b4e963f36b2df786fa5138db590db344eff8605558c67f819caa3"
+    },
+    {
+      "path": "notices/libpng/recipe/build.bat",
+      "bytes": 1213,
+      "sha256": "7a3ea2bc6f4cf3161c771ae9b64ab2acb6b77e6326b37cab225eb1f4cace211a"
+    },
+    {
+      "path": "notices/libpng/recipe/build.sh",
+      "bytes": 499,
+      "sha256": "33bf186a8f7daf2a31d7048d3ac0dc1cdec4863ff0c01f7a929d9a27d4989ece"
+    },
+    {
+      "path": "notices/libpng/recipe/patches/0001-Include-pkg-config-files-in-the-Windows-packages-too.patch",
+      "bytes": 1477,
+      "sha256": "1fe817e3a91201194c7db24717b186f74f3490c9062952e5e0ade62c5774dab5"
+    },
+    {
+      "path": "notices/libpng/recipe/patches/0002-Ensure-that-lm-is-not-included-in-Windows-pkg-config.patch",
+      "bytes": 619,
+      "sha256": "eda8bb8c284aebaac6a8049a20f048c712c9023c3039f877e6876ffcb4876819"
+    },
+    {
+      "path": "notices/libpng/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libpng/recipe/recipe.yaml",
+      "bytes": 1876,
+      "sha256": "5c17395e496c84db534559aea767cb714c57df80513e3107100b447d1bd03d4d"
+    },
+    {
+      "path": "notices/libpng/recipe/rendered_recipe.yaml",
+      "bytes": 24154,
+      "sha256": "b5b76763dd7c287f755a4de31f8fa0927d4ac5793eccc6642048c9cca449bb98"
+    },
+    {
+      "path": "notices/libpng/recipe/variant_config.yaml",
+      "bytes": 129,
+      "sha256": "bd488ab52d31fdf0b07786a68835370576c58049c176ef04d98579e30e1a4ec8"
+    },
+    {
+      "path": "notices/libpsl/about.json",
+      "bytes": 536,
+      "sha256": "b6c5e8458f6f3f224bb4a0742f63514aa637052f0b3ffb7b6a2ff1a04d932704"
+    },
+    {
+      "path": "notices/libpsl/hash_input.json",
+      "bytes": 183,
+      "sha256": "d24ba97c59f1db2d5fcbcc40302ee7370beb278eb2250bd347c4d3a752e9a35e"
+    },
+    {
+      "path": "notices/libpsl/index.json",
+      "bytes": 358,
+      "sha256": "27019aba3df2ca4855befd7e45d06ba5a3322792344e660a1b89fbe06507cce1"
+    },
+    {
+      "path": "notices/libpsl/licenses/LICENSE",
+      "bytes": 1126,
+      "sha256": "e7c9f0d8498d28a360a7e8293ea70fd7bd952955b636938322c13d60a03b5a45"
+    },
+    {
+      "path": "notices/libpsl/paths.json",
+      "bytes": 943,
+      "sha256": "32848f72a19884aa935c6e559ad78a9d6cd661298c7090bd436ff1af4a4faf9d"
+    },
+    {
+      "path": "notices/libpsl/recipe/3dfe19d4578c361f800738c9c974d9c405801209.patch",
+      "bytes": 1357,
+      "sha256": "620e3e24f95c934bc5483cc1b8913ff5a0226d6bb61bf362e91708961dd50fc1"
+    },
+    {
+      "path": "notices/libpsl/recipe/50ee8988993a3e3f7224a0c831998957f34e412e.patch",
+      "bytes": 937,
+      "sha256": "ce7751a6cea50b885988b575e89c453f487d60876110fdcacf8fe977063826e1"
+    },
+    {
+      "path": "notices/libpsl/recipe/build.bat",
+      "bytes": 1432,
+      "sha256": "523a69e0b0f385f9493f45837c207f18c54a939ba4bca0382e546683dc37823a"
+    },
+    {
+      "path": "notices/libpsl/recipe/build.sh",
+      "bytes": 744,
+      "sha256": "7fa06b69c0365d86982f011aeed590ddf0a952d8ec4b8d18bd2d3aa4ec50e80d"
+    },
+    {
+      "path": "notices/libpsl/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libpsl/recipe/recipe.yaml",
+      "bytes": 2834,
+      "sha256": "deed75219ff8ed71d625d721944cd31c1ad9771944936de336a34a6ad4c9828e"
+    },
+    {
+      "path": "notices/libpsl/recipe/rendered_recipe.yaml",
+      "bytes": 27187,
+      "sha256": "8586a8ab40e1a908b06e88298b9aa1ac65a25706faf174e8c37f84ecf9fbea3e"
+    },
+    {
+      "path": "notices/libpsl/recipe/variant_config.yaml",
+      "bytes": 150,
+      "sha256": "575ee2843ae902f5a5154558f6fba704a62edd6f266b8dd9f14f453409324a62"
+    },
+    {
+      "path": "notices/libssh2/about.json",
+      "bytes": 12559,
+      "sha256": "a7eba846aacab5220e095a0b742172bce28f1aed0e59a7d58540c41ef31f01c7"
+    },
+    {
+      "path": "notices/libssh2/hash_input.json",
+      "bytes": 181,
+      "sha256": "6acf7f0749d7e439c0ec25c5c60deff6830cab08af71e333b4fa89241cebaebe"
+    },
+    {
+      "path": "notices/libssh2/index.json",
+      "bytes": 420,
+      "sha256": "993505aa6d9cc53c15d9e21fee42d8110b903d2697b586edc1c960fd01f60bb6"
+    },
+    {
+      "path": "notices/libssh2/licenses/COPYING",
+      "bytes": 1959,
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe"
+    },
+    {
+      "path": "notices/libssh2/paths.json",
+      "bytes": 47243,
+      "sha256": "abb86b2448737d6f907f5fbbd5b87ada0646bc02761dbae89fb97737bc61b306"
+    },
+    {
+      "path": "notices/libssh2/recipe/bld_shared.bat",
+      "bytes": 1208,
+      "sha256": "c54b722fe46e9b1ed17f84674d728745873c9b09058a92a4c73f656cba8b0fad"
+    },
+    {
+      "path": "notices/libssh2/recipe/conda_build_config.yaml",
+      "bytes": 668,
+      "sha256": "aec9cc5e0f8b54610ccfa0c72e15fed548aeee7a3952a87901e01d244a3c3f37"
+    },
+    {
+      "path": "notices/libssh2/recipe/meta.yaml",
+      "bytes": 2084,
+      "sha256": "9de7c0b781dd229a56c4ba314c998bae109362a513714dce66636ad81556e3f5"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/bld_shared.bat",
+      "bytes": 1208,
+      "sha256": "c54b722fe46e9b1ed17f84674d728745873c9b09058a92a4c73f656cba8b0fad"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/bld_static.bat",
+      "bytes": 365,
+      "sha256": "a173cd6d501326c6fabd7e43d66f073c8b0f55eecebf95743760dc233f403195"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/build_shared.sh",
+      "bytes": 737,
+      "sha256": "1bb2ba4360b1715664c29281a7a95cb285b2c167e1093fffed6dcb9a99df6409"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/build_static.sh",
+      "bytes": 791,
+      "sha256": "62898ed848591476367424e4e3b03b1da825721c779b7237b65366b1e933ab18"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/meta.yaml",
+      "bytes": 2679,
+      "sha256": "78d697f75a58cb1096eb9fc0a78bd44e29b0fcc3a8a4b920870703b7ed9f53ef"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/missing_files/test_public_key_auth_succeeds_with_correct_ed25519_key.c",
+      "bytes": 1070,
+      "sha256": "31e7fb17f70d4756d144a5da8885297ca4afa2b4b468462684079eb7df2a15f8"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/missing_files/test_public_key_auth_succeeds_with_correct_ed25519_key_from_mem.c",
+      "bytes": 2271,
+      "sha256": "5c7ccd0760deda06da57fb7cc93f1e24bc9165cddb8180c5e3e17e54ee512a0d"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/missing_files/test_public_key_auth_succeeds_with_correct_encrypted_ed25519_key.c",
+      "bytes": 1136,
+      "sha256": "9164b8bbc2a9796f95b173189a04a3872b4a5f14690ba44fc8a1f79349c792fe"
+    },
+    {
+      "path": "notices/libssh2/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libtiff/about.json",
+      "bytes": 12448,
+      "sha256": "f0d4d39fa119a9765e2266936ff8647d987fc3666541fbcfcd380700160193b9"
+    },
+    {
+      "path": "notices/libtiff/hash_input.json",
+      "bytes": 300,
+      "sha256": "5423df2244451087443ee1aa1cdf3fdfaced1d8ce6e94628dcea9a49135d99ea"
+    },
+    {
+      "path": "notices/libtiff/index.json",
+      "bytes": 514,
+      "sha256": "5b428ab7c936d5120aa369787b9264237d1a98c82255bd2057c63470c7a4d8d0"
+    },
+    {
+      "path": "notices/libtiff/licenses/LICENSE.md",
+      "bytes": 2416,
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade"
+    },
+    {
+      "path": "notices/libtiff/paths.json",
+      "bytes": 97650,
+      "sha256": "76b0814819770364a8ef021e89e6819a4d51eec27e8879bcbf088b2f71795cd2"
+    },
+    {
+      "path": "notices/libtiff/recipe/bld.bat",
+      "bytes": 1640,
+      "sha256": "ade2cfe9cb7236b1d9e872394f5a3b0e14b04d00c04aa65cd6cda980eac92f38"
+    },
+    {
+      "path": "notices/libtiff/recipe/build.sh",
+      "bytes": 1679,
+      "sha256": "365ab6a7ea335d976329f02f90327a9ef74c7371258615c13f63d8fa415f569e"
+    },
+    {
+      "path": "notices/libtiff/recipe/conda_build_config.yaml",
+      "bytes": 729,
+      "sha256": "6aaef1590aa1e0d8834a992bbd62cba683e83f10caff034eb39a91daf43274e7"
+    },
+    {
+      "path": "notices/libtiff/recipe/meta.yaml",
+      "bytes": 2958,
+      "sha256": "c88a80041f482beec3b7a942fb20703dee2d54a16978d30ca96601f79b2ada69"
+    },
+    {
+      "path": "notices/libtiff/recipe/meta.yaml.template",
+      "bytes": 2497,
+      "sha256": "725a0b24faba8797d1032675ba8059a2b36317983f8b2f5eeebef80a8d6e5769"
+    },
+    {
+      "path": "notices/libtiff/recipe/patches/use_unix_io.patch",
+      "bytes": 346,
+      "sha256": "ebab3a00ad525718fe852e30d56f19d6296dce4b8aa93e0879a1d3253c391025"
+    },
+    {
+      "path": "notices/libtiff/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libtiff/recipe/yum_requirements.txt",
+      "bytes": 12,
+      "sha256": "129112a7d9f8e7be50e6dfa646f159bcd43ce04883c8735c69ee7fbf5b8cfef4"
+    },
+    {
+      "path": "notices/libzlib/about.json",
+      "bytes": 12632,
+      "sha256": "5a58a4cbdeda7871ca26d424647a6a69e1bbd74192800edad83f31b2bb00bd0e"
+    },
+    {
+      "path": "notices/libzlib/hash_input.json",
+      "bytes": 125,
+      "sha256": "6609ddc0b2ed6faec0dfd4181230e14471ec09d9dc77a8399972295f1ef5554c"
+    },
+    {
+      "path": "notices/libzlib/index.json",
+      "bytes": 398,
+      "sha256": "963d0b51030e7c53dc45afcff2403d64b8847d32e2ac05978dc23f3f2a43f560"
+    },
+    {
+      "path": "notices/libzlib/licenses/LICENSE",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "path": "notices/libzlib/paths.json",
+      "bytes": 437,
+      "sha256": "81f47672157a5932e61ab15df5d1e68b68131cae6435238b8a343a75f03a8d5d"
+    },
+    {
+      "path": "notices/libzlib/recipe/conda_build_config.yaml",
+      "bytes": 629,
+      "sha256": "121667668d7c3d2a306d2ecc3ac27f80051ceab28efd932fca26ea85d9bf9596"
+    },
+    {
+      "path": "notices/libzlib/recipe/meta.yaml",
+      "bytes": 1711,
+      "sha256": "d877b4563e977edf22cd8d2c1a979296b8e86db8a6dfa191a4473cb5a288c3cb"
+    },
+    {
+      "path": "notices/libzlib/recipe/parent/bld.bat",
+      "bytes": 2543,
+      "sha256": "6248e2b07b6e0036ed870ded7c92aae6c1e003267fe87a23bbe835328898a484"
+    },
+    {
+      "path": "notices/libzlib/recipe/parent/build.sh",
+      "bytes": 466,
+      "sha256": "c6d64207060c5c11cf73ecd858e5bd9200aeba4d8b74cf84f12322281a6917ef"
+    },
+    {
+      "path": "notices/libzlib/recipe/parent/conda_build_config.yaml",
+      "bytes": 171,
+      "sha256": "816952911a6aa46bcf9ae7e94cfca84352be1a5ac0ba6a9f937084b4185158d7"
+    },
+    {
+      "path": "notices/libzlib/recipe/parent/meta.yaml",
+      "bytes": 4800,
+      "sha256": "0b5dd346a003f49d609236d823a1751ee26de0c09ae8f4a549f9416582f28853"
+    },
+    {
+      "path": "notices/libzlib/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/libzlib/recipe/parent/test_compile_flags.bat",
+      "bytes": 420,
+      "sha256": "7fa0c671542459219c9a8ad0106fc931f896949bb8b48dc8e68c00d1c9fa8a0e"
+    },
+    {
+      "path": "notices/libzlib/recipe/parent/test_compile_flags.c",
+      "bytes": 448,
+      "sha256": "b456e9029afb2d80518ec75f8c783886e467e6a5b479874dd5b94220288552c6"
+    },
+    {
+      "path": "notices/openjpeg/about.json",
+      "bytes": 484,
+      "sha256": "a2a4e5ad1c1dfbb9cd54f96c318774933eec7f53db0ce078c5ee7c2882b681f6"
+    },
+    {
+      "path": "notices/openjpeg/hash_input.json",
+      "bytes": 218,
+      "sha256": "59736a3ef2b3078eb6b94cb47deb3ec04e2f795cce1b8cb10b1417fbe36ccc83"
+    },
+    {
+      "path": "notices/openjpeg/index.json",
+      "bytes": 409,
+      "sha256": "832ced86d99eb4bb6d5310058ecccfb5e23ac763e8216f7d3aa62866759a735d"
+    },
+    {
+      "path": "notices/openjpeg/licenses/LICENSE",
+      "bytes": 2112,
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+    },
+    {
+      "path": "notices/openjpeg/paths.json",
+      "bytes": 2935,
+      "sha256": "e6e7ea12da78c2a9f75ed7797027455aa1553c715852d25c4818499fa473be1f"
+    },
+    {
+      "path": "notices/openjpeg/recipe/build.bat",
+      "bytes": 728,
+      "sha256": "f742efc336b4bf6b0f703f740ad4708987096c25b46ccd4b73e456a9f75661bc"
+    },
+    {
+      "path": "notices/openjpeg/recipe/build.sh",
+      "bytes": 1050,
+      "sha256": "a6ba47cadf11794146a25ebec073b8619e40728c812e4d34833699eeb4e338a5"
+    },
+    {
+      "path": "notices/openjpeg/recipe/p0_01.j2k",
+      "bytes": 7390,
+      "sha256": "a61ea8d21ad0f7f9b76796e0f841c3e125240f83e308e3b8d626f4356b9a1113"
+    },
+    {
+      "path": "notices/openjpeg/recipe/pkgconfig-private-libs.patch",
+      "bytes": 3099,
+      "sha256": "caffb7b09cb4faa7871cc5c26935b8a52ab705ba7613eb3401d5397ac5bd95a7"
+    },
+    {
+      "path": "notices/openjpeg/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/openjpeg/recipe/recipe.yaml",
+      "bytes": 948,
+      "sha256": "fe830f02131c2d35f0ad180b3f1954ee6cd5e0e9979be7eb632bbde28ea0d2ae"
+    },
+    {
+      "path": "notices/openjpeg/recipe/rendered_recipe.yaml",
+      "bytes": 28740,
+      "sha256": "b98d3ff4e02e8d6d690554b2f675077534ad7e305a9f248df1c4bcfbc679aeca"
+    },
+    {
+      "path": "notices/openjpeg/recipe/variant_config.yaml",
+      "bytes": 179,
+      "sha256": "a0bf6093b6d003d61fa2adfc233b0cb1afa96292f63ca1fe9285e58955f93bfa"
+    },
+    {
+      "path": "notices/openjpeg/recipe/variants.yaml",
+      "bytes": 121,
+      "sha256": "19f14f7531cc526a8f0bb354bb1f930bc4af6ea1a44e12542223411679749b30"
+    },
+    {
+      "path": "notices/openssl/about.json",
+      "bytes": 12308,
+      "sha256": "acd3f735e6359bcc91cd46991f988bf32fa3359a60ef80073ac84ce9255c51f6"
+    },
+    {
+      "path": "notices/openssl/hash_input.json",
+      "bytes": 146,
+      "sha256": "049db2a5f21aa5f49462983e06fd872e3e739990fc7ae6b864f6163071ff4d50"
+    },
+    {
+      "path": "notices/openssl/index.json",
+      "bytes": 382,
+      "sha256": "d353dde770d2672980d5587048eb292210ffe154d64820163a2bb319f71847e4"
+    },
+    {
+      "path": "notices/openssl/licenses/LICENSE.txt",
+      "bytes": 10175,
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+    },
+    {
+      "path": "notices/openssl/paths.json",
+      "bytes": 35943,
+      "sha256": "51f9cab1b80696e78427f75e89dc031db68f740237951c93951a97af03a9e116"
+    },
+    {
+      "path": "notices/openssl/recipe/conda_build_config.yaml",
+      "bytes": 643,
+      "sha256": "7dd4082c5e7989f77d3db1e7a22614b4ec894f3c68b3c37b259aeab86086c2ba"
+    },
+    {
+      "path": "notices/openssl/recipe/install_openssl.bat",
+      "bytes": 1353,
+      "sha256": "eb63463181ed55e935763d73b5f9f3f2ed983a94458d3a0b52841e40552c0502"
+    },
+    {
+      "path": "notices/openssl/recipe/meta.yaml",
+      "bytes": 2392,
+      "sha256": "45fb32656b2ff9cd22c348458478f7ec77a22671f93844725e2e5b22b2e4e8d4"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/.gitattributes",
+      "bytes": 143,
+      "sha256": "178d14a4668ff9c1f805f023824888a65b021fffcb14393fea9fdb9f5bd715c6"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/activate-win.bat",
+      "bytes": 277,
+      "sha256": "4d8a81a3adaa5530d3887b8564b7dbb417abc6806027c35a1314972f287ac39f"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/activate-win.ps1",
+      "bytes": 292,
+      "sha256": "3949fb8c03c1455d40dad37617f10c8d9f9992ce5b59aa8847a6fb51a1c9a7f5"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/activate-win.sh",
+      "bytes": 310,
+      "sha256": "5ec78b73cfd2233288a35c464470b62e4a2b08c0dcf8ec3c48969deae24b0e06"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/bld.bat",
+      "bytes": 1733,
+      "sha256": "e88b5b6424b314f3793bcc4dc5dd7d3256fead2301ee2bc74569e0fad7893b3a"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/build.sh",
+      "bytes": 2281,
+      "sha256": "7c536efbab48b460431c6b6ed8128c6114f6b9725c6240eae19a84a067c11b3f"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/conda_build_config.yaml",
+      "bytes": 136,
+      "sha256": "1c1b848c2c70cf3d3c9632cb4f2127d0d7c526a5a8773ff7734ed76df311e06f"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/deactivate-win.bat",
+      "bytes": 236,
+      "sha256": "c8d3299f7c2495c4591726336d94de91d9b8d25a4d85186b43c6b9bbe3e5b3ee"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/deactivate-win.ps1",
+      "bytes": 305,
+      "sha256": "0c7b217451fade4d5faf97e6ff2e7fe38aa7e173c54d24b4b89933e22211b972"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/deactivate-win.sh",
+      "bytes": 249,
+      "sha256": "ee47af6120be7738e01e715096555d3453134517f67443597c02c2a25d7a2c5a"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/install_libopenssl-static.bat",
+      "bytes": 168,
+      "sha256": "5e79c1c3ef5b1365663527a9cbf28fe57bbc074a2e48338570995bbd724b66ee"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/install_libopenssl-static.sh",
+      "bytes": 98,
+      "sha256": "0e18e63b85f3a89eab9e634f322371c511d9901a8adacf146b7a6df6b433a8c7"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/install_openssl.bat",
+      "bytes": 1353,
+      "sha256": "eb63463181ed55e935763d73b5f9f3f2ed983a94458d3a0b52841e40552c0502"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/install_openssl.sh",
+      "bytes": 611,
+      "sha256": "535b27befc0903c764d443534dc4478b23d515ac724784a6ce1123d7f5f823fa"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/meta.yaml",
+      "bytes": 3884,
+      "sha256": "d4e8f5d49de0c2e2b26f58af4e024925db86367ce694d6b7a7432a67e5b6e9a7"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/win_pkgconfig/libcrypto.pc.in",
+      "bytes": 244,
+      "sha256": "c61ebcfe1c0b03beee27f6025e8c368c62eb42b4b8d53d473f63f8f8b9e2423d"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/win_pkgconfig/libssl.pc.in",
+      "bytes": 244,
+      "sha256": "8accfc29a79da2900553cd087219893d011a23f8175b9e428b051625f8702c0a"
+    },
+    {
+      "path": "notices/openssl/recipe/parent/win_pkgconfig/openssl.pc.in",
+      "bytes": 197,
+      "sha256": "e80f14d0674c88a25ecd3def3d8f82f74f3e16920d8bfe0d0b7be89f33375395"
+    },
+    {
+      "path": "notices/pcre2/about.json",
+      "bytes": 12918,
+      "sha256": "491f049be9a05faf77efd59e0fa455acfd7302c9110e76597afe53bd9a616c4f"
+    },
+    {
+      "path": "notices/pcre2/hash_input.json",
+      "bytes": 179,
+      "sha256": "8f87e38b40298d3f6940cbf89c300a035c81f99d6082753356286078d20b55bf"
+    },
+    {
+      "path": "notices/pcre2/index.json",
+      "bytes": 415,
+      "sha256": "976f8ed50e4cd6ded63e4362ba900831426109604f1a2de2dc5d4dd0c36d268c"
+    },
+    {
+      "path": "notices/pcre2/licenses/COPYING",
+      "bytes": 97,
+      "sha256": "99272c55f3dcfa07a8a7e15a5c1a33096e4727de74241d65fa049fccfdd59507"
+    },
+    {
+      "path": "notices/pcre2/paths.json",
+      "bytes": 54605,
+      "sha256": "194dedc915b1c733adb7dc5e4ba24828c92473469f9765627495230d4f774419"
+    },
+    {
+      "path": "notices/pcre2/recipe/build-lib.bat",
+      "bytes": 1037,
+      "sha256": "2c32d8537babea59ec1c6bdd47a3361e642c5f537635ab6956f63facf49b9b7b"
+    },
+    {
+      "path": "notices/pcre2/recipe/conda_build_config.yaml",
+      "bytes": 666,
+      "sha256": "31c58aa60cc13b0226e1b9ea142b3934806fb969a92fa8f0a25e25f71950146b"
+    },
+    {
+      "path": "notices/pcre2/recipe/meta.yaml",
+      "bytes": 7011,
+      "sha256": "dfdeecef274d27242278c51ee7574c49e78d02e0cd8a663445210b89c3c34b36"
+    },
+    {
+      "path": "notices/pcre2/recipe/parent/build-lib.bat",
+      "bytes": 1037,
+      "sha256": "2c32d8537babea59ec1c6bdd47a3361e642c5f537635ab6956f63facf49b9b7b"
+    },
+    {
+      "path": "notices/pcre2/recipe/parent/build-lib.sh",
+      "bytes": 1247,
+      "sha256": "dccf19a7ffeaa644eea64779603fde94438acc851e23bf53da1ba0c4a079f48d"
+    },
+    {
+      "path": "notices/pcre2/recipe/parent/meta.yaml",
+      "bytes": 8567,
+      "sha256": "9edcb70b68a7a03d2dc468af481ea2e500d5fd612f0bfca19afb0a8ef391479c"
+    },
+    {
+      "path": "notices/pcre2/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/poppler/about.json",
+      "bytes": 12335,
+      "sha256": "a467512e62757c599bf1046839f42986b97622f0061a8a37df72d64e6b99ecd2"
+    },
+    {
+      "path": "notices/poppler/hash_input.json",
+      "bytes": 501,
+      "sha256": "1c8ed884e166a88c4cfb514640b2cc67e9572dc5ce83d26464bf254b05c4af77"
+    },
+    {
+      "path": "notices/poppler/index.json",
+      "bytes": 902,
+      "sha256": "ec7f1806437424d124c4f5586002ecf43204471c1e5e124126488e05cde2c588"
+    },
+    {
+      "path": "notices/poppler/licenses/COPYING",
+      "bytes": 17987,
+      "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
+    },
+    {
+      "path": "notices/poppler/paths.json",
+      "bytes": 35867,
+      "sha256": "920155fb42bbf07d2555eb3fb414b10f4ec180430bc49eab615019ae160a4bf8"
+    },
+    {
+      "path": "notices/poppler/recipe/conda_build_config.yaml",
+      "bytes": 909,
+      "sha256": "9c7a92450ce7578321c4f912775519e75ceb63f99b185654a08942129234767b"
+    },
+    {
+      "path": "notices/poppler/recipe/install.bat",
+      "bytes": 1343,
+      "sha256": "76bcd580de54ef9ba5487b0e9745f5ed74a7d205b125006be32849828b66d477"
+    },
+    {
+      "path": "notices/poppler/recipe/meta.yaml",
+      "bytes": 6123,
+      "sha256": "fbc2c293408eccb920194b5bde326223fa19f47f392aef3b4d9d7387c4cfbce4"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/bld.bat",
+      "bytes": 666,
+      "sha256": "655f67de56bfabb65704def2b28d9ed72a65bff5f6010c7d04ab3ed6839ddd5c"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/build.sh",
+      "bytes": 3250,
+      "sha256": "fde4d65a00c4637019ee3eb21618abc656ca9dcab73ce55bdd52873e019aaf68"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/conda_build_config.yaml",
+      "bytes": 58,
+      "sha256": "d291985aba35d1ff8a0ce14e4357e35c8787e90942d840fad9678c25e14c4b21"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/disable-libtiff-win32-io.patch",
+      "bytes": 911,
+      "sha256": "09520ecebeca933fff1ceac43b79a5092ec25c8ed5f9840d3630cd80b9213e37"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/exportsymbols.patch",
+      "bytes": 3044,
+      "sha256": "c85f36d798caa7621835d360e63eea0f3868b0dd887ccd897c00f9ca57ed3542"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/includesystembeforejpeg.patch",
+      "bytes": 586,
+      "sha256": "d6a219602b05a643c1874da5dc2fb4a05bcc0abbc0cddaea1cbf0ca290f1bc30"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/install.bat",
+      "bytes": 1343,
+      "sha256": "76bcd580de54ef9ba5487b0e9745f5ed74a7d205b125006be32849828b66d477"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/install.sh",
+      "bytes": 3226,
+      "sha256": "ff90d26d15905195e38f8abfc79469d358b67650011b671b0f9d09e33b1861dd"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/meta.yaml",
+      "bytes": 9208,
+      "sha256": "8646f3314aba8d131fcfccb324fba3943d9ec3ec2110a76cc052177742d6bb77"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/poppler/recipe/parent/windows-data.patch",
+      "bytes": 1748,
+      "sha256": "d859382a71e21ffecf1936971b64c05f49789f11de9e69f8e0e81a4921feb279"
+    },
+    {
+      "path": "notices/poppler-data/about.json",
+      "bytes": 5648,
+      "sha256": "d525c03fe00ef7ff8e883c4708a8061aff6dab0a002105f9984318a5fcc220f0"
+    },
+    {
+      "path": "notices/poppler-data/hash_input.json",
+      "bytes": 43,
+      "sha256": "91ef1a247b1bafbde98f484d4b488d0ff577caf616b7fbe30fae0dc8dca63b7b"
+    },
+    {
+      "path": "notices/poppler-data/index.json",
+      "bytes": 318,
+      "sha256": "dbea22e605f12354b3bb58872a609ebfc50b13d0345b52ff5efd6f0814853b81"
+    },
+    {
+      "path": "notices/poppler-data/licenses/COPYING",
+      "bytes": 1560,
+      "sha256": "36f27791549113cecd00013233101026452c872f79215a93d33a4a9bd0678672"
+    },
+    {
+      "path": "notices/poppler-data/licenses/COPYING.adobe",
+      "bytes": 1565,
+      "sha256": "4d367131f33e9f0daa6acf84ccc20e6468aa379bc053f5fa72dab201ec017b39"
+    },
+    {
+      "path": "notices/poppler-data/licenses/COPYING.gpl2",
+      "bytes": 17987,
+      "sha256": "ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6"
+    },
+    {
+      "path": "notices/poppler-data/licenses/licenses/COPYING.gpl3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "notices/poppler-data/paths.json",
+      "bytes": 57723,
+      "sha256": "560ce83c648e935434fcc2d33e9579f7f005950cc9a5c056a51e4ab5ccfdcf95"
+    },
+    {
+      "path": "notices/poppler-data/recipe/conda_build_config.yaml",
+      "bytes": 604,
+      "sha256": "816fbb2367db5328797dbe58165d056ad33386ae1e568463adb03d107e39d474"
+    },
+    {
+      "path": "notices/poppler-data/recipe/licenses/COPYING.gpl3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "notices/poppler-data/recipe/meta.yaml",
+      "bytes": 1150,
+      "sha256": "24534c463f7a2cebd0832dcfedb784b7db16fcad3639aa4737ebe0e4e0572365"
+    },
+    {
+      "path": "notices/poppler-data/recipe/meta.yaml.template",
+      "bytes": 1085,
+      "sha256": "e38f7a347c807abb35e251f13b4e0010b6cfa237fe77c8c2ff1a8285f83ea1e0"
+    },
+    {
+      "path": "notices/poppler-data/recipe/recipe-scripts-license.txt",
+      "bytes": 1541,
+      "sha256": "86dc4bc79c9fa4d5dc3ae5558441d5bb8b8736403e70997cf9ae8f671ab5d0ca"
+    },
+    {
+      "path": "notices/vc14_runtime/about.json",
+      "bytes": 650,
+      "sha256": "2e7cadcaf88a262452d41b4906b77f262ed92465da0c5bb0ddcc55719136be38"
+    },
+    {
+      "path": "notices/vc14_runtime/hash_input.json",
+      "bytes": 465,
+      "sha256": "d5c5c80ec94abda0e676cf68ef056c1aa2477871617e58cea96a64b7c035054d"
+    },
+    {
+      "path": "notices/vc14_runtime/index.json",
+      "bytes": 409,
+      "sha256": "bd84aa0ee28139ee7ea72363334b29756f99f1c8f85be60206b6a4732adac92f"
+    },
+    {
+      "path": "notices/vc14_runtime/licenses/LICENSE.DOCX",
+      "bytes": 39553,
+      "sha256": "08651651a7602fc7c0e2763de0fde1ff9f868df2780597cd1775ee9d6441c783"
+    },
+    {
+      "path": "notices/vc14_runtime/licenses/LICENSE.RTF",
+      "bytes": 45,
+      "sha256": "9020a331682370e8359e02c5e51762d375896d62f42e33aef331be83255036bc"
+    },
+    {
+      "path": "notices/vc14_runtime/licenses/LICENSE.TXT",
+      "bytes": 7590,
+      "sha256": "cf89b37107c22cf8ce21043da1da143087b86ce7fd4556f91c25bc429533807e"
+    },
+    {
+      "path": "notices/vc14_runtime/paths.json",
+      "bytes": 4682,
+      "sha256": "3a597d0f4e1a7c8ff538342cee302d1d648bdaf23488890b66d3b00533c5fefa"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/activate.bat",
+      "bytes": 11205,
+      "sha256": "337dfc1517cecf82d33e7dbdee6a05c7a5b32d90c17806e725281997c2aa555c"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/conda_build_config.yaml",
+      "bytes": 2284,
+      "sha256": "580f648585a9168e7e8dd1fe82841d908d1bc4784f5ed2069505de42faa0406b"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/LICENSE-feedstock.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/LICENSE.TXT",
+      "bytes": 7590,
+      "sha256": "cf89b37107c22cf8ce21043da1da143087b86ce7fd4556f91c25bc429533807e"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/recipe.yaml",
+      "bytes": 12906,
+      "sha256": "e2285dc17f5e13766150e8cdd45096d90a400d4d659bf150d808ee056e566496"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/rendered_recipe.yaml",
+      "bytes": 22165,
+      "sha256": "3b037b4d0c8b6d42024106c8863d0e675448f3ac2e65fc7733fac00a40ee90fb"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/variant_config.yaml",
+      "bytes": 403,
+      "sha256": "1c3555183de0dcae7b95ab1a23762989d0a3165075a743a31b32da6a050976a8"
+    },
+    {
+      "path": "notices/vc14_runtime/recipe/vc_repack.py",
+      "bytes": 19917,
+      "sha256": "f1c35bed9d71b4b8fe619271237a19993c14037e889152b60b1f8d97c61c1b40"
+    },
+    {
+      "path": "notices/zstd/about.json",
+      "bytes": 1057,
+      "sha256": "c9348bbe2b099c8219a7424bd76c8f97bd4fb0f90eb4c5644674ce2c4baffc2e"
+    },
+    {
+      "path": "notices/zstd/hash_input.json",
+      "bytes": 211,
+      "sha256": "50d45038df6cbb4d8e31cf56cb3344123f3bda9a2827f4a34f7170a80a082cc4"
+    },
+    {
+      "path": "notices/zstd/index.json",
+      "bytes": 341,
+      "sha256": "9941724a17a5485deca0d7de18e954850d6c983a06fbb560634e53491a3dd948"
+    },
+    {
+      "path": "notices/zstd/licenses/LICENSE",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "path": "notices/zstd/paths.json",
+      "bytes": 3038,
+      "sha256": "45e3d9b28ade50bc5ff55aed3ec7542e4ccac796e332257999a85f291bbbf927"
+    },
+    {
+      "path": "notices/zstd/recipe/cf_test/CMakeLists.txt",
+      "bytes": 98,
+      "sha256": "e597e75ad7a2a133b52643ac3c953736e42243e5f86df0136edcce1c2774751a"
+    },
+    {
+      "path": "notices/zstd/recipe/conda_build_config.yaml",
+      "bytes": 186,
+      "sha256": "b46912f849d54626aa7df11c335176de5d521520b2d6f273e4aede9f1b6612ea"
+    },
+    {
+      "path": "notices/zstd/recipe/install.bat",
+      "bytes": 1202,
+      "sha256": "7062798ce986f2d0c231a0a092fea7e7bfc1ae299b32d3738a7bf8998b8e8872"
+    },
+    {
+      "path": "notices/zstd/recipe/install.sh",
+      "bytes": 1405,
+      "sha256": "54013480cdc5332f0746afcebccc781c3ce145eacafd6e0edd1c258242348653"
+    },
+    {
+      "path": "notices/zstd/recipe/recipe-scripts-license.txt",
+      "bytes": 1546,
+      "sha256": "b2f940c8e8ed8a05c62c1f7e41d16807a3ef28f7e33f54c3c8d1697b90ec149e"
+    },
+    {
+      "path": "notices/zstd/recipe/recipe.yaml",
+      "bytes": 4517,
+      "sha256": "0597d21737a9c56aaefe45a445b81334ae076d721797132e54dcb0cdd4f292d0"
+    },
+    {
+      "path": "notices/zstd/recipe/rendered_recipe.yaml",
+      "bytes": 15395,
+      "sha256": "461e5ee086f8ca1805fe9c793cfc63cf72c85e3c3b7033a3e02ccf0ac766d438"
+    },
+    {
+      "path": "notices/zstd/recipe/variant_config.yaml",
+      "bytes": 173,
+      "sha256": "1fbbf7cb27c1dc8472d396afe6ed2dd2b24fd912edb28cf18e9131c7209ddc3c"
+    },
+    {
+      "path": "share/poppler/cidToUnicode/Adobe-CNS1",
+      "bytes": 97321,
+      "sha256": "3e72e52c617851408a410008bd6dc87b925f627e8285acfc5753274d4131c8f5"
+    },
+    {
+      "path": "share/poppler/cidToUnicode/Adobe-GB1",
+      "bytes": 151426,
+      "sha256": "3fd9899c969014a638572b2806eacc2a96bcd3bb8b6f096f3623db137382fa01"
+    },
+    {
+      "path": "share/poppler/cidToUnicode/Adobe-Japan1",
+      "bytes": 115643,
+      "sha256": "3b54706d4d6c20672f1c85b945a182dacbc647a406014083be611da67990e051"
+    },
+    {
+      "path": "share/poppler/cidToUnicode/Adobe-Korea1",
+      "bytes": 91760,
+      "sha256": "e98ad4e7e04f6572f517aa68ccd45708ae51e99d22d2cb9136f1370a77be1f68"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-0",
+      "bytes": 3829,
+      "sha256": "56d35ab2f323b75b7e30dbcfcd9184f4dab5fc156241b5495ac4e503e1ed72fb"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-1",
+      "bytes": 4002,
+      "sha256": "2512a3e2b81537a4b7b2a8f900294aafe77fed61b5c4b21e0fa5d13b786c293f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-2",
+      "bytes": 4022,
+      "sha256": "a06ea178e6ce30d3e7b2fe8a379ddcf18eccbc0ec1a77502cb31a743e377f769"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-3",
+      "bytes": 4122,
+      "sha256": "fb482584a7f58f5b93012dd7067c83cfffdae2b65053eac5bd0cfa71ef1525bc"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-4",
+      "bytes": 4142,
+      "sha256": "e3893b8c006f6c7800f94aafcad26ae98d2a57e566789e7c8d6cc7141fd3276c"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-5",
+      "bytes": 4142,
+      "sha256": "4917e58066ea121406a0fb18f7defc57032c554a283b9f2e4c6740a8d25fc9b3"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-6",
+      "bytes": 4142,
+      "sha256": "48ad3013cf2ec9690ba4e6127e992d2f94704ee43376b28fbf4d138f6064cff3"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-7",
+      "bytes": 4118,
+      "sha256": "a95c2506de496acc0b004a36b6f93ff290e39a2581db9d6c6fe0f47e82829bb0"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-B5pc",
+      "bytes": 9061,
+      "sha256": "945cb62a8cca3b8f5a51c16167b9736bafd7e14f8bcc0fa358f364063d5441fa"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-ETen-B5",
+      "bytes": 9462,
+      "sha256": "37522e04405b94256489cb5f9054bbedf2177c843a03b83cce6e906e1eb47143"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-H-CID",
+      "bytes": 3355,
+      "sha256": "d334a96b462701fa98c70164d63841a45212cce943d4d252d74877c7b484ffc9"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-H-Host",
+      "bytes": 9570,
+      "sha256": "f54edd3e0098771c322747db03ef1ee5a5d4913bc8a88945559da4a5a97b1934"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-H-Mac",
+      "bytes": 9126,
+      "sha256": "e563fe7f214934059c47cd80790830722a5646219a8ae6d76bcca3984ff5cf4d"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/Adobe-CNS1-UCS2",
+      "bytes": 266531,
+      "sha256": "8375afd535e153a7e3bcf448be93e5012b26229547a20d52520e46e3c386351f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/B5-H",
+      "bytes": 7493,
+      "sha256": "02abbc88dbcde53821e9bdde921348f7e36aa49bcee8a85524cc4286c39e9da0"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/B5-V",
+      "bytes": 2924,
+      "sha256": "449ff860b710a27095feccbc46e12c042ca2370f85ff34a1e4e49ede825c6765"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/B5pc-H",
+      "bytes": 7547,
+      "sha256": "7a2af623d66158fd9b2eae590d3b0373b2e73125f008befda26c40a6c5d396fb"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/B5pc-UCS2",
+      "bytes": 2647,
+      "sha256": "eb8fe097b09622b4ae7a5d0b3817e5269e4bcb12bbaa1e6603e9e7b532e34c99"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/B5pc-UCS2C",
+      "bytes": 272945,
+      "sha256": "c9d390d9df334e83817caf2b2ead6182b80b692ca153895e7b911f3c29b6a1bf"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/B5pc-V",
+      "bytes": 2936,
+      "sha256": "f1b09f3752437a802f0992297a18361fd3bceed8e208cfbb97f2e6c035a29d2e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/CNS-EUC-H",
+      "bytes": 12246,
+      "sha256": "61a5163ddf2dcbeed5efc4c8e9a612c7b3c5a0c062df75b2b3d73e3e46e7a299"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/CNS-EUC-V",
+      "bytes": 13278,
+      "sha256": "91faeda86c64df62c57b434a5b1322e1a6236c8520db3d4ee58b6ae5fee4c01e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/CNS1-H",
+      "bytes": 5611,
+      "sha256": "47d18805d2cc13717d13a68244cf52c82f0a27e2581c9f390da1a8d250010312"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/CNS1-V",
+      "bytes": 2932,
+      "sha256": "47b710e5e4f8e6115e49dc94bdebff328d10e25b1214ea1a7deab61f4780f94a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/CNS2-H",
+      "bytes": 4275,
+      "sha256": "eed3779e35db477b1f2dba0f6c338cc4a1dd504b47089bbebca7612faa0cb395"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/CNS2-V",
+      "bytes": 2683,
+      "sha256": "b9550e27b3290e40e8db266fc9a65213d8b58c5dc253ff6654d305f305950c78"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/ETen-B5-H",
+      "bytes": 7703,
+      "sha256": "b6e5e42d94f6642842f6a42445c1df29d3874c6d1a91a38a05c9d7e4b57f0ce6"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/ETen-B5-UCS2",
+      "bytes": 276625,
+      "sha256": "b99956d31b813c55df64bada4ac35de2fd214d7ad03a7ae01ff14d0ae08a89b3"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/ETen-B5-V",
+      "bytes": 2974,
+      "sha256": "0e6f041edd60516e92c9470254c4d45522b4cf079f1809b82862d43a3f1e1663"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/ETenms-B5-H",
+      "bytes": 2729,
+      "sha256": "051a38392481d6069608f41962ef9393e142797a8977d7f7fbd534b051a6e231"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/ETenms-B5-V",
+      "bytes": 3041,
+      "sha256": "477e42501dd0c27301b992ab004d6044bf5406277ee7a353d3b04cc08092a9e0"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/ETHK-B5-H",
+      "bytes": 23202,
+      "sha256": "8de4c7aa047ec7ea035585dc42d0465cba4ced088b12f3dfa21014133493d376"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/ETHK-B5-V",
+      "bytes": 2955,
+      "sha256": "552daa355f17027489d57e4a9b0ce517760f16eb3039d966e48fba7bdd2a6829"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKdla-B5-H",
+      "bytes": 23268,
+      "sha256": "1918350beee3ed4a46136c8b9c07bf3748c84d7175b6718636486758fed10bc4"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKdla-B5-V",
+      "bytes": 2941,
+      "sha256": "0ef767fb0c28ab6068183f2253e47f1b1fff1779260e73d15ac01b138da57367"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKdlb-B5-H",
+      "bytes": 20928,
+      "sha256": "47cd11c336ee7c6f4ce15d1e0217c0d34c71397b0e30b8417b6427ddef335aa7"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKdlb-B5-V",
+      "bytes": 2941,
+      "sha256": "aef49aa9c31386b7a57aba5822bf4269975eb05ea4fe51bda9ca0fb5bf31edba"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKgccs-B5-H",
+      "bytes": 13724,
+      "sha256": "5a9648732d1245acfd3156e21f879b77cb091c14fa304056b402fe2e64c995e8"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKgccs-B5-V",
+      "bytes": 2947,
+      "sha256": "d164ee025e214dd64a3921d826e9ef9dcc3cd3e6381c527302f6802b9a4c7043"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKm314-B5-H",
+      "bytes": 13537,
+      "sha256": "700102c297ad373396a6dc20c8282e6c16882ae51d52251b46da6863c3b76ced"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKm314-B5-V",
+      "bytes": 2947,
+      "sha256": "28258c0aeea002495a13190786f3d4025ae426248a6a872b21958d8d4a22f957"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKm471-B5-H",
+      "bytes": 16507,
+      "sha256": "c602791848693d92e496b8f449b16e39a93306c37e272fede3b88fb9031eaa13"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKm471-B5-V",
+      "bytes": 2947,
+      "sha256": "7f97034b0baaeaa2a3cc01f691534e61a5425b3ff9a89025082a9c14bff02a4b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKscs-B5-H",
+      "bytes": 23253,
+      "sha256": "46b4d44a0d38cf188a88f42688f10a03aed8d67be80c141a1404abacc01ee191"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/HKscs-B5-V",
+      "bytes": 2961,
+      "sha256": "1f6f7f06216987d973c18e23d1a8c79044d9f1b301e01c738867ca1fdf50e237"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UCS2-B5pc",
+      "bytes": 273255,
+      "sha256": "e6cf8fa5ef648e3ed57dcf32f4825582a12314e9cfbe83bc878c37ef1b28262b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UCS2-ETen-B5",
+      "bytes": 286940,
+      "sha256": "f86e56811a2d7f3dcb6c2eb32a4efa7cbeb56436adc5ece4f7ff8886ede56591"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UCS2-H",
+      "bytes": 326349,
+      "sha256": "fe9c7f1557d58875bc4a16edf377ee0d8c579eaee778135adefbbed1f868c017"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UCS2-V",
+      "bytes": 2971,
+      "sha256": "745fd7a922bedd2d124006a4b5e6a909aaaa9f11eebefbb0477c22a01439a3a8"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UTF16-H",
+      "bytes": 253253,
+      "sha256": "074d175c8c6827184d064f2c48cbe0ba4957bd525fd864184717518acf4db970"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UTF16-V",
+      "bytes": 2960,
+      "sha256": "d21175d1f8a083b606a9a1e17fa98d1cb901a0e833e19d47a6c08fb452c91c11"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UTF32-H",
+      "bytes": 324657,
+      "sha256": "be10503afb2d8c081c8ceb62d39b107f23022646e3204d99c0a9e9b4c441b9b8"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UTF32-V",
+      "bytes": 3040,
+      "sha256": "85e38fda8328d3a7917486cb18094a7a18c4fb52dfe76c36e4eeaca0444aa101"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UTF8-H",
+      "bytes": 290056,
+      "sha256": "51032588b2d4748e933744c531e9e7d9cd826f3427d23fff1a9bc19db24f84de"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-CNS1/UniCNS-UTF8-V",
+      "bytes": 2996,
+      "sha256": "b609e60fb74b493ce46d2f3b2393d0bc81244ac9a10711a96d61fa476e684a94"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-0",
+      "bytes": 3292,
+      "sha256": "72509e2ace6c096d5ef0946e894edf8e77923d8004d519a06ff28a5e56d67c85"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-1",
+      "bytes": 3446,
+      "sha256": "b667f1b2e8773a3f05ef66177ad0bd2fc6a0adc470fa9de50f3a343bf041f97a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-2",
+      "bytes": 4400,
+      "sha256": "3bc73a22b6e919733e7b5945d79c6c1393a930217f559c7b981cd06bd106661f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-3",
+      "bytes": 4399,
+      "sha256": "fc5490ec245dda01c8b46797ff1429d70734355968db4d2eaffd9a4aae17086e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-4",
+      "bytes": 4951,
+      "sha256": "270433b0479dd5ebed7f2ecff0ea481f1e3734f397893fb7e1b2d871486e206b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-5",
+      "bytes": 5051,
+      "sha256": "ab3ce0efbaeefe12bc41711a276386989026c88bc4c3f81da3f33344f7df3421"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-GBK-EUC",
+      "bytes": 90971,
+      "sha256": "f095a0a55783ac2ed81ddbfe11b8fd6dc3816e9b0f04acab5bc4a3a2eb4e7f7f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-GBpc-EUC",
+      "bytes": 5503,
+      "sha256": "b4d9fdc2e43b1289ba5f4063446de5d89633e84871381065f2f5e7e4b27f5f60"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-H-CID",
+      "bytes": 3470,
+      "sha256": "05840c56d9566e8e3d69e5e94ceaea2ef2d98cddc23f9e3a6afdf9e260341fed"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-H-Host",
+      "bytes": 91549,
+      "sha256": "94ccbe34dbfec57c7f4f28f10591a2fdc7b13da2f3763442547be1034ad7eaa9"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-H-Mac",
+      "bytes": 5484,
+      "sha256": "26d4cff1065573ef0516ca49413bc7ed1c48d5857b2e63948a6122932c692858"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/Adobe-GB1-UCS2",
+      "bytes": 221211,
+      "sha256": "368b40ec05568faf323cfbbddf23c60d566bbc88e366981eb6541b026381a3b8"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GB-EUC-H",
+      "bytes": 4427,
+      "sha256": "9c2b268c5fbcc9a23aa76d2f199c97fa9fbfcc0ef43f9f320bb367a6b0a47b20"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GB-EUC-V",
+      "bytes": 3100,
+      "sha256": "5acf07ba8e65be8aad1c7a4535574e41cb326abd295e9e5c1eb3e96037260397"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GB-H",
+      "bytes": 4322,
+      "sha256": "80e3b6caac7f23cb56e2b841464daefd9c32f14d902d67cfd8deba346ad2a35d"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GB-V",
+      "bytes": 3076,
+      "sha256": "8183888d47318ee30bf2b4f2a07aa953137ab43ac72df265c83f79f2b6180a62"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBK-EUC-H",
+      "bytes": 83102,
+      "sha256": "6c88b308f122966de14696d819800bc89be2538fa14fa41f474e36b20cea11c6"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBK-EUC-UCS2",
+      "bytes": 224247,
+      "sha256": "25b3158ed0bad3fe9529873c0108e2cac9ade4e4824860568dc1deea1ddb9916"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBK-EUC-V",
+      "bytes": 3089,
+      "sha256": "73381a5bc2d0aacbf6b2ec211f34e042e7c74895342fcee073b0f9be2dbc8703"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBK2K-H",
+      "bytes": 90926,
+      "sha256": "c7693cc2b7b235dad5ecd428ecc0d56cf9e5245c05eb992816a6cdcb446c97b1"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBK2K-V",
+      "bytes": 3482,
+      "sha256": "80a5a087821c9f6829fadafc971d5bdae9bbc4b54714733fe22c64802b4301ae"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBKp-EUC-H",
+      "bytes": 83083,
+      "sha256": "d6ef0e6c393bd065f5b646b7dc87fe8df88f3608a9264fb5727b552418352d5a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBKp-EUC-V",
+      "bytes": 3095,
+      "sha256": "43c8fa12dcef0b1b584fdd077996fff388fc0e9a9d332e08556640ceefa9fa0e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBpc-EUC-H",
+      "bytes": 4455,
+      "sha256": "ec6132762b28650eb0c8483ea9387af39acb9d8aca432cb1e4f79a1058e1cd40"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBpc-EUC-UCS2",
+      "bytes": 2729,
+      "sha256": "2c95f737e6631e8120a88c1f5165a201292681642a6c01a13623509c4ce58809"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBpc-EUC-UCS2C",
+      "bytes": 142756,
+      "sha256": "43ef886a6293f4d1c99eefab304af9388b65a10f53c543231c3f6e6ff9770c75"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBpc-EUC-V",
+      "bytes": 3112,
+      "sha256": "5fec79fd4f5f95d7638a150eec9b551268b8c29103446f0eee26866769ff384f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBT-EUC-H",
+      "bytes": 46773,
+      "sha256": "21dca4424cff890670aee8ad6b045844d3b05ed879e87a79aab34bd7f722530b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBT-EUC-V",
+      "bytes": 3108,
+      "sha256": "100af66255a2f363059da703be769e6227c74e353df71329d1a18d83f5b808f2"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBT-H",
+      "bytes": 46668,
+      "sha256": "ff770615091901ebfc9c2bfc39b8e7da4481ac38816e0849db149dac34f9ff86"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBT-V",
+      "bytes": 3084,
+      "sha256": "04f4f5ddfd909d8a9f127957b3dcd549d121dba9b3459da396ae80abea94a0b1"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBTpc-EUC-H",
+      "bytes": 46803,
+      "sha256": "274e76732cb5f12fe0081ac872a034b4adb8705a24221b5add479f4dd86efed2"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/GBTpc-EUC-V",
+      "bytes": 3120,
+      "sha256": "f26971e59f62956eb6d8d27782c5c993cff89097ccab8e93ec682bf4b9302122"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UCS2-GBK-EUC",
+      "bytes": 234056,
+      "sha256": "56d84b19a9fd0822981072073aa88c1f7110d7c4b6f44a3eb89eaccec6f4fcc2"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UCS2-GBpc-EUC",
+      "bytes": 189539,
+      "sha256": "778bedf71cbfdb2c3aff1725ee96d0eeaebe5909fb52d1f381037952acecb940"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UCS2-H",
+      "bytes": 274383,
+      "sha256": "d2b100a68c016190347c6e0ecee3e7d6d1accd7395d7e803bf88b7ffef156725"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UCS2-V",
+      "bytes": 3167,
+      "sha256": "d94d2e56a9a5cb89e0a68c31eba1ff40aa604b3a504be844c67de64af64eec96"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UTF16-H",
+      "bytes": 199981,
+      "sha256": "4edbe1789ffb0564c14e1b245bbd01eb56bc41326f75d8b041de6847d2ee1d20"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UTF16-V",
+      "bytes": 3061,
+      "sha256": "7d40dc464b46ad8da9bf4d063dae76b0dc190e29805cbd2826e1599e4b432001"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UTF32-H",
+      "bytes": 267909,
+      "sha256": "ac2fe0ff7876345122fdd9eb38629644b5660054c002027fa0e1b0694d430188"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UTF32-V",
+      "bytes": 3177,
+      "sha256": "5d949af5f7525b5c97afd644d7fe6a5477b2ed227c20fb1dbfbbbb40fdec55de"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UTF8-H",
+      "bytes": 237834,
+      "sha256": "226464afd3a4b5a8323539f2f58b118f30d85b3b6aded33839486e4114efe5bd"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-GB1/UniGB-UTF8-V",
+      "bytes": 3115,
+      "sha256": "0368772441ebec46e8f0eeb78f72b0d618a62072d2e3ada31e9ff6aca5a6ddbd"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78-EUC-H",
+      "bytes": 14796,
+      "sha256": "41fe69bd5adba9896742967fcb39252770ab28a15b24c86b3d23c94c91f45d0e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78-EUC-V",
+      "bytes": 3222,
+      "sha256": "2afa8f3de6e615d7ee712c6943b2a6f68f19509b49c5beb2dde17e34d5c70b91"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78-H",
+      "bytes": 14673,
+      "sha256": "bf1b3dcae13713e5c1ba7422c7803561d46762448ef433d06405b766f5142e73"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78-RKSJ-H",
+      "bytes": 14827,
+      "sha256": "06656b02f09cdc41db22938423ebb4b04dbd5f243ee01001ed69910d4f34aaf2"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78-RKSJ-V",
+      "bytes": 3228,
+      "sha256": "892fc562b81f6ac8ac6fbbc70b3f81de6aa20b1851285c78bc574df80021bce1"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78-V",
+      "bytes": 3198,
+      "sha256": "8ccfde871c49abec58f124b7bef505f4c96e1d9ec05a45d02cd93bec4ad0d238"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78ms-RKSJ-H",
+      "bytes": 16500,
+      "sha256": "44d36d66e4b19bd86b97f36037f6b0e7946be6d2e8be2c7cac9b40e38038d74d"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/78ms-RKSJ-V",
+      "bytes": 4209,
+      "sha256": "916ca2a7b58e54df7859bb2d8e6ca65366f52a0d72343614f4975fb7954b9553"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/83pv-RKSJ-H",
+      "bytes": 7080,
+      "sha256": "77f7a0f11fe2ee160baa6446b47b8a66cda41aac4ab777fb92c192198a521377"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90ms-RKSJ-H",
+      "bytes": 6070,
+      "sha256": "e0b104bcc8dfb3c2d3e025e12c59182d7e0ee1b5df6f55bc8550d4b3fc83ecd3"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90ms-RKSJ-UCS2",
+      "bytes": 106193,
+      "sha256": "84ef5ef34cced7dbc6443d115f921799fd65c46d4d7d92d525c55af86371c175"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90ms-RKSJ-V",
+      "bytes": 4229,
+      "sha256": "a588f7d20d0c8dbf09693480e62bf3ab80b7453858e4425d4b47650d48e7757b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90msp-RKSJ-H",
+      "bytes": 6001,
+      "sha256": "10b15c3b208d35f9b2764b0dd00e52de59170aa3f102387e7c388dfaa2290fc0"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90msp-RKSJ-V",
+      "bytes": 4212,
+      "sha256": "05b5adf56096c0f1baeb267ec63f4018c85e3c3cff01f3457ffa10672a225c09"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90pv-RKSJ-H",
+      "bytes": 7815,
+      "sha256": "bda3f87262c61ef5a34097737f7306fb160d769f357b72ad251d11384a3848d2"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90pv-RKSJ-UCS2",
+      "bytes": 3254,
+      "sha256": "f2fbb5ed652f3d64f90153fd23ae7034f09385138184379822b1ee0077f1b841"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90pv-RKSJ-UCS2C",
+      "bytes": 97291,
+      "sha256": "4a8c34374f1738bdccbfade7bfbf9b4ee0baa8c66b988266bc58431e1f234d75"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/90pv-RKSJ-V",
+      "bytes": 3715,
+      "sha256": "36ab76110635e300971cfeaaa9bc049e28ba3214d2a880dd3b97cf1a041cbca2"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Add-H",
+      "bytes": 14854,
+      "sha256": "6b3c605f5d390ea59e837f244052b6adc3712dcbc872000edca089f9642e9c92"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Add-RKSJ-H",
+      "bytes": 15038,
+      "sha256": "630d4689f3d17000208452c855d9360dc1f769f102b7d29c17ea11973b28aaa7"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Add-RKSJ-V",
+      "bytes": 3823,
+      "sha256": "5664073e91e61009d72d5f007207f29bb8561c05939f3b185909ab92424bf039"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Add-V",
+      "bytes": 3793,
+      "sha256": "3a481b10d8a8094675cd4549cb9a0515445698b4e971b9605684ccda00d43839"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-0",
+      "bytes": 3341,
+      "sha256": "cd25cfa492cda6db43620d29cea4df50708a591f4729d50275d4c026d82565a8"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-1",
+      "bytes": 3342,
+      "sha256": "1dc50c51406581ae5557bf1eee49b80d096f01d203a52887ee7cfd9e8f979065"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-2",
+      "bytes": 3380,
+      "sha256": "6bf4b9b04107f55cf0c2952b82870c7efbed165d305325ea80854e329ee2bf4e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-3",
+      "bytes": 3390,
+      "sha256": "985f507dd29652fa887a5bfc67de0ecaf5a777b9f91f41eae58d23011409e5d0"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-4",
+      "bytes": 3868,
+      "sha256": "27d4a3c748bf5c1d76afa8d9346ccd47d6f09002b1676c2bfbc52884ea69e4b1"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-5",
+      "bytes": 4248,
+      "sha256": "c6d32cea2fe9b42bd5efc33e323b44ead86375af0787d1543f6a6203666cb882"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-6",
+      "bytes": 4468,
+      "sha256": "d5081ac9777ef9c4ac56a1f7d361c879948ab16229aad869c0e22ff82efd38ab"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-7",
+      "bytes": 4444,
+      "sha256": "7290cf1ef3c5f4c1d2efd7c6ef32c18fafc33ded7154b99b37386aa8b3b7ccdd"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-90ms-RKSJ",
+      "bytes": 7536,
+      "sha256": "e9acbc8720418ee9a543384d76055b41580ed448791c549f74067db202cc7f64"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-90pv-RKSJ",
+      "bytes": 9527,
+      "sha256": "9d92e638ab8c2a149c8c209339e0ff08a33f58ce9090ebcfefe7706451793132"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-H-CID",
+      "bytes": 3654,
+      "sha256": "deec273456ab8c7cd3c7403b9f5c00d06ebf6bcfd900ef9ed4bcdec93e1a2eba"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-H-Host",
+      "bytes": 7786,
+      "sha256": "e0993b3301962b9d2929b4a5ba23f5743d6734a0af48b22db11db04c3fd91bdf"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-H-Mac",
+      "bytes": 6713,
+      "sha256": "433f7549ae70d6e965f7ab8ec6914b91c1635ab7fd5b8c61dc4833ad1202ebff"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-PS-H",
+      "bytes": 23434,
+      "sha256": "b49d2346ac84859e65d5669264252a40f770fa600896adec350433bfdcebc426"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-PS-V",
+      "bytes": 14214,
+      "sha256": "939ad87eb2619294699240e03e6f90aa8df8d787fdc6eafc5e0f5b7593c165cb"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Adobe-Japan1-UCS2",
+      "bytes": 294111,
+      "sha256": "6a9693361647a37996312cc57071bb79f8c06411207be7c730a83fda1254cd82"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/EUC-H",
+      "bytes": 5075,
+      "sha256": "5cceeaf017e9f813079bbc17d8e750072e50042a01e521c9f9c18efabd596cba"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/EUC-V",
+      "bytes": 3223,
+      "sha256": "d35c5ce976385980244040037152d92d321b738bca885ad0976c10658cd0acab"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Ext-H",
+      "bytes": 15424,
+      "sha256": "fc053d2a17e4ccb7daa94d3a5bac13da692b27e93fd188e6485d6482c183ff78"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Ext-RKSJ-H",
+      "bytes": 15607,
+      "sha256": "00cd02206daf64e633d1c13b979fb20652a554d87fd9f2f0ca94065156ea8b71"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Ext-RKSJ-V",
+      "bytes": 3481,
+      "sha256": "8a84926990144b043f2e5ebda194bf3560cc5f29096cafab8a6079a9d86e2d6b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Ext-V",
+      "bytes": 3451,
+      "sha256": "72a86d3fe3889fba7f86388f29b773e771d8b63f46beb0c16d5291a69d105d90"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/H",
+      "bytes": 4941,
+      "sha256": "f90323c3fd16e107b02c888167739f210af7144beba1bda83949069535db3346"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Hankaku",
+      "bytes": 2821,
+      "sha256": "a582e384265b625921729f6fa344f38f100502cd969a3310f8d17b236b67a2c8"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Hiragana",
+      "bytes": 2795,
+      "sha256": "f41d2a00f8411311cf8643830fd02eb255bd79afde8c07eb2c147de8e1f4b992"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Hojo-EUC-H",
+      "bytes": 4626,
+      "sha256": "7521eb2d9f4b343322e30568a0067e784be8381b4595e74d83334609375e6f5a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Hojo-EUC-V",
+      "bytes": 2709,
+      "sha256": "477e837dd1cd806b2e928009a1aefb1737969601d88b2242e619f1cdbd77b93f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Hojo-H",
+      "bytes": 4276,
+      "sha256": "c53fc89b4939d0bfba02ecf74acbd974bb4173fefa4b72dee754e86c091ce728"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Hojo-V",
+      "bytes": 2685,
+      "sha256": "ae9513f7da1dfdce7342254f7a1d322c7669f67be32f573997c0bb4f5d7dfdcc"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Katakana",
+      "bytes": 2711,
+      "sha256": "d2f827654583b9d243593a9bdbf9407fc1a1c4ba6ffab1f7789155bd3b4f52ba"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/NWP-H",
+      "bytes": 17298,
+      "sha256": "c1b7b550dbb8e03c727fcf67460ca2182904decbcc747f035c08a50d6dec9001"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/NWP-V",
+      "bytes": 3603,
+      "sha256": "cb8f27411228a9f26f0d6371a6db2a3ac48b1df888b058ca38cf1c5dd1e35a75"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/RKSJ-H",
+      "bytes": 5124,
+      "sha256": "9272806c3b27b367a1aa253dfb0a2e508e2d87875c755680f7bd77f459b18d08"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/RKSJ-V",
+      "bytes": 3229,
+      "sha256": "56eac0dd5cbb334f037b3353d66089c7cc2f0326121006c4f6467981955245bf"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/Roman",
+      "bytes": 2688,
+      "sha256": "561c18239a2c308fac2fb53bb3a4af385577b7399fae9bcbfcb5cce5e7f44a55"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UCS2-90ms-RKSJ",
+      "bytes": 149695,
+      "sha256": "1f9207c7abaea5078cf13735e6e2ed3992782d1a2a9f6fdf97d55d05c7b40377"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UCS2-90pv-RKSJ",
+      "bytes": 142968,
+      "sha256": "3caa573e5d5a64a6dcb320d725bcba5491b112fb638b1f88ea0cab30fc420d57"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UCS2-H",
+      "bytes": 83592,
+      "sha256": "5f41b1da5150325b132c7d9ca8055c06381c51407c3d1a0d1e6bfb4e3ba4dea2"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UCS2-V",
+      "bytes": 2714,
+      "sha256": "5042a83903735c08c373a553b0906d1a3726ca6bf9a15ce7f11b2536bfac14a5"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UTF16-H",
+      "bytes": 62948,
+      "sha256": "25507d1e9ace0ffdd08a5268b76d30f421e924e1c4d595997095b411f744ca75"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UTF16-V",
+      "bytes": 2720,
+      "sha256": "0a92bbf2dec4bf7bbf39439d0ffab3a8edc09e716be086aacc99dcb046089aa7"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UTF32-H",
+      "bytes": 84821,
+      "sha256": "3596f5e997cf3d746339d06e023e0d3a67dffb3906f688ab90cedf9d93d25172"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UTF32-V",
+      "bytes": 2720,
+      "sha256": "68ff399f2bccdfb4663b55d9d86720af6f3ed0e0f9ba7381304b8a40e57ffecd"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UTF8-H",
+      "bytes": 73701,
+      "sha256": "58c47e65b947dfdf9aca91a16179dd7649797d2c283d0c5ffee7e776299bb75f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniHojo-UTF8-V",
+      "bytes": 2716,
+      "sha256": "5691edb1eb6581036b938077807d585b42104ef48f5c052d4646a356fdb364a7"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UCS2-H",
+      "bytes": 168597,
+      "sha256": "05d064e6b373edf83890e26d7d2a2339482fad265eaf0a2b92ab528af33b5a54"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UCS2-HW-H",
+      "bytes": 2820,
+      "sha256": "782f9d14dffa2a538302c8aa02b7d4650ff41d3bbe49215546c66a786be92bed"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UCS2-HW-V",
+      "bytes": 6591,
+      "sha256": "eb1fe9bd104770efb0fda13b211fee88cc5487a653e5cdf6d89bb782336e7673"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UCS2-V",
+      "bytes": 6509,
+      "sha256": "b487b2602348ef9c69222fd1a82cd45eea4f756d98e974b94183390c9bd8b6c3"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UTF16-H",
+      "bytes": 188225,
+      "sha256": "5cf77ed38c25262dba845676738a887afe45e44425c3dd2489334c4d8c510fcb"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UTF16-V",
+      "bytes": 5806,
+      "sha256": "03bfb4e91452da537f347b8676e52adfa5dd10f8b920fa2cc34d343580354056"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UTF32-H",
+      "bytes": 245445,
+      "sha256": "1c6a4b07e994dfb29e32522a928e86cfa3d18dfd3ae287044de97a923fa578fd"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UTF32-V",
+      "bytes": 6838,
+      "sha256": "e15ff77629f5bd1989ed602a01d48d80f91856055ed357c4fcd5214d46422a76"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UTF8-H",
+      "bytes": 216459,
+      "sha256": "60d25aa628b23f7e00f8c5fef78eb1145836adabd159e380835aedfd650064f3"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS-UTF8-V",
+      "bytes": 6331,
+      "sha256": "a80206433cf6b59b6a51c74b13f158aa58d495b4a9b062e9c8bb893fd0903711"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS2004-UTF16-H",
+      "bytes": 188305,
+      "sha256": "e8fd0aad9f372ccc42157a71ce567aa481bc008b0a5534a4759e4c207887922d"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS2004-UTF16-V",
+      "bytes": 5830,
+      "sha256": "5428bc3a7cebac290e636ca90af7f9308b0a947b2eb38692cd84eb6b540320d9"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS2004-UTF32-H",
+      "bytes": 245525,
+      "sha256": "25bab401c87758b7c69e4d4d1b1b3396b5786eb99b1c12ba8239bf19747f9633"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS2004-UTF32-V",
+      "bytes": 6862,
+      "sha256": "46f6df69d9d9679916fa739afd0048b52631e99bbe5bd9102ded7f6ae10b34af"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS2004-UTF8-H",
+      "bytes": 216537,
+      "sha256": "086e1d4ce648b0eff727c57831e1d5e264245aa1c296bec291e647b85f9fba94"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJIS2004-UTF8-V",
+      "bytes": 6353,
+      "sha256": "4fc68ac57e3f00c82f128de570788d7f64930c5cf6f812ea9beac4f637360926"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJISPro-UCS2-HW-V",
+      "bytes": 6729,
+      "sha256": "f1f62deb037d76f63246fc690cdd324a160a6ea04ca89df5fae97c2776ee3464"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJISPro-UCS2-V",
+      "bytes": 6618,
+      "sha256": "21ad45929c300cfbb97e3d133ec8ea8f1e1bbed64ea32133e9dcae2c8dcfba64"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJISPro-UTF8-V",
+      "bytes": 7467,
+      "sha256": "f8b358dcba9beee97135be71af105147fe017d2470aaeb28d22695c3f521365a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJISX0213-UTF32-H",
+      "bytes": 245434,
+      "sha256": "01c4ebb0a44e34766140d304d7a5aed3e51d92c0853a77b6cbef5dd6a075910e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJISX0213-UTF32-V",
+      "bytes": 6804,
+      "sha256": "7054fdf47fae19305cfec715d681353c85dad4a0515a54c7a7f7592610c6fe62"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJISX02132004-UTF32-H",
+      "bytes": 245515,
+      "sha256": "d884040ff6b96e3e9820072713d1b4d77c6b89b48c862f2bf8367e96d50a0c93"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/UniJISX02132004-UTF32-V",
+      "bytes": 6828,
+      "sha256": "983f4d18c5e31078b714b28156e16a5017ec98580741fa0f7dd9e6c4c50fd322"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/V",
+      "bytes": 3199,
+      "sha256": "1ccdbf3451794ddb929a9e2e43f562b20a8d9de5ec44174317c8a149ab498aa1"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan1/WP-Symbol",
+      "bytes": 3093,
+      "sha256": "6174dd5cd3acaf8439764be7596f5aea1d0515ba81aa9ad01270d92e171fea87"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Japan2/Adobe-Japan2-0",
+      "bytes": 3168,
+      "sha256": "ae0766c1f1654dd3dbdb8ef530b77de39521aa52ec9ccef80c8996e16fc2f07e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-0",
+      "bytes": 3433,
+      "sha256": "da2c6c123f6d1d21abadb8a070e5c6379a1ca97b753532aeb21aedf99759f51b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-1",
+      "bytes": 4089,
+      "sha256": "bd20feed570d8bb2e9162829eb6a144542b9c75a41a83931f154915e244afdee"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-2",
+      "bytes": 4088,
+      "sha256": "6921eab77426a8b608e942b6552b521354a2d97c51c5bf35520c24bf19096f31"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-H-CID",
+      "bytes": 3039,
+      "sha256": "eb36f4842548ffa4875de20057e21a1b3b77786eeb043b3a13abe10374fc4e35"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-H-Host",
+      "bytes": 16800,
+      "sha256": "c743f13d53963ce91a3f72249402aff124494c5b23426ca209819a399e78b471"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-H-Mac",
+      "bytes": 12278,
+      "sha256": "f7e7dcca184e043487979b7caddbd9b6e6f6790b58c9d046bab89ec7dbb080c1"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-KSCms-UHC",
+      "bytes": 16605,
+      "sha256": "fd78abd6c0faf47936f5790b58bdc11fe4d3ad6f0e3b5c3d75b0b86ad0547387"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-KSCpc-EUC",
+      "bytes": 12452,
+      "sha256": "07a88a9c2a9b709282dc27c723bd0a2adf975af80dcd05c08f918bffc49c421a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/Adobe-Korea1-UCS2",
+      "bytes": 146807,
+      "sha256": "45bcf869acdcec2507f75836919e589e7137b9f9dbaa8e4975747035024248ef"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSC-EUC-H",
+      "bytes": 11728,
+      "sha256": "90e9250027a7a84fc7a2542f91fe61e3a71299214aaa75c617e12a55dfaa0943"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSC-EUC-V",
+      "bytes": 3036,
+      "sha256": "a51f69ff435ff83b3c200b2043572492be05ac08e98f4662f3938b3f6a1b9a6c"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSC-H",
+      "bytes": 11637,
+      "sha256": "b07bdc0889f15e22caec8101bb34952eb02b5cdf1ec4c929125800167adaf60f"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSC-Johab-H",
+      "bytes": 84250,
+      "sha256": "79e2b557f21e761978671c395aa71b6877ebac2e04ddcec7a3df206efaa5e718"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSC-Johab-V",
+      "bytes": 3050,
+      "sha256": "3894ebe91d454fca07dd0a3fa68473188580d63f0d7ccdf2b24e248507a86d27"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSC-V",
+      "bytes": 3012,
+      "sha256": "c06c74a7f1e76a6797432e2b2b29bb30d65acbfcc80dc3c6dae60e0e045ee9e1"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCms-UHC-H",
+      "bytes": 15940,
+      "sha256": "f3e3719b2db01f1c27e5f8b85cfec0d6f018239fb999cd03bbe10084a9f4645a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCms-UHC-HW-H",
+      "bytes": 15936,
+      "sha256": "129c4892d7d21a5f188af469d06673994c9395bd61c33987a0652261d27a7f7b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCms-UHC-HW-V",
+      "bytes": 3049,
+      "sha256": "b6052023250b12413fe7ac8552d64362720374df3c0d1beb2406922856a504fa"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCms-UHC-UCS2",
+      "bytes": 182560,
+      "sha256": "6d145e9e58084a7dce133721a7063909c5ebb890c8e26b60979ecf1fd94c6d84"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCms-UHC-V",
+      "bytes": 3050,
+      "sha256": "1ca4c9a90aa3079ffdc8ceb7e288f034d0afbc7142a7fae705416368fc581186"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCpc-EUC-H",
+      "bytes": 12555,
+      "sha256": "6d2ec35d3aad68c4cba6d93849d8b7b9b8c34572c50b7361ccb6bf338c36f330"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCpc-EUC-UCS2",
+      "bytes": 17200,
+      "sha256": "f53b5d1db587a20a2bf9786cf6fd41f6814a884009ae5362c7aa6897efb1b7ab"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCpc-EUC-UCS2C",
+      "bytes": 151061,
+      "sha256": "63cc58a299e3b5ece4f7d92ed4240a9d4feaf0f51f9c63ef677cc49d5cb1e35b"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/KSCpc-EUC-V",
+      "bytes": 3048,
+      "sha256": "2fc9b120724cea591b2ffd2bb4206a31329a085815e45d73e2b93ab5c1ac9f5a"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UCS2-KSCms-UHC",
+      "bytes": 188853,
+      "sha256": "6b6a7b9ec4eaf3c4ca935bcd948154b5878c76c38df8354fb793c2564fd0c302"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UCS2-KSCpc-EUC",
+      "bytes": 147723,
+      "sha256": "bea1c7768eea9fe5bdab4b31669bcafd41f053a929ee3a3365ca2be300306fb0"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UCS2-H",
+      "bytes": 166009,
+      "sha256": "bb28e3e84154f49c311128a5700cc0187ce4957b10f18dee88089002db7e5501"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UCS2-V",
+      "bytes": 3076,
+      "sha256": "76c08c4aace48d92a252e686f9d748ebde009337b59361ec286c4bdc037e5933"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UTF16-H",
+      "bytes": 122938,
+      "sha256": "0a1dc38d8dd4e1f55b5a3ab978a2b091109f88f4d08587bbb7864370cda8cfd5"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UTF16-V",
+      "bytes": 3030,
+      "sha256": "681aecd86956265504f7875af43eae3985ab263175aa782baa884b0f514f2aa6"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UTF32-H",
+      "bytes": 165010,
+      "sha256": "576367b865cd64eee2b9a70824176597e0f0639b4a4073b13078a2d9fd6ebd0c"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UTF32-V",
+      "bytes": 3130,
+      "sha256": "03567fb73e9635aa655a463b47da3b62f9f0e7a7bcdcd3caf9c1fae9b0880873"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UTF8-H",
+      "bytes": 145845,
+      "sha256": "944b45d9fd3e7266ac9b03b8ce5a7b308ad47967b60c685896fa9aecaa699290"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-Korea1/UniKS-UTF8-V",
+      "bytes": 3076,
+      "sha256": "ee17a18a7dc48249938263110745162835fc77e6648616c03464c1de1ecce499"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-0",
+      "bytes": 2879,
+      "sha256": "ca58ef1abc2de732d5ff285ded96bb70700e293c19c416a89bae92a163037618"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-1",
+      "bytes": 3012,
+      "sha256": "3b470c60b3d6196322be671571325b5025097fa97bedc51964948a7c6f927f7d"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-2",
+      "bytes": 3512,
+      "sha256": "12d13fd0610ef3006add8169c59f4faaddc19c2629939417caaf70e9dfcec290"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-3",
+      "bytes": 3532,
+      "sha256": "b922373bf0b75b6b8ab57bb5c7200e9ba10c9067a63561577739218692459603"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-4",
+      "bytes": 3552,
+      "sha256": "6d7ebdae3b448592e18871ebd42eb62e4bd4e6c2a2846e7bbae6fdfcc7cede78"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-5",
+      "bytes": 3572,
+      "sha256": "579d94396eafb215c694430bcd08e6fd612eadcdb53ca34a6f9f8e2ada378a74"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-6",
+      "bytes": 3732,
+      "sha256": "6b8c3481b89d3aed99a19120ba365f649b2d82aacb1e15ec71c29697db97e9df"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-7",
+      "bytes": 4092,
+      "sha256": "a6a76ebf76ace408bde2e69f04a17f47c3439e60100391297b10dbf7ec8b4574"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-8",
+      "bytes": 4372,
+      "sha256": "ce6c2a24761aa8376e37a97c3c8740de1e84e9c7fea63a33265d91de97809a7e"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-9",
+      "bytes": 4412,
+      "sha256": "ee0486530d138fbd4f3ae6c58f96cf5766dcd83eff72e39677d1ab5ec3906e10"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/Adobe-KR-UCS2",
+      "bytes": 203264,
+      "sha256": "6861a3208f331ecd73369c5d51eacf3b72c820fe3c87524f79c9ac1bb16830ec"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/UniAKR-UTF16-H",
+      "bytes": 186571,
+      "sha256": "f6f25740407e835538a8ec2bee34b82ee92969ba28771cf138fb2cc966998ef7"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/UniAKR-UTF32-H",
+      "bytes": 250512,
+      "sha256": "43a55f98fa1b83b03741c97f9a1bac1f1369c6c2ae825799fd3e6460ce9f2059"
+    },
+    {
+      "path": "share/poppler/cMap/Adobe-KR/UniAKR-UTF8-H",
+      "bytes": 220026,
+      "sha256": "0a4c6316bc6c6aa98dc359a724cccc32b18956321a52e985296858c4c4fe1acf"
+    },
+    {
+      "path": "share/poppler/nameToUnicode/Bulgarian",
+      "bytes": 630,
+      "sha256": "00efe0a6ddd763df4fd239465d353dcd326738e396da805ab7994ae7b5315b3b"
+    },
+    {
+      "path": "share/poppler/nameToUnicode/Greek",
+      "bytes": 125,
+      "sha256": "eb4bd7a5aeb9c4f99308674d7df009612ea21cd7b76b5023043656327e9db529"
+    },
+    {
+      "path": "share/poppler/nameToUnicode/Thai",
+      "bytes": 3074,
+      "sha256": "3f7acc1a23fc18e81d6cee5046deb591936228fac624c2a6012cd0902502fb2d"
+    },
+    {
+      "path": "share/poppler/unicodeMap/Big5",
+      "bytes": 133464,
+      "sha256": "31c276592bc6aa44bf0338757d73dede5dc4dd09eb79472ee7c0215282d47c46"
+    },
+    {
+      "path": "share/poppler/unicodeMap/Big5ascii",
+      "bytes": 133839,
+      "sha256": "2a92ebe937550cefba3abaf33d20056234de3bc81c0e3a336349eb9499d12983"
+    },
+    {
+      "path": "share/poppler/unicodeMap/EUC-CN",
+      "bytes": 67589,
+      "sha256": "4f90e3fd8ba4ca94bfe1eea1cacdf15ed5d02d77d09a55aa2bb9ef03816c4b1d"
+    },
+    {
+      "path": "share/poppler/unicodeMap/EUC-JP",
+      "bytes": 66176,
+      "sha256": "f4bacc9e75a81fc86414f686bf05b89e0396728994ff1bc5bb8ea503340b0ba0"
+    },
+    {
+      "path": "share/poppler/unicodeMap/GBK",
+      "bytes": 117814,
+      "sha256": "2693e8933084f2bebe5da193b7616cd25bd62fab38641bd8fec3f4af34c50e03"
+    },
+    {
+      "path": "share/poppler/unicodeMap/ISO-2022-CN",
+      "bytes": 67033,
+      "sha256": "8696d96951fef68e182891c707f1ee66d25a1785b2a0d09c60d422db3df51dd7"
+    },
+    {
+      "path": "share/poppler/unicodeMap/ISO-2022-JP",
+      "bytes": 65913,
+      "sha256": "2f4641fac5148e6bb712a9bc9be8655c760c7596974ba3d05ad671d28dcebcf7"
+    },
+    {
+      "path": "share/poppler/unicodeMap/ISO-2022-KR",
+      "bytes": 68259,
+      "sha256": "c19749f40658338a772262a23a64f7962c156ab0f12f385f9c8c61208e6d26ff"
+    },
+    {
+      "path": "share/poppler/unicodeMap/ISO-8859-6",
+      "bytes": 524,
+      "sha256": "a620e0c7ef3d6c8ae8f56f590ac21bbd5e42314f71077e7bcbf53d808c76c58e"
+    },
+    {
+      "path": "share/poppler/unicodeMap/ISO-8859-7",
+      "bytes": 584,
+      "sha256": "5246aef75d0ed7ea4796f48a4f3e0ec1c3be7bef5138b5f041dcfb7aff022f20"
+    },
+    {
+      "path": "share/poppler/unicodeMap/ISO-8859-8",
+      "bytes": 605,
+      "sha256": "82be4e7e2d0f084319542e4868631f440bacdd67f7b3f15179993108e04ec805"
+    },
+    {
+      "path": "share/poppler/unicodeMap/ISO-8859-9",
+      "bytes": 626,
+      "sha256": "049882b3cc7adfabe0f21ec640d3975a932c19746762e9380a426d49d462a998"
+    },
+    {
+      "path": "share/poppler/unicodeMap/KOI8-R",
+      "bytes": 904,
+      "sha256": "e46b7a351dd44b17670a671dfe21c54b328c15a183d8333817dc820d4a6cf226"
+    },
+    {
+      "path": "share/poppler/unicodeMap/Latin2",
+      "bytes": 1346,
+      "sha256": "02542912156229b76e3254e5f12c130fe8b33bc4242791f7f794325336fda3ed"
+    },
+    {
+      "path": "share/poppler/unicodeMap/Shift-JIS",
+      "bytes": 65988,
+      "sha256": "938c672143600d578e589965647580d4ea303e823adfdebf46239b923fec3842"
+    },
+    {
+      "path": "share/poppler/unicodeMap/TIS-620",
+      "bytes": 451,
+      "sha256": "4c1d7fd7e1792dbc115b61c34b61954efa7bfe00dc5bc2b0f3f5c3624df7db36"
+    },
+    {
+      "path": "share/poppler/unicodeMap/Windows-1255",
+      "bytes": 638,
+      "sha256": "41d788d5b7c7e8cee377f633dffec6514afcb82e84a377a48154a908d6afaf49"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "Library/bin/pdftoppm.exe",
+      "package": "poppler",
+      "version": "26.11.0",
+      "build": "h466caf0_1",
+      "bytes": 51200,
+      "sha256": "f11db8d383f3b68b00c56dd77d390e994e8fa81fd5ccee3c6fb9aa6902a8bc27",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "lcms2.dll",
+        "msvcp140.dll",
+        "poppler.dll",
+        "shell32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/lcms2.dll",
+      "package": "lcms2",
+      "version": "2.20",
+      "build": "hf2c6c5f_0",
+      "bytes": 583680,
+      "sha256": "604f26a5b125f7afed01606b2e459e4d072836851cebfcb4eae795ad4e98f8ed",
+      "imports": [
+        "kernel32.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/msvcp140.dll",
+      "package": "vc14_runtime",
+      "version": "14.51.36247",
+      "build": "hb06f545_44",
+      "bytes": 643512,
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/poppler.dll",
+      "package": "poppler",
+      "version": "26.11.0",
+      "build": "h466caf0_1",
+      "bytes": 6968832,
+      "sha256": "6d8b9ef43d1d41efb17068223d69c5d8630a4ca319b6361891b82540c4959450",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "brotlidec.dll",
+        "freetype.dll",
+        "harfbuzz-subset.dll",
+        "harfbuzz.dll",
+        "jpeg8.dll",
+        "kernel32.dll",
+        "lcms2.dll",
+        "libcurl.dll",
+        "libpng16.dll",
+        "msvcp140.dll",
+        "openjp2.dll",
+        "shell32.dll",
+        "tiff.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll",
+        "zlib.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/vcruntime140.dll",
+      "package": "vc14_runtime",
+      "version": "14.51.36247",
+      "build": "hb06f545_44",
+      "bytes": 178616,
+      "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/vcruntime140_1.dll",
+      "package": "vc14_runtime",
+      "version": "14.51.36247",
+      "build": "hb06f545_44",
+      "bytes": 50112,
+      "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/brotlidec.dll",
+      "package": "libbrotlidec",
+      "version": "1.2.1",
+      "build": "h84f9c24_0",
+      "bytes": 52224,
+      "sha256": "c55bc6e9bc80e1e226c16469e06c0b7edd20f881d3960faa5c0d02a92a5f3d6d",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "brotlicommon.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/freetype.dll",
+      "package": "libfreetype6",
+      "version": "2.14.3",
+      "build": "hdbac1cb_2",
+      "bytes": 684032,
+      "sha256": "7a7fb5cf51bfab4f6b640c1850fc6371e9650c111f20af08a20479186d9058b5",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "libpng16.dll",
+        "vcruntime140.dll",
+        "zlib.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/harfbuzz-subset.dll",
+      "package": "libharfbuzz",
+      "version": "15.0.0",
+      "build": "h03b5201_0",
+      "bytes": 1716224,
+      "sha256": "bc52295086d76f29ef58d7a821ed97c0019e0e5151771377513ac0654cfa2384",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "harfbuzz.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/harfbuzz.dll",
+      "package": "libharfbuzz",
+      "version": "15.0.0",
+      "build": "h03b5201_0",
+      "bytes": 1391104,
+      "sha256": "3ae3a9f9f61f2652cfc2171952d5f6c9cf62ac8cdc2a066a81a51cb83338f638",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "dwrite.dll",
+        "freetype.dll",
+        "gdi32.dll",
+        "glib-2.0-0.dll",
+        "graphite2.dll",
+        "kernel32.dll",
+        "rpcrt4.dll",
+        "user32.dll",
+        "usp10.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/jpeg8.dll",
+      "package": "libjpeg-turbo",
+      "version": "3.2.1",
+      "build": "hfd05255_0",
+      "bytes": 695808,
+      "sha256": "0a5c1178b599856420b9afe3d9eb53e43ba83031123f3b72700d925023a752d5",
+      "imports": [
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/libcurl.dll",
+      "package": "libcurl",
+      "version": "8.23.0",
+      "build": "hdb0ef4a_0",
+      "bytes": 808448,
+      "sha256": "de5bbb95bfb356bb2f8e94582f09f2ff348f2234e48954ff1485e0eda6b145cb",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "crypt32.dll",
+        "iphlpapi.dll",
+        "kernel32.dll",
+        "libssh2.dll",
+        "psl-5.dll",
+        "secur32.dll",
+        "vcruntime140.dll",
+        "wldap32.dll",
+        "ws2_32.dll",
+        "zlib.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/libpng16.dll",
+      "package": "libpng",
+      "version": "1.6.59",
+      "build": "hdc8cecf_0",
+      "bytes": 198656,
+      "sha256": "d4547a7b9f58e4525be0e8b16cb688e16f314ad8e199456c7217dc8835ad4152",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll",
+        "zlib.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/openjp2.dll",
+      "package": "openjpeg",
+      "version": "2.5.4",
+      "build": "h90fa87c_2",
+      "bytes": 360448,
+      "sha256": "5d11a0abfa2b679c22f0d91df66bd2abc83acb6988b050ad9e75ea0b0025e2b0",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/tiff.dll",
+      "package": "libtiff",
+      "version": "4.7.2",
+      "build": "hef6d50c_2",
+      "bytes": 504320,
+      "sha256": "5bbc407ccdeacf98e6126051c5a5f181991eb228a1d9486bd4999b49ed9d91a6",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "deflate.dll",
+        "jpeg8.dll",
+        "kernel32.dll",
+        "lerc.dll",
+        "liblzma.dll",
+        "vcruntime140.dll",
+        "zlib.dll",
+        "zstd.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/zlib.dll",
+      "package": "libzlib",
+      "version": "1.3.2",
+      "build": "hfd05255_3",
+      "bytes": 90624,
+      "sha256": "f4f26ea6300c8449daad4650915e01ac80aafc6ca8b73a50be450f1fb66cdd63",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/brotlicommon.dll",
+      "package": "libbrotlicommon",
+      "version": "1.2.1",
+      "build": "hf02afa3_0",
+      "bytes": 137728,
+      "sha256": "fceb6655fc49c5196eb35196223dc776ebadcf739d31f11599e276050da301f3",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/glib-2.0-0.dll",
+      "package": "libglib",
+      "version": "2.90.1",
+      "build": "h8c856d3_3",
+      "bytes": 1360896,
+      "sha256": "c11457bf8257f4d9997735fb2040dbb982414f11570fe92a5ae41ad2b3095d52",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-process-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "iconv.dll",
+        "intl-8.dll",
+        "kernel32.dll",
+        "ole32.dll",
+        "pcre2-8.dll",
+        "shell32.dll",
+        "user32.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/graphite2.dll",
+      "package": "graphite2",
+      "version": "1.3.15",
+      "build": "h5112557_1",
+      "bytes": 131072,
+      "sha256": "e477faad350b1641f08d4d20acd92dc5568a9b8edb34400d5fe436d3bf26b044",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/libssh2.dll",
+      "package": "libssh2",
+      "version": "1.11.1",
+      "build": "h734d217_1",
+      "bytes": 260608,
+      "sha256": "69c35872dae1ed72e67388a4c64d51004dd15fc1be0901b2025da721d1496bb4",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "kernel32.dll",
+        "libcrypto-3-x64.dll",
+        "user32.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll",
+        "zlib.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/psl-5.dll",
+      "package": "libpsl",
+      "version": "0.23.1",
+      "build": "h9b16d47_1",
+      "bytes": 77312,
+      "sha256": "24a1963f1684f342fbd2740c498cddd8f4dbf12846414d2b95637a1a24f86ba1",
+      "imports": [
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "icuuc78.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/deflate.dll",
+      "package": "libdeflate",
+      "version": "1.26",
+      "build": "h1a1d4e4_0",
+      "bytes": 177664,
+      "sha256": "6e3ddf8a9c567e31580aa381f058987c70848d2aead885e6d93edcf577aa68d4",
+      "imports": [
+        "kernel32.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/Lerc.dll",
+      "package": "lerc",
+      "version": "4.3.0",
+      "build": "hd936e49_0",
+      "bytes": 542720,
+      "sha256": "76d43b04971621d196451044536a25d8f449558f47b111979bca72e9ad48a0df",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "kernel32.dll",
+        "msvcp140.dll",
+        "vcruntime140.dll",
+        "vcruntime140_1.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/liblzma.dll",
+      "package": "liblzma",
+      "version": "5.8.3",
+      "build": "hfd05255_1",
+      "bytes": 188416,
+      "sha256": "8439ed3564a8dbbf6355e29c92e88fdf1f6dee096504149fc051104155c868a9",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/zstd.dll",
+      "package": "zstd",
+      "version": "1.5.7",
+      "build": "h534d264_7",
+      "bytes": 657408,
+      "sha256": "fcc1dc71b7df5489e37a78abab9c31d763570d55e93c67f388058c41c0d7b8df",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/iconv.dll",
+      "package": "libiconv",
+      "version": "1.18",
+      "build": "hc1393d2_3",
+      "bytes": 1086464,
+      "sha256": "4fe67a10b7455892ac546d79bc0b2ab2e3483135495255ea2c31d2c794c28e38",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "charset.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/intl-8.dll",
+      "package": "libintl",
+      "version": "0.22.5",
+      "build": "h5728263_4",
+      "bytes": 224256,
+      "sha256": "19b198c14e5d54f3dd7b966f09458cc31566d9f2406c64ffc13b4386ce92ee6e",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "iconv.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/pcre2-8.dll",
+      "package": "pcre2",
+      "version": "10.49",
+      "build": "h8466c1e_0",
+      "bytes": 606720,
+      "sha256": "8c951f2bd00f5f439bc8757455938d842e97931ff09280d6792834dcb9051bdb",
+      "imports": [
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/libcrypto-3-x64.dll",
+      "package": "openssl",
+      "version": "3.6.5",
+      "build": "hf411b9b_0",
+      "bytes": 7203840,
+      "sha256": "7ff26fb03c914b87e22f55c6abed6eda0bfbfc628f9c1f1fde67993ddf1f8d47",
+      "imports": [
+        "advapi32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "crypt32.dll",
+        "kernel32.dll",
+        "user32.dll",
+        "vcruntime140.dll",
+        "ws2_32.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/icuuc78.dll",
+      "package": "icu",
+      "version": "78.3",
+      "build": "h5112557_2",
+      "bytes": 2728448,
+      "sha256": "af525f3cb120014ded7c1b5c346ea00a5a488dee5d17b18e0172b6421e730737",
+      "imports": [
+        "advapi32.dll",
+        "icudt78.dll",
+        "kernel32.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/charset.dll",
+      "package": "libiconv",
+      "version": "1.18",
+      "build": "hc1393d2_3",
+      "bytes": 12800,
+      "sha256": "4983c202d0424ad6e271741fb9453b7a833bb1697854bc37046db39618234f14",
+      "imports": [
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "kernel32.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    {
+      "path": "Library/bin/icudt78.dll",
+      "package": "icu",
+      "version": "78.3",
+      "build": "h5112557_2",
+      "bytes": 33110528,
+      "sha256": "18dd8e1881c5d378de868f8f2c2309d95d3f6757ef40868b76657e7a1f061a51",
+      "imports": []
+    }
+  ],
+  "packages": [
+    {
+      "name": "graphite2",
+      "version": "1.3.15",
+      "build": "h5112557_1",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/graphite2-1.3.15-h5112557_1.conda",
+      "sha256": "93a59bdf944fb6f947bd7ad2f293d5d80db3a90f8ff8dfabc591e3752141e46f",
+      "archiveBytes": 98064,
+      "license": "LGPL-2.0-or-later",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "http://graphite.sil.org/",
+      "recipe": "https://github.com/conda-forge/graphite2-feedstock",
+      "recipeCommit": "ba0a8e0362b411f2fa172e105d805270ac086509",
+      "sourceRecipe": "- url: https://github.com/silnrsi/graphite/releases/download/1.3.15/graphite2-1.3.15.tgz\n    sha256: c6bc8b4252724665297f7cad0c55897285c673f9b8e6db3522ace833593fe0b1\n    patches:\n    - 001-graphite2-1.3.12-win64.patch\n    - 002-graphite2-1.2.1-pkgconfig.patch\n    - 004-graphite2-1.3.12-dllimport-fix.patch"
+    },
+    {
+      "name": "icu",
+      "version": "78.3",
+      "build": "h5112557_2",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/icu-78.3-h5112557_2.conda",
+      "sha256": "75c549b55b673e15de8785a8e5dd85bca7eb612eee0ff4dc8d7bdaa15eacbdbb",
+      "archiveBytes": 16835644,
+      "license": "MIT",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "https://icu.unicode.org/",
+      "recipe": "https://github.com/conda-forge/icu-feedstock",
+      "recipeCommit": "05cd48dd0219b71d577103cc880a443ab7ba3acf",
+      "sourceRecipe": "- url: https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz\n    sha256: 3a2e7a47604ba702f345878308e6fefeca612ee895cf4a5f222e7955fabfe0c0\n    patches:\n    - icu4c-4_9_1-mingw-w64-mkdir-compatibility.patch\n    - icu-config.patch\n    - no-libm-pkgconfig-win.patch\n  - url: https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-data.zip\n    sha256: 9d8b3899096aeb83e4e21ef8a40fec9e03b28db18c48452efac882ce25a91e27\n    target_directory: icu-data-src"
+    },
+    {
+      "name": "lcms2",
+      "version": "2.20",
+      "build": "hf2c6c5f_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/lcms2-2.20-hf2c6c5f_0.conda",
+      "sha256": "7389c5b7fafa0ff27466df34fdadb70c726ad4377f0d97aed8edbc7d0a948155",
+      "archiveBytes": 528399,
+      "license": "MIT",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "http://www.littlecms.com/",
+      "recipe": "https://github.com/conda-forge/lcms2-feedstock",
+      "recipeCommit": "9c6728d526f7f3b483bbbe010f1507a6a50a662f",
+      "sourceRecipe": "url: https://github.com/mm2/Little-CMS/releases/download/lcms2.20/lcms2-2.20.tar.gz\n  sha256: 18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9\n  patches:\n    - win_jpegturbo.patch"
+    },
+    {
+      "name": "lerc",
+      "version": "4.3.0",
+      "build": "hd936e49_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/lerc-4.3.0-hd936e49_0.conda",
+      "sha256": "e96230bcb2e65df55c14c52ef2cbd5b688482fbb8760de59688879edcdfa3679",
+      "archiveBytes": 174409,
+      "license": "Apache-2.0",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "https://github.com/Esri/lerc",
+      "recipe": "https://github.com/conda-forge/lerc-feedstock",
+      "recipeCommit": "2b709a4e7451e4a541912a435796fc9ed8de9df8",
+      "sourceRecipe": "url: https://github.com/Esri/lerc/archive/v4.3.0.tar.gz\n  sha256: 28d74992e0bc0f13ecdda1dd9ca3b40b1a87009369b9ec5a599853f6f311fee7"
+    },
+    {
+      "name": "libbrotlicommon",
+      "version": "1.2.1",
+      "build": "hf02afa3_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libbrotlicommon-1.2.1-hf02afa3_0.conda",
+      "sha256": "dc2d23fff23a10ee424e946314344c35c9a222eddca93eb53fc6b897d37f6d03",
+      "archiveBytes": 82431,
+      "license": "MIT",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "http://github.com/google/brotli",
+      "recipe": "https://github.com/conda-forge/brotli-feedstock",
+      "recipeCommit": "1d1a72cf503c033e0c30ceb58b91f01e0098d274",
+      "sourceRecipe": "fn: brotli-1.2.1.tar.gz\n  url: https://github.com/google/brotli/archive/v1.2.1.tar.gz\n  sha256: 98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f"
+    },
+    {
+      "name": "libbrotlidec",
+      "version": "1.2.1",
+      "build": "h84f9c24_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libbrotlidec-1.2.1-h84f9c24_0.conda",
+      "sha256": "9b0c2c98dd0d054c1b3f4583645d1b867b575daeb28d807f36da3d9c6867bf4f",
+      "archiveBytes": 34620,
+      "license": "MIT",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "http://github.com/google/brotli",
+      "recipe": "https://github.com/conda-forge/brotli-feedstock",
+      "recipeCommit": "1d1a72cf503c033e0c30ceb58b91f01e0098d274",
+      "sourceRecipe": "fn: brotli-1.2.1.tar.gz\n  url: https://github.com/google/brotli/archive/v1.2.1.tar.gz\n  sha256: 98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f"
+    },
+    {
+      "name": "libcurl",
+      "version": "8.23.0",
+      "build": "hdb0ef4a_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libcurl-8.23.0-hdb0ef4a_0.conda",
+      "sha256": "d3088e1fd049fe0c1905ba6174e77279ddb4817739a204aaf4bd31d59d38ea6a",
+      "archiveBytes": 419667,
+      "license": "curl",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "http://curl.haxx.se/",
+      "recipe": "https://github.com/conda-forge/curl-feedstock",
+      "recipeCommit": "d770c46d773d7e2c81555d606720c3d6435b216f",
+      "sourceRecipe": "url: http://curl.haxx.se/download/curl-8.23.0.tar.bz2\n  sha256: 95b22eb32bf6d1fa6e3e9463bdb61cece3efc56d86576a9b3cbd428246a6d854"
+    },
+    {
+      "name": "libdeflate",
+      "version": "1.26",
+      "build": "h1a1d4e4_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libdeflate-1.26-h1a1d4e4_0.conda",
+      "sha256": "f51f28e894579387a531c53d97e058642ecfb232c4cb156c43c9121a9044f3d8",
+      "archiveBytes": 157539,
+      "license": "MIT",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "https://github.com/ebiggers/libdeflate",
+      "recipe": "https://github.com/conda-forge/libdeflate-feedstock",
+      "recipeCommit": "cb8bee7843f0af421dd6c2ffe2ced63ecd325176",
+      "sourceRecipe": "url: https://github.com/ebiggers/libdeflate/archive/v1.26.tar.gz\n  sha256: bba03fffc5538576213675ce6968fcff6ce2e67d82e4d5febea2d05f9f13cf85"
+    },
+    {
+      "name": "libfreetype6",
+      "version": "2.14.3",
+      "build": "hdbac1cb_2",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.14.3-hdbac1cb_2.conda",
+      "sha256": "cbc650854003e434d4ff6c7b1a2667e38a4242ad8a391a1c5ff89721624065ce",
+      "archiveBytes": 340385,
+      "license": "GPL-2.0-only OR FTL",
+      "copyrightFiles": [
+        "licenses/GPLv2.TXT",
+        "licenses/FTL.TXT",
+        "licenses/LICENSE.TXT"
+      ],
+      "home": null,
+      "recipe": "https://github.com/conda-forge/freetype-feedstock",
+      "recipeCommit": "3520c4122afde3a5c30609f035de7cc4f501c069",
+      "sourceRecipe": "url: https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.gz\n  sha256: e61b31ab26358b946e767ed7eb7f4bb2e507da1cfefeb7a8861ace7fd5c899a1",
+      "licenseSupplement": {
+        "reason": "Conda runtime-only split omitted license text; copied unchanged from exact verified upstream source.",
+        "sourceUrl": "https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.gz",
+        "sourceSha256": "e61b31ab26358b946e767ed7eb7f4bb2e507da1cfefeb7a8861ace7fd5c899a1",
+        "sourceBytes": 4134916
+      }
+    },
+    {
+      "name": "libglib",
+      "version": "2.90.1",
+      "build": "h8c856d3_3",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libglib-2.90.1-h8c856d3_3.conda",
+      "sha256": "fc62a1106d8b72559bbb2bb68e56f3637869ee19ad934d058c24e7e3d5d08e23",
+      "archiveBytes": 4611784,
+      "license": "LGPL-2.1-or-later",
+      "copyrightFiles": [
+        "licenses/LICENSES/LGPL-2.1-or-later.txt"
+      ],
+      "home": "https://developer.gnome.org/glib/",
+      "recipe": "https://github.com/conda-forge/glib-feedstock",
+      "recipeCommit": "4f238f925ecd200a98558bdbd7d86947993ca042",
+      "sourceRecipe": "url: https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz\nsha256: 93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396\nFull exact patches retained in notices/libglib/recipe/rendered_recipe.yaml and recipe/patches."
+    },
+    {
+      "name": "libharfbuzz",
+      "version": "15.0.0",
+      "build": "h03b5201_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libharfbuzz-15.0.0-h03b5201_0.conda",
+      "sha256": "28c321e6e5dcea4ed9e8e3f4fccc1627fdc631ee26bde4623c10317c1b3e7eca",
+      "archiveBytes": 1272605,
+      "license": "MIT",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "https://harfbuzz.github.io/",
+      "recipe": "https://github.com/conda-forge/harfbuzz-feedstock",
+      "recipeCommit": "b7092947e2f9c36e4c23d1ea9bbce9de3712eb9c",
+      "sourceRecipe": "url: https://github.com/harfbuzz/harfbuzz/archive/15.0.0.tar.gz\n  sha256: fe4b8bad7afbbae75d61b2095c267c98f4ed04fe4a117680130ed253d2732efe\n  patches:\n    - patches/0001-Revert-meson-fix-generating-introspection.patch"
+    },
+    {
+      "name": "libiconv",
+      "version": "1.18",
+      "build": "hc1393d2_3",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libiconv-1.18-hc1393d2_3.conda",
+      "sha256": "35e04e3ddac7720fc7c550a1c9f998604299d6a7bd1f3ec9b2825d825061daa2",
+      "archiveBytes": 694899,
+      "license": "LGPL-2.1-only",
+      "copyrightFiles": [
+        "licenses/COPYING.LIB"
+      ],
+      "home": "https://www.gnu.org/software/libiconv/",
+      "recipe": "https://github.com/conda-forge/libiconv-feedstock",
+      "recipeCommit": "c7fdcb1b68d6579a08d0c5dc5f34cbbf38780538",
+      "sourceRecipe": "url: http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz\n  sha256: 3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8\n  patches:\n    - CMakeLists.txt.patch\n    - config.h.patch\n    - configure.cmake.patch"
+    },
+    {
+      "name": "libintl",
+      "version": "0.22.5",
+      "build": "h5728263_4",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libintl-0.22.5-h5728263_4.conda",
+      "sha256": "85b50be2209f3b8a873830ec9894477d260f4c7ba9540e65959f5812bf7219f8",
+      "archiveBytes": 96669,
+      "license": "LGPL-2.1-or-later",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "https://www.gnu.org/software/gettext/",
+      "recipe": "https://github.com/conda-forge/gettext-feedstock",
+      "recipeCommit": "8e011f31bdfb82ad0e67ae47a8147146db7bba2f",
+      "sourceRecipe": "url: https://ftp.gnu.org/pub/gnu/gettext/gettext-0.22.5.tar.xz\n  sha256: fe10c37353213d78a5b83d48af231e005c4da84db5ce88037d88355938259640\n  patches:\n    - 0001-Mark-v-snprintf-as-available.patch\n    - 0002-Prevent-libtool-from-worrying-about-dependent-librar.patch\n    - 0003-Fix-some-DLL-export-markings-in-libintl.patch\n    - 0004-Fix-quoting-when-invoking-windres.patch\n    - 0005-CXXLD-is-not-a-thing.patch\n    - 0006-Work-around-Unixisms-in-libgettextpo.patch\n    - 0007-Add-missing-extern-C-protectors.patch\n    - 0008-Avoid-close-inconsistencies.patch"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "version": "3.2.1",
+      "build": "hfd05255_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.1-hfd05255_0.conda",
+      "sha256": "195be7b2ff1eeff02b31cf366437a38d84560c2f6c4facd56b2969024f50957f",
+      "archiveBytes": 990502,
+      "license": "IJG AND BSD-3-Clause AND Zlib",
+      "copyrightFiles": [
+        "licenses/LICENSE.md"
+      ],
+      "home": "http://www.libjpeg-turbo.org/",
+      "recipe": "https://github.com/conda-forge/libjpeg-turbo-feedstock",
+      "recipeCommit": "eaba022619084e71822b47c9c65316045c6efc65",
+      "sourceRecipe": "url: https://github.com/libjpeg-turbo/libjpeg-turbo/archive/3.2.1.tar.gz\n  sha256: 6f5819c51649bce2571a23b1b0cd41eae2f57fc3f8908c7ec9e7047efb65ca13"
+    },
+    {
+      "name": "liblzma",
+      "version": "5.8.3",
+      "build": "hfd05255_1",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.3-hfd05255_1.conda",
+      "sha256": "d36c4a1e1f80fd08e18a407e03622ff2f34dfdd022da6488ad19603dea19e6d5",
+      "archiveBytes": 105809,
+      "license": "0BSD",
+      "copyrightFiles": [
+        "licenses/COPYING.0BSD",
+        "licenses/COPYING"
+      ],
+      "home": "http://tukaani.org/xz/",
+      "recipe": "https://github.com/conda-forge/xz-feedstock",
+      "recipeCommit": "bc37fbf54469221332fc589c1404294a159f403b",
+      "sourceRecipe": "url: https://github.com/tukaani-project/xz/releases/download/v5.8.3/xz-5.8.3.tar.gz\n  sha256: 3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
+    },
+    {
+      "name": "libpng",
+      "version": "1.6.59",
+      "build": "hdc8cecf_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libpng-1.6.59-hdc8cecf_0.conda",
+      "sha256": "36050852deae6edc98d7b71489b8d07254e2753c69bd524bf5784927cd1f0b2c",
+      "archiveBytes": 385760,
+      "license": "zlib-acknowledgement",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "http://www.libpng.org/pub/png/libpng.html",
+      "recipe": "https://github.com/conda-forge/libpng-feedstock",
+      "recipeCommit": "fb861d8ff886d5bfe7fc4f01c6545d59779798ff",
+      "sourceRecipe": "- url: https://downloads.sourceforge.net/project/libpng/libpng16/1.6.59/libpng-1.6.59.tar.gz\n    sha256: 86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad\n    patches:\n    - patches/0001-Include-pkg-config-files-in-the-Windows-packages-too.patch\n    - patches/0002-Ensure-that-lm-is-not-included-in-Windows-pkg-config.patch"
+    },
+    {
+      "name": "libpsl",
+      "version": "0.23.1",
+      "build": "h9b16d47_1",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libpsl-0.23.1-h9b16d47_1.conda",
+      "sha256": "e53fe3b09f82b59b644264133d6d148ac31bb5451b7583cff55690bf038f2f62",
+      "archiveBytes": 73511,
+      "license": "MIT",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "https://github.com/rockdaboot/libpsl",
+      "recipe": "https://github.com/conda-forge/libpsl-feedstock",
+      "recipeCommit": "d93d163e4ace3c8de663d880c0381630b65d4590",
+      "sourceRecipe": "- url: https://github.com/rockdaboot/libpsl/releases/download/0.23.1/libpsl-0.23.1.tar.gz\n    sha256: 8fbb03054556498ba9c4cc48fcaa36a4483748c6504a65bdb9ba348f555b0e56"
+    },
+    {
+      "name": "libssh2",
+      "version": "1.11.1",
+      "build": "h734d217_1",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libssh2-1.11.1-h734d217_1.conda",
+      "sha256": "1097b08429b4f53f5751a32c6d99a083d227ca7f7812c0b239eea124cec073a0",
+      "archiveBytes": 295149,
+      "license": "BSD-3-Clause",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "https://www.libssh2.org/",
+      "recipe": "https://github.com/conda-forge/libssh2-feedstock",
+      "recipeCommit": "e5701cd76588f38d76a9fd704185ffc88184c102",
+      "sourceRecipe": "url: https://www.libssh2.org/download/libssh2-1.11.1.tar.gz\n  sha256: d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7"
+    },
+    {
+      "name": "libtiff",
+      "version": "4.7.2",
+      "build": "hef6d50c_2",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libtiff-4.7.2-hef6d50c_2.conda",
+      "sha256": "61a557e19917a459f871471ca523b93973372ebf01a97e5802b56d069a2789b8",
+      "archiveBytes": 1014608,
+      "license": "HPND",
+      "copyrightFiles": [
+        "licenses/LICENSE.md"
+      ],
+      "home": "http://www.libtiff.org/",
+      "recipe": "https://github.com/conda-forge/libtiff-feedstock",
+      "recipeCommit": "8177f87ff9281cd6c1b8fe1aa5cb90c076f4c332",
+      "sourceRecipe": "url: https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz\n  sha256: 672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a\n  patches:\n    - patches/use_unix_io.patch"
+    },
+    {
+      "name": "libzlib",
+      "version": "1.3.2",
+      "build": "hfd05255_3",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-hfd05255_3.conda",
+      "sha256": "0629c2cc0404d3bb29d6baa7b4ba62da80797015e86de050db81ea5a07050527",
+      "archiveBytes": 58529,
+      "license": "Zlib",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "http://zlib.net/",
+      "recipe": "https://github.com/conda-forge/zlib-feedstock",
+      "recipeCommit": "044fc2361e1c5f1a35c8f417f1434a585e627297",
+      "sourceRecipe": "url:\n    - http://zlib.net/zlib-1.3.2.tar.gz\n    - https://gnupg.org/ftp/gcrypt/zlib/zlib-1.3.2.tar.gz\n  sha256: bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+    },
+    {
+      "name": "openjpeg",
+      "version": "2.5.4",
+      "build": "h90fa87c_2",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/openjpeg-2.5.4-h90fa87c_2.conda",
+      "sha256": "d1c630ccd9ae0898b48d84e986f4c330f66a25e535f99efe8cbf03f042b33da5",
+      "archiveBytes": 274994,
+      "license": "BSD-2-Clause",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "http://www.openjpeg.org/",
+      "recipe": "https://github.com/conda-forge/openjpeg-feedstock",
+      "recipeCommit": "00d4e8f7d73043cb46153df594d005aef33e05c7",
+      "sourceRecipe": "- url: https://github.com/uclouvain/openjpeg/archive/v2.5.4.tar.gz\n    sha256: a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a"
+    },
+    {
+      "name": "openssl",
+      "version": "3.6.5",
+      "build": "hf411b9b_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda",
+      "sha256": "bc44625e0c6d83f3e02b5f6adc01e0e3ca7001d3d94e24959591a57f5a011b9a",
+      "archiveBytes": 9402647,
+      "license": "Apache-2.0",
+      "copyrightFiles": [
+        "licenses/LICENSE.txt"
+      ],
+      "home": "https://www.openssl.org/",
+      "recipe": "https://github.com/conda-forge/openssl-feedstock",
+      "recipeCommit": "f0c4979996e075ca6fb7efbd6b65d4fe2cc1fe6f",
+      "sourceRecipe": "url: https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-3.6.5.tar.gz\n  sha256: a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98"
+    },
+    {
+      "name": "pcre2",
+      "version": "10.49",
+      "build": "h8466c1e_0",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/pcre2-10.49-h8466c1e_0.conda",
+      "sha256": "78f6df5c499f668989dc8967c6ab24af3e2529d0bf53ce983c7a8d713c39239f",
+      "archiveBytes": 1008282,
+      "license": "BSD-3-Clause",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "http://www.pcre.org/",
+      "recipe": "https://github.com/conda-forge/pcre2-feedstock",
+      "recipeCommit": "e292d69383bee2b81c0956c2d28d17da60249951",
+      "sourceRecipe": "- url: https://github.com/PCRE2Project/pcre2/archive/refs/tags/pcre2-10.49.tar.gz\n    sha256: 69d04dcddcf9e038aeae8f58b0c07ee5e08abb835ee8daa2bd6acee433dc112c\n  - url: https://github.com/zherczeg/sljit/archive/45f910b78c6605ebf5b53d3ec7cb00f2312fe417.tar.gz\n    sha256: ea5a6fb45e050f813f070ecaa098fe0389068beea61ac7dce5410a0c642ccfa3\n    folder: deps/sljit"
+    },
+    {
+      "name": "poppler",
+      "version": "26.11.0",
+      "build": "h466caf0_1",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/poppler-26.11.0-h466caf0_1.conda",
+      "sha256": "868d18aadb9b9488b19e2c458bdf926df56f5b8e14461cca58dce0481a8578ea",
+      "archiveBytes": 2855693,
+      "license": "GPL-2.0-or-later",
+      "copyrightFiles": [
+        "licenses/COPYING"
+      ],
+      "home": "https://poppler.freedesktop.org/",
+      "recipe": "https://github.com/conda-forge/poppler-feedstock",
+      "recipeCommit": "1b1073c769ebca6cc38ba71b91b08431d30b0417",
+      "sourceRecipe": "url: https://poppler.freedesktop.org/poppler-26.11.0.tar.xz\n  sha256: 41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb\n  patches:\n    - disable-libtiff-win32-io.patch\n    - exportsymbols.patch\n    - includesystembeforejpeg.patch\n    - windows-data.patch"
+    },
+    {
+      "name": "vc14_runtime",
+      "version": "14.51.36247",
+      "build": "hb06f545_44",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.51.36247-hb06f545_44.conda",
+      "sha256": "8221fe78686f3b11586a7585f902f1403c923fb3a5040cff59a16db27782db8d",
+      "archiveBytes": 840803,
+      "license": "LicenseRef-MicrosoftVisualCpp2015-2022Runtime",
+      "copyrightFiles": [
+        "licenses/LICENSE.DOCX",
+        "licenses/LICENSE.RTF",
+        "licenses/LICENSE.TXT"
+      ],
+      "home": "https://visualstudio.microsoft.com/downloads/",
+      "recipe": "https://github.com/conda-forge/vc-feedstock",
+      "recipeCommit": "463c807ab9990e98210d768ef3acfecaf90e32c2",
+      "sourceRecipe": "Microsoft Visual C++2015\u20132026 runtime binary redistribution. Exact conda package/build/archiveSHA256 and its complete vc-feedstock recipe and Microsoft license/copyright files are included. No nonexistent open source for proprietary Microsoft runtime is claimed."
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.7",
+      "build": "h534d264_7",
+      "url": "https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda",
+      "sha256": "ca7daae4f218a11fab82cc2857f0ea518ec3f46acec60490485347a4c22c6b3e",
+      "archiveBytes": 387535,
+      "license": "BSD-3-Clause",
+      "copyrightFiles": [
+        "licenses/LICENSE"
+      ],
+      "home": "http://www.zstd.net/",
+      "recipe": "https://github.com/conda-forge/zstd-feedstock",
+      "recipeCommit": "24c0f94340c0875e1a3bb815611276850f7cd7ca",
+      "sourceRecipe": "- url: https://github.com/facebook/zstd/archive/v1.5.7.tar.gz\n    sha256: 37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3"
+    },
+    {
+      "name": "poppler-data",
+      "version": "0.4.12",
+      "build": "hd8ed1ab_0",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/poppler-data-0.4.12-hd8ed1ab_0.conda",
+      "sha256": "2f227e17b3c0346112815faa605502b66c1c4511a856127f2899abf15a98a2cf",
+      "archiveBytes": 2348171,
+      "license": "BSD-3-Clause AND (GPL-2.0-only OR GPL-3.0-only)",
+      "copyrightFiles": [
+        "licenses/licenses/COPYING.gpl3",
+        "licenses/COPYING.adobe",
+        "licenses/COPYING.gpl2",
+        "licenses/COPYING"
+      ],
+      "home": "https://poppler.freedesktop.org/",
+      "recipe": null,
+      "recipeCommit": null,
+      "sourceRecipe": "Encoding data package0.4.12; complete source URLs/hashes, recipe and license texts retained under notices/poppler-data/recipe."
+    }
+  ],
+  "windowsSystemImports": [
+    "advapi32.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-process-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "bcrypt.dll",
+    "crypt32.dll",
+    "dwrite.dll",
+    "gdi32.dll",
+    "iphlpapi.dll",
+    "kernel32.dll",
+    "ole32.dll",
+    "rpcrt4.dll",
+    "secur32.dll",
+    "shell32.dll",
+    "user32.dll",
+    "usp10.dll",
+    "wldap32.dll",
+    "ws2_32.dll"
+  ],
+  "totalBinaryBytes": 63484720,
+  "source": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
+  "licenseComplete": true,
+  "notes": [
+    "Only the reachable executable/DLL import closure is copied. No renderer on PATH is used.",
+    "Every included DLL is mapped to an exact conda build, package SHA256, copyright/license files and rendered source/recipe metadata."
+  ],
+  "totalBytes": 79233908
+}

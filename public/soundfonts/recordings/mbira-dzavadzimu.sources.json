@@ -1,0 +1,280 @@
+{
+  "id": "mbira-dzavadzimu",
+  "name": "Mbira dzavadzimu · Nyamaropa in B",
+  "family": "Tokkelidiofonen",
+  "category": "idiophone",
+  "excitation": "De duimen plukken metalen tongen in meerdere rijen. Hun lengte, stemming en resonantie geven de mbira zijn eigen klank.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "504bb03b04f7c122d65af37c7b26069a1905c03ea29aadcf112b5f387ebc603f"
+  },
+  "file": "mbira-dzavadzimu.sf3",
+  "bytes": 588228,
+  "sha256": "f7e56c5b3602a4e7470f50dea37c0c4fd5a437dcb8d231bfbdcf48d5d55db686",
+  "program": 108,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 41,
+  "range": [
+    46,
+    86
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "aliases": [
+    "Zimbabwe",
+    "mbira dzavadzimu"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 46,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 46,
+      "keyMax": 48,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A#1_14_50_100_rr1.wav",
+      "sha256": "357e1b4da292fb0ac7c2bfccd3df3324c60d9ba7b71c7bbbd4ca07181be3aa64",
+      "attackTrimFrames": 4402,
+      "frames": 89703
+    },
+    {
+      "root": 51,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 49,
+      "keyMax": 51,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#2_12_50_100_rr2.wav",
+      "sha256": "2cfcaa10de50befe58c4bb353031b7187b579107ef9dd081e872da8ced932906",
+      "attackTrimFrames": 4410,
+      "frames": 154832
+    },
+    {
+      "root": 52,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 52,
+      "keyMax": 53,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E2_10_50_100_rr3.wav",
+      "sha256": "de80d225fec53158c9392ab780adcc9dbb2a5f5dd708e2833507c847848cda4f",
+      "attackTrimFrames": 4419,
+      "frames": 175967
+    },
+    {
+      "root": 54,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 54,
+      "keyMax": 55,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#2_8_50_100_rr2.wav",
+      "sha256": "2b104129747b71e88045f35bb8bb145866a955791ef9da2549c47e8a84ecb2ed",
+      "attackTrimFrames": 4417,
+      "frames": 126606
+    },
+    {
+      "root": 56,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 56,
+      "keyMax": 56,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#2_6_50_100_rr1.wav",
+      "sha256": "845870365e9ce5cdd2857b9d9311c48826cdca651b7117407060e005a4c3a156",
+      "attackTrimFrames": 4392,
+      "frames": 162757
+    },
+    {
+      "root": 57,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 57,
+      "keyMax": 58,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A2_4_50_100_rr2.wav",
+      "sha256": "afd5f3f64d1542c63e34b5c3a780a79e5be220089b97cb01cec8e7f3f0542982",
+      "attackTrimFrames": 4264,
+      "frames": 136915
+    },
+    {
+      "root": 59,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 59,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B2_13_50_100_rr3.wav",
+      "sha256": "0509244407cbf05ab4c46747569d216e6c8738010d17df52a8617fa30f458266",
+      "attackTrimFrames": 4424,
+      "frames": 194629
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#3_2_50_100_rr5.wav",
+      "sha256": "8710bf4a83aff6bd07e14c18404545879db6f576f4f96eca5bfa5ad0f97e904b",
+      "attackTrimFrames": 4413,
+      "frames": 146091
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#3_15_50_100_rr1.wav",
+      "sha256": "0c66479e509841419c4664d21a95032b83061dfa86e4ccdbfb3e47f3eb3cd2c6",
+      "attackTrimFrames": 4403,
+      "frames": 220365
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 65,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E3_9_50_100_rr4.wav",
+      "sha256": "688309f1fd2345cd966bca261e3071e08f63b9157fcd646b8edf8f80d2885da4",
+      "attackTrimFrames": 4366,
+      "frames": 220410
+    },
+    {
+      "root": 66,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 67,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#3_11_50_100_rr2.wav",
+      "sha256": "ebc0818c7d14e7b3065e11eb5d04437217f83206fc864d4334e6cbe15684f495",
+      "attackTrimFrames": 4377,
+      "frames": 199648
+    },
+    {
+      "root": 68,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 68,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#3_7_50_100_rr2.wav",
+      "sha256": "793ea8282243c6b4b5d1153789c54e701547060503a83f73ec2fdb3555820af9",
+      "attackTrimFrames": 3617,
+      "frames": 161406
+    },
+    {
+      "root": 69,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 69,
+      "keyMax": 70,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A3_5_50_100_rr1.wav",
+      "sha256": "3e779d236bf00deeac878154e204a48b9a442736b9d19aae7f70a30f66d6eed0",
+      "attackTrimFrames": 4415,
+      "frames": 166056
+    },
+    {
+      "root": 71,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 71,
+      "keyMax": 72,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B3_3_50_100_rr2.wav",
+      "sha256": "95f9f8e7fa58bf856dc1e5ab1754b2f07312ac10661911f0faac09b187f28410",
+      "attackTrimFrames": 4418,
+      "frames": 149420
+    },
+    {
+      "root": 73,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 73,
+      "keyMax": 74,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#4_17_50_100_rr1.wav",
+      "sha256": "480e54849d51239986bd3c14d72ea38e43b14d5483b5dbd21e98a358155f9ed6",
+      "attackTrimFrames": 4390,
+      "frames": 206333
+    },
+    {
+      "root": 75,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 75,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_D#4_18_50_100_rr5.wav",
+      "sha256": "e784d7ddc1575b522dae1bc2f324bd91baf9073e9b5692d29ad2f6f6ec1c557e",
+      "attackTrimFrames": 4410,
+      "frames": 130680
+    },
+    {
+      "root": 76,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 77,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_E4_19_50_100_rr2.wav",
+      "sha256": "739c79afe7583020e07df1e53e0dc63bb0415c71d44bb8b9adc3ec7cbbd654e1",
+      "attackTrimFrames": 4400,
+      "frames": 142853
+    },
+    {
+      "root": 78,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 78,
+      "keyMax": 79,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_F#4_20_50_100_rr3.wav",
+      "sha256": "3ef8e0e105f1393ae44ed781d4e1a51d8dbb1a034eafb7f6acfb615dba45342e",
+      "attackTrimFrames": 4399,
+      "frames": 117349
+    },
+    {
+      "root": 80,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_G#4_21_50_100_rr3.wav",
+      "sha256": "0d347cd66787b6e68a931e6b310417615bb6a8d91567f0422a6f1eb8c165793e",
+      "attackTrimFrames": 4405,
+      "frames": 99626
+    },
+    {
+      "root": 81,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 81,
+      "keyMax": 82,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A4_22_50_100_rr3.wav",
+      "sha256": "2e3ef299301b842b17cff0cf5e84cdde3c456ba583d6b95541e3d5dbbe4b3721",
+      "attackTrimFrames": 4393,
+      "frames": 94934
+    },
+    {
+      "root": 83,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 83,
+      "keyMax": 84,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_B4_23_50_100_rr3.wav",
+      "sha256": "e275af0eb470743eb99d9d0c9dc4bc1009701f8aa12e41c9396c20a0940c8232",
+      "attackTrimFrames": 4367,
+      "frames": 89758
+    },
+    {
+      "root": 85,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 85,
+      "keyMax": 86,
+      "sourcePath": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_C#5_24_50_100_rr5.wav",
+      "sha256": "3ba161425af89081a83e05c41a2353f2c906f05ad8c5518a2313b1efef750a85",
+      "attackTrimFrames": 4421,
+      "frames": 80536
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

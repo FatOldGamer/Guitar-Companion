@@ -1,0 +1,7 @@
+Musical Instrument Samples, University of Iowa Electronic Music Studios
+Project director: Lawrence Fritts
+Source and use terms: https://theremin.music.uiowa.edu/MIS.html
+The recordings “may be downloaded and used for any projects, without restrictions.”
+Tenor trombone: https://theremin.music.uiowa.edu/MIStenortrombone.html
+B-flat trumpet, performed by Aren Van Houzen: https://theremin.music.uiowa.edu/MISBbtrumpet.html
+Guitarist Companion extracted individual pitches and adjusted levels, tuning, playback loops, attack alignment and sample encoding.

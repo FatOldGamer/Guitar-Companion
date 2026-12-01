@@ -1,0 +1,130 @@
+{
+  "id": "hi-hat",
+  "name": "Hi-hat",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "De voet opent of sluit de twee bekkens. Een stokaanzet klinkt kort gesloten en langer wanneer de bekkens openstaan.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "7eaca69ef812f765df37c2bff68f7776e5205e1c993b91ff11e3f6291f588081"
+  },
+  "file": "hi-hat.sf3",
+  "bytes": 195744,
+  "sha256": "b1c9ff8d4251acf3ca05215109efa0d1874576bbdf820e0591a6abca425c45ec",
+  "program": 119,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 55,
+  "range": [
+    42,
+    46
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "playbackKey": 42,
+  "oneShot": true,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 42,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 42,
+      "keyMax": 42,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v1_rr1_Mid.wav",
+      "sha256": "88447fa285b9592cfb7ff2b333977b032e667215f3db0f84d6ff0f4953e39980",
+      "attackTrimFrames": 369,
+      "frames": 52282
+    },
+    {
+      "root": 42,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 42,
+      "keyMax": 42,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v2_rr1_Mid.wav",
+      "sha256": "e1fb54c9a030800038abcebbed1c056fb74bdeec627315f3cd5fd893c6e6b031",
+      "attackTrimFrames": 285,
+      "frames": 61507
+    },
+    {
+      "root": 42,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 42,
+      "keyMax": 42,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+      "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c",
+      "attackTrimFrames": 301,
+      "frames": 54371
+    },
+    {
+      "root": 42,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 42,
+      "keyMax": 42,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v4_rr1_Mid.wav",
+      "sha256": "ccaf3b3a353c22d7aac00c261229c42a1ef083285069f4c76dbafba454b46edd",
+      "attackTrimFrames": 320,
+      "frames": 66224
+    },
+    {
+      "root": 43,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 43,
+      "keyMax": 43,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitLoose_rr1_Mid.wav",
+      "sha256": "1cc4aca0edbac1fb1027cff990f5fd1c52870daf4a2b0aee9e501af1c1a4d26d",
+      "attackTrimFrames": 320,
+      "frames": 121674
+    },
+    {
+      "root": 44,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 44,
+      "keyMax": 44,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_Close_rr1_Mid.wav",
+      "sha256": "4e4dbb4ddbeea653f95c2c229685fd5966ed9492fb8489d89d19dbd864f1a6b4",
+      "attackTrimFrames": 822,
+      "frames": 58357
+    },
+    {
+      "root": 45,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 45,
+      "keyMax": 45,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitOC_rr5_Mid.wav",
+      "sha256": "dc44df613fc279e5c5d66a81f3ed25019eed3a8513507104680032e4b4c9a242",
+      "attackTrimFrames": 280,
+      "frames": 85180
+    },
+    {
+      "root": 46,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 46,
+      "keyMax": 46,
+      "sourcePath": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav",
+      "sha256": "fa492ec14cc6924b43ad5fcf9e9a0f406d926998835bde2eb5847cd15ad25be7",
+      "attackTrimFrames": 329,
+      "frames": 220365
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

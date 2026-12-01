@@ -1,0 +1,156 @@
+{
+  "id": "frame-drum",
+  "name": "Lijsttrom",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "Vingertop en hand raken het vel van een ondiep raam. De aanslagplaats verandert lage resonantie en boventonen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Frame%20Drum.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "13173bcc33785f17a11d743286376d701aed1beaa2b0cd8a2f5fd629de0b6e0f"
+  },
+  "file": "frame-drum.sf3",
+  "bytes": 223226,
+  "sha256": "32aa289bcb50fbeb974d88fd066998d78ff0cdd6352dd1bcd328ee9681ebbb4f",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 65,
+  "range": [
+    60,
+    65
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "frame drum"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hand_rr1_Sum.wav",
+      "sha256": "b3dc4f4b2a0051d5ede32efe973fce7bb346220b223bd8e8078d61fdae586ab9",
+      "attackTrimFrames": 0,
+      "frames": 51345
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr1_Sum.wav",
+      "sha256": "ebef530c488aa67df18dc2449eaa0311fa4ebec170a1182e35737fc84a70e7b6",
+      "attackTrimFrames": 0,
+      "frames": 164938
+    },
+    {
+      "root": 61,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v3_rr1_Sum.wav",
+      "sha256": "e0fa5a60d459df12fa2e79080fc2db514e58a70a47d3300c5363d6ad113dfd0c",
+      "attackTrimFrames": 90,
+      "frames": 159312
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_HitMuted_v2_rr1_Sum.wav",
+      "sha256": "fb08d2a29537fb6da0852ad8318709b8cbc312633237ca969e6e8f95ab5ca075",
+      "attackTrimFrames": 0,
+      "frames": 76321
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumL_HitMuted_v3_rr1_Sum.wav",
+      "sha256": "3ebcbac4dbb1ecf73af211f07f3adcbf0100f40150f4043caf574d760a7bb1d7",
+      "attackTrimFrames": 90,
+      "frames": 75301
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hand_v1_rr1_Sum.wav",
+      "sha256": "5d8d963ee3487725097c82cb0f4f485ade3423e75541cedc32de2ed6ec6f61ce",
+      "attackTrimFrames": 45,
+      "frames": 37058
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v2_rr1_Sum.wav",
+      "sha256": "ee6c1a45edae6466ae806084a8f7502f8e47bc6b8540baafe55716049a70a67f",
+      "attackTrimFrames": 0,
+      "frames": 114042
+    },
+    {
+      "root": 64,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+      "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33",
+      "attackTrimFrames": 135,
+      "frames": 92587
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v2_rr1_Sum.wav",
+      "sha256": "e13d6fb8f9bd089f134957c8532aafaa789fba8fbfe8bf829d224e0fa3c9d29e",
+      "attackTrimFrames": 0,
+      "frames": 45079
+    },
+    {
+      "root": 65,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v3_rr1_Sum.wav",
+      "sha256": "9ac5fae877b90f0f354766efe8dc813be87eeb31e6b52fe8750fa0528c2c16c4",
+      "attackTrimFrames": 227,
+      "frames": 43039
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

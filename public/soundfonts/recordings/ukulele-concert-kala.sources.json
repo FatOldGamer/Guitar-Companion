@@ -1,0 +1,350 @@
+{
+  "id": "ukulele-concert-kala",
+  "name": "Concertukulele · Kala KA-CE",
+  "family": "Tokkelinstrumenten",
+  "category": "chordophone",
+  "excitation": "De vingers tokkelen vier snaren. Het concertformaat heeft een mensuur tussen sopraan en tenor. De gebruikelijke hoge G-snaar geeft een gelaagde samenklank wanneer meerdere snaren samen klinken.",
+  "source": {
+    "name": "François W. Nel · Ukulele",
+    "url": "https://github.com/francoiswnel/Ukulele",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Francois-W-Nel-Kala-CC0.txt",
+    "licenseSha256": "0330d93b859d5a0d1004b150a30a19aa7e672682f806c4d4e8340a326927532d",
+    "licenseUrl": "https://raw.githubusercontent.com/francoiswnel/Ukulele/96afd02638d803b992069cd7c7dc16767e80f4c8/README.md",
+    "recording": "Eén Kala KA-CE concertukulele. Afzonderlijke getokkelde tonen, met in de bron aangegeven snaar en toonhoogte.",
+    "revision": "96afd02638d803b992069cd7c7dc16767e80f4c8",
+    "patchSha256": "0330d93b859d5a0d1004b150a30a19aa7e672682f806c4d4e8340a326927532d"
+  },
+  "file": "ukulele-concert-kala.sf3",
+  "bytes": 914788,
+  "sha256": "d74c84c65141618b1231570149e6ddaf08eec8c2f41772324ea01d037faeecf9",
+  "program": 24,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 108,
+  "range": [
+    60,
+    87
+  ],
+  "pitch": "pitched",
+  "aliases": [
+    "concertukulele",
+    "concert ukulele",
+    "Kala KA-CE"
+  ],
+  "techniques": [
+    "Getokkelde noten in de eerste beschikbare snaarpositie"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Ukulele/Samples/3-C4.wav",
+      "sha256": "43674e775a64e39501dfb0021e079de73ccfb150ebd28a2be95d0f0aab8c63d7",
+      "attackTrimFrames": 135,
+      "frames": 220365
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Ukulele/Samples/3-Db4.wav",
+      "sha256": "7fac8fd4a67eca6950f746d01bb8556c32d78d1589ef8b173fcce49b70034c6e",
+      "attackTrimFrames": 135,
+      "frames": 190536
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Ukulele/Samples/3-D4.wav",
+      "sha256": "d42a911b7d40f3c160864556bdee4389f131cd78371bc772cd7cc56fc0070452",
+      "attackTrimFrames": 135,
+      "frames": 178449
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Ukulele/Samples/3-Eb4.wav",
+      "sha256": "9117277049f019707967f0876e7e4a42ef311585ca962219a66857135c18dbbc",
+      "attackTrimFrames": 180,
+      "frames": 136787
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Ukulele/Samples/2-E4.wav",
+      "sha256": "4555681369fc107c9e2ed5538c8bb1112186ac96adb6fc7130590713effee252",
+      "attackTrimFrames": 90,
+      "frames": 169274
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Ukulele/Samples/2-F4.wav",
+      "sha256": "edd9ed885fdb67e4fe17cd896aae97570290cfc7bae15b3ed3965b1caca823af",
+      "attackTrimFrames": 180,
+      "frames": 122040
+    },
+    {
+      "root": 66,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 66,
+      "sourcePath": "Ukulele/Samples/2-Gb4.wav",
+      "sha256": "cae7ad5d6d07fb3481c036d2338dd3af04402191ace8abb1e1f31077b667010f",
+      "attackTrimFrames": 135,
+      "frames": 114517
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 67,
+      "sourcePath": "Ukulele/Samples/4-G4.wav",
+      "sha256": "110cb5462103ab3bc4ec6dd3c8051e370bb3613f270fd742787487cae8147a3b",
+      "attackTrimFrames": 45,
+      "frames": 131385
+    },
+    {
+      "root": 68,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 68,
+      "keyMax": 68,
+      "sourcePath": "Ukulele/Samples/4-Ab4.wav",
+      "sha256": "69314118e1372c67f2714479796d4bc1182d8f543bb9bd84a155cabd9448021b",
+      "attackTrimFrames": 135,
+      "frames": 107147
+    },
+    {
+      "root": 69,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 69,
+      "keyMax": 69,
+      "sourcePath": "Ukulele/Samples/1-A4.wav",
+      "sha256": "2606c85b25fbf8c05a35e1be0b0b61299c568d745f462c3fcfe6ede6289233b2",
+      "attackTrimFrames": 180,
+      "frames": 114315
+    },
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 70,
+      "keyMax": 70,
+      "sourcePath": "Ukulele/Samples/1-Bb4.wav",
+      "sha256": "3bcace3ad26ad80b977a56512e8bc247fe9b8fc8811a27d67ad334ea4ea8c913",
+      "attackTrimFrames": 90,
+      "frames": 98325
+    },
+    {
+      "root": 71,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 71,
+      "keyMax": 71,
+      "sourcePath": "Ukulele/Samples/1-B4.wav",
+      "sha256": "b559fd331b61a0b29b95342ac40913ea530d7083e511699580625d933de3ca02",
+      "attackTrimFrames": 45,
+      "frames": 88890
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 72,
+      "sourcePath": "Ukulele/Samples/1-C5.wav",
+      "sha256": "39929d6f3c23fb0a121a2852dc17b111f6cbec5c024f1e89e0623a985c7512dd",
+      "attackTrimFrames": 180,
+      "frames": 100575
+    },
+    {
+      "root": 73,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 73,
+      "keyMax": 73,
+      "sourcePath": "Ukulele/Samples/1-Db5.wav",
+      "sha256": "57bbed5a4a78332975a314813260efcb2e2a0d9443d855140cc6ad16c3296764",
+      "attackTrimFrames": 135,
+      "frames": 75816
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 74,
+      "sourcePath": "Ukulele/Samples/1-D5.wav",
+      "sha256": "1bff7b77d8597eb5e42b83a778f3fe480558b34f7a445bb1de5d6202d2bfadb8",
+      "attackTrimFrames": 135,
+      "frames": 105367
+    },
+    {
+      "root": 75,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 75,
+      "keyMax": 75,
+      "sourcePath": "Ukulele/Samples/1-Eb5.wav",
+      "sha256": "a9ed37451accc1a0fb65432a37150b600c4de6a0a2ace50f5b2e36c558af6f82",
+      "attackTrimFrames": 180,
+      "frames": 111051
+    },
+    {
+      "root": 76,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 76,
+      "sourcePath": "Ukulele/Samples/1-E5.wav",
+      "sha256": "4490b30d7f5671a5962b8de6ecb136a17ebde84a8992cec91481e374c88758b7",
+      "attackTrimFrames": 45,
+      "frames": 139548
+    },
+    {
+      "root": 77,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 77,
+      "keyMax": 77,
+      "sourcePath": "Ukulele/Samples/1-F5.wav",
+      "sha256": "ed9d5a35c271ca1c2858128899eb1662dbd23189cc4ff689f909690b4eeef7b1",
+      "attackTrimFrames": 135,
+      "frames": 103433
+    },
+    {
+      "root": 78,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 78,
+      "keyMax": 78,
+      "sourcePath": "Ukulele/Samples/1-Gb5.wav",
+      "sha256": "f6a422d45b2be78538220c02ac9d2420528f2d2d23e619d540f4526900a178d7",
+      "attackTrimFrames": 135,
+      "frames": 94406
+    },
+    {
+      "root": 79,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 79,
+      "keyMax": 79,
+      "sourcePath": "Ukulele/Samples/1-G5.wav",
+      "sha256": "ab805ffb380bdadf14b5226aadda7bee7c7f92a498a229955d3d4851e414c464",
+      "attackTrimFrames": 135,
+      "frames": 94918
+    },
+    {
+      "root": 80,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 80,
+      "sourcePath": "Ukulele/Samples/1-Ab5.wav",
+      "sha256": "5450bbccdbc9be451d14afccf2f66e79227f170a59497c31ab54df54ea30aa4b",
+      "attackTrimFrames": 180,
+      "frames": 75779
+    },
+    {
+      "root": 81,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 81,
+      "keyMax": 81,
+      "sourcePath": "Ukulele/Samples/1-A5.wav",
+      "sha256": "edece9ffc561407bbd05fbabd2da72d5494bdfd9d2b6c250d2177c509c6b96ea",
+      "attackTrimFrames": 180,
+      "frames": 64548
+    },
+    {
+      "root": 82,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 82,
+      "keyMax": 82,
+      "sourcePath": "Ukulele/Samples/1-Bb5.wav",
+      "sha256": "5bd60cbd2cafe14389efe27a302cf83cabeadb814307039f80acbd58f4afa2ec",
+      "attackTrimFrames": 135,
+      "frames": 58054
+    },
+    {
+      "root": 83,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 83,
+      "keyMax": 83,
+      "sourcePath": "Ukulele/Samples/1-B5.wav",
+      "sha256": "3bed5094a8e87d42b188c311685642373d2d9b54d87d5ee1a8d98b5221615100",
+      "attackTrimFrames": 135,
+      "frames": 66271
+    },
+    {
+      "root": 84,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 84,
+      "keyMax": 84,
+      "sourcePath": "Ukulele/Samples/1-C6.wav",
+      "sha256": "7c939899e1ab73c3fb664c3076ef92f4452e7629e8225b402196f6d9286f03ef",
+      "attackTrimFrames": 180,
+      "frames": 73874
+    },
+    {
+      "root": 85,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 85,
+      "keyMax": 85,
+      "sourcePath": "Ukulele/Samples/1-Db6.wav",
+      "sha256": "091e9b5b04e5b4410bdf7372e3ae96614f16e5ef12095ac896e1057de7d63894",
+      "attackTrimFrames": 180,
+      "frames": 49104
+    },
+    {
+      "root": 86,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 86,
+      "keyMax": 86,
+      "sourcePath": "Ukulele/Samples/1-D6.wav",
+      "sha256": "7fd2421ebe1a35b35ac5a6273e783c8f4636fc6a59c2be6fd4015af26829fafc",
+      "attackTrimFrames": 180,
+      "frames": 63412
+    },
+    {
+      "root": 87,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 87,
+      "keyMax": 87,
+      "sourcePath": "Ukulele/Samples/1-Eb6.wav",
+      "sha256": "4579e3d81effbba6508e63a1a799c9c4ae2af1a0524739b8b6261e4ecaa42f7c",
+      "attackTrimFrames": 135,
+      "frames": 59023
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. One original take per chromatic pitch, selected from the Kala recording with the nearest lower open string in the original reentrant tuning. No layers or recorded strokes are mixed."
+}

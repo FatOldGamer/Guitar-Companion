@@ -1,0 +1,94 @@
+{
+  "id": "tom-low",
+  "name": "Tom · laag",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "De grotere lage tom heeft een dieper resonantiegebied. De stokaanslag geeft de snelle transiënt.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Tom%202.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "de0b0524ec08f25a69427034fd60c3d6f88809622c248c276ff188bb9a59a479"
+  },
+  "file": "tom-low.sf3",
+  "bytes": 256054,
+  "sha256": "7c915d8a94500094a5e2fee6b54271bdc0e13a22c1cfbad32b145d5851be7ce3",
+  "program": 117,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 67,
+  "range": [
+    64,
+    65
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    64,
+    65
+  ],
+  "playbackKey": 64,
+  "oneShot": true,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Tom 2/Stick/TomL_HitS_v2_rr1_Mid.wav",
+      "sha256": "662aebda82f294d754a1c026bba81304e78d6ef49aadac4fb5edb582bdbe061a",
+      "attackTrimFrames": 398,
+      "frames": 102480
+    },
+    {
+      "root": 64,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Tom 2/Stick/TomL_HitS_v3_rr1_Mid.wav",
+      "sha256": "bdc312f2f4c799cb43319a7aa0e664bf6194c6f8b14151051b375968df55eab4",
+      "attackTrimFrames": 408,
+      "frames": 126711
+    },
+    {
+      "root": 64,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Tom 2/Stick/TomL_HitS_v4_rr2_Mid.wav",
+      "sha256": "b432f3e837f9a5ad9bf9eb8c2e9c67aa00e314d85e6ffa0fce99188ff9dfbbd0",
+      "attackTrimFrames": 416,
+      "frames": 143547
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Tom 2/Stick/TomL_RollS_v1_rr1_Mid.wav",
+      "sha256": "0fe07b7d21d73e66376ef362c318dd986c04d871cb9cafd4b410fee86417f484",
+      "attackTrimFrames": 266,
+      "frames": 220500
+    },
+    {
+      "root": 65,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Tom 2/Stick/TomL_RollS_v2_rr1_Mid.wav",
+      "sha256": "07275f3487fdd3506e7df52ee11fc2f1b84d90a56ffca9576b03b199f6481bdd",
+      "attackTrimFrames": 361,
+      "frames": 220410
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

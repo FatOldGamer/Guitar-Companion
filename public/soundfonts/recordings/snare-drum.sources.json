@@ -1,0 +1,250 @@
+{
+  "id": "snare-drum",
+  "name": "Snaredrum",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "Slagstokken raken het slagvel. Snaren tegen het resonantievel geven het kenmerkende ratelende geluid.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Modern%201.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "e731950940683b944bbae86307b3c1ad6693724818b8ea862ff83c032dc4316f"
+  },
+  "file": "snare-drum.sf3",
+  "bytes": 673552,
+  "sha256": "fbcfdcb6d70dbecb0919d048b8b6a7eea5a83edac933966222123f6e79990c68",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 60,
+  "range": [
+    38,
+    65
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    38,
+    60,
+    62,
+    63,
+    64,
+    65
+  ],
+  "playbackKey": 38,
+  "oneShot": true,
+  "aliases": [
+    "kleine trom",
+    "snare"
+  ],
+  "techniques": [
+    "Met snaren · MIDI 38",
+    "Zonder snaren · MIDI 60",
+    "Roffel · MIDI 62/63"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitNS_v2_rr1_Mid.wav",
+      "sha256": "445dfee4836b775d990f0aca47519b1c0bae8427a9eb9776866dc232fdb37aa2",
+      "attackTrimFrames": 331,
+      "frames": 38510
+    },
+    {
+      "root": 60,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitNS_v4_rr1_Mid.wav",
+      "sha256": "6814a1ed6aa68319356e174d1c46f0c67e20560e55c28d94a8361344608c6515",
+      "attackTrimFrames": 342,
+      "frames": 41212
+    },
+    {
+      "root": 60,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitNS_v5_rr1_Mid.wav",
+      "sha256": "422855e723dea59d316bd71346397833340a20c538c648c1b4369e9a3617b61b",
+      "attackTrimFrames": 345,
+      "frames": 41704
+    },
+    {
+      "root": 60,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitNS_v6_rr1_Mid.wav",
+      "sha256": "1231d6e59ea7a16c58defe6d001c0dd346e2d56a4a94000111399bb5e6652714",
+      "attackTrimFrames": 333,
+      "frames": 48783
+    },
+    {
+      "root": 38,
+      "velocityMin": 1,
+      "velocityMax": 47,
+      "keyMin": 38,
+      "keyMax": 38,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v3_rr1_Mid.wav",
+      "sha256": "3d71765aa0d1e13260abeb003720aef0841432df601883177bf70e97d9af6c99",
+      "attackTrimFrames": 337,
+      "frames": 75978
+    },
+    {
+      "root": 38,
+      "velocityMin": 48,
+      "velocityMax": 72,
+      "keyMin": 38,
+      "keyMax": 38,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v5_rr1_Mid.wav",
+      "sha256": "6ec8445cb207df8f1178d8c3894f47969fd53fb2b81c404317e466de4598dc3e",
+      "attackTrimFrames": 325,
+      "frames": 59788
+    },
+    {
+      "root": 38,
+      "velocityMin": 73,
+      "velocityMax": 93,
+      "keyMin": 38,
+      "keyMax": 38,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v6_rr1_Mid.wav",
+      "sha256": "ca0ee01347176a65f9d7e361203a61e736fa14acb2a743df355a4bded1ee40bd",
+      "attackTrimFrames": 341,
+      "frames": 59813
+    },
+    {
+      "root": 38,
+      "velocityMin": 94,
+      "velocityMax": 110,
+      "keyMin": 38,
+      "keyMax": 38,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v7_rr1_Mid.wav",
+      "sha256": "e63d9ebb2d1f85456d7554448b52330031051bc45db36f5fe08ef5f5149421e6",
+      "attackTrimFrames": 352,
+      "frames": 67507
+    },
+    {
+      "root": 38,
+      "velocityMin": 111,
+      "velocityMax": 127,
+      "keyMin": 38,
+      "keyMax": 38,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v9_rr1_Mid.wav",
+      "sha256": "ea0adea05227c09002fb7305613cb2877003dc3ba3467d3b2d60c20f5664d59a",
+      "attackTrimFrames": 356,
+      "frames": 73350
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_rollNS_v2_rr1_Mid.wav",
+      "sha256": "af977fc414b7685be468212cf70bc019dd48ce6ed1aa692eb2c2c5b5fe9ff50f",
+      "attackTrimFrames": 332,
+      "frames": 220365
+    },
+    {
+      "root": 62,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_rollNS_v3_rr1_Mid.wav",
+      "sha256": "b57051d5f197119dd5081a4fdfe16200f736d947d6be1c3d6a31b92458df1664",
+      "attackTrimFrames": 327,
+      "frames": 220365
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_rollNS_v4_rr1_Mid.wav",
+      "sha256": "316a75640159777ca6c3d781ae4a59356731bae0fec3cafa06a1af73b2a0af85",
+      "attackTrimFrames": 330,
+      "frames": 220365
+    },
+    {
+      "root": 62,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_rollNS_v5_rr1_Mid.wav",
+      "sha256": "f707d7a69188d5e7607afe11b5e7e3e27f45b31b4b01ce1ab3a6d76438473801",
+      "attackTrimFrames": 328,
+      "frames": 220365
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_rollSN_v2_rr1_Mid.wav",
+      "sha256": "56a39220e2bf48a8f341f900ab92b4cdde2a4b3ce2993948abe2d7c34ee78c10",
+      "attackTrimFrames": 313,
+      "frames": 220230
+    },
+    {
+      "root": 63,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_rollSN_v4_rr1_Mid.wav",
+      "sha256": "b23fb9a338ae9c419b5c33b4f8365315a518914155078d3ed354073eb27a8880",
+      "attackTrimFrames": 324,
+      "frames": 220365
+    },
+    {
+      "root": 63,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_rollSN_v5_rr2_Mid.wav",
+      "sha256": "6f8dad14dadf613c7a4186ef7943697356d292b92be98bca80d1574bc5132a7b",
+      "attackTrimFrames": 325,
+      "frames": 220365
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_stick_v1_rr1_Mid.wav",
+      "sha256": "98258bc22a11aca0a8eb1d50a2e0a82cbe6357d30e0b55116db0b188015ff648",
+      "attackTrimFrames": 324,
+      "frames": 32868
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_taps_v4_rr1_Mid.wav",
+      "sha256": "2d4d0e4525375965722323e2bd60bc0dc1897ead0f5b457415afda2acdb642cc",
+      "attackTrimFrames": 313,
+      "frames": 61431
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

@@ -1,0 +1,115 @@
+{
+  "id": "vibraphone-bowed",
+  "name": "Vibrafoon · gestreken",
+  "family": "Gestemd slagwerk",
+  "category": "idiophone",
+  "excitation": "Een strijkstok raakt de rand van de aluminium staaf. Wrijving laat de toon geleidelijk aanzwellen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Vibraphone%20-%20Bowed.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "304e09d434b181d9f1b48648cee246dc44568f36a92b81e7715098858c1f5245"
+  },
+  "file": "vibraphone-bowed.sf3",
+  "bytes": 498734,
+  "sha256": "e9f168cf056aad8d75df61e1331cc9f4c594cdcb909c98f89e43f53017704504",
+  "program": 11,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 34,
+  "range": [
+    57,
+    89
+  ],
+  "pitch": "pitched",
+  "techniques": [
+    "Gestreken staaf"
+  ],
+  "onsetToleranceMs": 26,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 57,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 57,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A2_rr1_Main.wav",
+      "sha256": "4c2a8cdbfaa4ee77c9f948cae7b764ce9b316a4eb24ea58f17c45072bf12264f",
+      "attackTrimFrames": 8139,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222396
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 65,
+      "sourcePath": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E3_rr1_Main.wav",
+      "sha256": "bd41a203f16bf090677d8cc3ec0778c0f8865ae965cb0e5fe37c0a08ece8e09f",
+      "attackTrimFrames": 21297,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222345
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 70,
+      "sourcePath": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_G3_rr1_Main.wav",
+      "sha256": "4b566300ee58c75de89e97278607f710ba0a807622582118d9f2e451d8bf573c",
+      "attackTrimFrames": 30973,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222278
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 71,
+      "keyMax": 77,
+      "sourcePath": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav",
+      "sha256": "b5a6ab0a6c51b446832bc3686e27a62489f3169182ad4c872698912536d1ece6",
+      "attackTrimFrames": 25041,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222199
+    },
+    {
+      "root": 81,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 78,
+      "keyMax": 84,
+      "sourcePath": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A4_rr1_Main.wav",
+      "sha256": "78be0c9d01f464cb76a46a398b3ae7ed412e9ae3d573f76c99a6821a1a04279f",
+      "attackTrimFrames": 15166,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222274
+    },
+    {
+      "root": 88,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 85,
+      "keyMax": 89,
+      "sourcePath": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E5_rr1_Main.wav",
+      "sha256": "da6ea2e49db457b30e7a72e0361f7da67863ed3077977e73ff45ec09b2a91c65",
+      "attackTrimFrames": 4470,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222236
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

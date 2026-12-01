@@ -1,0 +1,74 @@
+.ensemble-stack {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 14px var(--ensemble-margin);
+  min-width: max-content;
+  color: #233346;
+}
+
+.ensemble-system {
+  min-width: 100%;
+  overflow: clip;
+  border: 1px solid #d5dfe8;
+  border-radius: 6px;
+  background: white;
+}
+
+.ensemble-system[data-ensemble-pending] { min-height: var(--ensemble-estimate); }
+.ensemble-music { position: relative; }
+.ensemble-measure-row,
+.ensemble-track,
+.ensemble-playback-grid { display: grid; grid-template-columns: var(--ensemble-columns); }
+
+.ensemble-measure-row {
+  min-height: 28px;
+  background: #f2f6fa;
+  border-bottom: 1px solid #d5dfe8;
+}
+
+.ensemble-measure-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 7px;
+  border: none;
+  border-left: 1px solid #e0e7ee;
+  background: transparent;
+  color: #36506b;
+  cursor: pointer;
+  text-align: left;
+  font: 650 11px/1.35 'DM Sans Variable', system-ui;
+}
+
+.ensemble-measure-title:hover { background: #e6eef7; }
+.ensemble-measure-title:focus-visible { outline: 2px solid #2877b8; outline-offset: -2px; }
+.ensemble-measure-title[aria-pressed='true'] { background: #d3e6f8; color: #173d68; }
+.ensemble-structure { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 500; }
+.ensemble-track + .ensemble-track { border-top: 1px solid #e7edf3; }
+
+.ensemble-track-name {
+  display: flex;
+  align-items: center;
+  padding: 6px 9px;
+  overflow-wrap: anywhere;
+  background: #f8fafc;
+  color: #334d65;
+  border-right: 1px solid #e7edf3;
+  font: 650 12px/1.28 'DM Sans Variable', system-ui;
+}
+
+.ensemble-track[data-ensemble-active] .ensemble-track-name {
+  background: #eaf3fb;
+  box-shadow: inset 3px 0 #3472a5;
+  color: #204a71;
+}
+
+.ensemble-track-bar.music-bar { border-radius: 0; padding: 2px 0; }
+.ensemble-track-bar .engraving { overflow: hidden; }
+.ensemble-stack[data-ensemble-compact] { padding-block: 8px; }
+.ensemble-stack[data-ensemble-compact] .ensemble-track-bar.music-bar { padding-block: 1px; }
+.ensemble-playback-grid { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.ensemble-playback-position { position: relative; pointer-events: none; }
+.ensemble-grid-note { margin: 0; font-size: 12px; color: #485e72; }

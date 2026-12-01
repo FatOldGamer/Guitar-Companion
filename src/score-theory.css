@@ -1,0 +1,102 @@
+@layer components {
+  .score-theory-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    min-height: 22px;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    font: 600 12px/1.1 system-ui,sans-serif;
+  }
+  .score-theory-key,.score-theory-degree {
+    padding: 1px 5px;
+    border: 1px solid #aac3d1;
+    border-radius: 4px;
+    color: #173a53;
+    background: #edf5f9;
+    white-space: nowrap;
+    font: inherit;
+  }
+  button.score-theory-degree { cursor: pointer; min-height: 18px; }
+  button.score-theory-degree:hover { border-color: #315d83; }
+  button.score-theory-degree:focus-visible { outline: 2px solid #246799; outline-offset: 1px; }
+  .score-theory-key { border-color: #ac9fca; color: #4a2d68; background: #f3eff9; }
+  .score-theory-degree[data-secondary] { border-color: #a88a47; color: #604414; background: #fff4d7; }
+  .score-theory-degree[data-cadence] { border-color: #81a78b; color: #244e35; background: #ebf5eb; }
+
+  .score-theory-dialog.modal {
+    width: min(34rem,calc(100vw - 32px));
+    box-sizing: border-box;
+  }
+  .score-theory-dialog > header,.score-theory-dialog-entry,.score-theory-dialog > footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .score-theory-dialog h2,.score-theory-dialog p { margin: 0; }
+  .score-theory-dialog header p,.score-theory-dialog-entry small { font-size: 13px; }
+  .score-theory-dialog-entry { margin: 14px 0 10px; }
+  .score-theory-dialog-entry > div { display: grid; }
+  .score-theory-dialog-entry strong { font-size: 24px; }
+  .score-theory-dialog-entry .field { margin: 0; }
+  .score-theory-dialog [data-theory-explanation] { display: grid; gap: 5px; }
+  .score-theory-dialog summary { cursor: pointer; margin-block: 4px; }
+  .score-theory-tones,.score-theory-listen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block: 12px;
+  }
+  .score-theory-tones span {
+    display: grid;
+    min-width: 24px;
+    padding: 3px 4px;
+    text-align: center;
+    border: 1px solid #aac3d1;
+    border-radius: 5px;
+  }
+  .score-theory-tones span[data-current] { color: #173a53; background: #e4f0f8; border-color: #6490a9; }
+  .score-theory-tones small { font-size: 12px; }
+  .score-theory-glossary dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; }
+  .score-theory-glossary dt { font-weight: 700; }
+  .score-theory-glossary dd { margin: 0; }
+  .score-theory-dialog > footer { justify-content: flex-end; margin-top: 12px; }
+  .harmony-dialog-header > .tool-actions { max-width: 100%; }
+  .harmony-learning-level { display: grid; min-width: 0; gap: 2px; font-size: 12px; }
+  .harmony-learning-level select { border: 1px solid #95acca; border-radius: 4px; background: var(--app-surface,#fff); color: inherit; }
+  .harmony-selection-reason { margin: 4px 0; font-size: 13px; }
+  .harmony-dialog [aria-disabled=true] { border-color: #bcc7d0; color: #536475; background: #ecf1f5; cursor: help; }
+}
+
+@media screen {
+  #workspace .workspace-tools:has(#ribbon-inline-editor > dialog.harmony-dialog[open]) {
+    position: relative;
+    overflow: hidden;
+  }
+  #edit-side-panel:has(#ribbon-inline-editor > dialog.harmony-dialog[open]) > :not(#ribbon-inline-editor) { display: none; }
+  #ribbon-inline-editor:has(> dialog.harmony-dialog[open]) { position: absolute; inset: 0; }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal[open] {
+    height: 100%;
+    min-height: 0;
+    padding: 8px;
+    overflow: hidden;
+    border: 0;
+  }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-workbench {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-controls { order: -1; flex: none; }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-visual-stage { flex: none; }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-footer { margin-top: 6px; padding-top: 6px; }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 4px 0;
+  }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-header { flex-wrap: wrap; gap: 4px 8px; }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-header .tool-actions { flex-wrap: wrap; }
+}

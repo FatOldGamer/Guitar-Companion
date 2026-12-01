@@ -1,0 +1,98 @@
+{
+  "id": "quinto",
+  "name": "Quinto",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "De kleinere, hoog gestemde congavariant reageert scherp op vingerslagen. Iedere slag gebruikt de opname van de quinto.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Conga.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "57b2084d40e10964bbe2eee886f9dda56da57bb0f7ee477671d34fd452f8f3cc"
+  },
+  "file": "quinto.sf3",
+  "bytes": 65676,
+  "sha256": "fe899279487d651fe5f97e9178a343aca37570500217267136a22043ba595e97",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 68,
+  "range": [
+    62,
+    63
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    62,
+    63
+  ],
+  "playbackKey": 63,
+  "oneShot": true,
+  "techniques": [
+    "Open · MIDI 63",
+    "Gedempt · MIDI 62"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Quinto_HitFM1_v1_rr1_Sum.wav",
+      "sha256": "c316a657a46160ae7b41b4181d9941752606705a5f7d4fae24e18a9dc94ed7e4",
+      "attackTrimFrames": 0,
+      "frames": 30861
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Quinto_HitFM1_v2_rr1_Sum.wav",
+      "sha256": "92f9d0ea6694eadedd1ee55495a794fba5a3fe9b228c7d7d5c787f3c03690051",
+      "attackTrimFrames": 0,
+      "frames": 39077
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Quinto_HitN_v1_rr1_Sum.wav",
+      "sha256": "7ee442ad7d604433afebbb648e6dde63b7ca969973b2a215cfa26f104d597ed8",
+      "attackTrimFrames": 0,
+      "frames": 29272
+    },
+    {
+      "root": 63,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Quinto_HitN_v2_rr1_Sum.wav",
+      "sha256": "ccbc9514d58b0a18af1aff2cabd29be7516ecb5790c9bcb707be67a374829e4b",
+      "attackTrimFrames": 0,
+      "frames": 35281
+    },
+    {
+      "root": 63,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Quinto_HitN_v3_rr1_Sum.wav",
+      "sha256": "07fe0922f97a57969a3cbb706126de2d09d23f42f6390a9a9adac027d7741c7e",
+      "attackTrimFrames": 0,
+      "frames": 51827
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

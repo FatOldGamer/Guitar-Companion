@@ -1,0 +1,82 @@
+{
+  "id": "gong",
+  "name": "Gong",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Een mallet raakt een hangende metalen schijf. De metaaltrilling heeft een lange, zich ontwikkelende uitklank.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Gong%201.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "fa917b3389bfd2bbcfaec7ecbc5882f5db9b56e33b954f849622b02c58568e52"
+  },
+  "file": "gong.sf3",
+  "bytes": 421062,
+  "sha256": "2359cae15afe854740362ee30095dc6ca5471116714d935d6af87e54990664b6",
+  "program": 14,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 51,
+  "range": [
+    60,
+    60
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Gong 1/gong_p.wav",
+      "sha256": "3d103e1a7af12eeb17e0c5488f11933ca92b9fbdefa39b8020b64238da2db0d0",
+      "attackTrimFrames": 180,
+      "frames": 440820
+    },
+    {
+      "root": 60,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Gong 1/gong_mf.wav",
+      "sha256": "7e520ad14acda55db7906984f7efc2430961419435d951f55c8cdd9cd7a71108",
+      "attackTrimFrames": 1397,
+      "frames": 440685
+    },
+    {
+      "root": 60,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Gong 1/gong_f.wav",
+      "sha256": "348226a7aceea02fa2d508f329283ea0329d76d21afa6f5a56af95bfaa037048",
+      "attackTrimFrames": 1637,
+      "frames": 440865
+    },
+    {
+      "root": 60,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Gong 1/gong_fff.wav",
+      "sha256": "998b27e21ee1639a73c1d71c8093e98cab4a10223640a59e8902ecfc557f74ac",
+      "attackTrimFrames": 1156,
+      "frames": 440865
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

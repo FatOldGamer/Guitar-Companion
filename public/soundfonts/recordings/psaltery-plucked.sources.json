@@ -1,0 +1,154 @@
+{
+  "id": "psaltery-plucked",
+  "name": "Psalterium · getokkeld",
+  "family": "Tokkelinstrumenten",
+  "category": "chordophone",
+  "excitation": "De getokkelde draad klinkt direct aan en sterft uit tegen het klankblad.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked%20-%20Pluck.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "d173008e64f1b00fd42bae4b11c1151f6ff2ca9fb21c29d9c8fa66cc9bf6e071"
+  },
+  "file": "psaltery-plucked.sf3",
+  "bytes": 386722,
+  "sha256": "ee646f73527d9400a98fb0aa0d2b6fe0df739cc3a569c33a7950aaeea82c3f93",
+  "program": 15,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 4,
+  "range": [
+    67,
+    91
+  ],
+  "pitch": "pitched",
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 71,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#3_Main_Pluck_rr1.wav",
+      "sha256": "7787947ce936636260ad05ed55465e8299359b7f5c376769a93607d161274eb6",
+      "attackTrimFrames": 45,
+      "frames": 215801
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 73,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+      "sha256": "752e4863fd3a0dad6a9ee78099d2aed57e3bee7842fe67b4b360072886b6e200",
+      "attackTrimFrames": 45,
+      "frames": 220455
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 75,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D4_Main_Pluck_rr1.wav",
+      "sha256": "dde20bc47d52e8bff451b3060b27f40e4568697402dc8bab5f63cca964f3d6b0",
+      "attackTrimFrames": 45,
+      "frames": 198180
+    },
+    {
+      "root": 76,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 77,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E4_Main_Pluck_rr2.wav",
+      "sha256": "0bd9565310d851ca1eeea794961b9ff701a839b5064fe425775f17a3bbd204aa",
+      "attackTrimFrames": 0,
+      "frames": 191610
+    },
+    {
+      "root": 78,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 78,
+      "keyMax": 79,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#4_Main_Pluck_rr1.wav",
+      "sha256": "747b40dbd3a5ef04ea9d629e32564bdb84d15d86cc0d9b786e61fe48e76850d3",
+      "attackTrimFrames": 0,
+      "frames": 216356
+    },
+    {
+      "root": 80,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 81,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_G#4_Main_Pluck_rr3.wav",
+      "sha256": "acf738595cbb824d2da027abb698cf768c2fdcbfaf6376e8b2a199e8b4a2be23",
+      "attackTrimFrames": 45,
+      "frames": 192886
+    },
+    {
+      "root": 82,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 82,
+      "keyMax": 83,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+      "sha256": "196517ca0961232e8264623ee3786cfa104695f063425c034d4cca61c6dd276e",
+      "attackTrimFrames": 45,
+      "frames": 218388
+    },
+    {
+      "root": 84,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 84,
+      "keyMax": 85,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C5_Main_Pluck_rr1.wav",
+      "sha256": "d3edff4b6808e1f1319356cd5115c5740861b3435514abe32c46a5d98320ff14",
+      "attackTrimFrames": 45,
+      "frames": 207546
+    },
+    {
+      "root": 86,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 86,
+      "keyMax": 87,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D5_Main_Pluck_rr1.wav",
+      "sha256": "7ff1e40a19ad16a5a23ada877af8113aeaf7939e25d5bcae7e801b69ad47bf9f",
+      "attackTrimFrames": 45,
+      "frames": 158981
+    },
+    {
+      "root": 88,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 88,
+      "keyMax": 89,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E5_Main_Pluck_rr1.wav",
+      "sha256": "18443cd4031d1ddaf9c7f69c8aa821f931daeb675e1b7a59432cab349b594511",
+      "attackTrimFrames": 0,
+      "frames": 203079
+    },
+    {
+      "root": 90,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 90,
+      "keyMax": 91,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#5_Main_Pluck_rr3.wav",
+      "sha256": "ec9e29ccbadb1cca6e2b4803a4e50083a084dcd8e8fc9434938160742bc5c52b",
+      "attackTrimFrames": 45,
+      "frames": 159282
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

@@ -1,0 +1,120 @@
+{
+  "id": "tumba",
+  "name": "Tumba",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "De grotere, laag gestemde congavariant krijgt zijn donkere toon door het brede gespannen vel en de diepe klankkast.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Conga.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "57b2084d40e10964bbe2eee886f9dda56da57bb0f7ee477671d34fd452f8f3cc"
+  },
+  "file": "tumba.sf3",
+  "bytes": 86786,
+  "sha256": "8458c737cf3be9a2081c58b7fc855de825c98a85c25bb52acea75e805e2bf2ef",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 69,
+  "range": [
+    62,
+    64
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    62,
+    64
+  ],
+  "playbackKey": 64,
+  "oneShot": true,
+  "techniques": [
+    "Open · MIDI 64",
+    "Gedempt · MIDI 62"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Tumba_HitFM_v2_rr1_Sum.wav",
+      "sha256": "4922a55ed8fe85b274d186bd3a3b946743c099b045f129f9031c9ab3f04a6a2b",
+      "attackTrimFrames": 0,
+      "frames": 23363
+    },
+    {
+      "root": 62,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Tumba_HitFM_v3_rr1_Sum.wav",
+      "sha256": "5573840d97955f2efb0115f48f57b2a12f5ac04e03aea8a69f27c3f9fd64a017",
+      "attackTrimFrames": 0,
+      "frames": 23009
+    },
+    {
+      "root": 62,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Tumba_HitFM_v4_rr1_Sum.wav",
+      "sha256": "42b97753c25cbd8f46a1785610162f03a22e4cd4b6ac8b7cb2c0f5c8c0e882a5",
+      "attackTrimFrames": 0,
+      "frames": 38652
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Tumba_HitN_v1_rr1_Sum.wav",
+      "sha256": "f02d803de1a48ecc3714bcd8b929683b2608f5756a451c9ae2f83a0f86c9b6a9",
+      "attackTrimFrames": 0,
+      "frames": 31137
+    },
+    {
+      "root": 64,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Tumba_HitN_v2_rr1_Sum.wav",
+      "sha256": "c61f662c8af0dc95fcfca81d8a319b71bafd6e4c59a168dceec799fbb7963a47",
+      "attackTrimFrames": 0,
+      "frames": 37296
+    },
+    {
+      "root": 64,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Tumba_HitN_v3_rr1_Sum.wav",
+      "sha256": "ac94b311b5e0f5cfbb27bda691cde3ef5bb8afb1b7c7bf5b7c736e6a1714f411",
+      "attackTrimFrames": 0,
+      "frames": 32264
+    },
+    {
+      "root": 64,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Tumba_HitN_v4_rr1_Sum.wav",
+      "sha256": "5504101dba1a22e133efb77147084e96565a7ff64535f94f2f3d8934f2b2895b",
+      "attackTrimFrames": 0,
+      "frames": 40274
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

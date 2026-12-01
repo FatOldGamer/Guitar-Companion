@@ -1,0 +1,284 @@
+{
+  "id": "tubular-bells",
+  "name": "Buisklokken",
+  "family": "Gestemd slagwerk",
+  "category": "idiophone",
+  "excitation": "Een hamer raakt de bovenkant van een hangende metalen buis. De buis blijft na de slag resoneren.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Tubular%20Bells%202.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "9ce2237fe3d23921500c6e537bb03b563b2a29dc7f9ba31c6b72bc49631208c6"
+  },
+  "file": "tubular-bells.sf3",
+  "bytes": 2157284,
+  "sha256": "1b8a32afa947181462fd3f81a8f9ca4f2852752c304fc6316ca7866c1d3f87e9",
+  "program": 14,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 36,
+  "range": [
+    60,
+    79
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "defaultFor": 14,
+  "aliases": [
+    "tubular bells",
+    "orkestklokken"
+  ],
+  "techniques": [
+    "Enkele aanslag met mallet"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 60,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_C4_v2_1.wav",
+      "sha256": "a0a3cb432ed46c166ee5228c67b8a8a88a06fe24550a5b954547ef1528ffb0fd",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 60,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_C4_v4_1.wav",
+      "sha256": "d11d52910e0fc03c348bec0b0969960d737a6fdd3fa7380804f5751959e422c2",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_D4_v2_1.wav",
+      "sha256": "b1cfe7ba1e981f1d39487d4be03876c7ed932dd0e299444b1550279ef9f08d05",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_D4_v4_2.wav",
+      "sha256": "4b496c05b345b33241342726237218b9c466f958bce36d95a504da21396e1694",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_E4_v2_1.wav",
+      "sha256": "e1d7ae40d1d8632dbd44b6b6e1b32f3978e7bc52a22126919263dccf171c218d",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 64,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_E4_v4_1.wav",
+      "sha256": "0bc73d5d044c3b43608a0f94e0658b46ce74da301186c304c8a673838cd78ca4",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 65,
+      "keyMax": 66,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_F4_v2_2.wav",
+      "sha256": "ca9d6627163e6f638a4e353d13c9ef11ea5f355436ee4e04a55103cfb840e645",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 65,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 66,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_F4_v4_1.wav",
+      "sha256": "e2b2e695b67d845ee23cf8cf9c47754906a1d884f892065765ee0a47cc2cd6ef",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 67,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_G4_v2_1.wav",
+      "sha256": "6e7d2c65a88cc22203f25af7da82a1e075b5a702b52d043a80cce083b0bf50d3",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 67,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_G4_v4_1.wav",
+      "sha256": "de3df68f1dd86e71819de9c3a8284d5b5b11650e6f1c37483f505f86aa07cf68",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 69,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 69,
+      "keyMax": 70,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_A4_v2_1.wav",
+      "sha256": "1adb591ce8d5cf491a7e2a9fb9c2a4bc8ad6dd9f19f73e09e228f4ee1d1097d4",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 69,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 69,
+      "keyMax": 70,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_A4_v4_1.wav",
+      "sha256": "1767a647f2f8d5ac52f69c67692335f5718eedd2bce68106472f8b1ebacba9d0",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 71,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 71,
+      "keyMax": 71,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_B4_v2_1.wav",
+      "sha256": "4442f49d2484136651bcb87759e3406f474b949d450390db89517ae1a695d8f3",
+      "attackTrimFrames": 1026,
+      "frames": 396900
+    },
+    {
+      "root": 71,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 71,
+      "keyMax": 71,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_B4_v4_1.wav",
+      "sha256": "46dd90b325c971e8a37a9282e143da8cf457dfee1650276ba47b40480e74538f",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 72,
+      "keyMax": 73,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_C5_v2_1.wav",
+      "sha256": "816b398d78d7bb0881c88e64ba781aaec4a1816495401f9ff4674854f4b70bec",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 72,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 73,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_C5_v4_1.wav",
+      "sha256": "6ffc24c2ac7fba7158cd05ea0489bf4695a72388f45726c8fe68c4320a608661",
+      "attackTrimFrames": 2727,
+      "frames": 396900
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 74,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_D5_v2_2.wav",
+      "sha256": "9d788db2ad32fabb9d8479560f24444b05e0e4169f17c8eb7c312d954f6151a7",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 74,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_D5_v4_1.wav",
+      "sha256": "d318b3ae041debbaf8205ddca22c6d2bc0b5cc435fa4ec5d7ea26e36158ea707",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 76,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 76,
+      "keyMax": 76,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_E5_v2_1.wav",
+      "sha256": "441d548b7feea9262dba6b1bc60a31e147e1f5f10d685bfa55c8114998215cce",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 76,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 76,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_E5_v4_2.wav",
+      "sha256": "c4da2e348ffce8859213013ad839b5710300141368749cf380e1ecb76c2212d9",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 77,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 77,
+      "keyMax": 79,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_F5_v2_2.wav",
+      "sha256": "34736a3a68fad88dde3ff7d04613bdbc1ba7be0804b039fc07312089e5cb1c44",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 77,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 77,
+      "keyMax": 79,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 2/TB_hit_F5_v4_1.wav",
+      "sha256": "73092de8cf6e23ee4b4d1e0ad8df28743b7ec3c04de3afe48f1c01f7d1ebd2bc",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

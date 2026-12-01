@@ -1,0 +1,109 @@
+{
+  "id": "tambourine",
+  "name": "Tamboerijn",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Bij een slag of schudbeweging botsen de schellen tegen elkaar. De aanslagvorm bepaalt de duur en het ritme.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Tambourine%201.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "88b4ffd83e6533850e6ced123515cc46fe928f8ffc7de1740608f240a4170ce0"
+  },
+  "file": "tambourine.sf3",
+  "bytes": 301220,
+  "sha256": "e1ae533223783accffba4032cd97c9b707e542c36b22e7050e99d9d36cad6983",
+  "program": 112,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 52,
+  "range": [
+    60,
+    62
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "tambourine"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Hit_v1_rr1_Mid.wav",
+      "sha256": "6fd5af9ec2d94c3b66fa871aecbc2e2844eea155a668fd0f15f07d59ae67dd40",
+      "attackTrimFrames": 441,
+      "frames": 84157
+    },
+    {
+      "root": 60,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Hit_v2_rr1_Mid.wav",
+      "sha256": "885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41",
+      "attackTrimFrames": 409,
+      "frames": 72879
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Roll_v1_rr1_Mid.wav",
+      "sha256": "d212ec670effbb89ff345c2872c774aa6bdc8781fa5a8a6a5c7392446903bd81",
+      "attackTrimFrames": 74,
+      "frames": 220500
+    },
+    {
+      "root": 61,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Roll_v2_rr1_Mid.wav",
+      "sha256": "debe57e09b79fb808092b1c6f818b457ca8a9832d25584006bf2ae64ee6d510d",
+      "attackTrimFrames": 596,
+      "frames": 220230
+    },
+    {
+      "root": 61,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Roll_v3_rr1_Mid.wav",
+      "sha256": "23dfe482f0b24b7ade9e8a9a19761b6ef3cff0dca59e353b4b5ede84c0b2bf61",
+      "attackTrimFrames": 412,
+      "frames": 220320
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Shake_rr1_Mid.wav",
+      "sha256": "5876b66d1e8009b3ee884ff3bf52fbc420b44f9ddffffe830b4074d3dfc09924",
+      "attackTrimFrames": 5370,
+      "frames": 59341
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

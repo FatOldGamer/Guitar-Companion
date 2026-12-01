@@ -1,0 +1,5779 @@
+{
+  "title": "Dans les rues dAntibes C",
+  "key": "F",
+  "mode": "major",
+  "tempo": 90,
+  "tempoMap": [
+    {
+      "beat": 0,
+      "bpm": 90
+    }
+  ],
+  "measures": [
+    {
+      "start": 0,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "1",
+      "key": "F",
+      "sectionName": "Intro"
+    },
+    {
+      "start": 4,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "2"
+    },
+    {
+      "start": 8,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "3"
+    },
+    {
+      "start": 12,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "4"
+    },
+    {
+      "start": 16,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "5",
+      "repeatStart": true,
+      "sectionName": "A",
+      "segno": true,
+      "segnoId": "A"
+    },
+    {
+      "start": 20,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "6"
+    },
+    {
+      "start": 24,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "7"
+    },
+    {
+      "start": 28,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "8"
+    },
+    {
+      "start": 32,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "9"
+    },
+    {
+      "start": 36,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "10"
+    },
+    {
+      "start": 40,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "11"
+    },
+    {
+      "start": 44,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "12"
+    },
+    {
+      "start": 48,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "13"
+    },
+    {
+      "start": 52,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "14"
+    },
+    {
+      "start": 56,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "15"
+    },
+    {
+      "start": 60,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "16",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 64,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "17",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 68,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "18",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 72,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "19",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 76,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "20",
+      "repeatEnd": 2,
+      "volta": [
+        1
+      ],
+      "repeatAfterJump": true
+    },
+    {
+      "start": 80,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "21",
+      "volta": [
+        2
+      ]
+    },
+    {
+      "start": 84,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "22"
+    },
+    {
+      "start": 88,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "23"
+    },
+    {
+      "start": 92,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "24",
+      "doubleBarline": true,
+      "toCoda": true,
+      "toCodaId": "interlude",
+      "toCodaText": "To Interlude"
+    },
+    {
+      "start": 96,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "25"
+    },
+    {
+      "start": 100,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "26",
+      "sectionName": "B"
+    },
+    {
+      "start": 104,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "27"
+    },
+    {
+      "start": 108,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "28"
+    },
+    {
+      "start": 112,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "29"
+    },
+    {
+      "start": 116,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "30"
+    },
+    {
+      "start": 120,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "31"
+    },
+    {
+      "start": 124,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "32"
+    },
+    {
+      "start": 128,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "33"
+    },
+    {
+      "start": 132,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "34"
+    },
+    {
+      "start": 136,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "35"
+    },
+    {
+      "start": 140,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "36"
+    },
+    {
+      "start": 144,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "37",
+      "doubleBarline": true,
+      "dalSegno": "coda",
+      "navigationText": "DS to interlude",
+      "dalSegnoId": "A"
+    },
+    {
+      "start": 148,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "38",
+      "coda": true,
+      "sectionName": "Interlude",
+      "codaId": "interlude"
+    },
+    {
+      "start": 152,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "39"
+    },
+    {
+      "start": 156,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "40"
+    },
+    {
+      "start": 160,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "41"
+    },
+    {
+      "start": 164,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "42"
+    },
+    {
+      "start": 168,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "43",
+      "repeatStart": true,
+      "key": "Bb",
+      "sectionName": "C"
+    },
+    {
+      "start": 172,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "44"
+    },
+    {
+      "start": 176,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "45"
+    },
+    {
+      "start": 180,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "46"
+    },
+    {
+      "start": 184,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "47"
+    },
+    {
+      "start": 188,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "48"
+    },
+    {
+      "start": 192,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "49"
+    },
+    {
+      "start": 196,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "50"
+    },
+    {
+      "start": 200,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "51"
+    },
+    {
+      "start": 204,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "52"
+    },
+    {
+      "start": 208,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "53"
+    },
+    {
+      "start": 212,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "54",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 216,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "55",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 220,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "56",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 224,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "57",
+      "volta": [
+        1
+      ]
+    },
+    {
+      "start": 228,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "58",
+      "repeatEnd": 2,
+      "volta": [
+        1
+      ],
+      "repeatAfterJump": true
+    },
+    {
+      "start": 232,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "59",
+      "volta": [
+        2
+      ]
+    },
+    {
+      "start": 236,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "60"
+    },
+    {
+      "start": 240,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "61"
+    },
+    {
+      "start": 244,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "62",
+      "doubleBarline": true,
+      "toCoda": true,
+      "toCodaId": "outro",
+      "toCodaText": "To Coda"
+    },
+    {
+      "start": 248,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "63",
+      "repeatEnd": 2,
+      "text": "Herhaal C met herhaling dan coda"
+    },
+    {
+      "start": 252,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "64",
+      "coda": true,
+      "sectionName": "Coda",
+      "codaId": "outro"
+    },
+    {
+      "start": 256,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "65"
+    },
+    {
+      "start": 260,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "66"
+    },
+    {
+      "start": 264,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "67"
+    },
+    {
+      "start": 268,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "68"
+    },
+    {
+      "start": 272,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "69"
+    },
+    {
+      "start": 276,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "70"
+    },
+    {
+      "start": 280,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "71"
+    },
+    {
+      "start": 284,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "72"
+    },
+    {
+      "start": 288,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "73"
+    },
+    {
+      "start": 292,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "74"
+    },
+    {
+      "start": 296,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "75",
+      "finalBarline": true
+    }
+  ],
+  "parts": [
+    {
+      "id": "vector-lead",
+      "name": "Melodie",
+      "instrument": "guitar",
+      "key": "F",
+      "mode": "major",
+      "clef": "G",
+      "tuning": [
+        40,
+        45,
+        50,
+        55,
+        59,
+        64
+      ],
+      "capo": 0,
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 1,
+          "midi": 65,
+          "sourceWrittenMidi": 77,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 1,
+          "duration": 0.5,
+          "midi": 64,
+          "sourceWrittenMidi": 76,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 1.5,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 2,
+          "duration": 1,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 3,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 3.5,
+          "duration": 0.5,
+          "midi": 64,
+          "sourceWrittenMidi": 76,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 4,
+          "duration": 1,
+          "midi": 65,
+          "sourceWrittenMidi": 77,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 5,
+          "duration": 0.5,
+          "midi": 64,
+          "sourceWrittenMidi": 76,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 5.5,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 6,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 6.5,
+          "duration": 0.5,
+          "midi": 59,
+          "sourceWrittenMidi": 71,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": -1,
+            "octave": 4
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 7,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 7.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 8,
+          "duration": 1,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 10,
+          "duration": 2,
+          "midi": 61,
+          "sourceWrittenMidi": 73,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "accidental": "flat"
+        },
+        {
+          "beat": 12,
+          "duration": 1,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 14,
+          "duration": 1.5,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 15.5,
+          "duration": 0.5,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 16,
+          "duration": 1,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 18,
+          "duration": 2,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 20,
+          "duration": 2,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 22,
+          "duration": 2,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 24,
+          "duration": 1,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 30,
+          "duration": 1.5,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 31.5,
+          "duration": 0.5,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 32,
+          "duration": 1,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 34,
+          "duration": 2,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 36,
+          "duration": 2,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 38,
+          "duration": 2,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 40,
+          "duration": 1,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 46,
+          "duration": 1.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 47.5,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 48,
+          "duration": 1,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 50,
+          "duration": 1.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 51.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 52,
+          "duration": 1,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 54,
+          "duration": 1.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 55.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 56,
+          "duration": 1,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 58,
+          "duration": 1.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 59.5,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 60,
+          "duration": 1,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 62,
+          "duration": 1.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 63.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 64,
+          "duration": 2,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 66,
+          "duration": 1.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 67.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 68,
+          "duration": 1.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 69.5,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 70,
+          "duration": 1.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 71.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 72,
+          "duration": 4,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 77,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 77.5,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 78,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 78.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 79,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 79.5,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 80,
+          "duration": 1,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 82,
+          "duration": 1.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 83.5,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 84,
+          "duration": 1,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 86,
+          "duration": 2,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true
+        },
+        {
+          "beat": 88,
+          "duration": 2,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "beat": 90,
+          "duration": 2,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 92,
+          "duration": 4,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 99,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 99.5,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 100,
+          "duration": 1,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 103,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 103.5,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 104,
+          "duration": 1,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 107,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 107.5,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 108,
+          "duration": 1,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 109,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 109.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 110,
+          "duration": 1,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 111,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 111.5,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 112,
+          "duration": 2,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 115,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 115.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 116,
+          "duration": 1,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 119,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 119.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 120,
+          "duration": 1,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 123,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 123.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 124,
+          "duration": 0.6666666666666666,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 124.66666666666667,
+          "duration": 0.6666666666666666,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 125.33333333333333,
+          "duration": 0.6666666666666666,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 126,
+          "duration": 0.6666666666666666,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 126.66666666666667,
+          "duration": 0.6666666666666666,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 127.33333333333333,
+          "duration": 0.6666666666666666,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 128,
+          "duration": 2,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 131,
+          "duration": 0.5,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 131.5,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 132,
+          "duration": 3,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 135,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 135.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 136,
+          "duration": 3,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 139,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 139.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 140,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 140.5,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 141,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 141.5,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 142,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 142.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 143,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 143.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 144,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 144.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 145,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 145.5,
+          "duration": 0.5,
+          "midi": 49,
+          "sourceWrittenMidi": 61,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 146,
+          "duration": 0.5,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 146.5,
+          "duration": 0.5,
+          "midi": 49,
+          "sourceWrittenMidi": 61,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 1,
+            "octave": 3
+          },
+          "accidental": "sharp",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 147,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 147.5,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 150,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 150.5,
+          "duration": 0.5,
+          "midi": 54,
+          "sourceWrittenMidi": 66,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 1,
+            "octave": 3
+          },
+          "accidental": "sharp",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 151,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 151.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 152,
+          "duration": 2,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 154,
+          "duration": 2,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 156,
+          "duration": 2,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 158,
+          "duration": 2,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 160,
+          "duration": 2,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 162,
+          "duration": 2,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 164,
+          "duration": 2,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 166,
+          "duration": 2,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 168,
+          "duration": 4,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true
+        },
+        {
+          "beat": 172,
+          "duration": 2,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "beat": 174,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 174.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 175,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 175.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 176,
+          "duration": 4,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 182,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 182.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 183,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 183.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 184,
+          "duration": 2,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 186,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 186.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 187,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 187.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 188,
+          "duration": 2,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 190,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 190.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 191,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 191.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 192,
+          "duration": 4,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 198,
+          "duration": 0.6666666666666666,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 198.66666666666666,
+          "duration": 0.6666666666666666,
+          "midi": 65,
+          "sourceWrittenMidi": 77,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 4
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 199.33333333333334,
+          "duration": 0.6666666666666666,
+          "midi": 63,
+          "sourceWrittenMidi": 75,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 200,
+          "duration": 3,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieStart": true
+        },
+        {
+          "beat": 203,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieEnd": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 203.5,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 204,
+          "duration": 2,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 206,
+          "duration": 1.5,
+          "midi": 63,
+          "sourceWrittenMidi": 75,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 207.5,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 208,
+          "duration": 3,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieStart": true
+        },
+        {
+          "beat": 211,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieEnd": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 211.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 212,
+          "duration": 2,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 214,
+          "duration": 1.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 215.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 216,
+          "duration": 3,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 219,
+          "duration": 1,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 220,
+          "duration": 1.5,
+          "midi": 48,
+          "sourceWrittenMidi": 60,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 221.5,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": []
+        },
+        {
+          "beat": 222,
+          "duration": 1.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 223.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 224,
+          "duration": 4,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 228,
+          "duration": 1,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 230,
+          "duration": 0.6666666666666666,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 230.66666666666666,
+          "duration": 0.6666666666666666,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 231.33333333333334,
+          "duration": 0.6666666666666666,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 232,
+          "duration": 2,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 234,
+          "duration": 1.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 235.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 236,
+          "duration": 1,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 238,
+          "duration": 2,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 242,
+          "duration": 2,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 244,
+          "duration": 4,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 254,
+          "duration": 0.6666666666666666,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 254.66666666666666,
+          "duration": 0.6666666666666666,
+          "midi": 65,
+          "sourceWrittenMidi": 77,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 4
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 255.33333333333334,
+          "duration": 0.6666666666666666,
+          "midi": 63,
+          "sourceWrittenMidi": 75,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "beat": 256,
+          "duration": 3,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieStart": true
+        },
+        {
+          "beat": 259,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieEnd": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 259.5,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 260,
+          "duration": 2,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 262,
+          "duration": 1.5,
+          "midi": 63,
+          "sourceWrittenMidi": 75,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 263.5,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 264,
+          "duration": 3,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieStart": true
+        },
+        {
+          "beat": 267,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieEnd": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 267.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 268,
+          "duration": 1,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 270,
+          "duration": 1.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 271.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 272,
+          "duration": 1,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        },
+        {
+          "beat": 274,
+          "duration": 2,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "beat": 278,
+          "duration": 2,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "beat": 280,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 280.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 281,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 281.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 282,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 283,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 283.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 284,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 284.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 285,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 286,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 286.5,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 287,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 287.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 288,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 288.5,
+          "duration": 0.5,
+          "midi": 65,
+          "sourceWrittenMidi": 77,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 289.5,
+          "duration": 0.5,
+          "midi": 62,
+          "sourceWrittenMidi": 74,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 290,
+          "duration": 0.5,
+          "midi": 60,
+          "sourceWrittenMidi": 72,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 290.5,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 291,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 291.5,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 292,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 292.5,
+          "duration": 0.5,
+          "midi": 50,
+          "sourceWrittenMidi": 62,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 293,
+          "duration": 0.5,
+          "midi": 51,
+          "sourceWrittenMidi": 63,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 293.5,
+          "duration": 0.5,
+          "midi": 52,
+          "sourceWrittenMidi": 64,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 294,
+          "duration": 0.5,
+          "midi": 53,
+          "sourceWrittenMidi": 65,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "beat": 294.5,
+          "duration": 0.5,
+          "midi": 54,
+          "sourceWrittenMidi": 66,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "F",
+            "alter": 1,
+            "octave": 3
+          },
+          "accidental": "sharp",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 295,
+          "duration": 0.5,
+          "midi": 55,
+          "sourceWrittenMidi": 67,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "beat": 295.5,
+          "duration": 0.5,
+          "midi": 57,
+          "sourceWrittenMidi": 69,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "beat": 296,
+          "duration": 0.5,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "beat": 298,
+          "duration": 2,
+          "midi": 58,
+          "sourceWrittenMidi": 70,
+          "staff": 1,
+          "voice": "1",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        }
+      ],
+      "chords": [
+        {
+          "beat": 16,
+          "symbol": "F"
+        },
+        {
+          "beat": 20,
+          "symbol": "C7"
+        },
+        {
+          "beat": 24,
+          "symbol": "F"
+        },
+        {
+          "beat": 36,
+          "symbol": "C7"
+        },
+        {
+          "beat": 40,
+          "symbol": "F"
+        },
+        {
+          "beat": 42,
+          "symbol": "F7"
+        },
+        {
+          "beat": 44,
+          "symbol": "D7"
+        },
+        {
+          "beat": 48,
+          "symbol": "Gm",
+          "sourceTiming": {
+            "status": "printed-note-alignment",
+            "sourceMeasure": 13,
+            "sourceChordIndex": 0,
+            "targetMeasure": 13,
+            "offset": 0,
+            "evidence": "The centre of the complete printed chord symbol aligns with this independently timed source note/rest (within 0.55 staff spaces); the root-letter centre alone is offset by the width of the quality."
+          }
+        },
+        {
+          "beat": 50,
+          "symbol": "Gm7",
+          "estimated": true,
+          "sourceTiming": {
+            "status": "printed-note-alignment",
+            "sourceMeasure": 13,
+            "sourceChordIndex": 1,
+            "targetMeasure": 13,
+            "offset": 2,
+            "evidence": "The centre of the complete printed chord symbol aligns with this independently timed source note/rest (within 0.55 staff spaces); the root-letter centre alone is offset by the width of the quality."
+          }
+        },
+        {
+          "beat": 52,
+          "symbol": "C7"
+        },
+        {
+          "beat": 56,
+          "symbol": "F"
+        },
+        {
+          "beat": 58,
+          "symbol": "A7"
+        },
+        {
+          "beat": 60,
+          "symbol": "Dm"
+        },
+        {
+          "beat": 64,
+          "symbol": "G7"
+        },
+        {
+          "beat": 68,
+          "symbol": "Gm7(b5)"
+        },
+        {
+          "beat": 76,
+          "symbol": "C7"
+        },
+        {
+          "beat": 80,
+          "symbol": "Dm"
+        },
+        {
+          "beat": 84,
+          "symbol": "G7"
+        },
+        {
+          "beat": 88,
+          "symbol": "C7"
+        },
+        {
+          "beat": 92,
+          "symbol": "F"
+        },
+        {
+          "beat": 100,
+          "symbol": "Dm"
+        },
+        {
+          "beat": 108,
+          "symbol": "A7"
+        },
+        {
+          "beat": 112,
+          "symbol": "Dm"
+        },
+        {
+          "beat": 116,
+          "symbol": "C"
+        },
+        {
+          "beat": 120,
+          "symbol": "C"
+        },
+        {
+          "beat": 124,
+          "symbol": "G7"
+        },
+        {
+          "beat": 128,
+          "symbol": "C"
+        },
+        {
+          "beat": 140,
+          "symbol": "C7"
+        },
+        {
+          "beat": 148,
+          "symbol": "F"
+        },
+        {
+          "beat": 152,
+          "symbol": "Bb"
+        },
+        {
+          "beat": 168,
+          "symbol": "Bb"
+        },
+        {
+          "beat": 200,
+          "symbol": "D7"
+        },
+        {
+          "beat": 208,
+          "symbol": "Gm"
+        },
+        {
+          "beat": 216,
+          "symbol": "C7"
+        },
+        {
+          "beat": 224,
+          "symbol": "Cm7"
+        },
+        {
+          "beat": 228,
+          "symbol": "F7"
+        },
+        {
+          "beat": 232,
+          "symbol": "Gm"
+        },
+        {
+          "beat": 236,
+          "symbol": "C7"
+        },
+        {
+          "beat": 240,
+          "symbol": "F7"
+        },
+        {
+          "beat": 244,
+          "symbol": "Bb"
+        },
+        {
+          "beat": 252,
+          "symbol": "Bb"
+        },
+        {
+          "beat": 256,
+          "symbol": "D7"
+        },
+        {
+          "beat": 264,
+          "symbol": "Gm"
+        },
+        {
+          "beat": 272,
+          "symbol": "C7"
+        },
+        {
+          "beat": 276,
+          "symbol": "F7"
+        },
+        {
+          "beat": 280,
+          "symbol": "Bb"
+        },
+        {
+          "beat": 292,
+          "symbol": "Bb"
+        },
+        {
+          "beat": 293,
+          "symbol": "Eb"
+        },
+        {
+          "beat": 293.5,
+          "symbol": "Bdim"
+        },
+        {
+          "beat": 295,
+          "symbol": "F"
+        },
+        {
+          "beat": 296,
+          "symbol": "Bb"
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "filename": "Dans les rues dAntibes C.pdf",
+    "format": "PDF",
+    "sourceSha256": "87d8b51a8c9d8d6c9a2477f5fe32caf1cad0a86557ea3b0d88c1f6b6779bf50c"
+  },
+  "recognition": {
+    "engine": "directe PDF-vectoranalyse",
+    "sourceSha256": "87d8b51a8c9d8d6c9a2477f5fe32caf1cad0a86557ea3b0d88c1f6b6779bf50c",
+    "sourceVerified": true,
+    "reviewRequired": false,
+    "partial": false,
+    "reviewScope": "Originele bronnoten en maatklokken, bronvorm, verbindingsbalkjes en akkoordlezing gecontroleerd; oefenkeuzes zijn afzonderlijk vastgelegd."
+  },
+  "warnings": [
+    "90 BPM is de ingestelde oefensnelheid; er is geen nieuw numeriek brontempo verzonnen.",
+    "The printed doubled A/C letters are realized as two theme rounds per stated block; no additional solo rounds are inserted.",
+    "No numerical tempo or swing ratio is printed.90BPM is the chosen practice tempo. CC swingend remains an explicit source feel instruction; written note durations are not replaced with a guessed swing ratio."
+  ],
+  "sourceVectorAudit": {
+    "status": "pitch-and-rhythm-candidate",
+    "counts": {
+      "pages": 2,
+      "systems": 18,
+      "measures": 75,
+      "noteheads": 236,
+      "rests": 48,
+      "closedMeasureClocks": 75,
+      "tieStarts": 6,
+      "tieEnds": 6,
+      "chords": 52,
+      "estimatedChordPositions": 2,
+      "sourceNoteheadGlyphs": 236
+    }
+  },
+  "sourceFormReview": {
+    "name": "Dans les rues dAntibes C.pdf",
+    "sourceSha256": "87d8b51a8c9d8d6c9a2477f5fe32caf1cad0a86557ea3b0d88c1f6b6779bf50c",
+    "reviewMethod": "Individual original 120dpi pages, with enlarged source context for glyphs and barlines. Not based on recognized output.",
+    "pageImages": [
+      "D:\\Gitaar\\CODEX\\guitarist-companion-standalone\\test-results\\a4-batch\\inventory\\sources\\037-dans-les-rues-dantibes-c\\page-01.png",
+      "D:\\Gitaar\\CODEX\\guitarist-companion-standalone\\test-results\\a4-batch\\inventory\\sources\\037-dans-les-rues-dantibes-c\\page-02.png"
+    ],
+    "sourceMeasureCount": 75,
+    "pagesReviewed": [
+      1,
+      2
+    ],
+    "printedFormText": "Intro; AA B AA; Interlude; CC; CC swingend; + Coda",
+    "measures": [
+      {
+        "number": 1,
+        "marks": {
+          "sectionName": "Intro"
+        },
+        "evidence": {
+          "page": 1,
+          "system": 1,
+          "barInSystem": 1,
+          "note": "Intro labels the initial four-bar system."
+        }
+      },
+      {
+        "number": 5,
+        "marks": {
+          "sectionName": "A",
+          "segno": true,
+          "segnoId": "A",
+          "repeatStart": true
+        },
+        "evidence": {
+          "page": 1,
+          "system": 2,
+          "barInSystem": 1,
+          "note": "A), a boxed segno and a forward repeat start at printed bar 5."
+        }
+      },
+      {
+        "number": 16,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 1,
+          "system": 4,
+          "barInSystem": 4,
+          "note": "The first-ending bracket starts at 16 and continues to the backward repeat at 20."
+        }
+      },
+      {
+        "number": 17,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 1,
+          "system": 5,
+          "barInSystem": 1,
+          "note": "The first-ending bracket starts at 16 and continues to the backward repeat at 20."
+        }
+      },
+      {
+        "number": 18,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 1,
+          "system": 5,
+          "barInSystem": 2,
+          "note": "The first-ending bracket starts at 16 and continues to the backward repeat at 20."
+        }
+      },
+      {
+        "number": 19,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 1,
+          "system": 5,
+          "barInSystem": 3,
+          "note": "The first-ending bracket starts at 16 and continues to the backward repeat at 20."
+        }
+      },
+      {
+        "number": 20,
+        "marks": {
+          "volta": [
+            1
+          ],
+          "repeatEnd": 2,
+          "repeatAfterJump": true
+        },
+        "evidence": {
+          "page": 1,
+          "system": 5,
+          "barInSystem": 4,
+          "note": "The first ending closes at 20. The printed AA B AA form requires the A repeat again on the D.S. return."
+        }
+      },
+      {
+        "number": 21,
+        "marks": {
+          "volta": [
+            2
+          ]
+        },
+        "evidence": {
+          "page": 1,
+          "system": 6,
+          "barInSystem": 1,
+          "note": "The 2. bracket is above the first bar in the five-bar row labelled 21."
+        }
+      },
+      {
+        "number": 24,
+        "marks": {
+          "toCoda": true,
+          "toCodaId": "interlude",
+          "toCodaText": "To Interlude"
+        },
+        "evidence": {
+          "page": 1,
+          "system": 6,
+          "barInSystem": 4,
+          "note": "The words To Interlude are above the whole F bar 24, before pickup bar 25."
+        }
+      },
+      {
+        "number": 26,
+        "marks": {
+          "sectionName": "B"
+        },
+        "evidence": {
+          "page": 1,
+          "system": 7,
+          "barInSystem": 1,
+          "note": "B) labels the row beginning 26."
+        }
+      },
+      {
+        "number": 37,
+        "marks": {
+          "dalSegno": "coda",
+          "dalSegnoId": "A",
+          "navigationText": "DS to interlude"
+        },
+        "evidence": {
+          "page": 1,
+          "system": 9,
+          "barInSystem": 4,
+          "note": "The last bar of the row labelled 34 explicitly says DS to interlude."
+        }
+      },
+      {
+        "number": 38,
+        "marks": {
+          "coda": true,
+          "codaId": "interlude",
+          "sectionName": "Interlude"
+        },
+        "evidence": {
+          "page": 1,
+          "system": 10,
+          "barInSystem": 1,
+          "note": "The first of TWO genuine boxed coda signs begins the Interlude at 38."
+        }
+      },
+      {
+        "number": 43,
+        "marks": {
+          "repeatStart": true,
+          "sectionName": "C"
+        },
+        "evidence": {
+          "page": 2,
+          "system": 1,
+          "barInSystem": 1,
+          "note": "C) and a forward repeat begin at 43 on page 2."
+        }
+      },
+      {
+        "number": 54,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 2,
+          "system": 3,
+          "barInSystem": 4,
+          "note": "The C first-ending bracket starts at 54 and spans through 58."
+        }
+      },
+      {
+        "number": 55,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 2,
+          "system": 4,
+          "barInSystem": 1,
+          "note": "The C first-ending bracket starts at 54 and spans through 58."
+        }
+      },
+      {
+        "number": 56,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 2,
+          "system": 4,
+          "barInSystem": 2,
+          "note": "The C first-ending bracket starts at 54 and spans through 58."
+        }
+      },
+      {
+        "number": 57,
+        "marks": {
+          "volta": [
+            1
+          ]
+        },
+        "evidence": {
+          "page": 2,
+          "system": 4,
+          "barInSystem": 3,
+          "note": "The C first-ending bracket starts at 54 and spans through 58."
+        }
+      },
+      {
+        "number": 58,
+        "marks": {
+          "volta": [
+            1
+          ],
+          "repeatEnd": 2,
+          "repeatAfterJump": true
+        },
+        "evidence": {
+          "page": 2,
+          "system": 4,
+          "barInSystem": 4,
+          "note": "The printed C first ending ends with a backward repeat at 58."
+        }
+      },
+      {
+        "number": 59,
+        "marks": {
+          "volta": [
+            2
+          ]
+        },
+        "evidence": {
+          "page": 2,
+          "system": 5,
+          "barInSystem": 1,
+          "note": "The C second-ending bracket is above the first bar of the row labelled 59."
+        }
+      },
+      {
+        "number": 62,
+        "marks": {
+          "toCoda": true,
+          "toCodaId": "outro",
+          "toCodaText": "To Coda"
+        },
+        "evidence": {
+          "page": 2,
+          "system": 5,
+          "barInSystem": 4,
+          "note": "To Coda is above whole Bb at 62, before rest bar 63."
+        }
+      },
+      {
+        "number": 63,
+        "marks": {
+          "repeatEnd": 2,
+          "text": "Herhaal C met herhaling dan coda"
+        },
+        "evidence": {
+          "page": 2,
+          "system": 5,
+          "barInSystem": 5,
+          "note": "The last bar explicitly closes another repeat and says to repeat C WITH its written repeat, then take coda."
+        }
+      },
+      {
+        "number": 64,
+        "marks": {
+          "coda": true,
+          "codaId": "outro",
+          "sectionName": "Coda"
+        },
+        "evidence": {
+          "page": 2,
+          "system": 6,
+          "barInSystem": 1,
+          "note": "The second genuine boxed coda sign is at the row labelled 64."
+        }
+      },
+      {
+        "number": 75,
+        "marks": {
+          "finalBarline": true
+        },
+        "evidence": {
+          "page": 2,
+          "system": 8,
+          "barInSystem": 3,
+          "note": "The last of the three bars on the final row labelled 73 ends the piece."
+        }
+      }
+    ],
+    "proposedExplicitPerformanceOrder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      21,
+      22,
+      23,
+      24,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      59,
+      60,
+      61,
+      62,
+      63,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      59,
+      60,
+      61,
+      62,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "unresolved": [],
+    "repeatAfterJumpPolicy": "Unless a printed instruction says otherwise, do not retake written repeats following D.C./D.S.; MusicXML explicitly exports after-jump=no. The MusicXML reference defines the attribute but does not establish an absent-attribute default.",
+    "originalSourceObservations": [
+      "There are two distinct printed coda destinations: Interlude 38 and final Coda 64. They must not be collapsed to one target.",
+      "The backward repeat at 63 returns to C at 43 while retaining the inner C repeat at 58. A single boolean repeatStart at 43 cannot express both starts without an explicit block or performance-order representation.",
+      "The header and words Herhaal C met herhaling dan coda define an outer C reprise and a later swinging C reprise. A simple one-return/one-coda playback route is insufficient.",
+      "The proposed explicit order is a source-derived performance proposal for independent checking; it is not silently substituted into the native model."
+    ]
+  },
+  "batchSourceCheck": {
+    "sourceSha256": "87d8b51a8c9d8d6c9a2477f5fe32caf1cad0a86557ea3b0d88c1f6b6779bf50c",
+    "modelFrom": "D:\\Gitaar\\CODEX\\guitarist-companion-standalone\\test-results\\a4-batch\\vector\\87d8b51a8c9d",
+    "everySourceHeadAccounted": true,
+    "allMeasureClocksChecked": true,
+    "uncertainty": {
+      "estimatedChordPositions": 2,
+      "unresolvedCurves": 0,
+      "curveLimitations": [],
+      "sourceFormNotes": [
+        "There are two distinct printed coda destinations: Interlude 38 and final Coda 64. They must not be collapsed to one target.",
+        "The backward repeat at 63 returns to C at 43 while retaining the inner C repeat at 58. A single boolean repeatStart at 43 cannot express both starts without an explicit block or performance-order representation.",
+        "The header and words Herhaal C met herhaling dan coda define an outer C reprise and a later swinging C reprise. A simple one-return/one-coda playback route is insufficient.",
+        "The proposed explicit order is a source-derived performance proposal for independent checking; it is not silently substituted into the native model."
+      ],
+      "sourceFormReviewed": true,
+      "numericTempoPrinted": false
+    },
+    "reviewVersion": "0.1.16",
+    "formReviewed": true,
+    "beamsSourceReviewed": true,
+    "harmonyTimingReviewed": true,
+    "sourcePhrasingReviewed": true,
+    "openItems": [],
+    "information": [
+      "90 BPM is de ingestelde oefensnelheid; er is geen nieuw numeriek brontempo verzonnen.",
+      "The printed doubled A/C letters are realized as two theme rounds per stated block; no additional solo rounds are inserted.",
+      "No numerical tempo or swing ratio is printed.90BPM is the chosen practice tempo. CC swingend remains an explicit source feel instruction; written note durations are not replaced with a guessed swing ratio."
+    ]
+  },
+  "sourceBeamReview": {
+    "notesWithOriginalBeams": 111,
+    "notesExplicitlyUngrouped": 60,
+    "sourceGroups": 38,
+    "unmatchedSourceEvents": 0
+  },
+  "sourceChordTimingReview": {
+    "id": "87d8b51a8c9d",
+    "name": "Dans les rues dAntibes C.pdf",
+    "previouslyEstimatedReviewed": 2,
+    "classificationCounts": {
+      "printed-note-alignment": 1,
+      "printed-section-reference-not-chord": 1
+    },
+    "nativeChanges": 1,
+    "printedSymbolsRemoved": 1,
+    "explicitMusicalInterpretations": 0
+  },
+  "performanceOrder": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    21,
+    22,
+    23,
+    24,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    59,
+    60,
+    61,
+    62,
+    63,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    59,
+    60,
+    61,
+    62,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "sourcePerformanceReview": {
+    "name": "Dans les rues dAntibes C.pdf",
+    "sourceSha256": "87d8b51a8c9d8d6c9a2477f5fe32caf1cad0a86557ea3b0d88c1f6b6779bf50c",
+    "sourceMeasureCount": 75,
+    "performanceOrder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      21,
+      22,
+      23,
+      24,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      59,
+      60,
+      61,
+      62,
+      63,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      59,
+      60,
+      61,
+      62,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "segments": [
+      {
+        "from": 1,
+        "to": 4
+      },
+      {
+        "from": 5,
+        "to": 20
+      },
+      {
+        "from": 5,
+        "to": 15
+      },
+      {
+        "from": 21,
+        "to": 25
+      },
+      {
+        "from": 26,
+        "to": 37
+      },
+      {
+        "from": 5,
+        "to": 20
+      },
+      {
+        "from": 5,
+        "to": 15
+      },
+      {
+        "from": 21,
+        "to": 24
+      },
+      {
+        "from": 38,
+        "to": 42
+      },
+      {
+        "from": 43,
+        "to": 58
+      },
+      {
+        "from": 43,
+        "to": 53
+      },
+      {
+        "from": 59,
+        "to": 63
+      },
+      {
+        "from": 43,
+        "to": 58
+      },
+      {
+        "from": 43,
+        "to": 53
+      },
+      {
+        "from": 59,
+        "to": 62
+      },
+      {
+        "from": 64,
+        "to": 75
+      }
+    ],
+    "basis": "printed-header-and-signs",
+    "sourceEvidence": [
+      "Page1 header: Intro / AA B AA / Interlude / CC / CC swingend / + Coda.",
+      "A starts5, first ending16-20, second ending21; B26-37 ends DS to interlude. The return plays AA again and takes To Interlude at24 on its final pass, to the first coda target38.",
+      "C starts43, first ending54-58, second ending59. At63 Herhaal C met herhaling dan coda explicitly repeats C WITH the inner repeat. The final pass takes To Coda at62 to the second target64."
+    ],
+    "practiceChoices": [
+      "The printed doubled A/C letters are realized as two theme rounds per stated block; no additional solo rounds are inserted.",
+      "No numerical tempo or swing ratio is printed.90BPM is the chosen practice tempo. CC swingend remains an explicit source feel instruction; written note durations are not replaced with a guessed swing ratio."
+    ],
+    "notes": [
+      "Both genuine coda IDs and all original DS/repeat/ending words remain in the written score. The execution order resolves the nested outer C reprise without fabricating extra printed jumps."
+    ],
+    "pagesReviewed": [
+      1,
+      2
+    ],
+    "pageImages": [
+      "D:\\Gitaar\\CODEX\\guitarist-companion-standalone\\test-results\\a4-batch\\inventory\\sources\\037-dans-les-rues-dantibes-c\\page-01.png",
+      "D:\\Gitaar\\CODEX\\guitarist-companion-standalone\\test-results\\a4-batch\\inventory\\sources\\037-dans-les-rues-dantibes-c\\page-02.png"
+    ],
+    "expectedPerformedMeasures": 159,
+    "expectedPerformedBeats": 636,
+    "writtenMarkersUnchanged": true,
+    "reviewMethod": "Both original PDF music and performance text read individually; practice choices are explicitly distinguished from printed instructions."
+  },
+  "sourceHarmonyReview": {
+    "id": "87d8b51a8c9d",
+    "name": "Dans les rues dAntibes C.pdf",
+    "previouslyEstimatedReviewed": 2,
+    "classificationCounts": {
+      "printed-note-alignment": 1,
+      "printed-section-reference-not-chord": 1
+    },
+    "nativeChanges": 1,
+    "printedSymbolsRemoved": 1,
+    "explicitMusicalInterpretations": 0
+  },
+  "reviewInformation": [
+    "90 BPM is de ingestelde oefensnelheid; er is geen nieuw numeriek brontempo verzonnen.",
+    "The printed doubled A/C letters are realized as two theme rounds per stated block; no additional solo rounds are inserted.",
+    "No numerical tempo or swing ratio is printed.90BPM is the chosen practice tempo. CC swingend remains an explicit source feel instruction; written note durations are not replaced with a guessed swing ratio."
+  ]
+}

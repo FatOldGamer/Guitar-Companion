@@ -1,0 +1,2375 @@
+{
+  "title": "Big butter and egg man",
+  "artist": "Louis Armstrong",
+  "composer": "Percy Venable",
+  "instrument": "guitar",
+  "sha256": "4660d2d8ef81871edf4e37c25cc84777cac7ad790a3e6433ca6c09e10b41e089",
+  "practiceTempo": 90,
+  "warnings": [
+    "Melodie, ritme en maatindeling zijn gecontroleerd tegen deze exacte PDF. Het blad vermeldt geen tempo. Het oefentempo is ingesteld op 90 BPM.",
+    "De gebruiker heeft de eindherhaling bij maat 32 bevestigd. Omdat een opening ontbreekt, is het herhalingsbegin bij maat 1 aangenomen. To Coda bij maat 28 gaat op de tweede en laatste passage naar de coda bij maat 33. Afspeelvolgorde: 1–32, 1–28, 33–36."
+  ],
+  "measures": [
+    {
+      "number": 1,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "repeatStart": true,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 2,
+          "duration": 2,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "F"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": []
+        },
+        {
+          "offset": 1,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 1.5,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 2.5,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 2,
+          "duration": 2,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "G7"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 2,
+          "duration": 1,
+          "midi": 49,
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": []
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": []
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 5,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 2,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "C7"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 1.5,
+          "duration": 0.5,
+          "midi": 51,
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 2.5,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "duration": 0.5,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 7,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 4,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "tieStart": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "F"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 48,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 2.5,
+          "duration": 0.5,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "duration": 0.5,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "C7"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 2,
+          "duration": 1,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "F"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 2,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 3,
+          "duration": 0.5,
+          "midi": null
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "Abdim"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 2.5,
+          "duration": 1.5,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "G7"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 2,
+          "duration": 2,
+          "midi": null
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "C7"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 3,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 3,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 54,
+          "spelling": {
+            "step": "G",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "G7"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 1.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "C7"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 2.5,
+          "duration": 0.5,
+          "midi": 44,
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 2
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "duration": 0.5,
+          "midi": 45,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 2
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 48,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "F"
+        },
+        {
+          "offset": 2,
+          "symbol": "Abdim"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 48,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 2,
+          "duration": 1,
+          "midi": null
+        },
+        {
+          "offset": 3,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "Gm"
+        },
+        {
+          "offset": 2,
+          "symbol": "C7"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 3,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieStart": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "F7"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieEnd": true,
+          "beams": []
+        },
+        {
+          "offset": 1,
+          "duration": 2,
+          "midi": 62,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieStart": true
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 62,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieEnd": true,
+          "beams": []
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 19,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 1,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "Bb"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 3,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 3,
+          "duration": 0.5,
+          "midi": 49,
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 21,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 3,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "D7"
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 50,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 54,
+          "spelling": {
+            "step": "F",
+            "alter": 1,
+            "octave": 3
+          },
+          "accidental": "sharp",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 1.5,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "duration": 1.5,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 54,
+          "spelling": {
+            "step": "G",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": []
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 23,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 1.5,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 54,
+          "spelling": {
+            "step": "G",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 2.5,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "tieStart": true,
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "G7"
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 2,
+          "duration": 2,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "C7"
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 2,
+          "duration": 2,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "F"
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1,
+          "midi": 52,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": []
+        },
+        {
+          "offset": 1,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 1.5,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 2.5,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 27,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 0.5,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ]
+        },
+        {
+          "offset": 1.5,
+          "duration": 0.5,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 2,
+          "duration": 2,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "tieStart": true
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "G7"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "text": "To Coda",
+      "toCoda": true,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        },
+        {
+          "offset": 2,
+          "duration": 1,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 29,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "tieStart": true,
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "tieEnd": true,
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 0.6666666666666666,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "offset": 2.6666666666666665,
+          "duration": 0.6666666666666666,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        },
+        {
+          "offset": 3.3333333333333335,
+          "duration": 0.6666666666666666,
+          "midi": 55,
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "tuplet": {
+            "actual": 3,
+            "normal": 2
+          },
+          "writtenDuration": 1,
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "Gm7"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 1,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieStart": true,
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 1,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "tieEnd": true,
+          "beams": []
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "C7"
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 4,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieStart": true
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 32,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "repeatEnd": 2,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 4,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "tieEnd": true
+        }
+      ],
+      "chords": []
+    },
+    {
+      "number": 33,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "sectionName": "Coda",
+      "coda": true,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 57,
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 1.5,
+          "midi": 58,
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          }
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 59,
+          "spelling": {
+            "step": "B",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "Bb"
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 59,
+          "spelling": {
+            "step": "B",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 1.5,
+          "midi": 60,
+          "spelling": {
+            "step": "C",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "offset": 3.5,
+          "duration": 0.5,
+          "midi": 61,
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "accidental": "flat",
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "C"
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 0.5,
+          "midi": 62,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ]
+        },
+        {
+          "offset": 0.5,
+          "duration": 0.5,
+          "midi": 62,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ]
+        },
+        {
+          "offset": 1,
+          "duration": 1,
+          "midi": 61,
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "accidental": "flat",
+          "beams": []
+        },
+        {
+          "offset": 2,
+          "duration": 1,
+          "midi": 62,
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "accidental": "natural",
+          "beams": []
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": 64,
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 4
+          },
+          "beams": []
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "Bb"
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "page": 1,
+      "key": "F",
+      "numerator": 4,
+      "denominator": 4,
+      "length": 4,
+      "finalBarline": true,
+      "events": [
+        {
+          "offset": 0,
+          "duration": 2,
+          "midi": 65,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 4
+          }
+        },
+        {
+          "offset": 2,
+          "duration": 0.5,
+          "midi": 53,
+          "spelling": {
+            "step": "F",
+            "alter": 0,
+            "octave": 3
+          },
+          "beams": []
+        },
+        {
+          "offset": 2.5,
+          "duration": 0.5,
+          "midi": null
+        },
+        {
+          "offset": 3,
+          "duration": 1,
+          "midi": null
+        }
+      ],
+      "chords": [
+        {
+          "offset": 0,
+          "symbol": "F"
+        }
+      ]
+    }
+  ]
+}

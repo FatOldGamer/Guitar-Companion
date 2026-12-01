@@ -1,0 +1,308 @@
+{
+  "id": "electric-bass-rbx",
+  "name": "Yamaha RBX · vingers",
+  "program": 33,
+  "onsetToleranceMs": 35,
+  "family": "Basgitaren",
+  "category": "chordophone",
+  "excitation": "Een getokkelde metalen snaar verandert het magnetische veld van de elementen. De opgenomen aanslag en uitklank verschillen per speelwijze.",
+  "techniques": [
+    "vingeraanslag"
+  ],
+  "source": {
+    "name": "Andrea Biasior · FreePats",
+    "url": "https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/FreePats-YR-CC0.txt",
+    "commit": "8dcb7ea9116f417273ef8c030d15e7b3aa654301",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "file": "electric-bass-rbx.sf3",
+  "bytes": 472488,
+  "sha256": "56c0f25ef2c41f50cbca87e7fb735b5c9f4cd41a57d49587ccddba9f4fed2364",
+  "bankMSB": 115,
+  "bankLSB": 0,
+  "patchProgram": 33,
+  "range": [
+    28,
+    41
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "samples": [
+    {
+      "cents": 0,
+      "correlation": 0.999,
+      "sourceTrimFrames": 0,
+      "root": 28,
+      "keyMin": 28,
+      "keyMax": 28,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/E.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/E.flac",
+      "sha256": "1e6ccfc378443626e2d581ea8ff7c8c455e55467fccdb85d8321344a43e26d46",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": -7,
+      "correlation": 0.9996,
+      "sourceTrimFrames": 14,
+      "root": 29,
+      "keyMin": 29,
+      "keyMax": 29,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/F.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/F.flac",
+      "sha256": "1ae547465673989bc6d99a4a109fc39a06bad130f6bfb9e1142cb5cb7e1fbcbf",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": -11,
+      "correlation": 0.9978,
+      "sourceTrimFrames": 0,
+      "root": 30,
+      "keyMin": 30,
+      "keyMax": 30,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/F#.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/F%23.flac",
+      "sha256": "a314889f2f58f87c5db479b88fb19448d83fab6aa7023094d8ddfeb0a4dc3b36",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": -9,
+      "correlation": 0.9998,
+      "sourceTrimFrames": 0,
+      "root": 31,
+      "keyMin": 31,
+      "keyMax": 31,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/G.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/G.flac",
+      "sha256": "48c14de530c005366b51a534fd7d3179a8765a4fa3c12dd3194c0eab4f87bb51",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": -5,
+      "correlation": 0.9997,
+      "sourceTrimFrames": 0,
+      "root": 32,
+      "keyMin": 32,
+      "keyMax": 32,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/G#.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/G%23.flac",
+      "sha256": "0e3093804ce12bfeff996aa3dd5a304aa18e29e22bfd3dfa1b7b7edc4874910d",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": -1,
+      "correlation": 0.9997,
+      "sourceTrimFrames": 0,
+      "root": 33,
+      "keyMin": 33,
+      "keyMax": 33,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/A.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/A.flac",
+      "sha256": "c7efb91b6f7a668939b3237e8ca82955697cc7c6c59736768d02c535169dd7e2",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": -5,
+      "correlation": 0.9996,
+      "sourceTrimFrames": 0,
+      "root": 34,
+      "keyMin": 34,
+      "keyMax": 34,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/A#.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/A%23.flac",
+      "sha256": "561c1c7dacf11e30ad0170cf8dd2027deb81d90b8043fc7fa8935f6be371f0b8",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": -5,
+      "correlation": 0.9998,
+      "sourceTrimFrames": 101,
+      "root": 35,
+      "keyMin": 35,
+      "keyMax": 35,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/B.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/B.flac",
+      "sha256": "a06bf84c78e0e001280c540561ff973756753eed2fc82edb8cf2f29efc69f286",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": 1,
+      "correlation": 0.9998,
+      "sourceTrimFrames": 0,
+      "root": 36,
+      "keyMin": 36,
+      "keyMax": 36,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/C.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/C.flac",
+      "sha256": "e612eaeec3e502fa6a90382c698b2c4fa41d9ca5ed8f775a9a207beb9609a6f9",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": 1,
+      "correlation": 0.9995,
+      "sourceTrimFrames": 0,
+      "root": 37,
+      "keyMin": 37,
+      "keyMax": 37,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/C#.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/C%23.flac",
+      "sha256": "be3b898339dea26b5e7627e87dd353401d66273827599a0e7404017ff6b057fc",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": 3,
+      "correlation": 0.9998,
+      "sourceTrimFrames": 0,
+      "root": 38,
+      "keyMin": 38,
+      "keyMax": 38,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/D.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/D.flac",
+      "sha256": "bd93958974c455a09d9b887479285535374729a45fb544c8a4bff8206d8158ac",
+      "layer": "mf",
+      "releaseMs": 500
+    },
+    {
+      "cents": 4,
+      "correlation": 0.9999,
+      "sourceTrimFrames": 362,
+      "root": 39,
+      "keyMin": 39,
+      "keyMax": 41,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "samples/finger/D#.flac",
+      "sourceUrl": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/D%23.flac",
+      "sha256": "f0ed805d30d9db76b59152162ea8d33cf43866b41b270ee9049243b501dcbc22",
+      "layer": "mf",
+      "releaseMs": 500
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "bass-yr--FingerBassYR 20190930.sfz",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/FingerBassYR%2020190930.sfz",
+      "sha256": "ba8c6ad0cd3c26f908382fa6331debedc578c4fc210d6e6bfd65d99775c70d90",
+      "sourcePath": "FingerBassYR 20190930.sfz"
+    },
+    {
+      "file": "bass-yr--LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/LICENSE.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "sourcePath": "LICENSE.txt"
+    },
+    {
+      "file": "bass-yr--samples--finger--A.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/A.flac",
+      "sha256": "c7efb91b6f7a668939b3237e8ca82955697cc7c6c59736768d02c535169dd7e2",
+      "sourcePath": "samples/finger/A.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--A#.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/A%23.flac",
+      "sha256": "561c1c7dacf11e30ad0170cf8dd2027deb81d90b8043fc7fa8935f6be371f0b8",
+      "sourcePath": "samples/finger/A#.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--B.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/B.flac",
+      "sha256": "a06bf84c78e0e001280c540561ff973756753eed2fc82edb8cf2f29efc69f286",
+      "sourcePath": "samples/finger/B.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--C.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/C.flac",
+      "sha256": "e612eaeec3e502fa6a90382c698b2c4fa41d9ca5ed8f775a9a207beb9609a6f9",
+      "sourcePath": "samples/finger/C.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--C#.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/C%23.flac",
+      "sha256": "be3b898339dea26b5e7627e87dd353401d66273827599a0e7404017ff6b057fc",
+      "sourcePath": "samples/finger/C#.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--D.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/D.flac",
+      "sha256": "bd93958974c455a09d9b887479285535374729a45fb544c8a4bff8206d8158ac",
+      "sourcePath": "samples/finger/D.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--D#.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/D%23.flac",
+      "sha256": "f0ed805d30d9db76b59152162ea8d33cf43866b41b270ee9049243b501dcbc22",
+      "sourcePath": "samples/finger/D#.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--E.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/E.flac",
+      "sha256": "1e6ccfc378443626e2d581ea8ff7c8c455e55467fccdb85d8321344a43e26d46",
+      "sourcePath": "samples/finger/E.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--F.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/F.flac",
+      "sha256": "1ae547465673989bc6d99a4a109fc39a06bad130f6bfb9e1142cb5cb7e1fbcbf",
+      "sourcePath": "samples/finger/F.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--F#.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/F%23.flac",
+      "sha256": "a314889f2f58f87c5db479b88fb19448d83fab6aa7023094d8ddfeb0a4dc3b36",
+      "sourcePath": "samples/finger/F#.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--G.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/G.flac",
+      "sha256": "48c14de530c005366b51a534fd7d3179a8765a4fa3c12dd3194c0eab4f87bb51",
+      "sourcePath": "samples/finger/G.flac"
+    },
+    {
+      "file": "bass-yr--samples--finger--G#.flac",
+      "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/G%23.flac",
+      "sha256": "0e3093804ce12bfeff996aa3dd5a304aa18e29e22bfd3dfa1b7b7edc4874910d",
+      "sourcePath": "samples/finger/G#.flac"
+    }
+  ],
+  "processing": {
+    "sampleRate": 44100,
+    "codec": "Ogg Vorbis q7",
+    "channels": 1,
+    "maximumPitchShiftSemitones": 2,
+    "releaseMs": 500,
+    "loop": "geen; opgenomen uitklank"
+  }
+}

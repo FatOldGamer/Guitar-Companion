@@ -1,0 +1,71 @@
+{
+  "id": "claves",
+  "name": "Claves · houten stokken",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Twee harde houten stokken raken elkaar. De holle hand versterkt de korte resonante klik.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Claves.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "fb4487a8bd71f9fea599b1696dc37fb874d2fccd66e3ba193bcada13da3abddd"
+  },
+  "file": "claves.sf3",
+  "bytes": 46536,
+  "sha256": "3b9654ad76818836cb526f070e53ad03d1e9033ae9f29dea284110be4a15e1c3",
+  "program": 115,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 46,
+  "range": [
+    75,
+    75
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    75
+  ],
+  "playbackKey": 75,
+  "oneShot": true,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 75,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 75,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v1_rr1_Mid.wav",
+      "sha256": "19379cc794b9e50d4dc55200238e27091bedab63b7370eb625490c7a96631b34",
+      "attackTrimFrames": 337,
+      "frames": 49599
+    },
+    {
+      "root": 75,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 75,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v2_rr1_Mid.wav",
+      "sha256": "bcabe27330761309eb4b4f6207e6e3b4be59815df86449ac05bfb9b81f19efc9",
+      "attackTrimFrames": 325,
+      "frames": 47602
+    },
+    {
+      "root": 75,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 75,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v3_rr1_Mid.wav",
+      "sha256": "12285f65ed125f4140d1e8a86b2d6a08bf3283b7bf30c10d68290b8e8230a927",
+      "attackTrimFrames": 331,
+      "frames": 56834
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

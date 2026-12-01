@@ -1,0 +1,2490 @@
+[
+  {
+    "id": "0:0:0:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 0,
+    "isDrum": false,
+    "name": "Grand Piano"
+  },
+  {
+    "id": "8:0:0:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 0,
+    "isDrum": false,
+    "name": "Mellow Grand Piano"
+  },
+  {
+    "id": "0:0:1:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 1,
+    "isDrum": false,
+    "name": "Bright Grand Piano"
+  },
+  {
+    "id": "0:0:2:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 2,
+    "isDrum": false,
+    "name": "Electric Grand"
+  },
+  {
+    "id": "0:0:3:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 3,
+    "isDrum": false,
+    "name": "Honky-Tonk Piano"
+  },
+  {
+    "id": "0:0:4:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 4,
+    "isDrum": false,
+    "name": "Tine Electric Piano"
+  },
+  {
+    "id": "8:0:4:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 4,
+    "isDrum": false,
+    "name": "Detuned Tine EP"
+  },
+  {
+    "id": "0:0:5:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 5,
+    "isDrum": false,
+    "name": "FM Electric Piano"
+  },
+  {
+    "id": "8:0:5:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 5,
+    "isDrum": false,
+    "name": "Detuned FM EP"
+  },
+  {
+    "id": "0:0:6:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 6,
+    "isDrum": false,
+    "name": "Harpsichord"
+  },
+  {
+    "id": "8:0:6:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 6,
+    "isDrum": false,
+    "name": "Coupled Harpsichord"
+  },
+  {
+    "id": "0:0:7:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 7,
+    "isDrum": false,
+    "name": "Clavinet"
+  },
+  {
+    "id": "0:0:8:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 8,
+    "isDrum": false,
+    "name": "Celesta"
+  },
+  {
+    "id": "0:0:9:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 9,
+    "isDrum": false,
+    "name": "Glockenspiel"
+  },
+  {
+    "id": "0:0:10:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 10,
+    "isDrum": false,
+    "name": "Music Box"
+  },
+  {
+    "id": "0:0:11:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 11,
+    "isDrum": false,
+    "name": "Vibraphone"
+  },
+  {
+    "id": "0:0:12:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 12,
+    "isDrum": false,
+    "name": "Marimba"
+  },
+  {
+    "id": "0:0:13:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 13,
+    "isDrum": false,
+    "name": "Xylophone"
+  },
+  {
+    "id": "0:0:14:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 14,
+    "isDrum": false,
+    "name": "Tubular Bells"
+  },
+  {
+    "id": "8:0:14:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 14,
+    "isDrum": false,
+    "name": "Church Bell"
+  },
+  {
+    "id": "0:0:15:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 15,
+    "isDrum": false,
+    "name": "Dulcimer"
+  },
+  {
+    "id": "0:0:16:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 16,
+    "isDrum": false,
+    "name": "Drawbar Organ"
+  },
+  {
+    "id": "8:0:16:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 16,
+    "isDrum": false,
+    "name": "Detuned Organ 1"
+  },
+  {
+    "id": "17:0:16:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 16,
+    "isDrum": false,
+    "name": "Drawbar Organ Expr."
+  },
+  {
+    "id": "18:0:16:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 16,
+    "isDrum": false,
+    "name": "Detuned Org. 1 Expr."
+  },
+  {
+    "id": "0:0:17:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 17,
+    "isDrum": false,
+    "name": "Percussive Organ"
+  },
+  {
+    "id": "8:0:17:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 17,
+    "isDrum": false,
+    "name": "Detuned Organ 2"
+  },
+  {
+    "id": "17:0:17:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 17,
+    "isDrum": false,
+    "name": "Perc. Organ Expr."
+  },
+  {
+    "id": "18:0:17:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 17,
+    "isDrum": false,
+    "name": "Detuned Org. 2 Expr."
+  },
+  {
+    "id": "0:0:18:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 18,
+    "isDrum": false,
+    "name": "Rock Organ"
+  },
+  {
+    "id": "17:0:18:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 18,
+    "isDrum": false,
+    "name": "Rock Organ Expr."
+  },
+  {
+    "id": "0:0:19:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 19,
+    "isDrum": false,
+    "name": "Church Organ"
+  },
+  {
+    "id": "8:0:19:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 19,
+    "isDrum": false,
+    "name": "Church Organ 2"
+  },
+  {
+    "id": "17:0:19:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 19,
+    "isDrum": false,
+    "name": "Church Organ Expr."
+  },
+  {
+    "id": "18:0:19:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 19,
+    "isDrum": false,
+    "name": "Church Organ 2 Expr."
+  },
+  {
+    "id": "0:0:20:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 20,
+    "isDrum": false,
+    "name": "Reed Organ"
+  },
+  {
+    "id": "17:0:20:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 20,
+    "isDrum": false,
+    "name": "Reed Organ Expr."
+  },
+  {
+    "id": "0:0:21:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 21,
+    "isDrum": false,
+    "name": "Accordion"
+  },
+  {
+    "id": "8:0:21:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 21,
+    "isDrum": false,
+    "name": "Italian Accordion"
+  },
+  {
+    "id": "17:0:21:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 21,
+    "isDrum": false,
+    "name": "Accordion Expr."
+  },
+  {
+    "id": "18:0:21:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 21,
+    "isDrum": false,
+    "name": "It. Accordion Expr."
+  },
+  {
+    "id": "0:0:22:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 22,
+    "isDrum": false,
+    "name": "Harmonica"
+  },
+  {
+    "id": "17:0:22:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 22,
+    "isDrum": false,
+    "name": "Harmonica Expr."
+  },
+  {
+    "id": "0:0:23:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 23,
+    "isDrum": false,
+    "name": "Bandoneon"
+  },
+  {
+    "id": "17:0:23:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 23,
+    "isDrum": false,
+    "name": "Bandoneon Expr."
+  },
+  {
+    "id": "0:0:24:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 24,
+    "isDrum": false,
+    "name": "Nylon String Guitar"
+  },
+  {
+    "id": "8:0:24:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 24,
+    "isDrum": false,
+    "name": "Ukulele"
+  },
+  {
+    "id": "0:0:25:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 25,
+    "isDrum": false,
+    "name": "Steel String Guitar"
+  },
+  {
+    "id": "8:0:25:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 25,
+    "isDrum": false,
+    "name": "12-String Guitar"
+  },
+  {
+    "id": "16:0:25:0",
+    "bankMSB": 16,
+    "bankLSB": 0,
+    "program": 25,
+    "isDrum": false,
+    "name": "Mandolin"
+  },
+  {
+    "id": "0:0:26:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 26,
+    "isDrum": false,
+    "name": "Jazz Guitar"
+  },
+  {
+    "id": "8:0:26:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 26,
+    "isDrum": false,
+    "name": "Hawaiian Guitar"
+  },
+  {
+    "id": "0:0:27:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 27,
+    "isDrum": false,
+    "name": "Clean Guitar"
+  },
+  {
+    "id": "0:0:28:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 28,
+    "isDrum": false,
+    "name": "Palm Muted Guitar"
+  },
+  {
+    "id": "8:0:28:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 28,
+    "isDrum": false,
+    "name": "Funk Guitar"
+  },
+  {
+    "id": "0:0:29:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 29,
+    "isDrum": false,
+    "name": "Overdrive Guitar"
+  },
+  {
+    "id": "0:0:30:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 30,
+    "isDrum": false,
+    "name": "Distortion Guitar"
+  },
+  {
+    "id": "8:0:30:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 30,
+    "isDrum": false,
+    "name": "Feedback Guitar"
+  },
+  {
+    "id": "0:0:31:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 31,
+    "isDrum": false,
+    "name": "Guitar Harmonics"
+  },
+  {
+    "id": "8:0:31:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 31,
+    "isDrum": false,
+    "name": "Guitar Feedback"
+  },
+  {
+    "id": "0:0:32:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 32,
+    "isDrum": false,
+    "name": "Acoustic Bass"
+  },
+  {
+    "id": "0:0:33:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 33,
+    "isDrum": false,
+    "name": "Fingered Bass"
+  },
+  {
+    "id": "0:0:34:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 34,
+    "isDrum": false,
+    "name": "Picked Bass"
+  },
+  {
+    "id": "0:0:35:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 35,
+    "isDrum": false,
+    "name": "Fretless Bass"
+  },
+  {
+    "id": "0:0:36:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 36,
+    "isDrum": false,
+    "name": "Slap Bass"
+  },
+  {
+    "id": "0:0:37:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 37,
+    "isDrum": false,
+    "name": "Pop Bass"
+  },
+  {
+    "id": "0:0:38:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 38,
+    "isDrum": false,
+    "name": "Synth Bass 1"
+  },
+  {
+    "id": "8:0:38:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 38,
+    "isDrum": false,
+    "name": "Synth Bass 3"
+  },
+  {
+    "id": "0:0:39:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 39,
+    "isDrum": false,
+    "name": "Synth Bass 2"
+  },
+  {
+    "id": "8:0:39:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 39,
+    "isDrum": false,
+    "name": "Synth Bass 4"
+  },
+  {
+    "id": "0:0:40:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 40,
+    "isDrum": false,
+    "name": "Violin"
+  },
+  {
+    "id": "8:0:40:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 40,
+    "isDrum": false,
+    "name": "Slow Violin"
+  },
+  {
+    "id": "17:0:40:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 40,
+    "isDrum": false,
+    "name": "Violin Expr."
+  },
+  {
+    "id": "18:0:40:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 40,
+    "isDrum": false,
+    "name": "Slow Violin Expr."
+  },
+  {
+    "id": "0:0:41:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 41,
+    "isDrum": false,
+    "name": "Viola"
+  },
+  {
+    "id": "17:0:41:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 41,
+    "isDrum": false,
+    "name": "Viola Expr."
+  },
+  {
+    "id": "0:0:42:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 42,
+    "isDrum": false,
+    "name": "Cello"
+  },
+  {
+    "id": "17:0:42:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 42,
+    "isDrum": false,
+    "name": "Cello Expr."
+  },
+  {
+    "id": "0:0:43:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 43,
+    "isDrum": false,
+    "name": "Contrabass"
+  },
+  {
+    "id": "17:0:43:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 43,
+    "isDrum": false,
+    "name": "Contrabass Expr."
+  },
+  {
+    "id": "0:0:44:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Strings Tremolo"
+  },
+  {
+    "id": "17:0:44:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Strings Trem Expr."
+  },
+  {
+    "id": "20:0:44:0",
+    "bankMSB": 20,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Violins Tremolo"
+  },
+  {
+    "id": "21:0:44:0",
+    "bankMSB": 21,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Violins Trem Expr."
+  },
+  {
+    "id": "25:0:44:0",
+    "bankMSB": 25,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Violins2 Tremolo"
+  },
+  {
+    "id": "26:0:44:0",
+    "bankMSB": 26,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Violins2 Trem Expr."
+  },
+  {
+    "id": "30:0:44:0",
+    "bankMSB": 30,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Violas Tremolo"
+  },
+  {
+    "id": "31:0:44:0",
+    "bankMSB": 31,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Violas Trem Expr."
+  },
+  {
+    "id": "40:0:44:0",
+    "bankMSB": 40,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Celli Tremolo"
+  },
+  {
+    "id": "41:0:44:0",
+    "bankMSB": 41,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Celli Trem Expr."
+  },
+  {
+    "id": "50:0:44:0",
+    "bankMSB": 50,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Basses Tremolo"
+  },
+  {
+    "id": "51:0:44:0",
+    "bankMSB": 51,
+    "bankLSB": 0,
+    "program": 44,
+    "isDrum": false,
+    "name": "Basses Trem Expr."
+  },
+  {
+    "id": "0:0:45:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 45,
+    "isDrum": false,
+    "name": "Strings Pizzicato"
+  },
+  {
+    "id": "20:0:45:0",
+    "bankMSB": 20,
+    "bankLSB": 0,
+    "program": 45,
+    "isDrum": false,
+    "name": "Violins Pizzicato"
+  },
+  {
+    "id": "25:0:45:0",
+    "bankMSB": 25,
+    "bankLSB": 0,
+    "program": 45,
+    "isDrum": false,
+    "name": "Violins2 Pizzicato"
+  },
+  {
+    "id": "30:0:45:0",
+    "bankMSB": 30,
+    "bankLSB": 0,
+    "program": 45,
+    "isDrum": false,
+    "name": "Violas Pizzicato"
+  },
+  {
+    "id": "40:0:45:0",
+    "bankMSB": 40,
+    "bankLSB": 0,
+    "program": 45,
+    "isDrum": false,
+    "name": "Celli Pizzicato"
+  },
+  {
+    "id": "50:0:45:0",
+    "bankMSB": 50,
+    "bankLSB": 0,
+    "program": 45,
+    "isDrum": false,
+    "name": "Basses Pizzicato"
+  },
+  {
+    "id": "0:0:46:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 46,
+    "isDrum": false,
+    "name": "Harp"
+  },
+  {
+    "id": "0:0:47:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 47,
+    "isDrum": false,
+    "name": "Timpani"
+  },
+  {
+    "id": "0:0:48:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Strings Fast"
+  },
+  {
+    "id": "8:0:48:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Orchestral Pad"
+  },
+  {
+    "id": "17:0:48:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Strings Fast Expr."
+  },
+  {
+    "id": "20:0:48:0",
+    "bankMSB": 20,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Violins Fast"
+  },
+  {
+    "id": "21:0:48:0",
+    "bankMSB": 21,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Violins Fast Expr."
+  },
+  {
+    "id": "25:0:48:0",
+    "bankMSB": 25,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Violins2 Fast"
+  },
+  {
+    "id": "26:0:48:0",
+    "bankMSB": 26,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Violins2 Fast Expr."
+  },
+  {
+    "id": "30:0:48:0",
+    "bankMSB": 30,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Violas Fast"
+  },
+  {
+    "id": "31:0:48:0",
+    "bankMSB": 31,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Violas Fast Expr."
+  },
+  {
+    "id": "40:0:48:0",
+    "bankMSB": 40,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Celli Fast"
+  },
+  {
+    "id": "41:0:48:0",
+    "bankMSB": 41,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Celli Fast Expr."
+  },
+  {
+    "id": "50:0:48:0",
+    "bankMSB": 50,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Basses Fast"
+  },
+  {
+    "id": "51:0:48:0",
+    "bankMSB": 51,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": false,
+    "name": "Basses Fast Expr."
+  },
+  {
+    "id": "0:0:49:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Strings Slow"
+  },
+  {
+    "id": "17:0:49:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Strings Slow Expr."
+  },
+  {
+    "id": "20:0:49:0",
+    "bankMSB": 20,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Violins Slow"
+  },
+  {
+    "id": "21:0:49:0",
+    "bankMSB": 21,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Violins Slow Expr."
+  },
+  {
+    "id": "25:0:49:0",
+    "bankMSB": 25,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Violins2 Slow"
+  },
+  {
+    "id": "26:0:49:0",
+    "bankMSB": 26,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Violins2 Slow Expr."
+  },
+  {
+    "id": "30:0:49:0",
+    "bankMSB": 30,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Violas Slow"
+  },
+  {
+    "id": "31:0:49:0",
+    "bankMSB": 31,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Violas Slow Expr."
+  },
+  {
+    "id": "40:0:49:0",
+    "bankMSB": 40,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Celli Slow"
+  },
+  {
+    "id": "41:0:49:0",
+    "bankMSB": 41,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Celli Slow Expr."
+  },
+  {
+    "id": "50:0:49:0",
+    "bankMSB": 50,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Basses Slow"
+  },
+  {
+    "id": "51:0:49:0",
+    "bankMSB": 51,
+    "bankLSB": 0,
+    "program": 49,
+    "isDrum": false,
+    "name": "Basses Slow Expr."
+  },
+  {
+    "id": "0:0:50:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 50,
+    "isDrum": false,
+    "name": "Synth Strings 1"
+  },
+  {
+    "id": "8:0:50:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 50,
+    "isDrum": false,
+    "name": "Synth Strings 3"
+  },
+  {
+    "id": "17:0:50:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 50,
+    "isDrum": false,
+    "name": "Syn. Strings 1 Expr."
+  },
+  {
+    "id": "18:0:50:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 50,
+    "isDrum": false,
+    "name": "Synth Strings3 Expr."
+  },
+  {
+    "id": "0:0:51:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 51,
+    "isDrum": false,
+    "name": "Synth Strings 2"
+  },
+  {
+    "id": "17:0:51:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 51,
+    "isDrum": false,
+    "name": "Syn. Strings 2 Expr."
+  },
+  {
+    "id": "0:0:52:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 52,
+    "isDrum": false,
+    "name": "Choir Aahs"
+  },
+  {
+    "id": "17:0:52:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 52,
+    "isDrum": false,
+    "name": "Choir Aahs Expr."
+  },
+  {
+    "id": "0:0:53:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 53,
+    "isDrum": false,
+    "name": "Voice Oohs"
+  },
+  {
+    "id": "17:0:53:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 53,
+    "isDrum": false,
+    "name": "Voice Oohs Expr."
+  },
+  {
+    "id": "0:0:54:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 54,
+    "isDrum": false,
+    "name": "Synth Voice"
+  },
+  {
+    "id": "17:0:54:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 54,
+    "isDrum": false,
+    "name": "Synth Voice Expr."
+  },
+  {
+    "id": "0:0:55:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 55,
+    "isDrum": false,
+    "name": "Orchestra Hit"
+  },
+  {
+    "id": "0:0:56:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 56,
+    "isDrum": false,
+    "name": "Trumpet"
+  },
+  {
+    "id": "17:0:56:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 56,
+    "isDrum": false,
+    "name": "Trumpet Expr."
+  },
+  {
+    "id": "0:0:57:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 57,
+    "isDrum": false,
+    "name": "Trombone"
+  },
+  {
+    "id": "17:0:57:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 57,
+    "isDrum": false,
+    "name": "Trombone Expr."
+  },
+  {
+    "id": "0:0:58:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 58,
+    "isDrum": false,
+    "name": "Tuba"
+  },
+  {
+    "id": "17:0:58:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 58,
+    "isDrum": false,
+    "name": "Tuba Expr."
+  },
+  {
+    "id": "0:0:59:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 59,
+    "isDrum": false,
+    "name": "Harmon Mute Trumpet"
+  },
+  {
+    "id": "17:0:59:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 59,
+    "isDrum": false,
+    "name": "Hmn. Mute Tpt. Expr."
+  },
+  {
+    "id": "0:0:60:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 60,
+    "isDrum": false,
+    "name": "French Horns"
+  },
+  {
+    "id": "17:0:60:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 60,
+    "isDrum": false,
+    "name": "French Horns Expr."
+  },
+  {
+    "id": "0:0:61:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 61,
+    "isDrum": false,
+    "name": "Brass Section"
+  },
+  {
+    "id": "8:0:61:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 61,
+    "isDrum": false,
+    "name": "Brass 2"
+  },
+  {
+    "id": "17:0:61:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 61,
+    "isDrum": false,
+    "name": "Brass Section Expr."
+  },
+  {
+    "id": "18:0:61:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 61,
+    "isDrum": false,
+    "name": "Brass 2 Expr."
+  },
+  {
+    "id": "0:0:62:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 62,
+    "isDrum": false,
+    "name": "Synth Brass 1"
+  },
+  {
+    "id": "8:0:62:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 62,
+    "isDrum": false,
+    "name": "Synth Brass 3"
+  },
+  {
+    "id": "17:0:62:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 62,
+    "isDrum": false,
+    "name": "Synth Brass 1 Expr."
+  },
+  {
+    "id": "18:0:62:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 62,
+    "isDrum": false,
+    "name": "Synth Brass 3 Expr."
+  },
+  {
+    "id": "0:0:63:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 63,
+    "isDrum": false,
+    "name": "Synth Brass 2"
+  },
+  {
+    "id": "8:0:63:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 63,
+    "isDrum": false,
+    "name": "Synth Brass 4"
+  },
+  {
+    "id": "17:0:63:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 63,
+    "isDrum": false,
+    "name": "Synth Brass 2 Expr."
+  },
+  {
+    "id": "18:0:63:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 63,
+    "isDrum": false,
+    "name": "Synth Brass 4 Expr."
+  },
+  {
+    "id": "0:0:64:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 64,
+    "isDrum": false,
+    "name": "Soprano Sax"
+  },
+  {
+    "id": "17:0:64:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 64,
+    "isDrum": false,
+    "name": "Soprano Sax Expr."
+  },
+  {
+    "id": "0:0:65:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 65,
+    "isDrum": false,
+    "name": "Alto Sax"
+  },
+  {
+    "id": "17:0:65:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 65,
+    "isDrum": false,
+    "name": "Alto Sax Expr."
+  },
+  {
+    "id": "0:0:66:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 66,
+    "isDrum": false,
+    "name": "Tenor Sax"
+  },
+  {
+    "id": "17:0:66:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 66,
+    "isDrum": false,
+    "name": "Tenor Sax Expr."
+  },
+  {
+    "id": "0:0:67:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 67,
+    "isDrum": false,
+    "name": "Baritone Sax"
+  },
+  {
+    "id": "17:0:67:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 67,
+    "isDrum": false,
+    "name": "Baritone Sax Expr."
+  },
+  {
+    "id": "0:0:68:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 68,
+    "isDrum": false,
+    "name": "Oboe"
+  },
+  {
+    "id": "17:0:68:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 68,
+    "isDrum": false,
+    "name": "Oboe Expr."
+  },
+  {
+    "id": "0:0:69:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 69,
+    "isDrum": false,
+    "name": "English Horn"
+  },
+  {
+    "id": "17:0:69:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 69,
+    "isDrum": false,
+    "name": "English Horn Expr."
+  },
+  {
+    "id": "0:0:70:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 70,
+    "isDrum": false,
+    "name": "Bassoon"
+  },
+  {
+    "id": "17:0:70:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 70,
+    "isDrum": false,
+    "name": "Bassoon Expr."
+  },
+  {
+    "id": "0:0:71:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 71,
+    "isDrum": false,
+    "name": "Clarinet"
+  },
+  {
+    "id": "17:0:71:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 71,
+    "isDrum": false,
+    "name": "Clarinet Expr."
+  },
+  {
+    "id": "0:0:72:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 72,
+    "isDrum": false,
+    "name": "Piccolo"
+  },
+  {
+    "id": "17:0:72:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 72,
+    "isDrum": false,
+    "name": "Piccolo Expr."
+  },
+  {
+    "id": "0:0:73:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 73,
+    "isDrum": false,
+    "name": "Flute"
+  },
+  {
+    "id": "17:0:73:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 73,
+    "isDrum": false,
+    "name": "Flute Expr."
+  },
+  {
+    "id": "0:0:74:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 74,
+    "isDrum": false,
+    "name": "Recorder"
+  },
+  {
+    "id": "17:0:74:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 74,
+    "isDrum": false,
+    "name": "Recorder Expr."
+  },
+  {
+    "id": "0:0:75:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 75,
+    "isDrum": false,
+    "name": "Pan Flute"
+  },
+  {
+    "id": "17:0:75:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 75,
+    "isDrum": false,
+    "name": "Pan Flute Expr."
+  },
+  {
+    "id": "0:0:76:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 76,
+    "isDrum": false,
+    "name": "Bottle Chiff"
+  },
+  {
+    "id": "17:0:76:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 76,
+    "isDrum": false,
+    "name": "Bottle Chiff Expr."
+  },
+  {
+    "id": "0:0:77:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 77,
+    "isDrum": false,
+    "name": "Shakuhachi"
+  },
+  {
+    "id": "17:0:77:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 77,
+    "isDrum": false,
+    "name": "Shakuhachi Expr."
+  },
+  {
+    "id": "0:0:78:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 78,
+    "isDrum": false,
+    "name": "Whistle"
+  },
+  {
+    "id": "17:0:78:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 78,
+    "isDrum": false,
+    "name": "Whistle Expr."
+  },
+  {
+    "id": "0:0:79:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 79,
+    "isDrum": false,
+    "name": "Ocarina"
+  },
+  {
+    "id": "17:0:79:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 79,
+    "isDrum": false,
+    "name": "Ocarina Expr."
+  },
+  {
+    "id": "0:0:80:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 80,
+    "isDrum": false,
+    "name": "Square Lead"
+  },
+  {
+    "id": "8:0:80:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 80,
+    "isDrum": false,
+    "name": "Sine Wave"
+  },
+  {
+    "id": "17:0:80:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 80,
+    "isDrum": false,
+    "name": "Square Lead Expr."
+  },
+  {
+    "id": "18:0:80:0",
+    "bankMSB": 18,
+    "bankLSB": 0,
+    "program": 80,
+    "isDrum": false,
+    "name": "Sine Wave Expr."
+  },
+  {
+    "id": "0:0:81:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 81,
+    "isDrum": false,
+    "name": "Saw Lead"
+  },
+  {
+    "id": "17:0:81:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 81,
+    "isDrum": false,
+    "name": "Saw Lead Expr."
+  },
+  {
+    "id": "20:0:81:0",
+    "bankMSB": 20,
+    "bankLSB": 0,
+    "program": 81,
+    "isDrum": false,
+    "name": "Detuned Saw"
+  },
+  {
+    "id": "21:0:81:0",
+    "bankMSB": 21,
+    "bankLSB": 0,
+    "program": 81,
+    "isDrum": false,
+    "name": "Detuned Saw Expr."
+  },
+  {
+    "id": "0:0:82:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 82,
+    "isDrum": false,
+    "name": "Calliope Lead"
+  },
+  {
+    "id": "17:0:82:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 82,
+    "isDrum": false,
+    "name": "Calliope Lead Expr."
+  },
+  {
+    "id": "0:0:83:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 83,
+    "isDrum": false,
+    "name": "Chiffer Lead"
+  },
+  {
+    "id": "17:0:83:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 83,
+    "isDrum": false,
+    "name": "Chiffer Lead Expr."
+  },
+  {
+    "id": "0:0:84:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 84,
+    "isDrum": false,
+    "name": "Charang"
+  },
+  {
+    "id": "17:0:84:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 84,
+    "isDrum": false,
+    "name": "Charang Expr."
+  },
+  {
+    "id": "0:0:85:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 85,
+    "isDrum": false,
+    "name": "Solo Vox"
+  },
+  {
+    "id": "17:0:85:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 85,
+    "isDrum": false,
+    "name": "Solo Vox Expr."
+  },
+  {
+    "id": "0:0:86:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 86,
+    "isDrum": false,
+    "name": "5th Saw Wave"
+  },
+  {
+    "id": "17:0:86:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 86,
+    "isDrum": false,
+    "name": "5th Saw Wave Expr."
+  },
+  {
+    "id": "0:0:87:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 87,
+    "isDrum": false,
+    "name": "Bass & Lead"
+  },
+  {
+    "id": "17:0:87:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 87,
+    "isDrum": false,
+    "name": "Bass & Lead Expr."
+  },
+  {
+    "id": "0:0:88:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 88,
+    "isDrum": false,
+    "name": "Fantasia"
+  },
+  {
+    "id": "0:0:89:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 89,
+    "isDrum": false,
+    "name": "Warm Pad"
+  },
+  {
+    "id": "17:0:89:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 89,
+    "isDrum": false,
+    "name": "Warm Pad Expr."
+  },
+  {
+    "id": "0:0:90:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 90,
+    "isDrum": false,
+    "name": "Polysynth"
+  },
+  {
+    "id": "17:0:90:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 90,
+    "isDrum": false,
+    "name": "Polysynth Expr."
+  },
+  {
+    "id": "0:0:91:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 91,
+    "isDrum": false,
+    "name": "Space Voice"
+  },
+  {
+    "id": "17:0:91:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 91,
+    "isDrum": false,
+    "name": "Space Voice Expr."
+  },
+  {
+    "id": "0:0:92:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 92,
+    "isDrum": false,
+    "name": "Bowed Glass"
+  },
+  {
+    "id": "17:0:92:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 92,
+    "isDrum": false,
+    "name": "Bowed Glass Expr."
+  },
+  {
+    "id": "0:0:93:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 93,
+    "isDrum": false,
+    "name": "Metal Pad"
+  },
+  {
+    "id": "17:0:93:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 93,
+    "isDrum": false,
+    "name": "Metal Pad Expr."
+  },
+  {
+    "id": "0:0:94:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 94,
+    "isDrum": false,
+    "name": "Halo Pad"
+  },
+  {
+    "id": "17:0:94:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 94,
+    "isDrum": false,
+    "name": "Halo Pad Expr."
+  },
+  {
+    "id": "0:0:95:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 95,
+    "isDrum": false,
+    "name": "Sweep Pad"
+  },
+  {
+    "id": "17:0:95:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 95,
+    "isDrum": false,
+    "name": "Sweep Pad Expr."
+  },
+  {
+    "id": "0:0:96:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 96,
+    "isDrum": false,
+    "name": "Ice Rain"
+  },
+  {
+    "id": "0:0:97:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 97,
+    "isDrum": false,
+    "name": "Soundtrack"
+  },
+  {
+    "id": "17:0:97:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 97,
+    "isDrum": false,
+    "name": "Soundtrack Expr."
+  },
+  {
+    "id": "0:0:98:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 98,
+    "isDrum": false,
+    "name": "Crystal"
+  },
+  {
+    "id": "0:0:99:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 99,
+    "isDrum": false,
+    "name": "Atmosphere"
+  },
+  {
+    "id": "17:0:99:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 99,
+    "isDrum": false,
+    "name": "Atmosphere Expr."
+  },
+  {
+    "id": "0:0:100:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 100,
+    "isDrum": false,
+    "name": "Brightness"
+  },
+  {
+    "id": "0:0:101:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 101,
+    "isDrum": false,
+    "name": "Goblin"
+  },
+  {
+    "id": "17:0:101:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 101,
+    "isDrum": false,
+    "name": "Goblin Expr."
+  },
+  {
+    "id": "0:0:102:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 102,
+    "isDrum": false,
+    "name": "Echo Drops"
+  },
+  {
+    "id": "17:0:102:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 102,
+    "isDrum": false,
+    "name": "Echo Drops Expr."
+  },
+  {
+    "id": "0:0:103:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 103,
+    "isDrum": false,
+    "name": "Star Theme"
+  },
+  {
+    "id": "17:0:103:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 103,
+    "isDrum": false,
+    "name": "Star Theme Expr."
+  },
+  {
+    "id": "0:0:104:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 104,
+    "isDrum": false,
+    "name": "Sitar"
+  },
+  {
+    "id": "0:0:105:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 105,
+    "isDrum": false,
+    "name": "Banjo"
+  },
+  {
+    "id": "0:0:106:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 106,
+    "isDrum": false,
+    "name": "Shamisen"
+  },
+  {
+    "id": "0:0:107:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 107,
+    "isDrum": false,
+    "name": "Koto"
+  },
+  {
+    "id": "8:0:107:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 107,
+    "isDrum": false,
+    "name": "Taisho Koto"
+  },
+  {
+    "id": "0:0:108:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 108,
+    "isDrum": false,
+    "name": "Kalimba"
+  },
+  {
+    "id": "0:0:109:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 109,
+    "isDrum": false,
+    "name": "Bagpipe"
+  },
+  {
+    "id": "0:0:110:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 110,
+    "isDrum": false,
+    "name": "Fiddle"
+  },
+  {
+    "id": "17:0:110:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 110,
+    "isDrum": false,
+    "name": "Fiddle Expr."
+  },
+  {
+    "id": "0:0:111:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 111,
+    "isDrum": false,
+    "name": "Shenai"
+  },
+  {
+    "id": "17:0:111:0",
+    "bankMSB": 17,
+    "bankLSB": 0,
+    "program": 111,
+    "isDrum": false,
+    "name": "Shenai Expr."
+  },
+  {
+    "id": "0:0:112:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 112,
+    "isDrum": false,
+    "name": "Tinker Bell"
+  },
+  {
+    "id": "0:0:113:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 113,
+    "isDrum": false,
+    "name": "Agogo"
+  },
+  {
+    "id": "0:0:114:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 114,
+    "isDrum": false,
+    "name": "Steel Drums"
+  },
+  {
+    "id": "0:0:115:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 115,
+    "isDrum": false,
+    "name": "Woodblock"
+  },
+  {
+    "id": "1:0:115:0",
+    "bankMSB": 1,
+    "bankLSB": 0,
+    "program": 115,
+    "isDrum": false,
+    "name": "Temple Blocks"
+  },
+  {
+    "id": "8:0:115:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 115,
+    "isDrum": false,
+    "name": "Castanets"
+  },
+  {
+    "id": "0:0:116:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 116,
+    "isDrum": false,
+    "name": "Taiko Drum"
+  },
+  {
+    "id": "8:0:116:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 116,
+    "isDrum": false,
+    "name": "Concert Bass Drum"
+  },
+  {
+    "id": "0:0:117:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 117,
+    "isDrum": false,
+    "name": "Melodic Tom"
+  },
+  {
+    "id": "8:0:117:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 117,
+    "isDrum": false,
+    "name": "Melo Tom 2"
+  },
+  {
+    "id": "0:0:118:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 118,
+    "isDrum": false,
+    "name": "Synth Drum"
+  },
+  {
+    "id": "8:0:118:0",
+    "bankMSB": 8,
+    "bankLSB": 0,
+    "program": 118,
+    "isDrum": false,
+    "name": "808 Tom"
+  },
+  {
+    "id": "0:0:119:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 119,
+    "isDrum": false,
+    "name": "Reverse Cymbal"
+  },
+  {
+    "id": "0:0:120:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 120,
+    "isDrum": false,
+    "name": "Fret Noise"
+  },
+  {
+    "id": "0:0:121:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 121,
+    "isDrum": false,
+    "name": "Breath Noise"
+  },
+  {
+    "id": "0:0:122:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 122,
+    "isDrum": false,
+    "name": "Sea Shore"
+  },
+  {
+    "id": "0:0:123:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 123,
+    "isDrum": false,
+    "name": "Bird Tweet"
+  },
+  {
+    "id": "0:0:124:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 124,
+    "isDrum": false,
+    "name": "Telephone"
+  },
+  {
+    "id": "0:0:125:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 125,
+    "isDrum": false,
+    "name": "Helicopter"
+  },
+  {
+    "id": "0:0:126:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 126,
+    "isDrum": false,
+    "name": "Applause"
+  },
+  {
+    "id": "0:0:127:0",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 127,
+    "isDrum": false,
+    "name": "Gun Shot"
+  },
+  {
+    "id": "0:0:0:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 0,
+    "isDrum": true,
+    "name": "Standard"
+  },
+  {
+    "id": "0:0:1:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 1,
+    "isDrum": true,
+    "name": "Standard 1"
+  },
+  {
+    "id": "0:0:2:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 2,
+    "isDrum": true,
+    "name": "Standard 2"
+  },
+  {
+    "id": "0:0:3:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 3,
+    "isDrum": true,
+    "name": "Standard 3"
+  },
+  {
+    "id": "0:0:4:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 4,
+    "isDrum": true,
+    "name": "Standard 4"
+  },
+  {
+    "id": "0:0:5:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 5,
+    "isDrum": true,
+    "name": "Standard 5"
+  },
+  {
+    "id": "0:0:6:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 6,
+    "isDrum": true,
+    "name": "Standard 6"
+  },
+  {
+    "id": "0:0:7:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 7,
+    "isDrum": true,
+    "name": "Standard 7"
+  },
+  {
+    "id": "0:0:8:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 8,
+    "isDrum": true,
+    "name": "Room"
+  },
+  {
+    "id": "0:0:9:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 9,
+    "isDrum": true,
+    "name": "Room 1"
+  },
+  {
+    "id": "0:0:10:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 10,
+    "isDrum": true,
+    "name": "Room 2"
+  },
+  {
+    "id": "0:0:11:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 11,
+    "isDrum": true,
+    "name": "Room 3"
+  },
+  {
+    "id": "0:0:12:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 12,
+    "isDrum": true,
+    "name": "Room 4"
+  },
+  {
+    "id": "0:0:13:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 13,
+    "isDrum": true,
+    "name": "Room 5"
+  },
+  {
+    "id": "0:0:14:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 14,
+    "isDrum": true,
+    "name": "Room 6"
+  },
+  {
+    "id": "0:0:15:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 15,
+    "isDrum": true,
+    "name": "Room 7"
+  },
+  {
+    "id": "0:0:16:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 16,
+    "isDrum": true,
+    "name": "Power"
+  },
+  {
+    "id": "0:0:17:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 17,
+    "isDrum": true,
+    "name": "Power 1"
+  },
+  {
+    "id": "0:0:18:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 18,
+    "isDrum": true,
+    "name": "Power 2"
+  },
+  {
+    "id": "0:0:19:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 19,
+    "isDrum": true,
+    "name": "Power 3"
+  },
+  {
+    "id": "0:0:24:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 24,
+    "isDrum": true,
+    "name": "Electronic"
+  },
+  {
+    "id": "0:0:25:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 25,
+    "isDrum": true,
+    "name": "TR-808"
+  },
+  {
+    "id": "0:0:32:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 32,
+    "isDrum": true,
+    "name": "Jazz"
+  },
+  {
+    "id": "0:0:33:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 33,
+    "isDrum": true,
+    "name": "Jazz 1"
+  },
+  {
+    "id": "0:0:34:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 34,
+    "isDrum": true,
+    "name": "Jazz 2"
+  },
+  {
+    "id": "0:0:35:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 35,
+    "isDrum": true,
+    "name": "Jazz 3"
+  },
+  {
+    "id": "0:0:36:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 36,
+    "isDrum": true,
+    "name": "Jazz 4"
+  },
+  {
+    "id": "0:0:40:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 40,
+    "isDrum": true,
+    "name": "Brush"
+  },
+  {
+    "id": "0:0:41:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 41,
+    "isDrum": true,
+    "name": "Brush 1"
+  },
+  {
+    "id": "0:0:42:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 42,
+    "isDrum": true,
+    "name": "Brush 2"
+  },
+  {
+    "id": "0:0:48:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 48,
+    "isDrum": true,
+    "name": "Orchestra Kit"
+  },
+  {
+    "id": "0:0:56:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 56,
+    "isDrum": true,
+    "name": "Marching Snare"
+  },
+  {
+    "id": "0:0:57:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 57,
+    "isDrum": true,
+    "name": "OldMarchingBass"
+  },
+  {
+    "id": "0:0:58:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 58,
+    "isDrum": true,
+    "name": "Marching Cymbals"
+  },
+  {
+    "id": "0:0:59:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 59,
+    "isDrum": true,
+    "name": "Marching Bass"
+  },
+  {
+    "id": "0:0:64:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 64,
+    "isDrum": true,
+    "name": "User Drum Set 1"
+  },
+  {
+    "id": "0:0:65:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 65,
+    "isDrum": true,
+    "name": "User Drum Set 2"
+  },
+  {
+    "id": "0:0:95:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 95,
+    "isDrum": true,
+    "name": "OldMarchingTenor"
+  },
+  {
+    "id": "0:0:96:1",
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "program": 96,
+    "isDrum": true,
+    "name": "Marching Tenor"
+  }
+]

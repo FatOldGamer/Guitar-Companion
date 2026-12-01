@@ -1,0 +1,8 @@
+University of Iowa Electronic Music Studios
+Musical Instrument Samples (MIS), samengesteld door Lawrence Fritts
+https://theremin.music.uiowa.edu/MIS.html
+
+Gebruiksvoorwaarden van de Universiteit van Iowa
+“may be downloaded and used for any projects, without restrictions.”
+
+De oorspronkelijke opnamepagina en de bronbestanden staan in het bijbehorende klankbankmanifest. De opnamen werden voor Guitarist Companion afzonderlijk uitgesneden, uitgelijnd, gecontroleerd en als SoundFont verwerkt.

@@ -1,0 +1,156 @@
+{
+  "id": "darbuka",
+  "name": "Darbuka",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "De vingers slaan het vel van een bekertrom. Een slag in het midden geeft de lage toon, bij de rand klinkt een heldere tik.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Darbuka.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "faba0c3685d770793bd19620e00fb4fb677431eb7f98a830c7ad3048ea537b2c"
+  },
+  "file": "darbuka.sf3",
+  "bytes": 124212,
+  "sha256": "8cccb3820840f00f2346af97a09c67445650f62df4000a0f1692f3f847ec791c",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 64,
+  "range": [
+    60,
+    64
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "doumbek",
+    "darbouka"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl1_rr2.wav",
+      "sha256": "c0884077c0e6e588b54514307d0ed220fcf606a08bca8cb89f3b7f5a800eb7b7",
+      "attackTrimFrames": 0,
+      "frames": 52911
+    },
+    {
+      "root": 60,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl2_rr1.wav",
+      "sha256": "9775c01e17a2713c239c552b63c3b6e9068f782c70128737390f8508f14cffb0",
+      "attackTrimFrames": 0,
+      "frames": 55286
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl1_rr2.wav",
+      "sha256": "f7aba2fb1ee750152b91b440348e52b0920210b603a60eca52183538462b2d93",
+      "attackTrimFrames": 0,
+      "frames": 28729
+    },
+    {
+      "root": 61,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav",
+      "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b",
+      "attackTrimFrames": 0,
+      "frames": 25915
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl1_rr2.wav",
+      "sha256": "e84226f80f3618b16135fe027c3ca646f233eae85c3be3b5c71218c6131cd33b",
+      "attackTrimFrames": 0,
+      "frames": 22133
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl2_rr1.wav",
+      "sha256": "ba755558fc30e112808a57543c8ae5d25bc09b1db3244d789fa898ff1eda0cb5",
+      "attackTrimFrames": 0,
+      "frames": 22972
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_4_hit_vl1_rr1.wav",
+      "sha256": "782dbf065d6689dfe7820f8eade6c9ccde6bcc15a8baef473206462e600db011",
+      "attackTrimFrames": 0,
+      "frames": 27086
+    },
+    {
+      "root": 63,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_4_hit_vl2_rr2.wav",
+      "sha256": "e0545bd20823bfcbf45a4fcf2a0973bb88a5a6897908f04942267cc6b3fe2826",
+      "attackTrimFrames": 0,
+      "frames": 28656
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl1_rr1.wav",
+      "sha256": "d06ff1c19c18909147d872e108dc82847f7dce3aa30db60537475d5e0b37ca88",
+      "attackTrimFrames": 0,
+      "frames": 23810
+    },
+    {
+      "root": 64,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl2_rr2.wav",
+      "sha256": "93687d27113db3bd3aed93dd71d8a7e4e57385d8e420bd40d5eb24cac6a770fa",
+      "attackTrimFrames": 45,
+      "frames": 26519
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

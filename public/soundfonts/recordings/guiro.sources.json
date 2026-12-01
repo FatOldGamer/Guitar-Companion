@@ -1,0 +1,88 @@
+{
+  "id": "guiro",
+  "name": "Güiro",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Een stok schraapt langs groeven in de klankhuls. De snelheid verandert het patroon van het schrapende geluid.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Guiro.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "cfa34ee498aec3da0085529c89a663cb7ca04bacd0479a9c842373ea9bbb882c"
+  },
+  "file": "guiro.sf3",
+  "bytes": 109102,
+  "sha256": "205afdefb65ceed329f1d0f30a619be50ccc7ab453e1b908a3d610ba7a4476bd",
+  "program": 115,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 48,
+  "range": [
+    60,
+    63
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "guiro"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Guiro/Guiro_Fast_rr1_Mid.wav",
+      "sha256": "fb601ba7bf1decb62c6cbe38f4f74807e4067dcdcc967e028bd0ec75053c2c28",
+      "attackTrimFrames": 314,
+      "frames": 66446
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Guiro/Guiro_Hit_rr1_Mid.wav",
+      "sha256": "e7d4bf1c28521e3410d710688a576f2fe5f6c5339e754417ae3c1a46a386cf42",
+      "attackTrimFrames": 318,
+      "frames": 56242
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Guiro/Guiro_Med_rr1_Mid.wav",
+      "sha256": "b32a7fd5b8a9971ebe85313df3e7be72134c2c1eaf243d21a28dc48b77deb44c",
+      "attackTrimFrames": 351,
+      "frames": 82596
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Guiro/Guiro_Slow_rr2_Mid.wav",
+      "sha256": "4097a3437503d6a98fa7f0c1070bcc6a0516b834eaa8a999a1f745428544680d",
+      "attackTrimFrames": 336,
+      "frames": 107227
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

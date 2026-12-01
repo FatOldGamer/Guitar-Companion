@@ -1,0 +1,126 @@
+{
+  "id": "didgeridoo",
+  "name": "Didgeridoo",
+  "family": "Blaasinstrumenten",
+  "category": "aerophone",
+  "excitation": "De lippen laten de luchtkolom in een open pijp trillen. Een aangehouden grondtoon draagt de boventonen die tong en mond kleuren.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Lip%20Aerophones/Didgeridoo.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "8b2598e44d8bd7704b21b25a4fc2cec049c548c4ed87124b074a6a0d429f7cd7"
+  },
+  "file": "didgeridoo.sf3",
+  "bytes": 338844,
+  "sha256": "8651a170384ac7231e4c99b0b0e8d5be1e4650853fd2bdc03cdb66d7fc91770a",
+  "program": 109,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 25,
+  "range": [
+    60,
+    71
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "playbackKey": 68,
+  "oneShot": true,
+  "techniques": [
+    "Aangehouden grondtoon · MIDI 68–70",
+    "Korte grondtoon · MIDI 67",
+    "Klap op de pijp · MIDI 71"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Bark1_Main_rr3.wav",
+      "sha256": "4c91d328d892da07c4cf717f2f44a862833ea23d1abca53087f00ced2d354e25",
+      "attackTrimFrames": 45,
+      "frames": 20375
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_BarkDown2_Main.wav",
+      "sha256": "64ea0a7cf688ab4da28d2787e70b5d202945eb0197a1bde8f13ac4cf48bcc47c",
+      "attackTrimFrames": 45,
+      "frames": 93687
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 67,
+      "sourcePath": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Short1_Main_rr2.wav",
+      "sha256": "eae62adf204bb0fe3f669eab2077f9890d75ed21e1152dc4a74cbb326de48a61",
+      "attackTrimFrames": 45,
+      "frames": 16466
+    },
+    {
+      "root": 68,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 68,
+      "keyMax": 68,
+      "sourcePath": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Sus2_Main.wav",
+      "sha256": "eaed2088c808f5fc1f18bb7dc11c38ab57ae7c8a76a08e7934f5dab22f9d8fc8",
+      "attackTrimFrames": 45,
+      "frames": 352755
+    },
+    {
+      "root": 69,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 69,
+      "keyMax": 69,
+      "sourcePath": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Sus3_Main.wav",
+      "sha256": "b1f73d0933a0cc6f05ddb92cffda83ad0ebe874487790c8ca02a542c6718bc7c",
+      "attackTrimFrames": 45,
+      "frames": 352755
+    },
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 70,
+      "keyMax": 70,
+      "sourcePath": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Sus8_Main.wav",
+      "sha256": "13fcc35157fe36a6f2d69e94ff4f724f22bd6e3a9b66455f70d7924c8bdb76a4",
+      "attackTrimFrames": 45,
+      "frames": 352755
+    },
+    {
+      "root": 71,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 71,
+      "keyMax": 71,
+      "sourcePath": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Tap1_Main_rr16.wav",
+      "sha256": "8f39df500d7a673e9f5bfa68c5453dd66b22bfcc9c94afafe22dbd94b9ce1cdd",
+      "attackTrimFrames": 0,
+      "frames": 11452
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

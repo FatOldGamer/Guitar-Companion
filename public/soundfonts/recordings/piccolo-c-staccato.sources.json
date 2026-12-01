@@ -1,0 +1,163 @@
+{
+  "id": "piccolo-c-staccato",
+  "name": "Piccolo in C · staccato",
+  "program": 72,
+  "family": "Houtblazers",
+  "category": "aerophone",
+  "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+  "techniques": [
+    "staccato"
+  ],
+  "onsetToleranceMs": 65,
+  "technique": "staccato",
+  "techniqueOf": "piccolo-c",
+  "source": {
+    "name": "Versilian Studios · VS Chamber Orchestra 2 Community Edition",
+    "url": "https://versilian-studios.com/vsco-community/",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/VSCO2-CE-CC0.txt",
+    "commit": "28092772094b2d9f1148d84cea97f4545b8c687d",
+    "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+  },
+  "file": "piccolo-c-staccato.sf3",
+  "bytes": 45320,
+  "sha256": "9dbb7e6cea20c3daf51708b1952330e87f9d5c424d8540aa1ce2a5a2fdea249b",
+  "bankMSB": 114,
+  "bankLSB": 0,
+  "patchProgram": 72,
+  "range": [
+    82,
+    106
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "samples": [
+    {
+      "cents": -5,
+      "correlation": 0.9989,
+      "sourceTrimFrames": 0,
+      "root": 82,
+      "keyMin": 82,
+      "keyMax": 86,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#4_staccato1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%234_staccato1.wav",
+      "sha256": "6ecb70160befbc7f388f8567372734398ead56c7f7f1b56f512c7e69774e7ede",
+      "releaseMs": 110
+    },
+    {
+      "cents": 20,
+      "correlation": 0.9979,
+      "sourceTrimFrames": 478,
+      "root": 94,
+      "keyMin": 93,
+      "keyMax": 98,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#5_staccato1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%235_staccato1.wav",
+      "sha256": "5fb29db9708695e664c9f802c650810710295322f8d991b432f0ed9add5638ca",
+      "releaseMs": 110
+    },
+    {
+      "cents": -3,
+      "correlation": 0.9919,
+      "sourceTrimFrames": 681,
+      "root": 106,
+      "keyMin": 105,
+      "keyMax": 106,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#6_staccato1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%236_staccato1.wav",
+      "sha256": "56e8f0def0c86eb1e7bc354a38808f673889b01ecd2ff5d0897b476a2138807f",
+      "releaseMs": 110
+    },
+    {
+      "cents": -7,
+      "correlation": 0.9942,
+      "sourceTrimFrames": 275,
+      "root": 91,
+      "keyMin": 87,
+      "keyMax": 92,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_G5_staccato1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_G5_staccato1.wav",
+      "sha256": "25da0dacfa9cf968e73ad05cb9068f2c3fde8932103aafa8c397c9272d0354b1",
+      "releaseMs": 110
+    },
+    {
+      "cents": -5,
+      "correlation": 0.999,
+      "sourceTrimFrames": 101,
+      "root": 103,
+      "keyMin": 99,
+      "keyMax": 104,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_G6_staccato1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_G6_staccato1.wav",
+      "sha256": "4c6b7bfe1a90e5e5dda0a894d2ba10443aa18cac3528ef00f49b17ee63acf205",
+      "releaseMs": 110
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "piccolo_A#4_staccato1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%234_staccato1.wav",
+      "sha256": "6ecb70160befbc7f388f8567372734398ead56c7f7f1b56f512c7e69774e7ede",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#4_staccato1.wav"
+    },
+    {
+      "file": "piccolo_A#5_staccato1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%235_staccato1.wav",
+      "sha256": "5fb29db9708695e664c9f802c650810710295322f8d991b432f0ed9add5638ca",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#5_staccato1.wav"
+    },
+    {
+      "file": "piccolo_A#6_staccato1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%236_staccato1.wav",
+      "sha256": "56e8f0def0c86eb1e7bc354a38808f673889b01ecd2ff5d0897b476a2138807f",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#6_staccato1.wav"
+    },
+    {
+      "file": "piccolo_G5_staccato1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_G5_staccato1.wav",
+      "sha256": "25da0dacfa9cf968e73ad05cb9068f2c3fde8932103aafa8c397c9272d0354b1",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_G5_staccato1.wav"
+    },
+    {
+      "file": "piccolo_G6_staccato1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_G6_staccato1.wav",
+      "sha256": "4c6b7bfe1a90e5e5dda0a894d2ba10443aa18cac3528ef00f49b17ee63acf205",
+      "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_G6_staccato1.wav"
+    },
+    {
+      "file": "PiccoloStac.sfz",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/PiccoloStac.sfz",
+      "sha256": "967ae74e7cb6a3f6ed40bacd6d2c9737b77c69b66307c1b5569e5a773734b589",
+      "sourcePath": "PiccoloStac.sfz"
+    },
+    {
+      "file": "VSCO2-CE-LICENSE",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/LICENSE",
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "sourcePath": "LICENSE"
+    }
+  ],
+  "processing": {
+    "sampleRate": 44100,
+    "codec": "Ogg Vorbis q7",
+    "channels": 1,
+    "maximumPitchShiftSemitones": 4,
+    "releaseMs": 110,
+    "loop": "geen; opgenomen uitklank"
+  }
+}

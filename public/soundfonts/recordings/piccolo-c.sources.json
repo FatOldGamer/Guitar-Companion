@@ -1,0 +1,190 @@
+{
+  "id": "piccolo-c",
+  "name": "Piccolo in C",
+  "program": 72,
+  "family": "Houtblazers",
+  "category": "aerophone",
+  "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+  "techniques": [
+    "aangehouden toon"
+  ],
+  "onsetToleranceMs": 65,
+  "defaultFor": 72,
+  "aliases": [
+    "piccolo",
+    "kleine dwarsfluit"
+  ],
+  "source": {
+    "name": "Versilian Studios · VS Chamber Orchestra 2 Community Edition",
+    "url": "https://versilian-studios.com/vsco-community/",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/VSCO2-CE-CC0.txt",
+    "commit": "28092772094b2d9f1148d84cea97f4545b8c687d",
+    "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+  },
+  "file": "piccolo-c.sf3",
+  "bytes": 159070,
+  "sha256": "44fed2e1bc233898739b4a9d2bb1b325302771388b956bb05c08dff7c417933a",
+  "bankMSB": 111,
+  "bankLSB": 0,
+  "patchProgram": 72,
+  "range": [
+    79,
+    103
+  ],
+  "pitch": "pitched",
+  "samples": [
+    {
+      "cents": 8,
+      "correlation": 0.998,
+      "sourceTrimFrames": 246,
+      "root": 84,
+      "keyMin": 82,
+      "keyMax": 87,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+      "sha256": "d3069f1cf627d1cf9715ea5564e26e0988d321a6e7c5d4ffe8ff5345ff78c09f",
+      "loop": {
+        "start": 28665,
+        "end": 55997,
+        "score": 0.95056
+      },
+      "releaseMs": 65
+    },
+    {
+      "cents": -7,
+      "correlation": 0.9998,
+      "sourceTrimFrames": 420,
+      "root": 96,
+      "keyMin": 94,
+      "keyMax": 99,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav",
+      "sha256": "72a4ef9adf0788a3accbf38bd5f1f850220c67c92146f998f2c2b91e30627f43",
+      "loop": {
+        "start": 28665,
+        "end": 55988,
+        "score": 0.95353
+      },
+      "releaseMs": 65
+    },
+    {
+      "cents": -14,
+      "correlation": 0.9952,
+      "sourceTrimFrames": 275,
+      "root": 79,
+      "keyMin": 79,
+      "keyMax": 81,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav",
+      "sha256": "6bdc2e38e2b5982fa5a9a05dc7d8ad5d6a7e0617a1fe4f23df571400757a5a95",
+      "loop": {
+        "start": 28665,
+        "end": 56009,
+        "score": 0.60653
+      },
+      "releaseMs": 65
+    },
+    {
+      "cents": -12,
+      "correlation": 0.9957,
+      "sourceTrimFrames": 0,
+      "root": 91,
+      "keyMin": 88,
+      "keyMax": 93,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav",
+      "sha256": "1d12025a1985e51c4223b21b03baa9dc3c4f6a344f0358bcdcfdecce41158cd5",
+      "loop": {
+        "start": 28665,
+        "end": 55985,
+        "score": 0.97303
+      },
+      "releaseMs": 65
+    },
+    {
+      "cents": 1,
+      "correlation": 0.9992,
+      "sourceTrimFrames": 855,
+      "root": 103,
+      "keyMin": 100,
+      "keyMax": 103,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "layer": "mf",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav",
+      "sourceUrl": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav",
+      "sha256": "a17900c99093951d62a1179f4cafbc14b19b8a8e9ff4375ff0b83e8f0cbebbf6",
+      "loop": {
+        "start": 28665,
+        "end": 56004,
+        "score": 0.93099
+      },
+      "releaseMs": 65
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "piccolo_C5_sustain1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+      "sha256": "d3069f1cf627d1cf9715ea5564e26e0988d321a6e7c5d4ffe8ff5345ff78c09f",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav"
+    },
+    {
+      "file": "piccolo_C6_sustain1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav",
+      "sha256": "72a4ef9adf0788a3accbf38bd5f1f850220c67c92146f998f2c2b91e30627f43",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav"
+    },
+    {
+      "file": "piccolo_G4_sustain1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav",
+      "sha256": "6bdc2e38e2b5982fa5a9a05dc7d8ad5d6a7e0617a1fe4f23df571400757a5a95",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav"
+    },
+    {
+      "file": "piccolo_G5_sustain1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav",
+      "sha256": "1d12025a1985e51c4223b21b03baa9dc3c4f6a344f0358bcdcfdecce41158cd5",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav"
+    },
+    {
+      "file": "piccolo_G6_sustain1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav",
+      "sha256": "a17900c99093951d62a1179f4cafbc14b19b8a8e9ff4375ff0b83e8f0cbebbf6",
+      "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav"
+    },
+    {
+      "file": "PiccoloSus.sfz",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/PiccoloSus.sfz",
+      "sha256": "a52f886b05285275a1003e05de8ddab9249d3fbc6eec66e332a140af740891d3",
+      "sourcePath": "PiccoloSus.sfz"
+    },
+    {
+      "file": "VSCO2-CE-LICENSE",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/LICENSE",
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "sourcePath": "LICENSE"
+    }
+  ],
+  "processing": {
+    "sampleRate": 44100,
+    "codec": "Ogg Vorbis q7",
+    "channels": 1,
+    "maximumPitchShiftSemitones": 4,
+    "releaseMs": 65,
+    "loop": "fasegebonden lus met kruising in de aangehouden klank"
+  }
+}

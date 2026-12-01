@@ -1,0 +1,219 @@
+{
+  "id": "rope-tension-snare",
+  "name": "Touwgespannen snaredrum",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "Touwen spannen de vellen van de trom. Slagstok en aangespannen snaarmat geven de kenmerkende marsklank.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Rope%20Tension.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "08bccacb4444a9a4f3163f1a04078e462f702f4d0b3f58ad95d90d93ccee12b9"
+  },
+  "file": "rope-tension-snare.sf3",
+  "bytes": 284664,
+  "sha256": "e351c6c0debb46cdbdf0b70d6eb6789fa3d410af049e2198825e5fa780594d3c",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 61,
+  "range": [
+    60,
+    65
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/RopeSnare_sidestick_Main_vl2_rr1.wav",
+      "sha256": "290a959c245f877156d753c4f403b4237d9f9e809328e4941b02a6a819773b7a",
+      "attackTrimFrames": 0,
+      "frames": 57519
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/RopeSnare_stick_Main_vl1_rr1.wav",
+      "sha256": "5a13cdfc2c72bf43595b439d23a6d43396564410a399310b9eb2e321a7b4d1ab",
+      "attackTrimFrames": 0,
+      "frames": 47509
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl1_rr2.wav",
+      "sha256": "c48707be3b6645e77ac1067a50a88eb41d90249a55cb4454a6053994457623a5",
+      "attackTrimFrames": 0,
+      "frames": 82389
+    },
+    {
+      "root": 62,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl2_rr1.wav",
+      "sha256": "08c3f8ceeef6b85f0c5c719e16d4500851367afc1ddfef7479a429b10e63fe8a",
+      "attackTrimFrames": 0,
+      "frames": 85245
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl3_rr3.wav",
+      "sha256": "bb1a8313e47650d62cff67217c135c569a5204083d516fc358792132df874a55",
+      "attackTrimFrames": 0,
+      "frames": 115311
+    },
+    {
+      "root": 62,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Hi/RopeSnare_hi_sn_Main_vl4_rr1.wav",
+      "sha256": "7d6c8c57c830fe98fcc4cd8b5f87e55fdba65533689c434d7a3a28f3c814e627",
+      "attackTrimFrames": 0,
+      "frames": 104294
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_ns_Main_vl1_rr3.wav",
+      "sha256": "5b02ea11d26919bd76dbcf3b56c9be3226e4ad3ba7ddae1fd98acf11e227331f",
+      "attackTrimFrames": 0,
+      "frames": 78502
+    },
+    {
+      "root": 63,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_ns_Main_vl2_rr1.wav",
+      "sha256": "21d8021a29e166ddfc891ab9ff410017cd4dc272eceacc8d23f9ded6aede8680",
+      "attackTrimFrames": 0,
+      "frames": 96392
+    },
+    {
+      "root": 63,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_ns_Main_vl3_rr2.wav",
+      "sha256": "0abb2801bead2fb5d3b97b423e84c65ddf467eb19637fd0af9a685ff9d0029db",
+      "attackTrimFrames": 0,
+      "frames": 89432
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_sn_Main_vl1_rr2.wav",
+      "sha256": "3cc74873dbb8edbfca28b815894cd263a344153746e1a892f33ccd7e6def0a73",
+      "attackTrimFrames": 0,
+      "frames": 103526
+    },
+    {
+      "root": 64,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_sn_Main_vl2_rr1.wav",
+      "sha256": "d903d5b70ff72b4619044a85d2334dc63fa92512dcdeaf56f7db3dcc88028b70",
+      "attackTrimFrames": 45,
+      "frames": 119883
+    },
+    {
+      "root": 64,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_sn_Main_vl3_rr3.wav",
+      "sha256": "10cfc136f2ad9889c0630bec2b1507de289c4b370af4043ad94ab59d9ebd08ba",
+      "attackTrimFrames": 45,
+      "frames": 108571
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_tsn_Main_vl1_rr1.wav",
+      "sha256": "51c70cc1b57c16c49cf9eda7742b39855a6613c8b1258309e409ed63a98a9506",
+      "attackTrimFrames": 0,
+      "frames": 72028
+    },
+    {
+      "root": 65,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_tsn_Main_vl2_rr2.wav",
+      "sha256": "838701b5f2294552f487db1a795e1f90d65c8d90027fe2065cc0ab5bc53166f6",
+      "attackTrimFrames": 0,
+      "frames": 74859
+    },
+    {
+      "root": 65,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_tsn_Main_vl3_rr1.wav",
+      "sha256": "a6958247b178615cf07eb54372a58ccf5c762e2aeb0ebcfef64371107e6d9c0a",
+      "attackTrimFrames": 45,
+      "frames": 88190
+    },
+    {
+      "root": 65,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Rope Tension/Low/RopeSnare_low_tsn_Main_vl4_rr4.wav",
+      "sha256": "0e812b7504b6d86872ab054fef0f3ca9f0f801b507ab8605399f6de9e3e89fd3",
+      "attackTrimFrames": 45,
+      "frames": 105157
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

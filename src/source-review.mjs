@@ -1,0 +1,66 @@
+import babyBrown from './transcriptions/baby-brown.json' with {type:'json'};
+import bigButter from './transcriptions/big-butter-and-egg-man.json' with {type:'json'};
+const reviewedPages=new Map([babyBrown,bigButter].map(edition=>[edition.sha256,new Map(edition.measures.map(bar=>[String(bar.number),bar.page]))]));
+const MAX_BYTES=20*1024*1024;
+const memory=new Map();
+const shaPattern=/^[a-f0-9]{64}$/;
+export async function sourceDigest(bytes){
+  if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>MAX_BYTES)throw Error('Kies een bronbestand van maximaal 20 MB.');
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+export function sourceReviewIssues(score,partId){
+  const part=score.parts.find(p=>p.id===partId),grid=part?.measures??score.measures;
+  if(!part)return [];
+  const result=[];
+  const at=beat=>{let lo=0,hi=grid.length-1;while(lo<hi){const mid=(lo+hi+1)>>1;if(grid[mid].start<=beat+1e-7)lo=mid;else hi=mid-1;}return lo;};
+  for(const chord of part.chords)if(chord.estimated)result.push({measure:at(chord.beat),reason:'De telpositie van dit akkoord is benaderd.',kind:'chord'});
+  for(const [index,bar]of grid.entries()){
+    if(bar.reviewRequired||bar.rhythmUncertain)result.push({measure:index,reason:typeof bar.reviewReason==='string'?bar.reviewReason.slice(0,1000):'De herkenner vraagt controle van deze maat.',kind:'measure'});
+  }
+  for(const note of part.notes){const index=at(note.beat),bar=grid[index];if(note.duration>bar.length*2&&!note.tieStart&&!note.tieEnd)result.push({measure:index,reason:'Een nootduur is langer dan twee maten. Controleer de bron.',kind:'note'});}
+  return [...new Map(result.map(row=>[`${row.measure}:${row.kind}`,row])).values()];
+}
+export function sourcePageForMeasure(score,index,pageCount=1,partId){
+  const grid=score.parts?.find(part=>part.id===partId)?.measures??score.measures;
+  if(grid[index]?.compositionInserted===true||grid[index]?.sourceMeasureIndex===null)return null;
+  const bar=grid[index],page=bar?.sourcePage??reviewedPages.get(score.origin?.sourceSha256??score.recognition?.sourceSha256)?.get(String(bar?.label));
+  // Unknown page coordinates are never invented from the layout of the result.
+  return Number.isInteger(page)&&page>=1&&page<=pageCount?page:null;
+}
+async function database(){
+  if(!globalThis.indexedDB)return null;
+  return new Promise((resolve,reject)=>{const request=indexedDB.open('guitarist-source-references',1);request.onupgradeneeded=()=>request.result.createObjectStore('documents',{keyPath:'sha256'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+}
+export async function rememberSource(document){
+  const input=document.bytes instanceof Uint8Array?document.bytes:new Uint8Array(document.bytes);
+  if(!input.length||input.length>MAX_BYTES)throw Error('Kies een bronbestand van maximaal 20 MB.');
+  const bytes=input.slice();
+  const sha256=await sourceDigest(bytes);
+  const row={sha256,name:String(document.name).slice(0,400),bytes,used:Date.now()};
+  memory.set(sha256,row);
+  while(memory.size>6)memory.delete(memory.keys().next().value);
+  let db;
+  try{
+    db=await database();
+    if(db)await new Promise((resolve,reject)=>{const transaction=db.transaction('documents','readwrite'),store=transaction.objectStore('documents');store.put(row);const request=store.getAll();request.onsuccess=()=>{for(const old of request.result.sort((a,b)=>b.used-a.used).slice(6))store.delete(old.sha256);};transaction.oncomplete=resolve;transaction.onerror=()=>reject(transaction.error);transaction.onabort=()=>reject(transaction.error);});
+  }catch{/* The current source remains available even when local cache storage is full. */}
+  finally{db?.close();}
+  return {...row,bytes:row.bytes.slice()};
+}
+export async function loadSource(sha256){
+  if(!shaPattern.test(sha256??''))return null;
+  let row=memory.get(sha256);
+  if(!row){
+    let db;
+    try{db=await database();if(!db)return null;row=await new Promise((resolve,reject)=>{const request=db.transaction('documents').objectStore('documents').get(sha256);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
+    catch{return null;}finally{db?.close();}
+  }
+  if(!row||row.sha256!==sha256||typeof row.name!=='string'||row.name.length>400||
+    !(row.bytes instanceof Uint8Array||row.bytes instanceof ArrayBuffer))return null;
+  if(!row.bytes.byteLength||row.bytes.byteLength>MAX_BYTES)return null;
+  try{
+    const bytes=row.bytes instanceof Uint8Array?row.bytes.slice():new Uint8Array(row.bytes.slice(0));
+    if(!bytes.length||bytes.length>MAX_BYTES||await sourceDigest(bytes)!==sha256)return null;
+    return {...row,bytes};
+  }catch{return null;}
+}

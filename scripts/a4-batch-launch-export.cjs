@@ -1,0 +1,15 @@
+'use strict';
+const {spawn}=require('node:child_process');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const directory=path.resolve(process.argv.find(value=>value.startsWith('--output='))?.slice('--output='.length)??path.join(root,'test-results/a4-batch/exports'));
+fs.mkdirSync(directory,{recursive:true});
+const statePath=path.join(directory,'launcher.json');
+const state={status:'starting',started:new Date().toISOString(),stdio:'ignore',arguments:process.argv.slice(2)};
+const record=()=>fs.writeFileSync(statePath,JSON.stringify(state,null,2));
+record();
+const child=spawn(path.join(root,'node_modules/electron/dist/electron.exe'),[path.join(__dirname,'a4-batch-export.cjs'),'--watch',...process.argv.slice(2)],{cwd:root,windowsHide:true,stdio:'ignore'});
+state.pid=child.pid;state.status='running';record();
+child.once('error',error=>{state.status='failed';state.error=error.stack;record();process.exitCode=1;});
+child.once('exit',code=>{state.status=code===0?'completed':'failed';state.exitCode=code;state.finished=new Date().toISOString();record();process.exitCode=code??1;});

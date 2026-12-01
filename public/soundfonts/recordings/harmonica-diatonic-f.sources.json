@@ -1,0 +1,142 @@
+{
+  "id": "harmonica-diatonic-f",
+  "name": "Mondharmonica · diatonisch in F",
+  "family": "Vrije-rietblazers",
+  "category": "aerophone",
+  "excitation": "Vrije metalen rieten klinken door in- of uitademen. De Richterstemming in F gebruikt een eigen instrument en opnamen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-F%20-%20Normal.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "2a11a9925d10e25e932ca64333ebfe3640338088512ce0370e86e4832e77c9ae"
+  },
+  "file": "harmonica-diatonic-f.sf3",
+  "bytes": 827752,
+  "sha256": "cfce8ab705de7bcccfd0e476588d66c75af1022a7c224721776389ea96cca9e9",
+  "program": 22,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 24,
+  "range": [
+    65,
+    97
+  ],
+  "pitch": "pitched",
+  "aliases": [
+    "bluesharp F",
+    "Hohner Special 20 F"
+  ],
+  "onsetToleranceMs": 26,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 67,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_F3.wav",
+      "sha256": "330c0c0b74047d42dbeb1d65bfc7a677d754ceee21cbd0eed040aeb78affde49",
+      "attackTrimFrames": 540,
+      "frames": 271821,
+      "loopStart": 95137,
+      "loopEnd": 195683
+    },
+    {
+      "root": 69,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 68,
+      "keyMax": 70,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_A3.wav",
+      "sha256": "82c4db89971b355575968ab98aa3218a618e3572a07c2da483e048d47fedc8c1",
+      "attackTrimFrames": 135,
+      "frames": 300105,
+      "loopStart": 105037,
+      "loopEnd": 216095
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 71,
+      "keyMax": 74,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_C4.wav",
+      "sha256": "7df2e7ace8d7e7782e1153e071f9db5863a3e8993eb8e6ea2b12d9c9aa7dda37",
+      "attackTrimFrames": 900,
+      "frames": 307800,
+      "loopStart": 107730,
+      "loopEnd": 221662
+    },
+    {
+      "root": 77,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 75,
+      "keyMax": 79,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_F4.wav",
+      "sha256": "ac69e25df35ceb284e0fbbd2b34ab9ac0d9d0809b14f0edfb26cc986838010f7",
+      "attackTrimFrames": 405,
+      "frames": 266646,
+      "loopStart": 93326,
+      "loopEnd": 191964
+    },
+    {
+      "root": 81,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 82,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_A4.wav",
+      "sha256": "83ca0ea7c577e0448f8e1788931bc9138bac03887eb3acff4d718fd340792961",
+      "attackTrimFrames": 45,
+      "frames": 280634,
+      "loopStart": 98222,
+      "loopEnd": 202097
+    },
+    {
+      "root": 84,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 83,
+      "keyMax": 86,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_C5.wav",
+      "sha256": "c63c8c4f465ca595362a9bc2cc2b95a3cf74ebcbbd20bbddac33b240f2b0a3cf",
+      "attackTrimFrames": 45,
+      "frames": 259733,
+      "loopStart": 90907,
+      "loopEnd": 186973
+    },
+    {
+      "root": 89,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 87,
+      "keyMax": 92,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_F5.wav",
+      "sha256": "945f942b9c7c4ed76bcbf026fd85ebf07ccd8655b082c31c4bc91b6263b7876c",
+      "attackTrimFrames": 180,
+      "frames": 299504,
+      "loopStart": 104826,
+      "loopEnd": 215643
+    },
+    {
+      "root": 96,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 93,
+      "keyMax": 97,
+      "sourcePath": "Aerophones/Free Aerophones/Harmonica-Hohner-Special20-F/Sustains/Normal/Hohner-Special20-F_Normal_C6.wav",
+      "sha256": "abdad90e64978e9a0113dd7a92e7db264022dab824615a783397c5f1f97f1d51",
+      "attackTrimFrames": 0,
+      "frames": 226750,
+      "loopStart": 79363,
+      "loopEnd": 163271
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

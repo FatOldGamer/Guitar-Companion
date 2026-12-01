@@ -1,0 +1,86 @@
+{
+  "id": "bass-drum-orchestral",
+  "name": "Grote trom · orkest",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "Een zachte grote stok raakt een breed vel. De kast en het tweede vel geven een diepe klank met een lange laagfrequente staart.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Bass%20Drum%201.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "b612aa0afef74ce35ba390042a581c583a78f9328fba90c19ab64fbdb9c4802f"
+  },
+  "file": "bass-drum-orchestral.sf3",
+  "bytes": 131412,
+  "sha256": "101f5f01d8eab67fee96a237228b390684fc278a415477758bd30d37cea59f62",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 59,
+  "range": [
+    36,
+    36
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    36
+  ],
+  "playbackKey": 36,
+  "oneShot": true,
+  "aliases": [
+    "orkestbasdrum",
+    "concert bass drum"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 36,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 36,
+      "keyMax": 36,
+      "sourcePath": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v2_rr1_Sum.wav",
+      "sha256": "56827fe9b55f282a0db851e242bc24660d339a0e358b182966aea047240c1136",
+      "attackTrimFrames": 0,
+      "frames": 70393
+    },
+    {
+      "root": 36,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 36,
+      "keyMax": 36,
+      "sourcePath": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v3_rr1_Sum.wav",
+      "sha256": "a2d8829e8b2b59e8afb12fa396b01758827059339c2a84ad066d17b36c82d1ff",
+      "attackTrimFrames": 0,
+      "frames": 91770
+    },
+    {
+      "root": 36,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 36,
+      "keyMax": 36,
+      "sourcePath": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v5_rr1_Sum.wav",
+      "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c",
+      "attackTrimFrames": 0,
+      "frames": 147012
+    },
+    {
+      "root": 36,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 36,
+      "keyMax": 36,
+      "sourcePath": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v7_rr1_Sum.wav",
+      "sha256": "7024054e68261d2cca0ee58fdf9d6f23b54370792d04aa2c1ccf41acc090bd2b",
+      "attackTrimFrames": 0,
+      "frames": 276277
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

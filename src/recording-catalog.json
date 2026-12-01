@@ -1,0 +1,4166 @@
+[
+  {
+    "id": "acoustic-jazz-drum-kit",
+    "name": "Akoestisch jazzdrumstel",
+    "family": "Drumstellen",
+    "category": "membranophone",
+    "excitation": "Stokken slaan de vellen en bekkens aan. De hi-hat kan open klinken, dicht klinken of met het pedaal sluiten.",
+    "source": {
+      "name": "Versilian Studios en Karoryfer Samples · Austin McMahon",
+      "url": "https://github.com/sfzinstruments/virtuosity_drums/tree/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Virtuosity-Drums-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "file": "acoustic-jazz-drum-kit.sf3",
+    "bytes": 2861940,
+    "sha256": "94713656d0681e3d5ad4ed55c6976596e98db1cdb0d5235c4b58a6a7769326ed",
+    "program": 32,
+    "bankMSB": 0,
+    "bankLSB": 0,
+    "patchProgram": 113,
+    "range": [
+      35,
+      59
+    ],
+    "aliases": [
+      "jazz drums",
+      "drumkit",
+      "slagwerk",
+      "bekkens",
+      "idiofonen"
+    ],
+    "techniques": [
+      "stokken",
+      "rimshot",
+      "cross-stick",
+      "hi-hat open/dicht/pedaal"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      53,
+      55,
+      57,
+      59
+    ],
+    "oneShot": true,
+    "isDrum": true
+  },
+  {
+    "id": "acoustic-steel-string-guitar",
+    "name": "Akoestische gitaar · stalen snaren",
+    "family": "Gitaar",
+    "category": "chordophone",
+    "excitation": "De aangeslagen stalen snaren dragen meer hoge boventonen en blijven langer resoneren in de klankkast. Iedere gespeelde toon gebruikt een opname van de passende snaar.",
+    "source": {
+      "name": "Meta Creative Audio · Meta Open Sound",
+      "url": "https://github.com/facebookincubator/Meta-open-sound/tree/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-steel-guitar",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Meta-Open-Sound-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681"
+    },
+    "file": "acoustic-steel-string-guitar.sf3",
+    "bytes": 10788176,
+    "sha256": "26b77806a5c3fc6b374cdaa3d32283fa4f191d311a06976c2064ccd21cb22862",
+    "program": 25,
+    "bankMSB": 117,
+    "bankLSB": 0,
+    "patchProgram": 25,
+    "range": [
+      40,
+      84
+    ],
+    "defaultFor": 25,
+    "aliases": [
+      "staalsnarige gitaar",
+      "steel string",
+      "western gitaar",
+      "akoestische gitaar"
+    ],
+    "techniques": [
+      "drie aanslagsterktes"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "agogo",
+    "name": "Agogô · dubbele bel",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een stok raakt twee ijzeren bellen, hoog en laag. Het metaal behoudt per bel zijn eigen klank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Agogo%20Bells.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "0bf398b9d3f767035d233736335d9f9da2dae9921a4ed6cbadb3d3613d1730a3"
+    },
+    "file": "agogo.sf3",
+    "bytes": 102774,
+    "sha256": "5e8106c2aea1bceb8745cf6a4c7188021926dfda92c14bf55d08f8d8fb0c1030",
+    "program": 113,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 45,
+    "range": [
+      60,
+      61
+    ],
+    "defaultFor": 113,
+    "techniques": [
+      "Korte bellaanslag"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "alto-flute-g",
+    "name": "Altfluit in G",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISaltoflute.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "alto-flute-g.sf3",
+    "bytes": 3175136,
+    "sha256": "45c06e5a4bddcb426fdf9fe446c7267da1d396d5383907fa1be507cb45f4fec4",
+    "program": 73,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 73,
+    "range": [
+      55,
+      91
+    ],
+    "aliases": [
+      "alto flute"
+    ],
+    "techniques": [
+      "aangehouden toon met vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "alto-sax-eb-vibrato",
+    "name": "Altsaxofoon in Es · vibrato",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk en brengt de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISaltosaxophone.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "alto-sax-eb-vibrato.sf3",
+    "bytes": 3597640,
+    "sha256": "92c6b71140e6d4ca6df9520ce9018aaacdfd0096d193e14a0c40776103032103",
+    "program": 65,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 65,
+    "range": [
+      49,
+      80
+    ],
+    "techniques": [
+      "vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65,
+    "techniqueOf": "alto-sax-eb",
+    "technique": "vibrato"
+  },
+  {
+    "id": "alto-sax-eb",
+    "name": "Altsaxofoon in Es",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk en brengt de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISaltosaxophone.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "alto-sax-eb.sf3",
+    "bytes": 3566484,
+    "sha256": "8a7d4e156e37a64060eb67bbda15ea810fc3490db76a5de373552a0764eae8e6",
+    "program": 65,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 65,
+    "range": [
+      49,
+      80
+    ],
+    "defaultFor": 65,
+    "aliases": [
+      "altsax",
+      "alto saxophone"
+    ],
+    "techniques": [
+      "aangehouden toon zonder vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "balafon",
+    "name": "Balafoon",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Houten staven klinken door slagen met traditionele mallets. Kalebassen vormen resonatoren en kleuren de klank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Balafon%20-%20Traditional%20Mallet.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "2e6e4b050494ab7eb65105736ee021c793ca1bf05731386cae75b8b874bbe8d3"
+    },
+    "file": "balafon.sf3",
+    "bytes": 260808,
+    "sha256": "ce061921eada93b58fb044071fbf8b0b864dce8c5e98b5ec9df2baf2d4c9dac5",
+    "program": 12,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 38,
+    "range": [
+      60,
+      91
+    ],
+    "aliases": [
+      "balafon"
+    ],
+    "techniques": [
+      "Traditionele mallets"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "baritone-sax-eb",
+    "name": "Baritonsaxofoon in Es · Conn 1926",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk. De lange conische buis is bovenaan extra omgebogen en loopt onderaan via een ruime bocht uit op een wijde beker.",
+    "source": {
+      "name": "Karoryfer Samples · Bear Sax",
+      "url": "https://shop.karoryfer.com/pages/free-bear-sax",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Karoryfer-Bear-Sax-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.bear-sax/7abb3c652525a15dfac80e1b5dfbba9964ee568f/LICENSE",
+      "recording": "Eén Conn-baritonsaxofoon uit 1926, twee opgenomen dynamieken uit de originele solopartij.",
+      "revision": "7abb3c652525a15dfac80e1b5dfbba9964ee568f",
+      "patchSha256": "a6a2282ca5045d83377c6f3687e580975bc0051d05bea871e461b41e31062410"
+    },
+    "file": "baritone-sax-eb.sf3",
+    "bytes": 7723584,
+    "sha256": "e40f69c13e7cdffc3f05a0b3bdb7148108bf52773685ff9d554d549804d59a39",
+    "program": 67,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 106,
+    "range": [
+      37,
+      68
+    ],
+    "defaultFor": 67,
+    "aliases": [
+      "baritonsax",
+      "baritone sax",
+      "baryton",
+      "Eb baritone sax",
+      "Conn"
+    ],
+    "techniques": [
+      "Aangehouden solotoon, zacht en luid"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "bass-clarinet-bb",
+    "name": "Basklarinet in Bes",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk en brengt de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISbassclarinet.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "bass-clarinet-bb.sf3",
+    "bytes": 4149726,
+    "sha256": "c96e5bd7e59bc9381e62297b107cfd2b2bc96fe964459172461f8a3a85e847d9",
+    "program": 71,
+    "bankMSB": 115,
+    "bankLSB": 0,
+    "patchProgram": 71,
+    "range": [
+      37,
+      82
+    ],
+    "aliases": [
+      "bass clarinet"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "bass-drum-orchestral",
+    "name": "Grote trom · orkest",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "Een zachte grote stok raakt een breed vel. De kast en het tweede vel geven een diepe klank met een lange laagfrequente staart.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Bass%20Drum%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "b612aa0afef74ce35ba390042a581c583a78f9328fba90c19ab64fbdb9c4802f"
+    },
+    "file": "bass-drum-orchestral.sf3",
+    "bytes": 131412,
+    "sha256": "101f5f01d8eab67fee96a237228b390684fc278a415477758bd30d37cea59f62",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 59,
+    "range": [
+      36,
+      36
+    ],
+    "aliases": [
+      "orkestbasdrum",
+      "concert bass drum"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      36
+    ],
+    "oneShot": true,
+    "playbackKey": 36
+  },
+  {
+    "id": "bass-flute-c",
+    "name": "Basfluit in C",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISbassflute.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "bass-flute-c.sf3",
+    "bytes": 3115538,
+    "sha256": "4a719448f61d4b1b9a1e11ca9c711a072faf294c0a942cb5d5de5446ac33b32b",
+    "program": 73,
+    "bankMSB": 115,
+    "bankLSB": 0,
+    "patchProgram": 73,
+    "range": [
+      48,
+      84
+    ],
+    "aliases": [
+      "bass flute"
+    ],
+    "techniques": [
+      "aangehouden toon met vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "bass-trombone",
+    "name": "Bastrombone",
+    "family": "Koperblazers",
+    "category": "aerophone",
+    "excitation": "Trillende lippen en een lange schuif, met ventielen voor het lage register.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISbasstrombone.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "bass-trombone.sf3",
+    "bytes": 5637442,
+    "sha256": "96d13db9584407025a3026a83032367f4e859cf59a3ed16d81bd89fb609af56c",
+    "program": 57,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 57,
+    "range": [
+      24,
+      69
+    ],
+    "aliases": [
+      "bass trombone"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 80
+  },
+  {
+    "id": "bassoon",
+    "name": "Fagot",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Twee rietbladen trillen tegen elkaar en brengen de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISbassoon.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "bassoon.sf3",
+    "bytes": 3975142,
+    "sha256": "48fdcdeea56567d9f2284d1a8a4e7d24ce9cccd3d00d42d7a3a26f28844da689",
+    "program": 70,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 70,
+    "range": [
+      34,
+      74
+    ],
+    "defaultFor": 70,
+    "aliases": [
+      "bassoon"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "bongos",
+    "name": "Bongo’s",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "Vingers slaan een hoog en een laag vel met open en gedempte accenten. Beide trommen hebben eigen opnamen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Bongos.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "2727f3eef5f57e79745316590292b8618ef9335c616bdde072b5a4a8fffb2e29"
+    },
+    "file": "bongos.sf3",
+    "bytes": 364488,
+    "sha256": "092edd352ab62fc8bfc08001800d2c4fcb376ae9935efd3c987e3f67374d61d5",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 62,
+    "range": [
+      60,
+      65
+    ],
+    "aliases": [
+      "bongos"
+    ],
+    "techniques": [
+      "Open hoog · MIDI 60",
+      "Open laag · MIDI 61",
+      "Gedempte slagen en roffels"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "button-accordion-hohner",
+    "name": "Knopaccordeon · Hohner HN",
+    "family": "Vrije-rietblazers",
+    "category": "aerophone",
+    "excitation": "De balg stuurt lucht langs de vrije rieten. De knoppen kiezen welk riet klinkt; de continue luchtstroom draagt de toon.",
+    "source": {
+      "name": "Jeff Stauffer · FreePats",
+      "url": "https://freepats.zenvoid.org/Organ/accordion.html",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-Hohner-Accordion-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/freepats/button-accordion-HN/d70d16456fd99305d1c24c612b205ab38846eb0f/LICENSE.txt",
+      "recording": "Opgenomen door Jeff Stauffer, november 2023; voorbereid door michael02022.",
+      "revision": "d70d16456fd99305d1c24c612b205ab38846eb0f",
+      "patchSha256": "1f273b331061ca72e32321b3673fdff1c66d056a0877456f1ed1499781fec36c"
+    },
+    "file": "button-accordion-hohner.sf3",
+    "bytes": 541542,
+    "sha256": "1262781b7bd7633a566c2b9fb50d9acb3e665028d0d86cb50a65ee496989791b",
+    "program": 21,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 101,
+    "range": [
+      47,
+      79
+    ],
+    "defaultFor": 21,
+    "aliases": [
+      "accordeon",
+      "button accordion",
+      "Hohner"
+    ],
+    "techniques": [
+      "Aangehouden toon met balg"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 60
+  },
+  {
+    "id": "cabasa",
+    "name": "Cabasa",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Kralen schuren over een geribbelde cilinder of worden in één korte beweging aangeslagen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Cabasa.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "338d32a0b389da1408841295e50e550934d9611a01303ba1b7a2b8cff7f31f92"
+    },
+    "file": "cabasa.sf3",
+    "bytes": 41862,
+    "sha256": "3294da53b79b03d61b39a788fde2a2fea775ae224624c64644e65d9451fee594",
+    "program": 69,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 47,
+    "range": [
+      60,
+      61
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "cajon",
+    "name": "Cajón",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "De handen slaan het houten voorblad. Een slag in het midden laat een lagere trilling horen dan een slag bij de rand.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Cajon.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "bdc522d0142a5ff1cc1f893f81e24b4b0061db84cbe515230bbf74ccb63f58af"
+    },
+    "file": "cajon.sf3",
+    "bytes": 160366,
+    "sha256": "bdfc896f9240965d032a6e001d84255b1567d1d1815616b5adc1d1b1558cd8f5",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 50,
+    "range": [
+      60,
+      62
+    ],
+    "aliases": [
+      "cajon"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "cello-pizzicato",
+    "name": "Cello · pizzicato",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "Een vinger tokkelt de snaar. De aangeslagen snaar klinkt daarna uit.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MIScello.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "cello-pizzicato.sf3",
+    "bytes": 1862742,
+    "sha256": "a32022c8dcf5f49ba109ae1b58a3934a741f4a4840bbf19a15e64e3271fa4a7a",
+    "program": 45,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 42,
+    "range": [
+      36,
+      80
+    ],
+    "aliases": [
+      "cello"
+    ],
+    "techniques": [
+      "pizzicato"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 38,
+    "techniqueOf": "cello",
+    "technique": "pizzicato"
+  },
+  {
+    "id": "cello",
+    "name": "Cello · arco",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "De haren van de strijkstok brengen de snaar met herhaalde wrijving in trilling.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MIScello.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "cello.sf3",
+    "bytes": 4238078,
+    "sha256": "d07e5dbb685f129484e5d08f88f2b45ae15feede4508cda628512cd206ff917b",
+    "program": 42,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 42,
+    "range": [
+      36,
+      80
+    ],
+    "defaultFor": 42,
+    "aliases": [
+      "cello"
+    ],
+    "techniques": [
+      "arco"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 90
+  },
+  {
+    "id": "chamber-organ",
+    "name": "Kamerorgel · renaissance 8-voetsregister",
+    "family": "Toetsinstrumenten",
+    "category": "aerophone",
+    "excitation": "De toets opent de luchttoevoer naar een pijp. Het kleine orgel en het 8-voetsregister geven een minder massieve klank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Renaissance%20Organ%20-%208'.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "402a46530f4c2130c77f673667c40dff25f6adedd9e88f29fc2a38ff50ee598b"
+    },
+    "file": "chamber-organ.sf3",
+    "bytes": 1606016,
+    "sha256": "ebcb368aa2f4f131d259f056f0e9af37266556daa741a33037a6594e9d00bdda",
+    "program": 19,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 15,
+    "range": [
+      36,
+      89
+    ],
+    "aliases": [
+      "renaissanceorgel",
+      "chamber organ"
+    ],
+    "techniques": [
+      "8-voetsregister"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "clarinet-bb",
+    "name": "Klarinet in Bes",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk en brengt de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISBbclarinet.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "clarinet-bb.sf3",
+    "bytes": 3825168,
+    "sha256": "79366b5290f8d4e5631ea6f1b69a8e77555eb81511296a382e7635794455f141",
+    "program": 71,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 71,
+    "range": [
+      50,
+      96
+    ],
+    "defaultFor": 71,
+    "aliases": [
+      "clarinet",
+      "Bb klarinet"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "clarinet-eb",
+    "name": "Klarinet in Es",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk en brengt de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISEbclarinet.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "clarinet-eb.sf3",
+    "bytes": 3413002,
+    "sha256": "2e8bcc0067c5d6cd42a8198451a6b6e5caeaf4cb778c8567a21965ce84853924",
+    "program": 71,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 71,
+    "range": [
+      55,
+      95
+    ],
+    "aliases": [
+      "Eb klarinet"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "clash-cymbals",
+    "name": "Paar bekkens · handbekkens",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Twee bekkens slaan tegen elkaar. Elke dynamische laag heeft een eigen mate van ruis en metaalresonantie.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Clash%20Cymbals%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "6843b58894306a5feb219ffee35eea409c9d801cab1f6ef3691f8d08ef83ee5b"
+    },
+    "file": "clash-cymbals.sf3",
+    "bytes": 427664,
+    "sha256": "413110b313cd8476346c561fc26fcbdca07cc7a742d2395fc263f5f98b01502d",
+    "program": 14,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 53,
+    "range": [
+      60,
+      62
+    ],
+    "aliases": [
+      "orkestbekkens",
+      "crash cymbals"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "classical-nylon-guitar-pick",
+    "name": "Klassieke gitaar · nylon met plectrum",
+    "family": "Gitaar",
+    "category": "chordophone",
+    "excitation": "Een plectrum trekt de nylon snaar los. Afzonderlijke zachte en harde plectrumaanslagen houden het ritselende begin en de klankkast hoorbaar.",
+    "source": {
+      "name": "Meta Creative Audio · Meta Open Sound",
+      "url": "https://github.com/facebookincubator/Meta-open-sound/tree/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-nylon-guitar",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Meta-Open-Sound-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681"
+    },
+    "file": "classical-nylon-guitar-pick.sf3",
+    "bytes": 5246310,
+    "sha256": "edbfc9ee5485194d5924ad753d8ac9dae5609b31b8d1902e00f1cb602b238fd0",
+    "program": 24,
+    "bankMSB": 117,
+    "bankLSB": 0,
+    "patchProgram": 27,
+    "range": [
+      40,
+      83
+    ],
+    "aliases": [
+      "nylongitaar plectrum",
+      "nylon pick"
+    ],
+    "techniques": [
+      "plectrum"
+    ],
+    "pitch": "pitched",
+    "techniqueOf": "classical-nylon-guitar",
+    "technique": "plectrum"
+  },
+  {
+    "id": "classical-nylon-guitar",
+    "name": "Klassieke gitaar · nylon",
+    "family": "Gitaar",
+    "category": "chordophone",
+    "excitation": "De vingers trekken de nylon snaren los. Het zachtere materiaal en de houten klankkast bepalen de ronde attack en natuurlijke uitdoving.",
+    "source": {
+      "name": "Meta Creative Audio · Meta Open Sound",
+      "url": "https://github.com/facebookincubator/Meta-open-sound/tree/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-nylon-guitar",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Meta-Open-Sound-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "revision": "514c926efecdb3c7812bf00eedf8e5c8d61dd681"
+    },
+    "file": "classical-nylon-guitar.sf3",
+    "bytes": 2444390,
+    "sha256": "e3674b90ffa2f862c7539ac9ef3ea370d441e8f7002927058f385c046dc4d801",
+    "program": 24,
+    "bankMSB": 117,
+    "bankLSB": 0,
+    "patchProgram": 24,
+    "range": [
+      40,
+      83
+    ],
+    "defaultFor": 24,
+    "aliases": [
+      "nylongitaar",
+      "akoestische gitaar",
+      "klassieke gitaar",
+      "nylon string",
+      "fingerstyle"
+    ],
+    "techniques": [
+      "vingeraanslag"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "claves",
+    "name": "Claves · houten stokken",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Twee harde houten stokken raken elkaar. De holle hand versterkt de korte resonante klik.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Claves.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "fb4487a8bd71f9fea599b1696dc37fb874d2fccd66e3ba193bcada13da3abddd"
+    },
+    "file": "claves.sf3",
+    "bytes": 46536,
+    "sha256": "3b9654ad76818836cb526f070e53ad03d1e9033ae9f29dea284110be4a15e1c3",
+    "program": 115,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 46,
+    "range": [
+      75,
+      75
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      75
+    ],
+    "oneShot": true,
+    "playbackKey": 75
+  },
+  {
+    "id": "concert-harp",
+    "name": "Pedaalharp",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "De vingers tokkelen de snaren. Voetpedalen veranderen de toonhoogte per toonklasse. De aanslag trekt weg in de klankkast.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Composite%20Chordophones/Concert%20Harp.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "7d202064c7d264edfc14a0d2d0a56e47c7689c0c5eb485bec677bd7281d643e7"
+    },
+    "file": "concert-harp.sf3",
+    "bytes": 3213160,
+    "sha256": "a8460a1901875d0aff621d194ca5036a6028baf3135027ce35be8913f8fcd8ab",
+    "program": 46,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 0,
+    "range": [
+      28,
+      102
+    ],
+    "defaultFor": 46,
+    "aliases": [
+      "concertharp",
+      "concert harp",
+      "pedal harp"
+    ],
+    "techniques": [
+      "Normale vingerpluk"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "conga",
+    "name": "Conga",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "De hand raakt vel, rand of centrum. De normale en gedempte slagen geven verschillende transiënten en resonanties.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Conga.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "57b2084d40e10964bbe2eee886f9dda56da57bb0f7ee477671d34fd452f8f3cc"
+    },
+    "file": "conga.sf3",
+    "bytes": 70770,
+    "sha256": "5ec648dfff7d72b5a9e359a386996554393d2718a645834e182e0d9c79e88e14",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 63,
+    "range": [
+      62,
+      63
+    ],
+    "aliases": [
+      "tumbadora"
+    ],
+    "techniques": [
+      "Open · MIDI 63",
+      "Gedempt · MIDI 62"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      62,
+      63
+    ],
+    "oneShot": true,
+    "playbackKey": 63
+  },
+  {
+    "id": "contrabass-tuba-c",
+    "name": "Contrabastuba in C",
+    "family": "Koperblazers",
+    "category": "aerophone",
+    "excitation": "De lippen trillen in een mondstuk. De lengte van de luchtkolom bepaalt de boventonen.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MIStuba.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "contrabass-tuba-c.sf3",
+    "bytes": 2768692,
+    "sha256": "484cbe958cc082e9b6307207354e65d82ea7c553397b17eb1467cd0b99c25cf7",
+    "program": 58,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 58,
+    "range": [
+      24,
+      60
+    ],
+    "defaultFor": 58,
+    "aliases": [
+      "CC tuba",
+      "C tuba",
+      "contrabas tuba"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 80
+  },
+  {
+    "id": "cowbell",
+    "name": "Koebel",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een stok raakt het metaal van de koebel. Open en gedempte aanslagen laten verschillende boventonen doorklinken.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Cowbells.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "ec0033776608ddeeeaaa678e4782609c5f5b34104dc387285ebfe3185ca58702"
+    },
+    "file": "cowbell.sf3",
+    "bytes": 101068,
+    "sha256": "50691ce912d97f7c5dac0bae0651d43de643589fd56bccaa4d5cec42bc79dda4",
+    "program": 113,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 57,
+    "range": [
+      60,
+      62
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "dan-tranh",
+    "name": "Đàn tranh",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "Een Vietnamese citer met verplaatsbare bruggen. Een plectrum geeft een scherpe aanzet. De snaar resoneert daarna vrij.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Dan%20Tranh%20-%20Normal.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "015fb028e7b7e4ab3357c6ada79ec20c77370864327b932788d616dba2e4875c"
+    },
+    "file": "dan-tranh.sf3",
+    "bytes": 1126762,
+    "sha256": "30f5800138c91aec7640a4da5b871296a19cdb64c88ac76f22b3a78d400e7015",
+    "program": 107,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 3,
+    "range": [
+      47,
+      84
+    ],
+    "aliases": [
+      "dan tranh",
+      "Vietnamese citer"
+    ],
+    "techniques": [
+      "Normaal getokkeld"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "darbuka",
+    "name": "Darbuka",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "De vingers slaan het vel van een bekertrom. Een slag in het midden geeft de lage toon, bij de rand klinkt een heldere tik.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Darbuka.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "faba0c3685d770793bd19620e00fb4fb677431eb7f98a830c7ad3048ea537b2c"
+    },
+    "file": "darbuka.sf3",
+    "bytes": 124212,
+    "sha256": "8cccb3820840f00f2346af97a09c67445650f62df4000a0f1692f3f847ec791c",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 64,
+    "range": [
+      60,
+      64
+    ],
+    "aliases": [
+      "doumbek",
+      "darbouka"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "didgeridoo",
+    "name": "Didgeridoo",
+    "family": "Blaasinstrumenten",
+    "category": "aerophone",
+    "excitation": "De lippen laten de luchtkolom in een open pijp trillen. Een aangehouden grondtoon draagt de boventonen die tong en mond kleuren.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Lip%20Aerophones/Didgeridoo.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "8b2598e44d8bd7704b21b25a4fc2cec049c548c4ed87124b074a6a0d429f7cd7"
+    },
+    "file": "didgeridoo.sf3",
+    "bytes": 338844,
+    "sha256": "8651a170384ac7231e4c99b0b0e8d5be1e4650853fd2bdc03cdb66d7fc91770a",
+    "program": 109,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 25,
+    "range": [
+      60,
+      71
+    ],
+    "techniques": [
+      "Aangehouden grondtoon · MIDI 68–70",
+      "Korte grondtoon · MIDI 67",
+      "Klap op de pijp · MIDI 71"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "oneShot": true,
+    "playbackKey": 68
+  },
+  {
+    "id": "double-bass-pizzicato",
+    "name": "Contrabas · pizzicato",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "Een vinger tokkelt de snaar. De aangeslagen snaar klinkt daarna uit.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISdoublebass.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "double-bass-pizzicato.sf3",
+    "bytes": 2858716,
+    "sha256": "71d2ccc92186cb742946156e53fa6c31a0716ea5f90a640e6ab1d5697e2bc1f6",
+    "program": 45,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 43,
+    "range": [
+      28,
+      67
+    ],
+    "aliases": [
+      "contrabas"
+    ],
+    "techniques": [
+      "pizzicato"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 38,
+    "techniqueOf": "double-bass",
+    "technique": "pizzicato"
+  },
+  {
+    "id": "double-bass",
+    "name": "Contrabas · arco",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "De haren van de strijkstok brengen de snaar met herhaalde wrijving in trilling.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISdoublebass.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "double-bass.sf3",
+    "bytes": 4370238,
+    "sha256": "f5ad966aa73509620447322482ed844e0ed0c036a7c204a7cf06243cd3162739",
+    "program": 43,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 43,
+    "range": [
+      28,
+      67
+    ],
+    "defaultFor": 43,
+    "aliases": [
+      "contrabas"
+    ],
+    "techniques": [
+      "arco"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 90
+  },
+  {
+    "id": "electric-bass-jazz",
+    "name": "Squier Jazz Bass · vingers",
+    "family": "Basgitaren",
+    "category": "chordophone",
+    "excitation": "Een getokkelde metalen snaar verandert het magnetische veld van de elementen. De opgenomen aanslag en uitklank verschillen per speelwijze.",
+    "source": {
+      "name": "Karoryfer Samples",
+      "url": "https://shop.karoryfer.com/pages/free-growlybass",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Karoryfer-Growlybass-CC0.txt",
+      "commit": "4f483268fc66b5a6d5781d421c0d11b8d08d3fc6",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "file": "electric-bass-jazz.sf3",
+    "bytes": 1642248,
+    "sha256": "0ecf72c3c7396557c082ea7c87b1dfddcf32929054aaa6c93ba671b61eaef3b0",
+    "program": 33,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 33,
+    "range": [
+      28,
+      47
+    ],
+    "defaultFor": 33,
+    "techniques": [
+      "vingeraanslag"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 35
+  },
+  {
+    "id": "electric-bass-rbx-pick",
+    "name": "Yamaha RBX · plectrum",
+    "family": "Basgitaren",
+    "category": "chordophone",
+    "excitation": "Een getokkelde metalen snaar verandert het magnetische veld van de elementen. De opgenomen aanslag en uitklank verschillen per speelwijze.",
+    "source": {
+      "name": "Andrea Biasior · FreePats",
+      "url": "https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-YR-CC0.txt",
+      "commit": "8dcb7ea9116f417273ef8c030d15e7b3aa654301",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "file": "electric-bass-rbx-pick.sf3",
+    "bytes": 431926,
+    "sha256": "ee9c2ec68cde1592983e363232c3171f308e7e2591a62fd1503c2751e8744d7e",
+    "program": 34,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 34,
+    "range": [
+      28,
+      42
+    ],
+    "defaultFor": 34,
+    "techniques": [
+      "plectrumaanslag"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 35
+  },
+  {
+    "id": "electric-bass-rbx",
+    "name": "Yamaha RBX · vingers",
+    "family": "Basgitaren",
+    "category": "chordophone",
+    "excitation": "Een getokkelde metalen snaar verandert het magnetische veld van de elementen. De opgenomen aanslag en uitklank verschillen per speelwijze.",
+    "source": {
+      "name": "Andrea Biasior · FreePats",
+      "url": "https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-YR-CC0.txt",
+      "commit": "8dcb7ea9116f417273ef8c030d15e7b3aa654301",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "file": "electric-bass-rbx.sf3",
+    "bytes": 472488,
+    "sha256": "56c0f25ef2c41f50cbca87e7fb735b5c9f4cd41a57d49587ccddba9f4fed2364",
+    "program": 33,
+    "bankMSB": 115,
+    "bankLSB": 0,
+    "patchProgram": 33,
+    "range": [
+      28,
+      41
+    ],
+    "techniques": [
+      "vingeraanslag"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 35
+  },
+  {
+    "id": "flute-c-vibrato",
+    "name": "Dwarsfluit in C · vibrato",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISflute.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "flute-c-vibrato.sf3",
+    "bytes": 3599346,
+    "sha256": "d8932929908ab87cbb49a6a903bcd087d0adf833ca704ad13a16abaa327d94be",
+    "program": 73,
+    "bankMSB": 116,
+    "bankLSB": 0,
+    "patchProgram": 73,
+    "range": [
+      59,
+      97
+    ],
+    "techniques": [
+      "vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65,
+    "techniqueOf": "flute-c",
+    "technique": "vibrato"
+  },
+  {
+    "id": "flute-c",
+    "name": "Dwarsfluit in C",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISflute.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "flute-c.sf3",
+    "bytes": 3350410,
+    "sha256": "3b2f613bdf59eb5043215329d9c1706f27e781a9b0c011eb723563d0ccc4f2a6",
+    "program": 73,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 73,
+    "range": [
+      59,
+      97
+    ],
+    "defaultFor": 73,
+    "aliases": [
+      "fluit",
+      "flute"
+    ],
+    "techniques": [
+      "aangehouden toon zonder vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "fm-clavisynth",
+    "name": "FM-klavecimbelsynth · Yamaha TX81Z",
+    "family": "Elektrofonen",
+    "category": "electrophone",
+    "excitation": "FM-operatoren geven een kort, helder tokkelachtig spectrum. Het originele apparaat is bij verschillende toetskrachten opgenomen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Electrophones/TX81Z%20-%20Clavisynth.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "cc590ebc43b88b2f873dab2510a8291f3c28f91a1f9839cc318c047be7f0b907"
+    },
+    "file": "fm-clavisynth.sf3",
+    "bytes": 3344226,
+    "sha256": "866d5cf84c32bafb09baf81e6dd097cc954324d31709c5f3f05c572acb65d630",
+    "program": 7,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 29,
+    "range": [
+      36,
+      109
+    ],
+    "aliases": [
+      "Clavisynth"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "fm-electric-piano",
+    "name": "FM-elektrische piano · Yamaha TX81Z",
+    "family": "Elektrofonen",
+    "category": "electrophone",
+    "excitation": "Digitale fase- en frequentiemodulatie vormt de toon. De opgenomen aanslagsterkten veranderen het heldere aanslagcomponent en de uitklank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Electrophones/TX81Z%20-%20FM%20Piano.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "67eabcd528859b18a20d1bb4e3e0bae6024f64d7d269dc8d60876514ab5024e5"
+    },
+    "file": "fm-electric-piano.sf3",
+    "bytes": 4321010,
+    "sha256": "06fc7120f571188ee7465aebf55e94fe1d8457df175ddf8de217c83d1a3c006f",
+    "program": 5,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 28,
+    "range": [
+      12,
+      97
+    ],
+    "defaultFor": 5,
+    "aliases": [
+      "FM piano",
+      "vieroperator-FM"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "fm-piano-1",
+    "name": "FM-piano 1 · Yamaha TX81Z",
+    "family": "Elektrofonen",
+    "category": "electrophone",
+    "excitation": "De preset Piano 1 van de digitale TX81Z gebruikt vier FM-operatoren. De verschillende aanslagsterkten komen uit diezelfde preset.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Electrophones/TX81Z%20-%20Piano%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "b21f1d06595309f89987076882729b6a17c776fe2768b60b2054191983ec73b6"
+    },
+    "file": "fm-piano-1.sf3",
+    "bytes": 3518658,
+    "sha256": "755dfc913992b702747763cf954eeb4403c196ec5239077bc7fac2304ad75197",
+    "program": 5,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 30,
+    "range": [
+      24,
+      109
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "frame-drum",
+    "name": "Lijsttrom",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "Vingertop en hand raken het vel van een ondiep raam. De aanslagplaats verandert lage resonantie en boventonen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Frame%20Drum.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "13173bcc33785f17a11d743286376d701aed1beaa2b0cd8a2f5fd629de0b6e0f"
+    },
+    "file": "frame-drum.sf3",
+    "bytes": 223226,
+    "sha256": "32aa289bcb50fbeb974d88fd066998d78ff0cdd6352dd1bcd328ee9681ebbb4f",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 65,
+    "range": [
+      60,
+      65
+    ],
+    "aliases": [
+      "frame drum"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "french-horn-f",
+    "name": "Hoorn in F",
+    "family": "Koperblazers",
+    "category": "aerophone",
+    "excitation": "De lippen trillen in een mondstuk. De lengte van de luchtkolom bepaalt de boventonen.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISFrenchhorn.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "french-horn-f.sf3",
+    "bytes": 3239264,
+    "sha256": "6bdc8be16bf3fd2112c467365f48ae5183f7a78a7254564c38e6e1740f158ed2",
+    "program": 60,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 60,
+    "range": [
+      34,
+      77
+    ],
+    "defaultFor": 60,
+    "aliases": [
+      "French horn",
+      "walthoorn"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 80
+  },
+  {
+    "id": "glockenspiel",
+    "name": "Klokkenspel",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Harde mallets slaan kleine metalen staven aan. De heldere boventonen en de metalen uitklank blijven hoorbaar.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Glockenspiel.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "3976ea1a3d5f145b8ee1ba051f224671bc0b1bd980c07248b017a219db48673c"
+    },
+    "file": "glockenspiel.sf3",
+    "bytes": 1081690,
+    "sha256": "f2193ce236c04f65e368343aabad653bf9c74cdb7bd5777eda9aa04a5a887da8",
+    "program": 9,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 35,
+    "range": [
+      79,
+      109
+    ],
+    "defaultFor": 9,
+    "aliases": [
+      "glockenspiel"
+    ],
+    "techniques": [
+      "Enkele aanslag met mallet"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "gong",
+    "name": "Gong",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een mallet raakt een hangende metalen schijf. De metaaltrilling heeft een lange, zich ontwikkelende uitklank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Gong%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "fa917b3389bfd2bbcfaec7ecbc5882f5db9b56e33b954f849622b02c58568e52"
+    },
+    "file": "gong.sf3",
+    "bytes": 421062,
+    "sha256": "2359cae15afe854740362ee30095dc6ca5471116714d935d6af87e54990664b6",
+    "program": 14,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 51,
+    "range": [
+      60,
+      60
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "grand-piano-kawai",
+    "name": "Vleugel · Kawai",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "Een vleugel waarvan de vilten hamers de horizontale snaren aanslaan. Zachte en harde opnamen bewaren het verschil in klankkleur.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Grand%20Piano%2C%20Kawai.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "b1d4cce59495b2126db043cfc9d8256313795677a5ceda4c24cdb9acaa379488"
+    },
+    "file": "grand-piano-kawai.sf3",
+    "bytes": 12347884,
+    "sha256": "812b31f33d48a9f437099779fd0ad6183d51ef30d5e781c8d6c4b7145923c0a9",
+    "program": 0,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 7,
+    "range": [
+      21,
+      108
+    ],
+    "aliases": [
+      "Kawai grand"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "grand-piano-steinway-b",
+    "name": "Vleugel · Steinway B",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "De toets beweegt een vilten hamer. Een sterkere aanslag brengt meer boventonen naar voren en de snaren blijven daarna resoneren.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "4cccb40dbbb16742a3308f5c96286e41eb7e2d51c4ad4b8a3418292c4c6b49e3"
+    },
+    "file": "grand-piano-steinway-b.sf3",
+    "bytes": 11374462,
+    "sha256": "11597d1877ed06b63ebbc56b29ad11ef9c8c2e5fdc388dbe2824b9fcdb55694b",
+    "program": 0,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 6,
+    "range": [
+      21,
+      108
+    ],
+    "defaultFor": 0,
+    "aliases": [
+      "vleugelpiano",
+      "concertvleugel",
+      "Steinway"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "guiro",
+    "name": "Güiro",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een stok schraapt langs groeven in de klankhuls. De snelheid verandert het patroon van het schrapende geluid.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Guiro.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "cfa34ee498aec3da0085529c89a663cb7ca04bacd0479a9c842373ea9bbb882c"
+    },
+    "file": "guiro.sf3",
+    "bytes": 109102,
+    "sha256": "205afdefb65ceed329f1d0f30a619be50ccc7ab453e1b908a3d610ba7a4476bd",
+    "program": 115,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 48,
+    "range": [
+      60,
+      63
+    ],
+    "aliases": [
+      "guiro"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "hand-chimes",
+    "name": "Handchimes",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Een klepel raakt de buis en geeft een langdurig uitklinkende, vrijwel zuivere toon.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Hand%20Chimes.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "dd2d6363ae0a617b72054f29ef4d10743e0b40f02601604668fef92a44c6aa35"
+    },
+    "file": "hand-chimes.sf3",
+    "bytes": 431128,
+    "sha256": "f4635bb02d623b1c5c87217a35f8076b0ad922b7a8284c55e0f10b2f52b75e2f",
+    "program": 14,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 37,
+    "range": [
+      60,
+      97
+    ],
+    "aliases": [
+      "hand chimes"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "harmonica-chromatic",
+    "name": "Mondharmonica · chromatisch",
+    "family": "Vrije-rietblazers",
+    "category": "aerophone",
+    "excitation": "In- en uitademen brengt vrije metalen rieten in trilling. Een schuif selecteert het tweede stel rieten voor halve tonen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Free%20Aerophones/Harmonica-Hohner-Super64%20-%20Normal.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "511d2267c1d7ee599b1e02f6632f86098a39fa1466fa1e1f5f0df0f60f90490d"
+    },
+    "file": "harmonica-chromatic.sf3",
+    "bytes": 1049880,
+    "sha256": "e52b1f989d99786a0f89b6d56f7aa627e347450d0ab0e50cf1a6af162b5ccc13",
+    "program": 22,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 22,
+    "range": [
+      48,
+      97
+    ],
+    "defaultFor": 22,
+    "aliases": [
+      "chromatische mondharmonica",
+      "Hohner Super 64"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "harmonica-diatonic-c",
+    "name": "Mondharmonica · diatonisch in C",
+    "family": "Vrije-rietblazers",
+    "category": "aerophone",
+    "excitation": "Blazen en zuigen activeren afzonderlijke vrije rieten in Richterstemming in C. De normale aanzet is opgenomen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-C%20-%20Normal.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "06caf9eb93bf14997ba202911147de1cec52b613e76e069fd317085192157d02"
+    },
+    "file": "harmonica-diatonic-c.sf3",
+    "bytes": 713556,
+    "sha256": "8c4dc0d56a2d695e2f966555f25cd2aaaf06eb5d33e20a04f9903daa32383862",
+    "program": 22,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 23,
+    "range": [
+      60,
+      97
+    ],
+    "aliases": [
+      "bluesharp C",
+      "Hohner Special 20 C"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "harmonica-diatonic-f",
+    "name": "Mondharmonica · diatonisch in F",
+    "family": "Vrije-rietblazers",
+    "category": "aerophone",
+    "excitation": "Vrije metalen rieten klinken door in- of uitademen. De Richterstemming in F gebruikt een eigen instrument en opnamen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Free%20Aerophones/Harmonica-Hohner-Special20-F%20-%20Normal.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "2a11a9925d10e25e932ca64333ebfe3640338088512ce0370e86e4832e77c9ae"
+    },
+    "file": "harmonica-diatonic-f.sf3",
+    "bytes": 827752,
+    "sha256": "cfce8ab705de7bcccfd0e476588d66c75af1022a7c224721776389ea96cca9e9",
+    "program": 22,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 24,
+    "range": [
+      65,
+      97
+    ],
+    "aliases": [
+      "bluesharp F",
+      "Hohner Special 20 F"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "harpsichord-english",
+    "name": "Klavecimbel · Engels",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "De toets laat een plectrum een snaar raken. Het normale register gebruikt de opgenomen Engelse bouw en resonantie.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Harpsichord%2C%20English%20-%20Normal.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "72a493a9e96a5ede3437c153360a38d0ab9b8dc0b1654dd3b6699507737034f4"
+    },
+    "file": "harpsichord-english.sf3",
+    "bytes": 945920,
+    "sha256": "ab3b2911e729548b2bb33ef960504d1a5afcd33744ddc62f740466ec84f9f1f1",
+    "program": 6,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 12,
+    "range": [
+      34,
+      89
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "harpsichord-flemish",
+    "name": "Klavecimbel · Vlaams 8-voetsregister",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "Een toets tokkelt de snaar via de springer. Het 8-voetsregister klinkt op de gewone toonhoogte.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Harpsichord%2C%20Flemish%20-%208'.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "4bad275f70895fe9b44a629eb7c1acb36491b467ce061f09557ec740b72b5a14"
+    },
+    "file": "harpsichord-flemish.sf3",
+    "bytes": 1158476,
+    "sha256": "634b0792452db6b52acfba21db5cfe10fc601c3455d050022f195a3a2a2aed25",
+    "program": 6,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 13,
+    "range": [
+      29,
+      84
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "harpsichord-french",
+    "name": "Klavecimbel · Frans",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "Een toets licht een springer op die de snaar tokkelt. De snaren geven de kenmerkende directe aanslag van dit Franse instrument.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Harpsichord%2C%20French.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "3b5fe793fd513e48475ea54519d8f480eb6744baeef57f581b9cbb61dbb0410e"
+    },
+    "file": "harpsichord-french.sf3",
+    "bytes": 1610978,
+    "sha256": "cd0ef2e659342c2be684516abd70a0e3bef58c16bb9f7304738499b751af2840",
+    "program": 6,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 11,
+    "range": [
+      24,
+      84
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "harpsichord-italian",
+    "name": "Klavecimbel · Italiaans",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "Bij een toetsdruk tokkelt een plectrum de snaar. De klank krijgt een heldere aanslag met weinig dynamisch verschil door toetskracht.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Harpsichord%2C%20Italian.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "f83b4ae3c8798d04ac2e079e534abd7aaa2150243c33d36472c535cb9b408cc1"
+    },
+    "file": "harpsichord-italian.sf3",
+    "bytes": 1925436,
+    "sha256": "25ef4eb16bff8d91891e070bd3d97ff45adc50dd2b739e60ea840e009734a22e",
+    "program": 6,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 10,
+    "range": [
+      29,
+      84
+    ],
+    "defaultFor": 6,
+    "aliases": [
+      "clavecimbel",
+      "harpsichord",
+      "klavecimbel"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "hi-hat",
+    "name": "Hi-hat",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "De voet opent of sluit de twee bekkens. Een stokaanzet klinkt kort gesloten en langer wanneer de bekkens openstaan.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "7eaca69ef812f765df37c2bff68f7776e5205e1c993b91ff11e3f6291f588081"
+    },
+    "file": "hi-hat.sf3",
+    "bytes": 195744,
+    "sha256": "b1c9ff8d4251acf3ca05215109efa0d1874576bbdf820e0591a6abca425c45ec",
+    "program": 119,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 55,
+    "range": [
+      42,
+      46
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "oneShot": true,
+    "playbackKey": 42
+  },
+  {
+    "id": "hohner-pianet-t",
+    "name": "Elektrische piano · Hohner Pianet T",
+    "family": "Elektromechanische toetsen",
+    "category": "electrophone",
+    "excitation": "Kleefkussentjes trekken elk een metalen tong omhoog. Wanneer die loskomt, zet de trillende tong via een elektromagnetische pickup zijn klank om in een elektrisch signaal.",
+    "source": {
+      "name": "Greg Sullivan · kinwie",
+      "url": "https://github.com/sfzinstruments/GregSullivan.E-Pianos/blob/8c3e581acda3594b553948ff0222d4f84a698376/Pianet%20T/Pianet%20T.sfz",
+      "license": "CC-BY-3.0",
+      "licenseFile": "recordings/Greg-Sullivan-E-Pianos-CC-BY-3.txt",
+      "licenseSha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "licenseUrl": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376/LICENSE",
+      "attribution": "E-Pianos by Greg Sullivan, SFZ mapping by kinwie. CC BY 3.0 Unported, https://creativecommons.org/licenses/by/3.0/. Guitarist Companion adapted attack alignment, levels and SF3 encoding.",
+      "revision": "8c3e581acda3594b553948ff0222d4f84a698376",
+      "patchSha256": "b2e19dade862de8b8f7c6b9e184ace232714df8692368d5c4de07b75531ca86e"
+    },
+    "file": "hohner-pianet-t.sf3",
+    "bytes": 1915816,
+    "sha256": "2e5ce910e2b74b2fda07deaea1bcde853600278ef29cd12d4d834971e68758cc",
+    "program": 4,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 104,
+    "range": [
+      29,
+      88
+    ],
+    "aliases": [
+      "Pianet",
+      "plucked reed"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "kalimba-ke",
+    "name": "Kalimba · Kenia",
+    "family": "Tokkelidiofonen",
+    "category": "idiophone",
+    "excitation": "De duimen plukken metalen tongen boven een klankbord. De lengte van iedere tong bepaalt de toonhoogte.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "29fb4d6e1a02e05170a6bb921510d1862e5727cb903a3f24fd866b2c320dc4a9"
+    },
+    "file": "kalimba-ke.sf3",
+    "bytes": 535360,
+    "sha256": "db54042edf4ffa7b9ed8440f0dd2f22fe6fd080386a545870256ed223e6e53ff",
+    "program": 108,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 39,
+    "range": [
+      59,
+      84
+    ],
+    "defaultFor": 108,
+    "aliases": [
+      "duimpiano",
+      "kalimba Kenia"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "kalimba-tz",
+    "name": "Kalimba · Tanzania",
+    "family": "Tokkelidiofonen",
+    "category": "idiophone",
+    "excitation": "Aangeslagen metalen tongen dragen hun eigen stemmingen en resonantie van dit Tanzaniaanse exemplaar.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "3baf7f72f4dcb0972fe90f2aaff8a00747955639336828d4b5c6e15f75cf3da9"
+    },
+    "file": "kalimba-tz.sf3",
+    "bytes": 453504,
+    "sha256": "5bf00da456b93cc5a4acb980d3d202a2ef1dd99979a63c42dd5f343338f923b3",
+    "program": 108,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 40,
+    "range": [
+      43,
+      98
+    ],
+    "aliases": [
+      "kalimba Tanzania"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "lever-harp",
+    "name": "Keltische haakharp",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "Kortere snaren met individuele haakjes. De vingers tokkelen de snaar met een eigen aanslag en uitklank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Composite%20Chordophones/Folk%20Harp.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "51787cb61af7cf75b12cf780a4bc7dc4c8b27b26a6076e24a26156df22fb4eaf"
+    },
+    "file": "lever-harp.sf3",
+    "bytes": 3723404,
+    "sha256": "2516e9e77acc3b078189b741de0bbc5ee92d51d1ec553856a577b3c188f66901",
+    "program": 46,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 1,
+    "range": [
+      36,
+      93
+    ],
+    "aliases": [
+      "folk harp",
+      "lever harp",
+      "keltische harp"
+    ],
+    "techniques": [
+      "Normale vingerpluk"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "marimba",
+    "name": "Marimba",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Houten staven en buisresonatoren geven een diepe toon. De klank sterft uit nadat de mallet de toonstaaf heeft geraakt.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Marimba.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "8d13762fc61641976b09332b72d2c220cab41c21e9ce7e844e20797e1c8a8ea3"
+    },
+    "file": "marimba.sf3",
+    "bytes": 443658,
+    "sha256": "60e246fc8c6f3107bde23fcf738886ed2b7b891b1ef561761f522cac95bc776e",
+    "program": 12,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 32,
+    "range": [
+      41,
+      97
+    ],
+    "defaultFor": 12,
+    "techniques": [
+      "Enkele aanslag met mallet"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "mbira-dzavadzimu",
+    "name": "Mbira dzavadzimu · Nyamaropa in B",
+    "family": "Tokkelidiofonen",
+    "category": "idiophone",
+    "excitation": "De duimen plukken metalen tongen in meerdere rijen. Hun lengte, stemming en resonantie geven de mbira zijn eigen klank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "504bb03b04f7c122d65af37c7b26069a1905c03ea29aadcf112b5f387ebc603f"
+    },
+    "file": "mbira-dzavadzimu.sf3",
+    "bytes": 588228,
+    "sha256": "f7e56c5b3602a4e7470f50dea37c0c4fd5a437dcb8d231bfbdcf48d5d55db686",
+    "program": 108,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 41,
+    "range": [
+      46,
+      86
+    ],
+    "aliases": [
+      "Zimbabwe",
+      "mbira dzavadzimu"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "mbira-mavembe",
+    "name": "Mbira mavembe · Gandanga in G",
+    "family": "Tokkelidiofonen",
+    "category": "idiophone",
+    "excitation": "De tongen worden met duim of vinger getokkeld. Gandanga gebruikt een andere stemming dan Nyamaropa.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Mbira%20Mavembe%20(Gandanga)%2C%20Zimbabwe%2C%20Low%20G.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "ad08e0ede67225f3a1732e4b67f068c1acc3e2b705d6c2cab97d7809ab66224e"
+    },
+    "file": "mbira-mavembe.sf3",
+    "bytes": 1307110,
+    "sha256": "b4606ebb13d26a8644d59a79ff0da706293305e62d72427a2c51425bb3f80a68",
+    "program": 108,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 42,
+    "range": [
+      46,
+      82
+    ],
+    "aliases": [
+      "Zimbabwe",
+      "Gandanga"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "nyunga-nyunga",
+    "name": "Nyunga Nyunga · Mozambique in F",
+    "family": "Tokkelidiofonen",
+    "category": "idiophone",
+    "excitation": "De metalen tongen van het instrument staan in twee rijen en worden met de duimen in trilling gebracht.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Nyunga%20Nyunga%2C%20Mozambique%2C%20Low%20F.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "8e18fe52303147ae0e8da6b9761803c7742b0f1a9670599fcf0270610700a895"
+    },
+    "file": "nyunga-nyunga.sf3",
+    "bytes": 627234,
+    "sha256": "78695eaca78dee02594c71d4b1952171aa27da556af4cb93a4b910fe60fb63a9",
+    "program": 108,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 43,
+    "range": [
+      53,
+      78
+    ],
+    "aliases": [
+      "nyunga nyunga",
+      "mbira"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "oboe",
+    "name": "Hobo",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Twee rietbladen trillen tegen elkaar en brengen de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISoboe.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "oboe.sf3",
+    "bytes": 2537318,
+    "sha256": "2c9f1adeaba216ca596be418018ea695d684b3131cd2fc8fd367ef092210f58f",
+    "program": 68,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 68,
+    "range": [
+      58,
+      92
+    ],
+    "defaultFor": 68,
+    "aliases": [
+      "oboe"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "ocarina-alto",
+    "name": "Ocarina · standaardformaat",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Lucht blaast langs een rand en resoneert vooral in een gesloten kamer. De open toongaten veranderen die resonantie.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Typical%20-%20Sus.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "7d38daf8025e57245b50f817c9f256a6a414f70959cdc21d4151ccd77d3f24bc"
+    },
+    "file": "ocarina-alto.sf3",
+    "bytes": 669330,
+    "sha256": "d542b3370cabe9125fefb44c169f06aacda12e933dc4bf6e419673ac8a9d30fe",
+    "program": 79,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 20,
+    "range": [
+      69,
+      86
+    ],
+    "defaultFor": 79,
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "ocarina-small",
+    "name": "Ocarina · klein",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een kleine gesloten kamer resoneert op hogere tonen wanneer lucht langs de blaasrand stroomt.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Ocarina%2C%20Small%20-%20Sustain.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "19e924123d22ffb79198d25e6783e41d8557379af3d8312346fa95742573ed44"
+    },
+    "file": "ocarina-small.sf3",
+    "bytes": 825630,
+    "sha256": "dcaed8c0e1cb12fa239dec2d4aafadc82909044286b437d12f8c67d8b93b7d69",
+    "program": 79,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 21,
+    "range": [
+      81,
+      97
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "piccolo-c-staccato",
+    "name": "Piccolo in C · staccato",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+    "source": {
+      "name": "Versilian Studios · VS Chamber Orchestra 2 Community Edition",
+      "url": "https://versilian-studios.com/vsco-community/",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/VSCO2-CE-CC0.txt",
+      "commit": "28092772094b2d9f1148d84cea97f4545b8c687d",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    "file": "piccolo-c-staccato.sf3",
+    "bytes": 45320,
+    "sha256": "9dbb7e6cea20c3daf51708b1952330e87f9d5c424d8540aa1ce2a5a2fdea249b",
+    "program": 72,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 72,
+    "range": [
+      82,
+      106
+    ],
+    "techniques": [
+      "staccato"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 65,
+    "techniqueOf": "piccolo-c",
+    "technique": "staccato"
+  },
+  {
+    "id": "piccolo-c",
+    "name": "Piccolo in C",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een luchtstraal trilt langs een scherpe rand in het mondgat.",
+    "source": {
+      "name": "Versilian Studios · VS Chamber Orchestra 2 Community Edition",
+      "url": "https://versilian-studios.com/vsco-community/",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/VSCO2-CE-CC0.txt",
+      "commit": "28092772094b2d9f1148d84cea97f4545b8c687d",
+      "licenseSha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+    },
+    "file": "piccolo-c.sf3",
+    "bytes": 159070,
+    "sha256": "44fed2e1bc233898739b4a9d2bb1b325302771388b956bb05c08dff7c417933a",
+    "program": 72,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 72,
+    "range": [
+      79,
+      103
+    ],
+    "defaultFor": 72,
+    "aliases": [
+      "piccolo",
+      "kleine dwarsfluit"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "pipe-organ",
+    "name": "Pijporgel · hoofdwerk",
+    "family": "Toetsinstrumenten",
+    "category": "aerophone",
+    "excitation": "Wind stroomt door de orgelpijp zodra de toets een klep opent. De samenstelling van de registers bepaalt de klanksterkte en boventonen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Pipe%20Organ%20-%20Loud.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "6fb466b55f61396bcd352c10974de9e00a24aa96936b45bf3754a565fe3384b5"
+    },
+    "file": "pipe-organ.sf3",
+    "bytes": 1964364,
+    "sha256": "3aaf69c95d2f098c2e76906379ea895127fab17e64f7c0fca097f260e99a5f08",
+    "program": 19,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 14,
+    "range": [
+      36,
+      97
+    ],
+    "defaultFor": 19,
+    "aliases": [
+      "kerkorgel",
+      "pipe organ"
+    ],
+    "techniques": [
+      "Hoofdwerk"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "psaltery-bowed",
+    "name": "Psalterium · gestreken",
+    "family": "Strijkinstrumenten",
+    "category": "chordophone",
+    "excitation": "Een strijkstok houdt één draad aan de buitenkant van het psalterium in trilling. De aanzet bouwt geleidelijk op.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked%20-%20LongBow.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "7b5ca2ba88ec736aacbe594701ae4ba3abc2563b2122be772e9b4cbbb22e4ab8"
+    },
+    "file": "psaltery-bowed.sf3",
+    "bytes": 815952,
+    "sha256": "a68674b7f79ac1fa4d7af79ccb813904f1a7de110417e6b6cb73bcef9da357da",
+    "program": 110,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 5,
+    "range": [
+      67,
+      91
+    ],
+    "aliases": [
+      "bowed psaltery"
+    ],
+    "techniques": [
+      "Lange streek"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "psaltery-plucked",
+    "name": "Psalterium · getokkeld",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "De getokkelde draad klinkt direct aan en sterft uit tegen het klankblad.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked%20-%20Pluck.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "d173008e64f1b00fd42bae4b11c1151f6ff2ca9fb21c29d9c8fa66cc9bf6e071"
+    },
+    "file": "psaltery-plucked.sf3",
+    "bytes": 386722,
+    "sha256": "ee646f73527d9400a98fb0aa0d2b6fe0df739cc3a569c33a7950aaeea82c3f93",
+    "program": 15,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 4,
+    "range": [
+      67,
+      91
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "quinto",
+    "name": "Quinto",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "De kleinere, hoog gestemde congavariant reageert scherp op vingerslagen. Iedere slag gebruikt de opname van de quinto.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Conga.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "57b2084d40e10964bbe2eee886f9dda56da57bb0f7ee477671d34fd452f8f3cc"
+    },
+    "file": "quinto.sf3",
+    "bytes": 65676,
+    "sha256": "fe899279487d651fe5f97e9178a343aca37570500217267136a22043ba595e97",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 68,
+    "range": [
+      62,
+      63
+    ],
+    "techniques": [
+      "Open · MIDI 63",
+      "Gedempt · MIDI 62"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      62,
+      63
+    ],
+    "oneShot": true,
+    "playbackKey": 63
+  },
+  {
+    "id": "recorder-alto",
+    "name": "Altblokfluit in F",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Adem raakt het labium via het windkanaal. De langere luchtkolom geeft de altblokfluit zijn lagere, ronde klank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder%20-%20Sustain.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "5e5477d23697a3e98efe6521a0ea682e8765daac26a248772366f02de6c1ab7d"
+    },
+    "file": "recorder-alto.sf3",
+    "bytes": 1093310,
+    "sha256": "da35647822f80792ab6e37d43801fdb7a27e72b26d5cc84bd14b2a36f431d64f",
+    "program": 74,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 17,
+    "range": [
+      65,
+      91
+    ],
+    "aliases": [
+      "alto recorder"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "recorder-bass",
+    "name": "Basblokfluit in F",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een lange pijp met grote openingen geeft lage boventonen met de zachte ademaanzet van een blokfluit.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Baroque%20Bass%20Recorder%20-%20Sustain.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "e849ef15e8c0e555285108a7f6bb723089a04150ded28046b19401efa338d988"
+    },
+    "file": "recorder-bass.sf3",
+    "bytes": 852608,
+    "sha256": "4132717066dbe1b79db2b7d5b30f21f1e33dfcd614f10611915c6f908a8f63bd",
+    "program": 74,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 19,
+    "range": [
+      53,
+      79
+    ],
+    "aliases": [
+      "bass recorder"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "recorder-soprano",
+    "name": "Sopraanblokfluit in C",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een windkanaal stuurt de adem tegen een labium. De vingerzetting verandert de effectieve lengte van de luchtkolom.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Baroque%20Soprano%20Recorder%20-%20Sustain.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "f56f6e1913e422a9d0acd439b03ba327848127e96614da8f1de2c7804a06e171"
+    },
+    "file": "recorder-soprano.sf3",
+    "bytes": 1200574,
+    "sha256": "1805673c31f4851df50f2627ddd3d10b06ea59fdd758fe16274b86414153b794",
+    "program": 74,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 16,
+    "range": [
+      72,
+      98
+    ],
+    "defaultFor": 74,
+    "aliases": [
+      "blokfluit",
+      "soprano recorder"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "recorder-tenor",
+    "name": "Tenorblokfluit in C",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Het labium zet een langere luchtkolom in trilling. De openingen regelen de noten in het tenorregister.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Edge-blown%20Aerophones/Baroque%20Tenor%20Recorder%20-%20Sustain.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "4cd67ae5101e7193812823046784602c057224d66059697d13e1e6fa4d9e0d49"
+    },
+    "file": "recorder-tenor.sf3",
+    "bytes": 1115890,
+    "sha256": "660423943a05f91d36f60b1133b653d68a3270e158997509ef250881d3df97a5",
+    "program": 74,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 18,
+    "range": [
+      60,
+      86
+    ],
+    "aliases": [
+      "tenor recorder"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "rope-tension-snare",
+    "name": "Touwgespannen snaredrum",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "Touwen spannen de vellen van de trom. Slagstok en aangespannen snaarmat geven de kenmerkende marsklank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Rope%20Tension.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "08bccacb4444a9a4f3163f1a04078e462f702f4d0b3f58ad95d90d93ccee12b9"
+    },
+    "file": "rope-tension-snare.sf3",
+    "bytes": 284664,
+    "sha256": "e351c6c0debb46cdbdf0b70d6eb6789fa3d410af049e2198825e5fa780594d3c",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 61,
+    "range": [
+      60,
+      65
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "saxello-bb",
+    "name": "Saxello in Bes",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Enkel riet en een grotendeels rechte sopraansaxboring met gebogen hals en schuin geplaatste beker.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Reed%20Aerophones/Saxello%20-%20Non-Vibrato.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "014f8a80f05a54258bf0127cfa20b9c9df09fac531728ea945cd51f124340c9d"
+    },
+    "file": "saxello-bb.sf3",
+    "bytes": 1153858,
+    "sha256": "7c1ddd2dd4c8bda148f452d34aa3cdf7ada3659037e97d913312d88daba92783",
+    "program": 64,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 27,
+    "range": [
+      58,
+      89
+    ],
+    "aliases": [
+      "saxello"
+    ],
+    "techniques": [
+      "Aangehouden toon zonder vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "shaker-small",
+    "name": "Shaker · klein",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Korrels raken de schaal bij iedere schudbeweging. De richting en aanslagduur geven verschillende ruispatronen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Shaker%2C%20Small.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "c28b6db49b2747dbe3f0a53d16a22383b213b26a25b0518ed3a333ad91ed33a8"
+    },
+    "file": "shaker-small.sf3",
+    "bytes": 143510,
+    "sha256": "f4985e92f29f62d95b35de29f8c0a009bed1b5ae091206fbac619abedf3f3b37",
+    "program": 69,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 56,
+    "range": [
+      60,
+      67
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "snare-drum",
+    "name": "Snaredrum",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "Slagstokken raken het slagvel. Snaren tegen het resonantievel geven het kenmerkende ratelende geluid.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Modern%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "e731950940683b944bbae86307b3c1ad6693724818b8ea862ff83c032dc4316f"
+    },
+    "file": "snare-drum.sf3",
+    "bytes": 673552,
+    "sha256": "fbcfdcb6d70dbecb0919d048b8b6a7eea5a83edac933966222123f6e79990c68",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 60,
+    "range": [
+      38,
+      65
+    ],
+    "aliases": [
+      "kleine trom",
+      "snare"
+    ],
+    "techniques": [
+      "Met snaren · MIDI 38",
+      "Zonder snaren · MIDI 60",
+      "Roffel · MIDI 62/63"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      38,
+      60,
+      62,
+      63,
+      64,
+      65
+    ],
+    "oneShot": true,
+    "playbackKey": 38
+  },
+  {
+    "id": "soprano-sax-bb-vibrato",
+    "name": "Sopraansaxofoon in Bes · vibrato",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk en brengt de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISsopranosaxophone.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "soprano-sax-bb-vibrato.sf3",
+    "bytes": 3247740,
+    "sha256": "9e3cb65a9dda28d7fb9acb6323b94cfc4781a8afa84bf85382fbda24deb14d21",
+    "program": 64,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 64,
+    "range": [
+      56,
+      87
+    ],
+    "techniques": [
+      "vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65,
+    "techniqueOf": "soprano-sax-bb",
+    "technique": "vibrato"
+  },
+  {
+    "id": "soprano-sax-bb",
+    "name": "Sopraansaxofoon in Bes",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk en brengt de luchtkolom op gang.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISsopranosaxophone.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "soprano-sax-bb.sf3",
+    "bytes": 3218770,
+    "sha256": "87d5f0580c3bd22d18ef41f19e9b6eea052217c4509a8e87ae5c75add348dbf0",
+    "program": 64,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 64,
+    "range": [
+      56,
+      87
+    ],
+    "defaultFor": 64,
+    "aliases": [
+      "sopraansax",
+      "soprano saxophone"
+    ],
+    "techniques": [
+      "aangehouden toon zonder vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "steelpan-c-tenor",
+    "name": "Steelpan · C-tenor",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Twee stokken met rubberkoppen slaan de afzonderlijk gestemde velden van een stalen pan aan. Elk veld laat een eigen grondtoon en gekoppelde metaalmodi resoneren.",
+    "source": {
+      "name": "Jeff Learman · jSteelDrum",
+      "url": "https://github.com/sfzinstruments/jlearman.SteelDrum/blob/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/jSteelDrum-noxfade.sfz",
+      "license": "Unlicense",
+      "licenseFile": "recordings/Jeff-Learman-SteelPan-Unlicense.txt",
+      "licenseSha256": "88d9b4eb60579c191ec391ca04c16130572d7eedc4a86daa58bf28c6e14c9bcd",
+      "licenseUrl": "https://raw.githubusercontent.com/sfzinstruments/jlearman.SteelDrum/dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e/LICENSE",
+      "recording": "Eén handgemaakte chromatische C-tenorpan, 24 halve tonen, vijf dynamieklagen in de bron.",
+      "revision": "dc15a36ad69a43b0d240fcbd0cc78fbc61b2b47e",
+      "patchSha256": "ca3ebc7f72e171bc6fa7e48d3a9393d51381db0d6f6e86938001cdc930007888"
+    },
+    "file": "steelpan-c-tenor.sf3",
+    "bytes": 3012380,
+    "sha256": "b2bcd92e998d597bedb6c1802809d40d87334e1f119efd8d3ac6ae2813b586f6",
+    "program": 114,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 102,
+    "range": [
+      60,
+      83
+    ],
+    "defaultFor": 114,
+    "aliases": [
+      "steel drum",
+      "steelpan",
+      "tenor pan"
+    ],
+    "techniques": [
+      "Enkele malletaanslag"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "strumstick",
+    "name": "Strumstick",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "Een lichte langhalsluit met drie snaren. De vinger trekt de snaar zijwaarts en geeft een korte heldere aanslag.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Composite%20Chordophones/Strumstick.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "450e4ab1a58136191b51dadd2de5c3f0ddb01edacfbcb3fb28e8b619defd3a09"
+    },
+    "file": "strumstick.sf3",
+    "bytes": 1481658,
+    "sha256": "c21b05d4daa05db1a0adaa62a547173da797087af2c82c914173867ded3b9fd4",
+    "program": 25,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 2,
+    "range": [
+      48,
+      84
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "suspended-cymbal",
+    "name": "Hangend bekken",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een slag op één hangend bekken zet het metaal in trilling. De opgenomen aanslagen en roffels hebben een lange uitklank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "a45d64a46a0d7e04b35b3458a0efeb20e3d90bdd3b3b40dd57f9612a2ab786a2"
+    },
+    "file": "suspended-cymbal.sf3",
+    "bytes": 2093796,
+    "sha256": "3daaf1b95612d5b92c021778b33adf03c7b789412963035ece18d5f353907e3d",
+    "program": 14,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 54,
+    "range": [
+      60,
+      72
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ],
+    "oneShot": true,
+    "playbackKey": 64
+  },
+  {
+    "id": "tambourine",
+    "name": "Tamboerijn",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Bij een slag of schudbeweging botsen de schellen tegen elkaar. De aanslagvorm bepaalt de duur en het ritme.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Tambourine%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "88b4ffd83e6533850e6ced123515cc46fe928f8ffc7de1740608f240a4170ce0"
+    },
+    "file": "tambourine.sf3",
+    "bytes": 301220,
+    "sha256": "e1ae533223783accffba4032cd97c9b707e542c36b22e7050e99d9d36cad6983",
+    "program": 112,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 52,
+    "range": [
+      60,
+      62
+    ],
+    "aliases": [
+      "tambourine"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "tenor-sax-bb",
+    "name": "Tenorsaxofoon in Bes",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "Een enkel riet trilt tegen het mondstuk. Een langere conische buis geeft de tenorsax zijn lagere, volle toon.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Aerophones/Reed%20Aerophones/Tenor%20Saxophone%20-%20Non-Vibrato.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "c300ebf9c2fe84d9bb88cedf0fb9b10c044d1ae3310936fac4bda0703fd2be1b"
+    },
+    "file": "tenor-sax-bb.sf3",
+    "bytes": 5185660,
+    "sha256": "c5393468dbe09cf5124520dc3d71a993489c8ed614c7cb4cf54728bb8367b7ad",
+    "program": 66,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 26,
+    "range": [
+      44,
+      89
+    ],
+    "defaultFor": 66,
+    "aliases": [
+      "tenorsax",
+      "tenor saxophone"
+    ],
+    "techniques": [
+      "Aangehouden toon zonder vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "tenor-trombone",
+    "name": "Tenortrombone",
+    "family": "Koperblazers",
+    "category": "aerophone",
+    "excitation": "Trillende lippen brengen een luchtkolom op gang; de schuif wijzigt de lengte binnen dezelfde boventoon.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MIStenortrombone.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "tenor-trombone.sf3",
+    "bytes": 3921038,
+    "sha256": "53b38cc5f066c06c1b20af45dfb7d5eda544da3eb2254a93518f60eb5f56381f",
+    "program": 57,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 57,
+    "range": [
+      40,
+      72
+    ],
+    "defaultFor": 57,
+    "aliases": [
+      "tenor trombone",
+      "trombone"
+    ],
+    "techniques": [
+      "aangehouden toon"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 25
+  },
+  {
+    "id": "timpani",
+    "name": "Pauken",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "Een vilten mallet slaat een vel boven een ketel aan. De velspanning bepaalt de noot, met een afgeronde aanzet en lange resonantie.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Timpani%202%20-%20Scale.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "2e1953d4c3c79c187d312f4f93a7249f3024dbc5b4b69b8190c9d68925fb5ab4"
+    },
+    "file": "timpani.sf3",
+    "bytes": 789942,
+    "sha256": "9a8bf3efc0e0276d69f0a98627a57ed7dfce3aaeb4888c2dfb02289570768062",
+    "program": 47,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 58,
+    "range": [
+      38,
+      59
+    ],
+    "defaultFor": 47,
+    "aliases": [
+      "timpani",
+      "keteltrom"
+    ],
+    "techniques": [
+      "Enkele aanslag met mallet"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "tom-high",
+    "name": "Tom · hoog",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "De stok of zachte mallet slaat het vel van de hoge tom aan. De ketel versterkt de korte resonantie.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Tom%201.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "43a404f9a247b296694f06b9bf3f3d81b898518a24da7b16a3794f8e926c0eed"
+    },
+    "file": "tom-high.sf3",
+    "bytes": 265766,
+    "sha256": "229fe3762258ba0d08c371c64220f093b5c5a2c34ffe59f06933b990340c6e68",
+    "program": 117,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 66,
+    "range": [
+      64,
+      65
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      64,
+      65
+    ],
+    "oneShot": true,
+    "playbackKey": 64
+  },
+  {
+    "id": "tom-low",
+    "name": "Tom · laag",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "De grotere lage tom heeft een dieper resonantiegebied. De stokaanslag geeft de snelle transiënt.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Tom%202.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "de0b0524ec08f25a69427034fd60c3d6f88809622c248c276ff188bb9a59a479"
+    },
+    "file": "tom-low.sf3",
+    "bytes": 256054,
+    "sha256": "7c915d8a94500094a5e2fee6b54271bdc0e13a22c1cfbad32b145d5851be7ce3",
+    "program": 117,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 67,
+    "range": [
+      64,
+      65
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      64,
+      65
+    ],
+    "oneShot": true,
+    "playbackKey": 64
+  },
+  {
+    "id": "triangle",
+    "name": "Triangel",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een slagpen raakt gebogen staal. De open toon blijft resoneren en de hand kan die trilling dempen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Triangles.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "5a4ae070403e6778505aa5ea73a109a8fd72caccde18f5fd8ca0b3a33cc2574c"
+    },
+    "file": "triangle.sf3",
+    "bytes": 275460,
+    "sha256": "6fafc6b5e5a54d4494c652bb9a4579952f654ae4eacfebafbce07d0d6f7f4d20",
+    "program": 112,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 44,
+    "range": [
+      80,
+      84
+    ],
+    "techniques": [
+      "Gedempt · MIDI 80",
+      "Open · MIDI 81",
+      "Roffel · MIDI 82"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "oneShot": true,
+    "playbackKey": 81
+  },
+  {
+    "id": "trumpet-bb",
+    "name": "Trompet in Bes",
+    "family": "Koperblazers",
+    "category": "aerophone",
+    "excitation": "Trillende lippen in een ketelvormig mondstuk, met ventielen om extra buislengte in te schakelen.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISBbtrumpet.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "trumpet-bb.sf3",
+    "bytes": 3657350,
+    "sha256": "67d73ac232f8f10f36b997b1b204bdb18c7aa50fed80283c6afa8cd7e546cb4c",
+    "program": 56,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 56,
+    "range": [
+      52,
+      87
+    ],
+    "defaultFor": 56,
+    "aliases": [
+      "Bb trumpet",
+      "Bes-trompet"
+    ],
+    "techniques": [
+      "aangehouden toon zonder vibrato"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 25
+  },
+  {
+    "id": "trumpet-c",
+    "name": "Trompet in C · IRCAM",
+    "family": "Koperblazers",
+    "category": "aerophone",
+    "excitation": "Lippen brengen de luchtkolom in trilling. De ventielen verlengen de buis in stappen. De kortere C-buis klinkt op geschreven toonhoogte.",
+    "source": {
+      "name": "IRCAM Studio On Line · TinySOL",
+      "url": "https://doi.org/10.5281/zenodo.3632193",
+      "license": "CC-BY-4.0",
+      "licenseFile": "recordings/TinySOL-CC-BY-4.txt",
+      "licenseSha256": "dbbdd1925c6c4320339b7ecd7be2bb8e7340fb1b19f253755247526bf6fafa40",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "recording": "C-trompet uit IRCAM Studio On Line (Parijs, 1996–1999), ordinario zonder demper. De openbare catalogus vermeldt merk en model niet.",
+      "attribution": "TinySOL (2020), Carmine Emanuele Cella, Daniele Ghisi, Vincent Lostanlen, Fabien Lévy, Joshua Fineberg en Yan Maresz. Originele SOL-opnamen: IRCAM, Parijs. Versie 10.5281/zenodo.3632193, https://doi.org/10.5281/zenodo.3632193. Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/. Guitarist Companion verzorgde selectie, aanslaguitlijning, kalibratie van toonhoogte en niveaus, monoconversie, lussen en SF3-codering.",
+      "revision": "10.5281/zenodo.3632193",
+      "patchSha256": "138e32b5e605a9de9373d800186b15b8d24a8b48228bb27df0481472ae6c5beb"
+    },
+    "file": "trumpet-c.sf3",
+    "bytes": 8521480,
+    "sha256": "34693d248cbfe878e0059c5348eb26ea4296daa139fc5dc240bf960829002384",
+    "program": 56,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 107,
+    "range": [
+      54,
+      86
+    ],
+    "aliases": [
+      "C-trompet",
+      "C trumpet",
+      "Trompette en ut"
+    ],
+    "techniques": [
+      "Aangehouden solotoon zonder demper"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 65
+  },
+  {
+    "id": "tubular-bells",
+    "name": "Buisklokken",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Een hamer raakt de bovenkant van een hangende metalen buis. De buis blijft na de slag resoneren.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Tubular%20Bells%202.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "9ce2237fe3d23921500c6e537bb03b563b2a29dc7f9ba31c6b72bc49631208c6"
+    },
+    "file": "tubular-bells.sf3",
+    "bytes": 2157284,
+    "sha256": "1b8a32afa947181462fd3f81a8f9ca4f2852752c304fc6316ca7866c1d3f87e9",
+    "program": 14,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 36,
+    "range": [
+      60,
+      79
+    ],
+    "defaultFor": 14,
+    "aliases": [
+      "tubular bells",
+      "orkestklokken"
+    ],
+    "techniques": [
+      "Enkele aanslag met mallet"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "tumba",
+    "name": "Tumba",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "De grotere, laag gestemde congavariant krijgt zijn donkere toon door het brede gespannen vel en de diepe klankkast.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Conga.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "57b2084d40e10964bbe2eee886f9dda56da57bb0f7ee477671d34fd452f8f3cc"
+    },
+    "file": "tumba.sf3",
+    "bytes": 86786,
+    "sha256": "8458c737cf3be9a2081c58b7fc855de825c98a85c25bb52acea75e805e2bf2ef",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 69,
+    "range": [
+      62,
+      64
+    ],
+    "techniques": [
+      "Open · MIDI 64",
+      "Gedempt · MIDI 62"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      62,
+      64
+    ],
+    "oneShot": true,
+    "playbackKey": 64
+  },
+  {
+    "id": "ukulele-concert-kala",
+    "name": "Concertukulele · Kala KA-CE",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "De vingers tokkelen vier snaren. Het concertformaat heeft een mensuur tussen sopraan en tenor. De gebruikelijke hoge G-snaar geeft een gelaagde samenklank wanneer meerdere snaren samen klinken.",
+    "source": {
+      "name": "François W. Nel · Ukulele",
+      "url": "https://github.com/francoiswnel/Ukulele",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Francois-W-Nel-Kala-CC0.txt",
+      "licenseSha256": "0330d93b859d5a0d1004b150a30a19aa7e672682f806c4d4e8340a326927532d",
+      "licenseUrl": "https://raw.githubusercontent.com/francoiswnel/Ukulele/96afd02638d803b992069cd7c7dc16767e80f4c8/README.md",
+      "recording": "Eén Kala KA-CE concertukulele. Afzonderlijke getokkelde tonen, met in de bron aangegeven snaar en toonhoogte.",
+      "revision": "96afd02638d803b992069cd7c7dc16767e80f4c8",
+      "patchSha256": "0330d93b859d5a0d1004b150a30a19aa7e672682f806c4d4e8340a326927532d"
+    },
+    "file": "ukulele-concert-kala.sf3",
+    "bytes": 914788,
+    "sha256": "d74c84c65141618b1231570149e6ddaf08eec8c2f41772324ea01d037faeecf9",
+    "program": 24,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 108,
+    "range": [
+      60,
+      87
+    ],
+    "aliases": [
+      "concertukulele",
+      "concert ukulele",
+      "Kala KA-CE"
+    ],
+    "techniques": [
+      "Getokkelde noten in de eerste beschikbare snaarpositie"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "ukulele-tenor",
+    "name": "Tenorukulele · Flight Fireball",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "De vingers brengen de vier snaren in trilling. Het langere tenorformaat geeft de klankkast en snaren meer tijd om door te klinken. Een klop op de kast en een gedempte strum hebben afzonderlijke opnamen.",
+    "source": {
+      "name": "Mateusz Dąbrowski · FreePats",
+      "url": "https://freepats.zenvoid.org/GuitarFamily/ukulele.html",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-Ukulele-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/freepats/ukulele1/86d345f6f7b79a106ace98eca0da19b087786dba/LICENSE.txt",
+      "recording": "Flight Fireball-tenorukulele. De getokkelde tonen komen uit één sessie met dezelfde RØDE Podcaster-microfoon, positie en gain. De gedempte strum is in een afzonderlijke sessie met hetzelfde instrument opgenomen.",
+      "revision": "86d345f6f7b79a106ace98eca0da19b087786dba",
+      "patchSha256": "03c1758879cf937cf7d1dac86d560d16ec47e7fb1c82c4601a6f6476ee420f72"
+    },
+    "file": "ukulele-tenor.sf3",
+    "bytes": 392138,
+    "sha256": "03997160ef8a489181976fc5d0df4d335e8adb21d3f0b912ff30e42cf7aa9241",
+    "program": 24,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 100,
+    "range": [
+      47,
+      86
+    ],
+    "aliases": [
+      "ukulele",
+      "ukelele",
+      "tenor uke",
+      "Flight Fireball"
+    ],
+    "techniques": [
+      "Getokkelde toon",
+      "Klop op de kast · MIDI 47",
+      "Gedempte strum · MIDI 48"
+    ],
+    "pitch": "pitched",
+    "keys": [
+      47,
+      48,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ]
+  },
+  {
+    "id": "upright-piano-knight",
+    "name": "Staande piano · Knight",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "Verticaal snaarstel en klankbord. De vilten hamer geeft per aanslag een eigen verhouding tussen grondtoon en boventonen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Upright%20Piano%2C%20Knight.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "38a336299a5e98d8dc6cdb010a0efe600ab00968b2ad1af9003af7694b5e8297"
+    },
+    "file": "upright-piano-knight.sf3",
+    "bytes": 6295060,
+    "sha256": "64d523b033ea51b0d76aa1e9d9b623f0cd331ed92f3c8f7ce75e16e99eef4df8",
+    "program": 1,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 8,
+    "range": [
+      21,
+      108
+    ],
+    "aliases": [
+      "upright piano"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "upright-piano-yamaha",
+    "name": "Staande piano · Yamaha",
+    "family": "Toetsinstrumenten",
+    "category": "chordophone",
+    "excitation": "Vilten hamers slaan verticale snaren aan. De compacte kast geeft het instrument een andere resonantie dan een vleugel.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Upright%20Piano%2C%20Yamaha.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "740c779f936e04f6b2aa7c88c5a941a060c2365dd978c4a2c7bb358a309047a4"
+    },
+    "file": "upright-piano-yamaha.sf3",
+    "bytes": 1064418,
+    "sha256": "07a437fdfcdc18db632c2b2d634a2da2080d9e7f8b83fcef4a9bc085e5722e1d",
+    "program": 1,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 9,
+    "range": [
+      28,
+      100
+    ],
+    "aliases": [
+      "Yamaha upright"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "vibraphone-bowed",
+    "name": "Vibrafoon · gestreken",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Een strijkstok raakt de rand van de aluminium staaf. Wrijving laat de toon geleidelijk aanzwellen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Vibraphone%20-%20Bowed.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "304e09d434b181d9f1b48648cee246dc44568f36a92b81e7715098858c1f5245"
+    },
+    "file": "vibraphone-bowed.sf3",
+    "bytes": 498734,
+    "sha256": "e9f168cf056aad8d75df61e1331cc9f4c594cdcb909c98f89e43f53017704504",
+    "program": 11,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 34,
+    "range": [
+      57,
+      89
+    ],
+    "techniques": [
+      "Gestreken staaf"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
+  },
+  {
+    "id": "vibraphone",
+    "name": "Vibrafoon",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Zachte mallets slaan aluminium staven aan. De open resonatoren dragen de lange metaaltoon.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Vibraphone%20-%20Soft%20Mallets.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "92ff34fd739d14df29580f33421c54244121dc347e21d4263e58f3ce72c9b605"
+    },
+    "file": "vibraphone.sf3",
+    "bytes": 1429578,
+    "sha256": "84ada126de601fc3337946dae7dc218705017c2ff1a38fb3d029f053e0146a65",
+    "program": 11,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 33,
+    "range": [
+      53,
+      89
+    ],
+    "defaultFor": 11,
+    "aliases": [
+      "vibraphone"
+    ],
+    "techniques": [
+      "Zachte mallets"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "viola-pizzicato",
+    "name": "Altviool · pizzicato",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "Een vinger tokkelt de snaar. De aangeslagen snaar klinkt daarna uit.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISviola.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "viola-pizzicato.sf3",
+    "bytes": 954212,
+    "sha256": "0a5ae60a540a729da956e98ea99263a70225b9f2d33648088ee2dc9b03f65f83",
+    "program": 45,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 41,
+    "range": [
+      48,
+      88
+    ],
+    "aliases": [
+      "altviool"
+    ],
+    "techniques": [
+      "pizzicato"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 38,
+    "techniqueOf": "viola",
+    "technique": "pizzicato"
+  },
+  {
+    "id": "viola",
+    "name": "Altviool · arco",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "De haren van de strijkstok brengen de snaar met herhaalde wrijving in trilling.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISviola.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "viola.sf3",
+    "bytes": 3798618,
+    "sha256": "fa43ffe647ab388f4b1acfdb1627a2ee09eae7e3a311223924d60d46919bbd29",
+    "program": 41,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 41,
+    "range": [
+      48,
+      88
+    ],
+    "defaultFor": 41,
+    "aliases": [
+      "altviool"
+    ],
+    "techniques": [
+      "arco"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 90
+  },
+  {
+    "id": "violin-pizzicato",
+    "name": "Viool · pizzicato",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "Een vinger tokkelt de snaar. De aangeslagen snaar klinkt daarna uit.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISviolin.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "violin-pizzicato.sf3",
+    "bytes": 1022858,
+    "sha256": "d19e72a5575c91ed12c2b03a7a3f34072147511a251e904807522990f90b1658",
+    "program": 45,
+    "bankMSB": 114,
+    "bankLSB": 0,
+    "patchProgram": 40,
+    "range": [
+      55,
+      95
+    ],
+    "aliases": [
+      "viool"
+    ],
+    "techniques": [
+      "pizzicato"
+    ],
+    "pitch": "pitched",
+    "oneShot": true,
+    "onsetToleranceMs": 38,
+    "techniqueOf": "violin",
+    "technique": "pizzicato"
+  },
+  {
+    "id": "violin",
+    "name": "Viool · arco",
+    "family": "Strijkers",
+    "category": "chordophone",
+    "excitation": "De haren van de strijkstok brengen de snaar met herhaalde wrijving in trilling.",
+    "source": {
+      "name": "University of Iowa Electronic Music Studios",
+      "url": "https://theremin.music.uiowa.edu/MISviolin.html",
+      "license": "Unrestricted project use",
+      "terms": "https://theremin.music.uiowa.edu/MIS.html",
+      "licenseFile": "recordings/Iowa-MIS-voorwaarden.txt",
+      "licenseSha256": "4b9c50fc27fa0515b31a237af79cc0f98201786253bfc771852bdf9f78545bbb"
+    },
+    "file": "violin.sf3",
+    "bytes": 3993338,
+    "sha256": "79ee73fc66657b13ffc9f232175ceaa1e4fc644bb028d19ec24fae8f11524ac1",
+    "program": 40,
+    "bankMSB": 111,
+    "bankLSB": 0,
+    "patchProgram": 40,
+    "range": [
+      55,
+      96
+    ],
+    "defaultFor": 40,
+    "aliases": [
+      "viool"
+    ],
+    "techniques": [
+      "arco"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 90
+  },
+  {
+    "id": "woodblock",
+    "name": "Woodblock",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een stok raakt een hol houten blok. De uitsparing bepaalt de korte, droge resonantie.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Woodblock.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "711d637a3c1fd20ed5653b0a95f5529ed1c40d1997cf33d31d9501df5bd5b2f8"
+    },
+    "file": "woodblock.sf3",
+    "bytes": 102798,
+    "sha256": "b075aeaee776d457c95dceacc92ede4453599ea9660d6cf33128cce81d7fec0b",
+    "program": 115,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 49,
+    "range": [
+      60,
+      62
+    ],
+    "defaultFor": 115,
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "wurlitzer-ep200",
+    "name": "Elektrische piano · Wurlitzer EP200",
+    "family": "Elektromechanische toetsen",
+    "category": "electrophone",
+    "excitation": "Een hamer slaat een metalen riet aan. Een capacitieve pickup zet het trillen van het riet om in de kenmerkende elektrische klank.",
+    "source": {
+      "name": "Greg Sullivan · kinwie",
+      "url": "https://github.com/sfzinstruments/GregSullivan.E-Pianos/blob/8c3e581acda3594b553948ff0222d4f84a698376/Wurlitzer%20EP200/Wurlitzer%20EP200.sfz",
+      "license": "CC-BY-3.0",
+      "licenseFile": "recordings/Greg-Sullivan-E-Pianos-CC-BY-3.txt",
+      "licenseSha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "licenseUrl": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376/LICENSE",
+      "attribution": "E-Pianos by Greg Sullivan, SFZ mapping by kinwie. CC BY 3.0 Unported, https://creativecommons.org/licenses/by/3.0/. Guitarist Companion adapted attack alignment, levels and SF3 encoding.",
+      "revision": "8c3e581acda3594b553948ff0222d4f84a698376",
+      "patchSha256": "05a91bf982204f0ec0c73af6974bb7d18e9f5249d97e7c0f7f3ced1fba4c1d3f"
+    },
+    "file": "wurlitzer-ep200.sf3",
+    "bytes": 1020190,
+    "sha256": "46264f833f511d8a6b58cd948d5077c32d8505129e273f9a4664da3e7b90e45f",
+    "program": 4,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 105,
+    "range": [
+      33,
+      92
+    ],
+    "defaultFor": 4,
+    "aliases": [
+      "Wurlitzer",
+      "Wurlie",
+      "reed electric piano"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "xylophone",
+    "name": "Xylofoon",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Mallets slaan houten staven aan. De stijve staven geven een directe, korte toon met een duidelijk aanslaggeluid.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Xylophone%20-%20Medium%20Mallets.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "c76e97a2144fc93a8a05826713c229ed6093e5116cfdf3574b365f58ef20fda6"
+    },
+    "file": "xylophone.sf3",
+    "bytes": 201322,
+    "sha256": "3ae6986b70d8c4d6e5f262e717b3e73d4eedd6c13ee9cf487994ccf82fd25c44",
+    "program": 13,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 31,
+    "range": [
+      67,
+      109
+    ],
+    "defaultFor": 13,
+    "aliases": [
+      "xylophone"
+    ],
+    "techniques": [
+      "Middelharde mallets"
+    ],
+    "pitch": "pitched",
+    "oneShot": true
+  },
+  {
+    "id": "yamaha-cp80",
+    "name": "Elektrische vleugel · Yamaha CP80",
+    "family": "Elektromechanische toetsen",
+    "category": "electrophone",
+    "excitation": "Vilten hamers slaan echte pianosnaren aan. Piëzo-elementen nemen de trillingen van de snaren bij de brug op en sturen ze naar de versterker.",
+    "source": {
+      "name": "Greg Sullivan · kinwie",
+      "url": "https://github.com/sfzinstruments/GregSullivan.E-Pianos/blob/8c3e581acda3594b553948ff0222d4f84a698376/CP80/CP80.sfz",
+      "license": "CC-BY-3.0",
+      "licenseFile": "recordings/Greg-Sullivan-E-Pianos-CC-BY-3.txt",
+      "licenseSha256": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "licenseUrl": "https://raw.githubusercontent.com/sfzinstruments/GregSullivan.E-Pianos/8c3e581acda3594b553948ff0222d4f84a698376/LICENSE",
+      "attribution": "E-Pianos by Greg Sullivan, SFZ mapping by kinwie. CC BY 3.0 Unported, https://creativecommons.org/licenses/by/3.0/. Guitarist Companion adapted attack alignment, levels and SF3 encoding.",
+      "revision": "8c3e581acda3594b553948ff0222d4f84a698376",
+      "patchSha256": "4c9fa22ddebcc56a026e711c0d6a4eef7a20c0905f7c6f482466f040a4fa9c3f"
+    },
+    "file": "yamaha-cp80.sf3",
+    "bytes": 3930598,
+    "sha256": "d7f8ea69b15680d5ad5ce5014c49030adb7c195d359130e8cbb37006bb652f51",
+    "program": 2,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 103,
+    "range": [
+      27,
+      107
+    ],
+    "defaultFor": 2,
+    "aliases": [
+      "CP80",
+      "electric grand",
+      "elektrische vleugel"
+    ],
+    "pitch": "pitched"
+  }
+]

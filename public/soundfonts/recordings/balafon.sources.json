@@ -1,0 +1,238 @@
+{
+  "id": "balafon",
+  "name": "Balafoon",
+  "family": "Gestemd slagwerk",
+  "category": "idiophone",
+  "excitation": "Houten staven klinken door slagen met traditionele mallets. Kalebassen vormen resonatoren en kleuren de klank.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Balafon%20-%20Traditional%20Mallet.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "2e6e4b050494ab7eb65105736ee021c793ca1bf05731386cae75b8b874bbe8d3"
+  },
+  "file": "balafon.sf3",
+  "bytes": 260808,
+  "sha256": "ce061921eada93b58fb044071fbf8b0b864dce8c5e98b5ec9df2baf2d4c9dac5",
+  "program": 12,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 38,
+  "range": [
+    60,
+    91
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "aliases": [
+    "balafon"
+  ],
+  "techniques": [
+    "Traditionele mallets"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 60,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl1_rr1_Mid.wav",
+      "sha256": "8177a3f7dedf6092df7bf216f0c83cb3bb4f0b0bd8eada67112fb541ce88bfea",
+      "attackTrimFrames": 344,
+      "frames": 53878
+    },
+    {
+      "root": 61,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 60,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl2_rr1_Mid.wav",
+      "sha256": "2ad3726362537a27dfa0670872d77dd70e8717f4b573a8360c685b1df5e457b4",
+      "attackTrimFrames": 343,
+      "frames": 45850
+    },
+    {
+      "root": 61,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C#3_vl3_rr1_Mid.wav",
+      "sha256": "5f4d9baadf92e87b43af519e02fab1df0e7129acfdaf00989f242f4c3c96aa87",
+      "attackTrimFrames": 335,
+      "frames": 70917
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 64,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F3_vl1_rr1_Mid.wav",
+      "sha256": "360a249827d34259ef73acdc210903252384fe7d7fb0cddd250c5a995d396ac3",
+      "attackTrimFrames": 303,
+      "frames": 37944
+    },
+    {
+      "root": 65,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 64,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F3_vl2_rr1_Mid.wav",
+      "sha256": "1614d9afbcae4157d05e3b54facbcdb0c1b703e29ecbc3ac0d90070709664d04",
+      "attackTrimFrames": 322,
+      "frames": 46336
+    },
+    {
+      "root": 65,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F3_vl3_rr1_Mid.wav",
+      "sha256": "6763439e2c2570a96814bab429e62134f1c122a799c115f6946f08b4970cacba",
+      "attackTrimFrames": 322,
+      "frames": 56085
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 69,
+      "keyMax": 74,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C4_vl1_rr1_Mid.wav",
+      "sha256": "d4f587e3550eda06c81f1c8222bffc5f0fe218ecbb860f78848825caeab3b56f",
+      "attackTrimFrames": 315,
+      "frames": 30055
+    },
+    {
+      "root": 72,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 69,
+      "keyMax": 74,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C4_vl2_rr1_Mid.wav",
+      "sha256": "57a9ad683fffce4c3f1deb5e03c75665176e7601ed5f629bf6f81a6f9eabf7c5",
+      "attackTrimFrames": 319,
+      "frames": 39758
+    },
+    {
+      "root": 72,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 69,
+      "keyMax": 74,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C4_vl3_rr1_Mid.wav",
+      "sha256": "049c4e67f93353d5e38e29d4886a8f4af82cc40d84267ec9262eb569172e4bf5",
+      "attackTrimFrames": 320,
+      "frames": 45904
+    },
+    {
+      "root": 77,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 75,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F4_vl1_rr1_Mid.wav",
+      "sha256": "08302894daabdb2732855ba08eca4140b5503f0348d0ed2b24c582f0714951b7",
+      "attackTrimFrames": 352,
+      "frames": 36361
+    },
+    {
+      "root": 77,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 75,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F4_vl2_rr1_Mid.wav",
+      "sha256": "13f46593250052a14d72fb708cd855d8a2da67bbc417e4524e8f6e8afc5473f9",
+      "attackTrimFrames": 328,
+      "frames": 36969
+    },
+    {
+      "root": 77,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 75,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F4_vl3_rr1_Mid.wav",
+      "sha256": "7981fcb2d43ac8413eb78c082244a10f4e720a6841eb50137028670bde44b8c7",
+      "attackTrimFrames": 322,
+      "frames": 54591
+    },
+    {
+      "root": 84,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 81,
+      "keyMax": 86,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C5_vl1_rr1_Mid.wav",
+      "sha256": "9f55a74d04c66d6fd233ff5313734e272f6746578178f1e736d1a16c9c7256ae",
+      "attackTrimFrames": 338,
+      "frames": 36294
+    },
+    {
+      "root": 84,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 81,
+      "keyMax": 86,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C5_vl2_rr1_Mid.wav",
+      "sha256": "ddd0ca9f4f3b43ebcc37932aa50fd7482643e6d98f55b45c78f441e8e0b18905",
+      "attackTrimFrames": 325,
+      "frames": 34162
+    },
+    {
+      "root": 84,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 81,
+      "keyMax": 86,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_C5_vl3_rr1_Mid.wav",
+      "sha256": "af44b4e0abd8ad91b889804b8744fc71e6556f3777e3fb1f475aedab04eb1129",
+      "attackTrimFrames": 332,
+      "frames": 52439
+    },
+    {
+      "root": 89,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 87,
+      "keyMax": 91,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl1_rr1_Mid.wav",
+      "sha256": "4ffffb5e50a311814ea3db67ab537b70ad8e11aee0d0cb653e35c0820c2d2bea",
+      "attackTrimFrames": 330,
+      "frames": 30710
+    },
+    {
+      "root": 89,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 87,
+      "keyMax": 91,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl2_rr1_Mid.wav",
+      "sha256": "d8eb07a8bdaae429517de4141893c2780a324b67899c5405333d633f4901a9d4",
+      "attackTrimFrames": 309,
+      "frames": 37952
+    },
+    {
+      "root": 89,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 87,
+      "keyMax": 91,
+      "sourcePath": "Idiophones/Struck Idiophones/Balafon/Traditional Mallet/EthnicXylo_tradM_F5_vl3_rr1_Mid.wav",
+      "sha256": "28823f883231fdc81dbaca0420c7574eb1cdb8187b15eb931672ed0c165104e7",
+      "attackTrimFrames": 303,
+      "frames": 54673
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

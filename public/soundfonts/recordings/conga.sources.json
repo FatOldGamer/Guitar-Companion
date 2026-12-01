@@ -1,0 +1,101 @@
+{
+  "id": "conga",
+  "name": "Conga",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "De hand raakt vel, rand of centrum. De normale en gedempte slagen geven verschillende transiënten en resonanties.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Conga.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "57b2084d40e10964bbe2eee886f9dda56da57bb0f7ee477671d34fd452f8f3cc"
+  },
+  "file": "conga.sf3",
+  "bytes": 70770,
+  "sha256": "5ec648dfff7d72b5a9e359a386996554393d2718a645834e182e0d9c79e88e14",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 63,
+  "range": [
+    62,
+    63
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    62,
+    63
+  ],
+  "playbackKey": 63,
+  "oneShot": true,
+  "aliases": [
+    "tumbadora"
+  ],
+  "techniques": [
+    "Open · MIDI 63",
+    "Gedempt · MIDI 62"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Conga_HitFM_v1_rr1_Sum.wav",
+      "sha256": "5b18eeab0a84fededac9f5749b4d6502ad1725df37538d1b572f2068c6ec5f53",
+      "attackTrimFrames": 0,
+      "frames": 29728
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Conga_HitFM_v2_rr1_Sum.wav",
+      "sha256": "1a24a11a7dae6fdc05405a706768a5b6d96ad534c95bee5d451aa49eedd84855",
+      "attackTrimFrames": 0,
+      "frames": 39725
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Conga_HitN_v1_rr1_Sum.wav",
+      "sha256": "74bb1f4feb3ae739e229f47f54b66def0cd12adc0033e998091e6456a15eadd0",
+      "attackTrimFrames": 0,
+      "frames": 46230
+    },
+    {
+      "root": 63,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Conga_HitN_v2_rr1_Sum.wav",
+      "sha256": "13d322c0e7a830cdbcbdc5a6e05566dfe3f5a073b7b82a3262d3f6fc10f96764",
+      "attackTrimFrames": 0,
+      "frames": 34977
+    },
+    {
+      "root": 63,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Conga/Conga_HitN_v3_rr1_Sum.wav",
+      "sha256": "664365ac735d819c69cabbbae8a78d225fa73059e698ad8ca292c46cc03c6961",
+      "attackTrimFrames": 0,
+      "frames": 57755
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

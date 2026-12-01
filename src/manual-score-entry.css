@@ -1,0 +1,22 @@
+.manual-entry-dialog.modal {
+  width: min(940px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+
+.manual-entry-dialog textarea {
+  width: 100%;
+  min-height: 12rem;
+  padding: .65rem;
+  border: 1px solid var(--line, #bdc9d5);
+  border-radius: .45rem;
+  font: .9rem/1.5 ui-monospace, Consolas, monospace;
+  resize: vertical;
+}
+
+.manual-entry-dialog details { margin-block: .6rem; }
+.manual-entry-feedback { white-space: pre-line; font-weight: 600; }
+.manual-entry-feedback[data-error] { color: #a32028; }
+.manual-entry-preview { max-height: 380px; overflow: auto; }
+.manual-entry-preview[hidden] { display: none; }

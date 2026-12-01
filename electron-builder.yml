@@ -1,0 +1,92 @@
+appId: nl.guitarist.companion.audit.c
+productName: Guitarist Companion
+directories:
+  output: release
+files:
+  - dist/**/*
+  - '!dist/soundfonts/MS*'
+  - '!dist/soundfonts/GC *'
+  - '!dist/soundfonts/Acoustic Ensemble*'
+  - '!dist/soundfonts/upstream-files.json'
+  - desktop/**/*
+  - assets/mark.png
+  - tests/desktop.cjs
+  - tests/audit-c-files.cjs
+  - tests/audit-c-workspace.cjs
+  - tests/audit-c-practice.cjs
+  - tests/audit-c1-windows.cjs
+  - tests/audit-c1-theory.cjs
+  - tests/audit-c2.cjs
+  - tests/audit-c3.cjs
+  - tests/navigation-overhaul.cjs
+  - tests/project-file-route.cjs
+  - tests/blue-moon-fine.cjs
+  - tests/workspace-desktop.cjs
+  - tests/complete-controls.cjs
+  - tests/source-workspace.cjs
+  - tests/live-pdf-import.cjs
+  - tests/feedback-023.cjs
+  - tests/feedback-024.cjs
+  - tests/feedback-024-runtime.cjs
+  - tests/composition-025.cjs
+  - tests/composition-affordances.cjs
+  - tests/arrangement-inline-0515.cjs
+  - tests/ux-audit-025.cjs
+  - tests/visible-dock025.cjs
+  - tests/instrument025.cjs
+  - tests/playback-sync-app026.cjs
+  - tests/harmony-overhaul.cjs
+  - tests/workspace-040.cjs
+  - tests/workspace-performance.cjs
+  - tests/antibes-manual.cjs
+  - tests/multitrack-playback.cjs
+  - tests/practice-effects-audio.cjs
+  - tests/practice-mixer-audio.cjs
+  - tests/playhead-044.cjs
+  - tests/workspace-040-controls.cjs
+  - tests/practice-side-workspace.cjs
+  - tests/chord-cards-0514.cjs
+  - package.json
+  - '!node_modules/**/*'
+asar: true
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+extraResources:
+  - from: .local/poppler
+    to: poppler
+  - from: .local/audiveris/Audiveris
+    to: audiveris
+  - from: .local/portable-notices
+    to: licenses
+  - from: node_modules
+    to: pdf-runtime/node_modules
+    filter:
+      - pdfjs-dist/package.json
+      - pdfjs-dist/legacy/build/pdf.mjs
+      - pdfjs-dist/legacy/build/pdf.worker.mjs
+      - pdfjs-dist/cmaps/**/*
+      - pdfjs-dist/standard_fonts/**/*
+      - pdfjs-dist/wasm/**/*
+      - pdfjs-dist/iccs/**/*
+      - '@napi-rs/canvas/**/*'
+      - '@napi-rs/canvas-win32-x64-msvc/**/*'
+      - 'node-readable-to-web-readable-stream/**/*'
+      - 'fflate/package.json'
+      - 'fflate/lib/**/*'
+      - 'fast-xml-parser/package.json'
+      - 'fast-xml-parser/lib/**/*'
+      - 'strnum/**/*'
+win:
+  target:
+    - target: portable
+      arch: [x64]
+  executableName: Guitarist Companion
+  icon: assets/mark.ico
+  signExecutable: false
+portable:
+  artifactName: Guitarist-Companion-0.6c.4-Portable.${ext}
+  unpackDirName: true

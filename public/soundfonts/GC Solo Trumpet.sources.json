@@ -1,0 +1,3158 @@
+{
+  "name": "GC Solo Trumpet",
+  "file": "GC Solo Trumpet.sf3",
+  "bytes": 5547294,
+  "sha256": "1bc685531c8cfafe37ce170e5279d8a8744ccca844f84a46cb470f23b97bcd31",
+  "sampleRate": 44100,
+  "attackAlignment": "direct",
+  "ffmpeg": "ffmpeg version 2026-03-22-git-9c63742425-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "programs": [
+    {
+      "id": "sustain",
+      "program": 56,
+      "name": "GC Trumpet Sustain",
+      "bankMSB": 110,
+      "bankLSB": 0,
+      "loop": true,
+      "releaseMs": 35,
+      "velocities": [
+        45,
+        96,
+        127
+      ],
+      "recordedRange": [
+        52,
+        87
+      ],
+      "samples": [
+        {
+          "root": 52,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 172264,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53652,
+          "loopCorrelation": 0.95165,
+          "lag": 271.7853378396758,
+          "pitchCorrection": 27,
+          "detectedHz": 162.26040871275504,
+          "correlation": 0.9975323575473002,
+          "frames": 141120,
+          "attackTrimFrames": 1761,
+          "gain": 6.82941,
+          "keyRange": {
+            "min": 0,
+            "max": 52
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 53,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 613161,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53520,
+          "loopCorrelation": 0.90193,
+          "lag": 254.7662999469131,
+          "pitchCorrection": 15,
+          "detectedHz": 173.09981739809908,
+          "correlation": 0.9961219802883702,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 5.70503,
+          "keyRange": {
+            "min": 53,
+            "max": 53
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 54,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1052293,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53770,
+          "loopCorrelation": 0.98933,
+          "lag": 241.64676664931983,
+          "pitchCorrection": 24,
+          "detectedHz": 182.4977863825439,
+          "correlation": 0.9970426613014212,
+          "frames": 141120,
+          "attackTrimFrames": 2575,
+          "gain": 6.50724,
+          "keyRange": {
+            "min": 54,
+            "max": 54
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 55,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1458596,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53903,
+          "loopCorrelation": 0.98936,
+          "lag": 227.43047079755607,
+          "pitchCorrection": 19,
+          "detectedHz": 193.90541577542163,
+          "correlation": 0.9972018662409339,
+          "frames": 141120,
+          "attackTrimFrames": 1761,
+          "gain": 4.44712,
+          "keyRange": {
+            "min": 55,
+            "max": 55
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 56,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1882196,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53774,
+          "loopCorrelation": 0.98835,
+          "lag": 216.40267956434892,
+          "pitchCorrection": 33,
+          "detectedHz": 203.78675573139816,
+          "correlation": 0.9979652561932854,
+          "frames": 141120,
+          "attackTrimFrames": 1849,
+          "gain": 5.15638,
+          "keyRange": {
+            "min": 56,
+            "max": 56
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 57,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 2277909,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53574,
+          "loopCorrelation": 0.99776,
+          "lag": 202.10198829042167,
+          "pitchCorrection": 14,
+          "detectedHz": 218.20666077083843,
+          "correlation": 0.9994919604940112,
+          "frames": 141120,
+          "attackTrimFrames": 1519,
+          "gain": 3.93439,
+          "keyRange": {
+            "min": 57,
+            "max": 57
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 58,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 2684918,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53879,
+          "loopCorrelation": 0.95318,
+          "lag": 193.09113416544864,
+          "pitchCorrection": 35,
+          "detectedHz": 228.38956428840103,
+          "correlation": 0.9992054541679327,
+          "frames": 141120,
+          "attackTrimFrames": 1607,
+          "gain": 3.28663,
+          "keyRange": {
+            "min": 58,
+            "max": 58
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 59,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.E3B3.aiff",
+          "sourceSha256": "dcb86b5606ee8035e865d45fcd1e555f3a00214c20aa012f12c22ae14816236e",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 3097928,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53767,
+          "loopCorrelation": 0.9587,
+          "lag": 178.6960912716139,
+          "pitchCorrection": 1,
+          "detectedHz": 246.78771475179624,
+          "correlation": 0.998625449707096,
+          "frames": 141120,
+          "attackTrimFrames": 1673,
+          "gain": 3.74926,
+          "keyRange": {
+            "min": 59,
+            "max": 59
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 60,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 132022,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53929,
+          "loopCorrelation": 0.96884,
+          "lag": 169.0141957281727,
+          "pitchCorrection": 5,
+          "detectedHz": 260.9248282962367,
+          "correlation": 0.9997502636399348,
+          "frames": 141120,
+          "attackTrimFrames": 1475,
+          "gain": 2.86189,
+          "keyRange": {
+            "min": 60,
+            "max": 60
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 61,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 541502,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53747,
+          "loopCorrelation": 0.94232,
+          "lag": 160.68701504361334,
+          "pitchCorrection": 17,
+          "detectedHz": 274.4465692391539,
+          "correlation": 0.9992350921118386,
+          "frames": 141120,
+          "attackTrimFrames": 1453,
+          "gain": 2.21554,
+          "keyRange": {
+            "min": 61,
+            "max": 61
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 62,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 950982,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53818,
+          "loopCorrelation": 0.99524,
+          "lag": 150.8611412362877,
+          "pitchCorrection": 8,
+          "detectedHz": 292.3217976385844,
+          "correlation": 0.9991932336565883,
+          "frames": 141120,
+          "attackTrimFrames": 1519,
+          "gain": 2.64383,
+          "keyRange": {
+            "min": 62,
+            "max": 62
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 63,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1374582,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53828,
+          "loopCorrelation": 0.99536,
+          "lag": 143.07179161696965,
+          "pitchCorrection": 16,
+          "detectedHz": 308.2368613798035,
+          "correlation": 0.9994643004436163,
+          "frames": 141120,
+          "attackTrimFrames": 1431,
+          "gain": 2.66497,
+          "keyRange": {
+            "min": 63,
+            "max": 63
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 64,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1792181,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53748,
+          "loopCorrelation": 0.99602,
+          "lag": 135.06021184684994,
+          "pitchCorrection": 16,
+          "detectedHz": 326.52103381865504,
+          "correlation": 0.9994825329122409,
+          "frames": 141120,
+          "attackTrimFrames": 1607,
+          "gain": 2.15949,
+          "keyRange": {
+            "min": 64,
+            "max": 64
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 65,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 2215428,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53794,
+          "loopCorrelation": 0.95265,
+          "lag": 127.88734926218872,
+          "pitchCorrection": 22,
+          "detectedHz": 344.8347334933671,
+          "correlation": 0.9990670316890592,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 2.43523,
+          "keyRange": {
+            "min": 65,
+            "max": 65
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 66,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 2634439,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53719,
+          "loopCorrelation": 0.99461,
+          "lag": 119.55743044631605,
+          "pitchCorrection": 5,
+          "detectedHz": 368.8603864717708,
+          "correlation": 0.9989117007687827,
+          "frames": 141120,
+          "attackTrimFrames": 1343,
+          "gain": 3.21324,
+          "keyRange": {
+            "min": 66,
+            "max": 66
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 67,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 3041448,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53797,
+          "loopCorrelation": 0.99076,
+          "lag": 112.64327394656179,
+          "pitchCorrection": 2,
+          "detectedHz": 391.5014048767895,
+          "correlation": 0.9987686410483454,
+          "frames": 141120,
+          "attackTrimFrames": 1585,
+          "gain": 2.48964,
+          "keyRange": {
+            "min": 67,
+            "max": 67
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 68,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 3455870,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53666,
+          "loopCorrelation": 0.99836,
+          "lag": 106.57036857705637,
+          "pitchCorrection": 6,
+          "detectedHz": 413.81108641013304,
+          "correlation": 0.998542171848147,
+          "frames": 141120,
+          "attackTrimFrames": 1519,
+          "gain": 2.47429,
+          "keyRange": {
+            "min": 68,
+            "max": 68
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 69,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 3874175,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53697,
+          "loopCorrelation": 0.99957,
+          "lag": 100.5386511850696,
+          "pitchCorrection": 5,
+          "detectedHz": 438.6372751194123,
+          "correlation": 0.9989244171614028,
+          "frames": 141120,
+          "attackTrimFrames": 1937,
+          "gain": 1.87685,
+          "keyRange": {
+            "min": 69,
+            "max": 69
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 70,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 4279772,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53662,
+          "loopCorrelation": 0.87334,
+          "lag": 94.50336387537754,
+          "pitchCorrection": -2,
+          "detectedHz": 466.6500555277067,
+          "correlation": 0.9975821985237281,
+          "frames": 141120,
+          "attackTrimFrames": 1629,
+          "gain": 1.68566,
+          "keyRange": {
+            "min": 70,
+            "max": 70
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 71,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C4B4.aiff",
+          "sourceSha256": "2047c04d92df0e8b27a3728307481d060e6a20ede6e0c7635571918238098a06",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 4694194,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53763,
+          "loopCorrelation": 0.99635,
+          "lag": 89.29277073964296,
+          "pitchCorrection": 0,
+          "detectedHz": 493.880967459117,
+          "correlation": 0.9988589506013764,
+          "frames": 141120,
+          "attackTrimFrames": 1695,
+          "gain": 2.22339,
+          "keyRange": {
+            "min": 71,
+            "max": 71
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 72,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 138023,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53734,
+          "loopCorrelation": 0.99335,
+          "lag": 84.32337419831033,
+          "pitchCorrection": 1,
+          "detectedHz": 522.9866619934627,
+          "correlation": 0.998837060743948,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 2.03883,
+          "keyRange": {
+            "min": 72,
+            "max": 72
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 73,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 553151,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53689,
+          "loopCorrelation": 0.99804,
+          "lag": 79.5839005329439,
+          "pitchCorrection": 1,
+          "detectedHz": 554.1321762904134,
+          "correlation": 0.9977804084968398,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 2.12709,
+          "keyRange": {
+            "min": 73,
+            "max": 73
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 74,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 979928,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53788,
+          "loopCorrelation": 0.98515,
+          "lag": 74.99767814343699,
+          "pitchCorrection": -2,
+          "detectedHz": 588.0182039190125,
+          "correlation": 0.9998048249605764,
+          "frames": 141120,
+          "attackTrimFrames": 1079,
+          "gain": 2.15259,
+          "keyRange": {
+            "min": 74,
+            "max": 74
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 75,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1442005,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53746,
+          "loopCorrelation": 0.96421,
+          "lag": 70.15618484703151,
+          "pitchCorrection": -18,
+          "detectedHz": 628.597465728155,
+          "correlation": 0.9997280019587532,
+          "frames": 141120,
+          "attackTrimFrames": 1343,
+          "gain": 1.8652,
+          "keyRange": {
+            "min": 75,
+            "max": 75
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 76,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1844778,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53743,
+          "loopCorrelation": 0.99677,
+          "lag": 66.341584862397,
+          "pitchCorrection": -14,
+          "detectedHz": 664.7414301523006,
+          "correlation": 0.9989212046210404,
+          "frames": 141120,
+          "attackTrimFrames": 1299,
+          "gain": 1.61703,
+          "keyRange": {
+            "min": 76,
+            "max": 76
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 77,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 2256376,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53793,
+          "loopCorrelation": 0.98176,
+          "lag": 62.615797689466774,
+          "pitchCorrection": -14,
+          "detectedHz": 704.2951080605415,
+          "correlation": 0.9974554246968663,
+          "frames": 141120,
+          "attackTrimFrames": 1167,
+          "gain": 1.49965,
+          "keyRange": {
+            "min": 77,
+            "max": 77
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 78,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 2708569,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53824,
+          "loopCorrelation": 0.99458,
+          "lag": 58.73056217048732,
+          "pitchCorrection": -25,
+          "detectedHz": 750.8867337585384,
+          "correlation": 0.9993164784597146,
+          "frames": 141120,
+          "attackTrimFrames": 2113,
+          "gain": 2.17653,
+          "keyRange": {
+            "min": 78,
+            "max": 78
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 79,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 3227126,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53787,
+          "loopCorrelation": 0.97579,
+          "lag": 56.089384244696596,
+          "pitchCorrection": -5,
+          "detectedHz": 786.2450371644038,
+          "correlation": 0.9997522581751778,
+          "frames": 141120,
+          "attackTrimFrames": 1233,
+          "gain": 1.81111,
+          "keyRange": {
+            "min": 79,
+            "max": 79
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 80,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 3663434,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53802,
+          "loopCorrelation": 0.99589,
+          "lag": 52.744249644701526,
+          "pitchCorrection": -11,
+          "detectedHz": 836.1101029414324,
+          "correlation": 0.9996409557588194,
+          "frames": 141120,
+          "attackTrimFrames": 1431,
+          "gain": 1.25311,
+          "keyRange": {
+            "min": 80,
+            "max": 80
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 81,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 4079621,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53812,
+          "loopCorrelation": 0.98046,
+          "lag": 49.812908332194496,
+          "pitchCorrection": -10,
+          "detectedHz": 885.3126925636221,
+          "correlation": 0.9991865785573041,
+          "frames": 141120,
+          "attackTrimFrames": 2179,
+          "gain": 0.91114,
+          "keyRange": {
+            "min": 81,
+            "max": 81
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 82,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 4517341,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53747,
+          "loopCorrelation": 0.99248,
+          "lag": 47.017504793118675,
+          "pitchCorrection": -10,
+          "detectedHz": 937.948540528555,
+          "correlation": 0.9999379926228074,
+          "frames": 141120,
+          "attackTrimFrames": 1475,
+          "gain": 1.26105,
+          "keyRange": {
+            "min": 82,
+            "max": 82
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 83,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C5B5.aiff",
+          "sourceSha256": "142dfbeae26c4fcda7a79e3a553c8fd12c390d68f0021a553a257459f33d4f87",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 4926115,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53741,
+          "loopCorrelation": 0.99332,
+          "lag": 44.33341255915472,
+          "pitchCorrection": -12,
+          "detectedHz": 994.7350644653561,
+          "correlation": 0.9987984672186114,
+          "frames": 141120,
+          "attackTrimFrames": 1453,
+          "gain": 0.93746,
+          "keyRange": {
+            "min": 83,
+            "max": 83
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 84,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C6Eb6.aiff",
+          "sourceSha256": "108ec79f3d0714831c8592ec1ed04d50aa2de044fd21505fbe9daecc9aceefdb",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 146142,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53823,
+          "loopCorrelation": 0.99783,
+          "lag": 41.72329064229112,
+          "pitchCorrection": -17,
+          "detectedHz": 1056.9636124361637,
+          "correlation": 0.9991529715096422,
+          "frames": 141120,
+          "attackTrimFrames": 1827,
+          "gain": 0.7725,
+          "keyRange": {
+            "min": 84,
+            "max": 84
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 85,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C6Eb6.aiff",
+          "sourceSha256": "108ec79f3d0714831c8592ec1ed04d50aa2de044fd21505fbe9daecc9aceefdb",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 565859,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53802,
+          "loopCorrelation": 0.99395,
+          "lag": 40.126420599296516,
+          "pitchCorrection": 15,
+          "detectedHz": 1099.0265102482913,
+          "correlation": 0.9998790420426884,
+          "frames": 141120,
+          "attackTrimFrames": 2003,
+          "gain": 0.85946,
+          "keyRange": {
+            "min": 85,
+            "max": 85
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 86,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C6Eb6.aiff",
+          "sourceSha256": "108ec79f3d0714831c8592ec1ed04d50aa2de044fd21505fbe9daecc9aceefdb",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1001108,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53754,
+          "loopCorrelation": 0.99957,
+          "lag": 37.86992992066862,
+          "pitchCorrection": 15,
+          "detectedHz": 1164.5123213162099,
+          "correlation": 0.9996739212790557,
+          "frames": 141120,
+          "attackTrimFrames": 2135,
+          "gain": 0.68119,
+          "keyRange": {
+            "min": 86,
+            "max": 86
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 87,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+          "member": "Trumpet.novib.pp.C6Eb6.aiff",
+          "sourceSha256": "108ec79f3d0714831c8592ec1ed04d50aa2de044fd21505fbe9daecc9aceefdb",
+          "archiveSha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23",
+          "sourceStartFrame": 1445182,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53777,
+          "loopCorrelation": 0.98834,
+          "lag": 35.30359797617725,
+          "pitchCorrection": -6,
+          "detectedHz": 1249.164462776812,
+          "correlation": 0.9991760541621765,
+          "frames": 141120,
+          "attackTrimFrames": 9523,
+          "correctedAttackFrames": 7850,
+          "gain": 0.9679,
+          "keyRange": {
+            "min": 87,
+            "max": 127
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 52,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 180030,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53490,
+          "loopCorrelation": 0.99127,
+          "lag": 266.1019859331847,
+          "pitchCorrection": -10,
+          "detectedHz": 165.7259334061228,
+          "correlation": 0.998566555615636,
+          "frames": 141120,
+          "attackTrimFrames": 1387,
+          "gain": 3.0142,
+          "keyRange": {
+            "min": 0,
+            "max": 52
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 53,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 554210,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53769,
+          "loopCorrelation": 0.99182,
+          "lag": 253.1949799990264,
+          "pitchCorrection": 4,
+          "detectedHz": 174.17406932858455,
+          "correlation": 0.9979044125880795,
+          "frames": 141120,
+          "attackTrimFrames": 1475,
+          "gain": 2.25544,
+          "keyRange": {
+            "min": 53,
+            "max": 53
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 54,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 919212,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53369,
+          "loopCorrelation": 0.99024,
+          "lag": 241.66024246170502,
+          "pitchCorrection": 24,
+          "detectedHz": 182.48760967368622,
+          "correlation": 0.9980855673300622,
+          "frames": 141120,
+          "attackTrimFrames": 1255,
+          "gain": 1.72433,
+          "keyRange": {
+            "min": 54,
+            "max": 54
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 55,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1273271,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53581,
+          "loopCorrelation": 0.99611,
+          "lag": 226.1615522481941,
+          "pitchCorrection": 9,
+          "detectedHz": 194.9933556858674,
+          "correlation": 0.9985663411377842,
+          "frames": 141120,
+          "attackTrimFrames": 1321,
+          "gain": 2.46096,
+          "keyRange": {
+            "min": 55,
+            "max": 55
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 56,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1628742,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53705,
+          "loopCorrelation": 0.95589,
+          "lag": 215.22884020902669,
+          "pitchCorrection": 23,
+          "detectedHz": 204.89819095419932,
+          "correlation": 0.9995118366366371,
+          "frames": 141120,
+          "attackTrimFrames": 1255,
+          "gain": 1.8321,
+          "keyRange": {
+            "min": 56,
+            "max": 56
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 57,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1979271,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53751,
+          "loopCorrelation": 0.94648,
+          "lag": 202.19424581731965,
+          "pitchCorrection": 15,
+          "detectedHz": 218.10709707260355,
+          "correlation": 0.9991043929252156,
+          "frames": 141120,
+          "attackTrimFrames": 1541,
+          "gain": 1.6332,
+          "keyRange": {
+            "min": 57,
+            "max": 57
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 58,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 2351686,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53643,
+          "loopCorrelation": 0.98786,
+          "lag": 191.7321562003329,
+          "pitchCorrection": 23,
+          "detectedHz": 230.00836622273084,
+          "correlation": 0.9981320040812761,
+          "frames": 141120,
+          "attackTrimFrames": 1629,
+          "gain": 1.52933,
+          "keyRange": {
+            "min": 58,
+            "max": 58
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 59,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.E3B3.aiff",
+          "sourceSha256": "ec61b13583d40d866437f8c20474e46771d5ab4d003de13c8ffc205bbfeee88c",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 2704333,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53800,
+          "loopCorrelation": 0.99341,
+          "lag": 179.34016257619706,
+          "pitchCorrection": 7,
+          "detectedHz": 245.9014164284759,
+          "correlation": 0.9979680260779288,
+          "frames": 141120,
+          "attackTrimFrames": 1475,
+          "gain": 1.67891,
+          "keyRange": {
+            "min": 59,
+            "max": 59
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 60,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 128139,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53825,
+          "loopCorrelation": 0.99449,
+          "lag": 168.89771646207447,
+          "pitchCorrection": 3,
+          "detectedHz": 261.10477349113563,
+          "correlation": 0.9995701639647104,
+          "frames": 141120,
+          "attackTrimFrames": 3305,
+          "correctedAttackFrames": 1764,
+          "gain": 1.56972,
+          "keyRange": {
+            "min": 60,
+            "max": 60
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 61,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 478315,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53748,
+          "loopCorrelation": 0.9962,
+          "lag": 160.46438689937708,
+          "pitchCorrection": 15,
+          "detectedHz": 274.8273361593556,
+          "correlation": 0.998845427402468,
+          "frames": 141120,
+          "attackTrimFrames": 1673,
+          "gain": 1.50892,
+          "keyRange": {
+            "min": 61,
+            "max": 61
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 62,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 842964,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53834,
+          "loopCorrelation": 0.99263,
+          "lag": 149.83621825074817,
+          "pitchCorrection": -4,
+          "detectedHz": 294.3213631179576,
+          "correlation": 0.9992873492092581,
+          "frames": 141120,
+          "attackTrimFrames": 1145,
+          "gain": 1.38099,
+          "keyRange": {
+            "min": 62,
+            "max": 62
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 63,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1216085,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53676,
+          "loopCorrelation": 0.96278,
+          "lag": 142.84883599180029,
+          "pitchCorrection": 13,
+          "detectedHz": 308.7179513491548,
+          "correlation": 0.9994027844609167,
+          "frames": 141120,
+          "attackTrimFrames": 2798,
+          "correctedAttackFrames": 1323,
+          "gain": 1.3052,
+          "keyRange": {
+            "min": 63,
+            "max": 63
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 64,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1586382,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53818,
+          "loopCorrelation": 0.99482,
+          "lag": 134.66812362833974,
+          "pitchCorrection": 11,
+          "detectedHz": 327.47170460106963,
+          "correlation": 0.9994751769465413,
+          "frames": 141120,
+          "attackTrimFrames": 2534,
+          "correctedAttackFrames": 1103,
+          "gain": 1.30924,
+          "keyRange": {
+            "min": 64,
+            "max": 64
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 65,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1951031,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53805,
+          "loopCorrelation": 0.94121,
+          "lag": 127.36850878233874,
+          "pitchCorrection": 15,
+          "detectedHz": 346.23943093628355,
+          "correlation": 0.9991211769992205,
+          "frames": 141120,
+          "attackTrimFrames": 3173,
+          "correctedAttackFrames": 1544,
+          "gain": 1.16214,
+          "keyRange": {
+            "min": 65,
+            "max": 65
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 66,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 2320622,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53676,
+          "loopCorrelation": 0.99048,
+          "lag": 119.71953518816501,
+          "pitchCorrection": 8,
+          "detectedHz": 368.3609356709192,
+          "correlation": 0.9995414057592246,
+          "frames": 141120,
+          "attackTrimFrames": 1453,
+          "gain": 1.49574,
+          "keyRange": {
+            "min": 66,
+            "max": 66
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 67,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 2699391,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53761,
+          "loopCorrelation": 0.99629,
+          "lag": 112.90270558426485,
+          "pitchCorrection": 6,
+          "detectedHz": 390.60179976897007,
+          "correlation": 0.9997328314503261,
+          "frames": 141120,
+          "attackTrimFrames": 1497,
+          "gain": 1.43101,
+          "keyRange": {
+            "min": 67,
+            "max": 67
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 68,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 3087338,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53731,
+          "loopCorrelation": 0.99675,
+          "lag": 106.88752814545894,
+          "pitchCorrection": 11,
+          "detectedHz": 412.5832149470805,
+          "correlation": 0.9996717344722316,
+          "frames": 141120,
+          "attackTrimFrames": 1893,
+          "gain": 1.05643,
+          "keyRange": {
+            "min": 68,
+            "max": 68
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 69,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 3458694,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53687,
+          "loopCorrelation": 0.99086,
+          "lag": 100.93089086313311,
+          "pitchCorrection": 12,
+          "detectedHz": 436.93263403175155,
+          "correlation": 0.9998212016389869,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 0.95678,
+          "keyRange": {
+            "min": 69,
+            "max": 69
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 70,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 3848759,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53779,
+          "loopCorrelation": 0.99223,
+          "lag": 95.07841665345069,
+          "pitchCorrection": 9,
+          "detectedHz": 463.82766512340186,
+          "correlation": 0.9996996803008127,
+          "frames": 141120,
+          "attackTrimFrames": 1233,
+          "gain": 0.9933,
+          "keyRange": {
+            "min": 70,
+            "max": 70
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 71,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C4B4.aiff",
+          "sourceSha256": "16e6a4941548ab716e7499cb7264df9fc04fa2c41a84077eab457115df74d972",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 4271300,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53738,
+          "loopCorrelation": 0.99129,
+          "lag": 89.64162620924695,
+          "pitchCorrection": 7,
+          "detectedHz": 491.9589465842475,
+          "correlation": 0.9982019945053433,
+          "frames": 141120,
+          "attackTrimFrames": 1541,
+          "gain": 1.07952,
+          "keyRange": {
+            "min": 71,
+            "max": 71
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 72,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 104488,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53797,
+          "loopCorrelation": 0.99629,
+          "lag": 84.49375276457312,
+          "pitchCorrection": 4,
+          "detectedHz": 521.9320784919666,
+          "correlation": 0.9947178620282066,
+          "frames": 141120,
+          "attackTrimFrames": 1079,
+          "gain": 1.07294,
+          "keyRange": {
+            "min": 72,
+            "max": 72
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 73,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 465607,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53717,
+          "loopCorrelation": 0.99469,
+          "lag": 79.89374617946444,
+          "pitchCorrection": 7,
+          "detectedHz": 551.9831289540317,
+          "correlation": 0.9994954391565648,
+          "frames": 141120,
+          "attackTrimFrames": 1365,
+          "gain": 0.97583,
+          "keyRange": {
+            "min": 73,
+            "max": 73
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 74,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 836257,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53835,
+          "loopCorrelation": 0.99516,
+          "lag": 74.7409320725498,
+          "pitchCorrection": -8,
+          "detectedHz": 590.0381327489047,
+          "correlation": 0.998627398474715,
+          "frames": 141120,
+          "attackTrimFrames": 1211,
+          "gain": 1.02134,
+          "keyRange": {
+            "min": 74,
+            "max": 74
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 75,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1219262,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53686,
+          "loopCorrelation": 0.96869,
+          "lag": 70.01822420382187,
+          "pitchCorrection": -21,
+          "detectedHz": 629.8360248558381,
+          "correlation": 0.999876000672804,
+          "frames": 141120,
+          "attackTrimFrames": 1321,
+          "gain": 0.80825,
+          "keyRange": {
+            "min": 75,
+            "max": 75
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 76,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1581440,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53780,
+          "loopCorrelation": 0.95868,
+          "lag": 66.05847301647525,
+          "pitchCorrection": -22,
+          "detectedHz": 667.5903632983052,
+          "correlation": 0.9998241548817279,
+          "frames": 141120,
+          "attackTrimFrames": 1541,
+          "gain": 0.89942,
+          "keyRange": {
+            "min": 76,
+            "max": 76
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 77,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 1961974,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53803,
+          "loopCorrelation": 0.99776,
+          "lag": 62.85662127073601,
+          "pitchCorrection": -8,
+          "detectedHz": 701.5967309164217,
+          "correlation": 0.9995608464504753,
+          "frames": 141120,
+          "attackTrimFrames": 1585,
+          "gain": 0.70218,
+          "keyRange": {
+            "min": 77,
+            "max": 77
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 78,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 2317798,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53747,
+          "loopCorrelation": 0.98222,
+          "lag": 59.23087645541194,
+          "pitchCorrection": -11,
+          "detectedHz": 744.5441067075511,
+          "correlation": 0.999277595667129,
+          "frames": 141120,
+          "attackTrimFrames": 1123,
+          "gain": 0.72622,
+          "keyRange": {
+            "min": 78,
+            "max": 78
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 79,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 2666562,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53743,
+          "loopCorrelation": 0.97903,
+          "lag": 55.624627043617465,
+          "pitchCorrection": -19,
+          "detectedHz": 792.8143044522249,
+          "correlation": 0.9972385592731629,
+          "frames": 141120,
+          "attackTrimFrames": 1431,
+          "gain": 0.70363,
+          "keyRange": {
+            "min": 79,
+            "max": 79
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 80,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 3018503,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53826,
+          "loopCorrelation": 0.9932,
+          "lag": 53.09614052520473,
+          "pitchCorrection": 0,
+          "detectedHz": 830.5688429287197,
+          "correlation": 0.9993790957975637,
+          "frames": 141120,
+          "attackTrimFrames": 1497,
+          "gain": 0.75808,
+          "keyRange": {
+            "min": 80,
+            "max": 80
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 81,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 3373621,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53794,
+          "loopCorrelation": 0.99789,
+          "lag": 50.24216529001979,
+          "pitchCorrection": 4,
+          "detectedHz": 877.7487941738872,
+          "correlation": 0.9996105855658708,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 0.74814,
+          "keyRange": {
+            "min": 81,
+            "max": 81
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 82,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 3696263,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53781,
+          "loopCorrelation": 0.97089,
+          "lag": 47.26431143710798,
+          "pitchCorrection": -1,
+          "detectedHz": 933.0507238782362,
+          "correlation": 0.9996542593457028,
+          "frames": 141120,
+          "attackTrimFrames": 1189,
+          "gain": 0.67319,
+          "keyRange": {
+            "min": 82,
+            "max": 82
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 83,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C5B5.aiff",
+          "sourceSha256": "ac3fc8f64f62e95a0386d805d6ca7c735521fe76ace7ffe33b30fa1a6d245b6a",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 4023847,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53765,
+          "loopCorrelation": 0.99487,
+          "lag": 44.80917074115547,
+          "pitchCorrection": 6,
+          "detectedHz": 984.1735356975905,
+          "correlation": 0.9994550305898424,
+          "frames": 141120,
+          "attackTrimFrames": 1211,
+          "gain": 0.63337,
+          "keyRange": {
+            "min": 83,
+            "max": 83
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 84,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C6D6.aiff",
+          "sourceSha256": "e5fb3584acae8463f30b130039659087dfa35562b08742014ac6526e8e92ec52",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 123197,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53733,
+          "loopCorrelation": 0.9811,
+          "lag": 42.279791919612194,
+          "pitchCorrection": 6,
+          "detectedHz": 1043.0514909782105,
+          "correlation": 0.9984297948043016,
+          "frames": 141120,
+          "attackTrimFrames": 1299,
+          "gain": 0.58398,
+          "keyRange": {
+            "min": 84,
+            "max": 84
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 85,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C6D6.aiff",
+          "sourceSha256": "e5fb3584acae8463f30b130039659087dfa35562b08742014ac6526e8e92ec52",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 525970,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53748,
+          "loopCorrelation": 0.98231,
+          "lag": 40.19834285599099,
+          "pitchCorrection": 18,
+          "detectedHz": 1097.0601489217242,
+          "correlation": 0.9990758337925688,
+          "frames": 141120,
+          "attackTrimFrames": 1695,
+          "gain": 0.47059,
+          "keyRange": {
+            "min": 85,
+            "max": 85
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 86,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+          "member": "Trumpet.novib.mf.C6D6.aiff",
+          "sourceSha256": "e5fb3584acae8463f30b130039659087dfa35562b08742014ac6526e8e92ec52",
+          "archiveSha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34",
+          "sourceStartFrame": 922742,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53772,
+          "loopCorrelation": 0.98791,
+          "lag": 37.87590378245307,
+          "pitchCorrection": 15,
+          "detectedHz": 1164.328652150352,
+          "correlation": 0.9997081058926233,
+          "frames": 141120,
+          "attackTrimFrames": 1497,
+          "gain": 0.40608,
+          "keyRange": {
+            "min": 86,
+            "max": 127
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 52,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 157438,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 54014,
+          "loopCorrelation": 0.88167,
+          "lag": 266.87210777226295,
+          "pitchCorrection": -5,
+          "detectedHz": 165.24769249258907,
+          "correlation": 0.9983423713574823,
+          "frames": 141120,
+          "attackTrimFrames": 1057,
+          "gain": 2.78933,
+          "keyRange": {
+            "min": 0,
+            "max": 52
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 53,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 557387,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53544,
+          "loopCorrelation": 0.9673,
+          "lag": 253.8797926661654,
+          "pitchCorrection": 9,
+          "detectedHz": 173.70425403643088,
+          "correlation": 0.9958217608277007,
+          "frames": 141120,
+          "attackTrimFrames": 1101,
+          "gain": 2.37224,
+          "keyRange": {
+            "min": 53,
+            "max": 53
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 54,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 944275,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53469,
+          "loopCorrelation": 0.64923,
+          "lag": 240.12786162640427,
+          "pitchCorrection": 13,
+          "detectedHz": 183.65215806823642,
+          "correlation": 0.9971044315941425,
+          "frames": 141120,
+          "attackTrimFrames": 1299,
+          "gain": 2.35923,
+          "keyRange": {
+            "min": 54,
+            "max": 54
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 55,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 1345283,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53690,
+          "loopCorrelation": 0.95792,
+          "lag": 225.82851076272067,
+          "pitchCorrection": 6,
+          "detectedHz": 195.28092290497423,
+          "correlation": 0.9979638665874834,
+          "frames": 141120,
+          "attackTrimFrames": 1277,
+          "gain": 1.84683,
+          "keyRange": {
+            "min": 55,
+            "max": 55
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 56,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 1755469,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53882,
+          "loopCorrelation": 0.9824,
+          "lag": 214.4934683526386,
+          "pitchCorrection": 17,
+          "detectedHz": 205.60066625197777,
+          "correlation": 0.9984090326768931,
+          "frames": 141120,
+          "attackTrimFrames": 1387,
+          "gain": 1.79551,
+          "keyRange": {
+            "min": 56,
+            "max": 56
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 57,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2153300,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53714,
+          "loopCorrelation": 0.95161,
+          "lag": 201.85030794555254,
+          "pitchCorrection": 12,
+          "detectedHz": 218.47873530069427,
+          "correlation": 0.999389664841201,
+          "frames": 141120,
+          "attackTrimFrames": 1519,
+          "gain": 1.94593,
+          "keyRange": {
+            "min": 57,
+            "max": 57
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 58,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2545836,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53887,
+          "loopCorrelation": 0.96483,
+          "lag": 190.49052269261358,
+          "pitchCorrection": 12,
+          "detectedHz": 231.5075804120832,
+          "correlation": 0.999447306962252,
+          "frames": 141120,
+          "attackTrimFrames": 1343,
+          "gain": 1.99457,
+          "keyRange": {
+            "min": 58,
+            "max": 58
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 59,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.E3B3.aiff",
+          "sourceSha256": "e003675383c090af501c1acafe1e09ed3582b3a5e5c5cfc48a843bde3248ccb0",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2957081,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53630,
+          "loopCorrelation": 0.98854,
+          "lag": 177.62687665445333,
+          "pitchCorrection": -9,
+          "detectedHz": 248.27323899744064,
+          "correlation": 0.999394857807964,
+          "frames": 141120,
+          "attackTrimFrames": 1519,
+          "gain": 2.42256,
+          "keyRange": {
+            "min": 59,
+            "max": 59
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 60,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 130610,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53796,
+          "loopCorrelation": 0.94061,
+          "lag": 167.44349444544991,
+          "pitchCorrection": -12,
+          "detectedHz": 263.372429881813,
+          "correlation": 0.9992973020869818,
+          "frames": 141120,
+          "attackTrimFrames": 1629,
+          "gain": 1.89345,
+          "keyRange": {
+            "min": 60,
+            "max": 60
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 61,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 530912,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53745,
+          "loopCorrelation": 0.95708,
+          "lag": 158.92542350982552,
+          "pitchCorrection": -2,
+          "detectedHz": 277.4886423208023,
+          "correlation": 0.9996222279392066,
+          "frames": 141120,
+          "attackTrimFrames": 1585,
+          "gain": 1.60271,
+          "keyRange": {
+            "min": 61,
+            "max": 61
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 62,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 927331,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53856,
+          "loopCorrelation": 0.91006,
+          "lag": 148.8826573931285,
+          "pitchCorrection": -15,
+          "detectedHz": 296.20642707600797,
+          "correlation": 0.9991774445748076,
+          "frames": 141120,
+          "attackTrimFrames": 1541,
+          "gain": 1.63032,
+          "keyRange": {
+            "min": 62,
+            "max": 62
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 63,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 1307865,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53674,
+          "loopCorrelation": 0.99311,
+          "lag": 141.4515210693755,
+          "pitchCorrection": -4,
+          "detectedHz": 311.76759123269494,
+          "correlation": 0.9987732995101564,
+          "frames": 141120,
+          "attackTrimFrames": 1673,
+          "gain": 1.30865,
+          "keyRange": {
+            "min": 63,
+            "max": 63
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 64,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 1698636,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53634,
+          "loopCorrelation": 0.99196,
+          "lag": 134.07621612083446,
+          "pitchCorrection": 4,
+          "detectedHz": 328.9173969546951,
+          "correlation": 0.9996331310821253,
+          "frames": 141120,
+          "attackTrimFrames": 1629,
+          "gain": 1.52452,
+          "keyRange": {
+            "min": 64,
+            "max": 64
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 65,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2101409,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53663,
+          "loopCorrelation": 0.99254,
+          "lag": 126.41056591157677,
+          "pitchCorrection": 2,
+          "detectedHz": 348.8632432106001,
+          "correlation": 0.9992582146697447,
+          "frames": 141120,
+          "attackTrimFrames": 1607,
+          "gain": 1.30417,
+          "keyRange": {
+            "min": 65,
+            "max": 65
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 66,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2526068,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53639,
+          "loopCorrelation": 0.98631,
+          "lag": 118.86022774212874,
+          "pitchCorrection": -5,
+          "detectedHz": 371.02402408042184,
+          "correlation": 0.9994745631032024,
+          "frames": 141120,
+          "attackTrimFrames": 1563,
+          "gain": 1.40623,
+          "keyRange": {
+            "min": 66,
+            "max": 66
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 67,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2933077,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53694,
+          "loopCorrelation": 0.98947,
+          "lag": 111.84645783321743,
+          "pitchCorrection": -10,
+          "detectedHz": 394.2905377098378,
+          "correlation": 0.9995151854399476,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 1.47284,
+          "keyRange": {
+            "min": 67,
+            "max": 67
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 68,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 3343969,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53738,
+          "loopCorrelation": 0.99399,
+          "lag": 106.14242969494602,
+          "pitchCorrection": -1,
+          "detectedHz": 415.4794659095676,
+          "correlation": 0.9995529914903653,
+          "frames": 141120,
+          "attackTrimFrames": 1563,
+          "gain": 1.31397,
+          "keyRange": {
+            "min": 68,
+            "max": 68
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 69,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 3741800,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53778,
+          "loopCorrelation": 0.99466,
+          "lag": 99.8519113561099,
+          "pitchCorrection": -6,
+          "detectedHz": 441.6540394777485,
+          "correlation": 0.9991235061250553,
+          "frames": 141120,
+          "attackTrimFrames": 1695,
+          "gain": 1.27938,
+          "keyRange": {
+            "min": 69,
+            "max": 69
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 70,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 4156575,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53687,
+          "loopCorrelation": 0.99587,
+          "lag": 94.25168281029097,
+          "pitchCorrection": -6,
+          "detectedHz": 467.8961551144304,
+          "correlation": 0.9991881065134752,
+          "frames": 141120,
+          "attackTrimFrames": 1211,
+          "gain": 1.24824,
+          "keyRange": {
+            "min": 70,
+            "max": 70
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 71,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C4B4.aiff",
+          "sourceSha256": "6e2a59bde62d8dfe64983d0386d5767bff3eedf0cecdfb2141407ed7a5e69103",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 4565702,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53688,
+          "loopCorrelation": 0.95513,
+          "lag": 89.05281009811337,
+          "pitchCorrection": -5,
+          "detectedHz": 495.2117732322327,
+          "correlation": 0.9995413462674784,
+          "frames": 141120,
+          "attackTrimFrames": 1431,
+          "gain": 1.31034,
+          "keyRange": {
+            "min": 71,
+            "max": 71
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 72,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 128492,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53696,
+          "loopCorrelation": 0.97251,
+          "lag": 84.053047009902,
+          "pitchCorrection": -5,
+          "detectedHz": 524.668665429877,
+          "correlation": 0.9997246048672889,
+          "frames": 141120,
+          "attackTrimFrames": 1255,
+          "gain": 1.14863,
+          "keyRange": {
+            "min": 72,
+            "max": 72
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 73,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 530206,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53797,
+          "loopCorrelation": 0.9937,
+          "lag": 79.38579573717918,
+          "pitchCorrection": -4,
+          "detectedHz": 555.5149959824162,
+          "correlation": 0.9969633548475647,
+          "frames": 141120,
+          "attackTrimFrames": 1321,
+          "gain": 1.15975,
+          "keyRange": {
+            "min": 73,
+            "max": 73
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 74,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 942863,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53711,
+          "loopCorrelation": 0.98865,
+          "lag": 74.48756914379398,
+          "pitchCorrection": -14,
+          "detectedHz": 592.0450956704934,
+          "correlation": 0.9952461250467841,
+          "frames": 141120,
+          "attackTrimFrames": 1211,
+          "gain": 1.13185,
+          "keyRange": {
+            "min": 74,
+            "max": 74
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 75,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 1391526,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53728,
+          "loopCorrelation": 0.99484,
+          "lag": 69.65410179472808,
+          "pitchCorrection": -30,
+          "detectedHz": 633.1285432401887,
+          "correlation": 0.997085911158566,
+          "frames": 141120,
+          "attackTrimFrames": 1277,
+          "gain": 0.98569,
+          "keyRange": {
+            "min": 75,
+            "max": 75
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 76,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 1808066,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53725,
+          "loopCorrelation": 0.94392,
+          "lag": 66.40798631703242,
+          "pitchCorrection": -13,
+          "detectedHz": 664.0767541040341,
+          "correlation": 0.9978693433158359,
+          "frames": 141120,
+          "attackTrimFrames": 1519,
+          "gain": 0.92045,
+          "keyRange": {
+            "min": 76,
+            "max": 76
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 77,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2222488,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53743,
+          "loopCorrelation": 0.98361,
+          "lag": 62.51164852446604,
+          "pitchCorrection": -17,
+          "detectedHz": 705.468517323455,
+          "correlation": 0.9948327920620468,
+          "frames": 141120,
+          "attackTrimFrames": 1519,
+          "gain": 0.81935,
+          "keyRange": {
+            "min": 77,
+            "max": 77
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 78,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 2636204,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53750,
+          "loopCorrelation": 0.99263,
+          "lag": 59.44429202315311,
+          "pitchCorrection": -4,
+          "detectedHz": 741.8710611074883,
+          "correlation": 0.9970561060318818,
+          "frames": 141120,
+          "attackTrimFrames": 1387,
+          "gain": 0.93117,
+          "keyRange": {
+            "min": 78,
+            "max": 78
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 79,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 3049920,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53728,
+          "loopCorrelation": 0.95424,
+          "lag": 56.04892621545097,
+          "pitchCorrection": -6,
+          "detectedHz": 786.8125756857584,
+          "correlation": 0.9997909838064024,
+          "frames": 141120,
+          "attackTrimFrames": 1255,
+          "gain": 0.83007,
+          "keyRange": {
+            "min": 79,
+            "max": 79
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 80,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 3471049,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53762,
+          "loopCorrelation": 0.89312,
+          "lag": 52.75495409937729,
+          "pitchCorrection": -11,
+          "detectedHz": 835.9404486813979,
+          "correlation": 0.9978886720837624,
+          "frames": 141120,
+          "attackTrimFrames": 1563,
+          "gain": 0.84552,
+          "keyRange": {
+            "min": 80,
+            "max": 80
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 81,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 3901356,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53808,
+          "loopCorrelation": 0.9822,
+          "lag": 49.90794129557433,
+          "pitchCorrection": -7,
+          "detectedHz": 883.6269109723954,
+          "correlation": 0.9995084768561808,
+          "frames": 141120,
+          "attackTrimFrames": 1409,
+          "gain": 0.91431,
+          "keyRange": {
+            "min": 81,
+            "max": 81
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 82,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 4331310,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53787,
+          "loopCorrelation": 0.99714,
+          "lag": 47.06708240355716,
+          "pitchCorrection": -9,
+          "detectedHz": 936.9605624135114,
+          "correlation": 0.9996309660895586,
+          "frames": 141120,
+          "attackTrimFrames": 1211,
+          "gain": 0.83954,
+          "keyRange": {
+            "min": 82,
+            "max": 82
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 83,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C5B5.aiff",
+          "sourceSha256": "276d0808e6eb244131a299cff81193257ae3b7a17ef331fe9b2a77ee794f280b",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 4676191,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53800,
+          "loopCorrelation": 0.9496,
+          "lag": 44.16863627389667,
+          "pitchCorrection": -19,
+          "detectedHz": 998.446040455697,
+          "correlation": 0.9998126189620998,
+          "frames": 141120,
+          "attackTrimFrames": 1211,
+          "gain": 0.86697,
+          "keyRange": {
+            "min": 83,
+            "max": 83
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 84,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C6Eb6.aiff",
+          "sourceSha256": "bfe1ce71db73f0ab3fcb85b521e4293fa025638c91bd2a216b748c9b8b5c8dc5",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 115078,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53762,
+          "loopCorrelation": 0.9931,
+          "lag": 41.99906511302827,
+          "pitchCorrection": -6,
+          "detectedHz": 1050.023372694551,
+          "correlation": 0.9997675087684346,
+          "frames": 141120,
+          "attackTrimFrames": 1277,
+          "gain": 0.72881,
+          "keyRange": {
+            "min": 84,
+            "max": 84
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 85,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C6Eb6.aiff",
+          "sourceSha256": "bfe1ce71db73f0ab3fcb85b521e4293fa025638c91bd2a216b748c9b8b5c8dc5",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 489258,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53817,
+          "loopCorrelation": 0.99106,
+          "lag": 39.8218461956627,
+          "pitchCorrection": 2,
+          "detectedHz": 1107.4323320751328,
+          "correlation": 0.9996401854976837,
+          "frames": 141120,
+          "attackTrimFrames": 2597,
+          "gain": 0.63151,
+          "keyRange": {
+            "min": 85,
+            "max": 85
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 86,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C6Eb6.aiff",
+          "sourceSha256": "bfe1ce71db73f0ab3fcb85b521e4293fa025638c91bd2a216b748c9b8b5c8dc5",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 867674,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53782,
+          "loopCorrelation": 0.97612,
+          "lag": 37.67231733237743,
+          "pitchCorrection": 6,
+          "detectedHz": 1170.6208463607918,
+          "correlation": 0.9979215037660023,
+          "frames": 141120,
+          "attackTrimFrames": 1431,
+          "gain": 0.534,
+          "keyRange": {
+            "min": 86,
+            "max": 86
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 87,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+          "member": "Trumpet.novib.ff.C6Eb6.aiff",
+          "sourceSha256": "bfe1ce71db73f0ab3fcb85b521e4293fa025638c91bd2a216b748c9b8b5c8dc5",
+          "archiveSha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d",
+          "sourceStartFrame": 1246796,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53797,
+          "loopCorrelation": 0.88186,
+          "lag": 35.14286150733148,
+          "pitchCorrection": -14,
+          "detectedHz": 1254.8778929342418,
+          "correlation": 0.9994437979142191,
+          "frames": 141120,
+          "attackTrimFrames": 3323,
+          "gain": 0.56572,
+          "keyRange": {
+            "min": 87,
+            "max": 127
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        }
+      ]
+    }
+  ],
+  "processing": {
+    "highPassHz": 36,
+    "attackFadeMs": 0.85,
+    "format": "Ogg Vorbis quality 8",
+    "tuning": "Local period autocorrelation against A4 = 440 Hz",
+    "channels": 1
+  },
+  "licenses": {
+    "iowa": {
+      "creator": "University of Iowa Electronic Music Studios",
+      "performer": "Aren Van Houzen",
+      "recording": "Bach 180S37 Stradivarius B-flat trumpet, anechoic chamber",
+      "license": "Unrestricted project use",
+      "sourceUrl": "https://theremin.music.uiowa.edu/MIS.html",
+      "sourceSha256": "231fe88b1b9ea6d8999e7671c904932045bd2edddec0e11a6b6f6f7a8a239874",
+      "catalogUrl": "https://theremin.music.uiowa.edu/MISBbtrumpet.html",
+      "filename": "Acoustic Ensemble-iowa-use.txt"
+    }
+  }
+}

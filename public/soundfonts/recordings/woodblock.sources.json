@@ -1,0 +1,118 @@
+{
+  "id": "woodblock",
+  "name": "Woodblock",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Een stok raakt een hol houten blok. De uitsparing bepaalt de korte, droge resonantie.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Woodblock.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "711d637a3c1fd20ed5653b0a95f5529ed1c40d1997cf33d31d9501df5bd5b2f8"
+  },
+  "file": "woodblock.sf3",
+  "bytes": 102798,
+  "sha256": "b075aeaee776d457c95dceacc92ede4453599ea9660d6cf33128cce81d7fec0b",
+  "program": 115,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 49,
+  "range": [
+    60,
+    62
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "defaultFor": 115,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click_pp_rr1.wav",
+      "sha256": "2c21a5de6f3ddd51ce851325ba6caa4a187422c51299da7b2fdc4f51ae5e9ee1",
+      "attackTrimFrames": 280,
+      "frames": 17579
+    },
+    {
+      "root": 60,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav",
+      "sha256": "00b76f9fe96c118f29dfc69866c12ec11f2e1264f6cb9c0b36912c2210b015fe",
+      "attackTrimFrames": 1034,
+      "frames": 21404
+    },
+    {
+      "root": 60,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click_f_rr1.wav",
+      "sha256": "86b690a393ad62d65dc6832948adb0cc164fe22f544a8065809f000c65d615fc",
+      "attackTrimFrames": 186,
+      "frames": 82696
+    },
+    {
+      "root": 60,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click_ff.wav",
+      "sha256": "9a911c66212d50a09494821bf9af8ce6e007612e232b5905f838348cb1d63b75",
+      "attackTrimFrames": 640,
+      "frames": 32787
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click2_mp.wav",
+      "sha256": "cfb04b07ceb70b6056ab1849cbbba53f658b4453982a6f44b4a05e19676361dd",
+      "attackTrimFrames": 311,
+      "frames": 61507
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click3_vl1.wav",
+      "sha256": "b38a06f037de70bb2cf98fd89f06af8d104d4123773d2e625691189a67495be5",
+      "attackTrimFrames": 845,
+      "frames": 30293
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click3_vl2.wav",
+      "sha256": "eb93ee3fa02d66588a48b34d8b686638dd4e90433c8c75f2397a3dbc35c61d10",
+      "attackTrimFrames": 570,
+      "frames": 40184
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

@@ -1,0 +1,133 @@
+{
+  "id": "shaker-small",
+  "name": "Shaker · klein",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Korrels raken de schaal bij iedere schudbeweging. De richting en aanslagduur geven verschillende ruispatronen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Shaker%2C%20Small.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "c28b6db49b2747dbe3f0a53d16a22383b213b26a25b0518ed3a333ad91ed33a8"
+  },
+  "file": "shaker-small.sf3",
+  "bytes": 143510,
+  "sha256": "f4985e92f29f62d95b35de29f8c0a009bed1b5ae091206fbac619abedf3f3b37",
+  "program": 69,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 56,
+  "range": [
+    60,
+    67
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_Shaker_Roll_Fast_rr2.wav",
+      "sha256": "bce72f24f1dd63235aee93ee9391e476b3f06b664bb3f1356efc80c9c763c9d4",
+      "attackTrimFrames": 0,
+      "frames": 193910
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_Shaker_Slap_rr1.wav",
+      "sha256": "793c21eb3afdcd68535b3b1df45a097625fc02f26fb7bc86f1dc5b1e5b28e8db",
+      "attackTrimFrames": 45,
+      "frames": 30022
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr2.wav",
+      "sha256": "1bf11b6a055ace8b6fbe2c158f7bea449c91e4d72f97b9464b4856184aaf186d",
+      "attackTrimFrames": 0,
+      "frames": 11651
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Up_rr1.wav",
+      "sha256": "69a10776db0b838bc6555be2dbdb41e1521bb28bba2e89963d1bf779bfb5b61f",
+      "attackTrimFrames": 0,
+      "frames": 5576
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerHighFaster_Down_rr1.wav",
+      "sha256": "cf4cb388ffcff5a042149e0645123b089ae85e8342876421e817dce55ce66a5a",
+      "attackTrimFrames": 0,
+      "frames": 7877
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerHighFaster_Up_rr1.wav",
+      "sha256": "45ae715ce4f64280c9d8fa7eacb4e7003127b93c59c08e95125b67b173cf98e0",
+      "attackTrimFrames": 0,
+      "frames": 8037
+    },
+    {
+      "root": 66,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 66,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerLowFaster_Down_rr1.wav",
+      "sha256": "4f8c887b138696c2dc47003d6b35a2be29da33e548afc4e43e07a4a60723ef65",
+      "attackTrimFrames": 0,
+      "frames": 7468
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 67,
+      "sourcePath": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerLowFaster_Up_rr1.wav",
+      "sha256": "411cc7d4b5c9731be16f4e9c91f3f292ee5c88b669e403609998b366b6393371",
+      "attackTrimFrames": 0,
+      "frames": 5243
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

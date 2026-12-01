@@ -1,0 +1,110 @@
+{
+  "id": "clash-cymbals",
+  "name": "Paar bekkens · handbekkens",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Twee bekkens slaan tegen elkaar. Elke dynamische laag heeft een eigen mate van ruis en metaalresonantie.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Clash%20Cymbals%201.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "6843b58894306a5feb219ffee35eea409c9d801cab1f6ef3691f8d08ef83ee5b"
+  },
+  "file": "clash-cymbals.sf3",
+  "bytes": 427664,
+  "sha256": "413110b313cd8476346c561fc26fcbdca07cc7a742d2395fc263f5f98b01502d",
+  "program": 14,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 53,
+  "range": [
+    60,
+    62
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "orkestbekkens",
+    "crash cymbals"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_pp1.wav",
+      "sha256": "4b4f1f76ba77877a67bb5969fde058dfd57cc455f92979d96b8e051419be1a3a",
+      "attackTrimFrames": 0,
+      "frames": 352800
+    },
+    {
+      "root": 60,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mp1.wav",
+      "sha256": "36d5beaaaa28cd4865a71647f89743ba4e7f5f76a3a3bc011548ead7303050fc",
+      "attackTrimFrames": 0,
+      "frames": 313336
+    },
+    {
+      "root": 60,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mf1.wav",
+      "sha256": "3b4a6ed42627eedca39f6480e9825dedeaab538197fc734f85be13ba655aa6aa",
+      "attackTrimFrames": 45,
+      "frames": 352755
+    },
+    {
+      "root": 60,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_ff2.wav",
+      "sha256": "6f27c36fe2a829b667fd3372e1488437671534c0c719af9ae90128e5f99629d3",
+      "attackTrimFrames": 0,
+      "frames": 352800
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_short1.wav",
+      "sha256": "7ac4afb439b7c1279e3280f60b1e25fb0865fc6b7e59d09c78c6e97bc987195d",
+      "attackTrimFrames": 250,
+      "frames": 104975
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_short2.wav",
+      "sha256": "af0d5f0eb7f2226a1c592e5cda8e2dc0588cadbc851999ed39e3f36276acc7c9",
+      "attackTrimFrames": 0,
+      "frames": 83794
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

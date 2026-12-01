@@ -1,0 +1,113 @@
+{
+  "id": "triangle",
+  "name": "Triangel",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Een slagpen raakt gebogen staal. De open toon blijft resoneren en de hand kan die trilling dempen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Triangles.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "5a4ae070403e6778505aa5ea73a109a8fd72caccde18f5fd8ca0b3a33cc2574c"
+  },
+  "file": "triangle.sf3",
+  "bytes": 275460,
+  "sha256": "6fafc6b5e5a54d4494c652bb9a4579952f654ae4eacfebafbce07d0d6f7f4d20",
+  "program": 112,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 44,
+  "range": [
+    80,
+    84
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    80,
+    81,
+    82,
+    83,
+    84
+  ],
+  "playbackKey": 81,
+  "oneShot": true,
+  "techniques": [
+    "Gedempt · MIDI 80",
+    "Open · MIDI 81",
+    "Roffel · MIDI 82"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 81,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 81,
+      "keyMax": 81,
+      "sourcePath": "Idiophones/Struck Idiophones/Triangles/Triangle1_Hit_v1_rr1_Mid.wav",
+      "sha256": "0397199e59671937bde1e5d29fc2e74946e6c56889cc196e5053f33644f17ff7",
+      "attackTrimFrames": 319,
+      "frames": 192234
+    },
+    {
+      "root": 81,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 81,
+      "keyMax": 81,
+      "sourcePath": "Idiophones/Struck Idiophones/Triangles/Triangle1_Hit_v2_rr1_Mid.wav",
+      "sha256": "bec62db48c6a052bff1b54f88c11fc6cb6131b9633da2afb35636291754971af",
+      "attackTrimFrames": 324,
+      "frames": 220365
+    },
+    {
+      "root": 83,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 83,
+      "keyMax": 83,
+      "sourcePath": "Idiophones/Struck Idiophones/Triangles/Triangle1_HitFM_v1_rr1_Mid.wav",
+      "sha256": "729e96f5034a23c218960ae215a4127ff532adf601506814ca14344fa7c952fb",
+      "attackTrimFrames": 318,
+      "frames": 50028
+    },
+    {
+      "root": 80,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Struck Idiophones/Triangles/Triangle1_HitM_v1_rr2_Mid.wav",
+      "sha256": "260790ef70630f0b05f63f845a775011b020aadb3389c5ca68c9f6cf58f69bfc",
+      "attackTrimFrames": 322,
+      "frames": 51870
+    },
+    {
+      "root": 82,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 82,
+      "keyMax": 82,
+      "sourcePath": "Idiophones/Struck Idiophones/Triangles/Triangle1_Roll_rr1_Mid.wav",
+      "sha256": "c784c7c713104758829bbfe809e799be09522af2ecbffc503d07261da322f10e",
+      "attackTrimFrames": 297,
+      "frames": 220410
+    },
+    {
+      "root": 84,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 84,
+      "keyMax": 84,
+      "sourcePath": "Idiophones/Struck Idiophones/Triangles/Triangle1_hitFM_v2_rr1_Mid.wav",
+      "sha256": "5afe80fc2bd326951ee17ad3796c1f08bd6d26f4c675648a3bac7088c67629a6",
+      "attackTrimFrames": 316,
+      "frames": 98024
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

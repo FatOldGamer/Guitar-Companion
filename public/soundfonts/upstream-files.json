@@ -1,0 +1,52 @@
+[
+  {
+    "name": "CMakeLists.txt",
+    "size": 1551,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/CMakeLists.txt"
+  },
+  {
+    "name": "FluidR3MonoChangeLog.txt",
+    "size": 5271,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/FluidR3MonoChangeLog.txt"
+  },
+  {
+    "name": "FluidR3Mono_GM.sf3",
+    "size": 23712790,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/FluidR3Mono_GM.sf3"
+  },
+  {
+    "name": "FluidR3Mono_License.md",
+    "size": 3263,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/FluidR3Mono_License.md"
+  },
+  {
+    "name": "MS Basic.sf3",
+    "size": 51278610,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/MS%20Basic.sf3"
+  },
+  {
+    "name": "MS Basic_License.md",
+    "size": 3327,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/MS%20Basic_License.md"
+  },
+  {
+    "name": "MS Basic_Readme.md",
+    "size": 5161,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/MS%20Basic_Readme.md"
+  },
+  {
+    "name": "MS_Basic_Changelog.md",
+    "size": 15506,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/MS_Basic_Changelog.md"
+  },
+  {
+    "name": "README.md",
+    "size": 258,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/README.md"
+  },
+  {
+    "name": "SF_VERSION",
+    "size": 6,
+    "download_url": "https://raw.githubusercontent.com/musescore/MuseScore/v4.6.5/share/sound/SF_VERSION"
+  }
+]

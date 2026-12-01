@@ -1,0 +1,192 @@
+{
+  "id": "nyunga-nyunga",
+  "name": "Nyunga Nyunga · Mozambique in F",
+  "family": "Tokkelidiofonen",
+  "category": "idiophone",
+  "excitation": "De metalen tongen van het instrument staan in twee rijen en worden met de duimen in trilling gebracht.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Nyunga%20Nyunga%2C%20Mozambique%2C%20Low%20F.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "8e18fe52303147ae0e8da6b9761803c7742b0f1a9670599fcf0270610700a895"
+  },
+  "file": "nyunga-nyunga.sf3",
+  "bytes": 627234,
+  "sha256": "78695eaca78dee02594c71d4b1952171aa27da556af4cb93a4b910fe60fb63a9",
+  "program": 108,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 43,
+  "range": [
+    53,
+    78
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "aliases": [
+    "nyunga nyunga",
+    "mbira"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 53,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 53,
+      "keyMax": 55,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_F2_k11_vl3_rr2.wav",
+      "sha256": "432d8b3b4629692683d02d097bd38c2bcc388e41812c0765434fca9c214b109a",
+      "attackTrimFrames": 0,
+      "frames": 123085
+    },
+    {
+      "root": 57,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 56,
+      "keyMax": 57,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_A2_k9_vl3_rr2.wav",
+      "sha256": "989d1751dc3ac55c358863e857d48234ae2c8fe9e68806b2fe5f73efe2355a6d",
+      "attackTrimFrames": 0,
+      "frames": 147850
+    },
+    {
+      "root": 58,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 58,
+      "keyMax": 59,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_A#2_k13_vl3_rr2.wav",
+      "sha256": "6546159da0c527f37a9b3de40fb2937e66f1423dc1027059ceeccf829d627f35",
+      "attackTrimFrames": 0,
+      "frames": 167196
+    },
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_C3_k15_vl3_rr3.wav",
+      "sha256": "bdd13a5b283846c9a65d5576acaa74ef6970ea2b95b665852bd4d78d1e32793e",
+      "attackTrimFrames": 0,
+      "frames": 212664
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_D3_k17_vl3_rr2.wav",
+      "sha256": "d699996da3812f45655e6114a501bd1c44a64f8c196dea566b81c25a8c94fb91",
+      "attackTrimFrames": 0,
+      "frames": 205756
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_E3_k19_vl3_rr2.wav",
+      "sha256": "b98e92a2e9109585e30b5059f43d6b8bd6311f1b490a7651c098bbf949778285",
+      "attackTrimFrames": 0,
+      "frames": 205734
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 66,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_F3_k5_vl3_rr2.wav",
+      "sha256": "8d68bc7b71b292b450dab3acd94eecffec210a49a42341ff84708a4256ab43a8",
+      "attackTrimFrames": 0,
+      "frames": 121502
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_G3_k3_vl3_rr2.wav",
+      "sha256": "79fd52d8dc4498fe7274f0b4c9be44b5bfc7a5ed738675e6c2616ff3375ba54e",
+      "attackTrimFrames": 0,
+      "frames": 129815
+    },
+    {
+      "root": 69,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 69,
+      "keyMax": 69,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_A3_k1_vl3_rr2.wav",
+      "sha256": "2c6793c49a49f7b63d15206010d00633c4d37971299b468a02831c7c194d186f",
+      "attackTrimFrames": 0,
+      "frames": 157316
+    },
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 70,
+      "keyMax": 71,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_A#3_k8_vl3_rr2.wav",
+      "sha256": "be6b44392fb4139c66e343f2782ba1733f8ac19482b7ce87fbb05071109e5e85",
+      "attackTrimFrames": 0,
+      "frames": 162640
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 73,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_C4_k14_vl3_rr2.wav",
+      "sha256": "315a15ac9abcd3a5e98748a6856ecd7b214046df641379f2afabb8ae6f4f4d1e",
+      "attackTrimFrames": 0,
+      "frames": 167389
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_D4_k16_vl3_rr2.wav",
+      "sha256": "8d4b8d4c1f38df7d57ca4db6253b17bafaa00aa80068afb35d00e5c33f7410d0",
+      "attackTrimFrames": 0,
+      "frames": 153029
+    },
+    {
+      "root": 76,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 76,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_E4_k2_vl3_rr2.wav",
+      "sha256": "7535a0947acf4496b54b1be061537e9eec18cc57603157aa8dc579af5dae43d2",
+      "attackTrimFrames": 0,
+      "frames": 147743
+    },
+    {
+      "root": 77,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 77,
+      "keyMax": 78,
+      "sourcePath": "Idiophones/Plucked Idiophones/Nyunga Nyunga, Mozambique, Low F/Mbira2_Normal_MainSpirit_F4_k10_vl3_rr2.wav",
+      "sha256": "2c22ad40ffb9e1e8565c224173a699d8b4d48be845968b9755b93f41e17a21ba",
+      "attackTrimFrames": 0,
+      "frames": 115057
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

@@ -1,0 +1,183 @@
+{
+  "id": "psaltery-bowed",
+  "name": "Psalterium · gestreken",
+  "family": "Strijkinstrumenten",
+  "category": "chordophone",
+  "excitation": "Een strijkstok houdt één draad aan de buitenkant van het psalterium in trilling. De aanzet bouwt geleidelijk op.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked%20-%20LongBow.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "7b5ca2ba88ec736aacbe594701ae4ba3abc2563b2122be772e9b4cbbb22e4ab8"
+  },
+  "file": "psaltery-bowed.sf3",
+  "bytes": 815952,
+  "sha256": "a68674b7f79ac1fa4d7af79ccb813904f1a7de110417e6b6cb73bcef9da357da",
+  "program": 110,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 5,
+  "range": [
+    67,
+    91
+  ],
+  "pitch": "pitched",
+  "aliases": [
+    "bowed psaltery"
+  ],
+  "techniques": [
+    "Lange streek"
+  ],
+  "onsetToleranceMs": 26,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 71,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_A#3_Main_LongBow_rr2.wav",
+      "sha256": "e3538b10f32200b70e4fdeb60eea57d395109b5a080181c2cb7cfde6c0b772bb",
+      "attackTrimFrames": 1302,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222212
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 73,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+      "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0",
+      "attackTrimFrames": 3477,
+      "frames": 308565,
+      "loopStart": 107998,
+      "loopEnd": 222129
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 75,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_D4_Main_LongBow_rr1.wav",
+      "sha256": "4c64bc3bddc10651c780eddc0e8438d76c4e93128158ed345daeacb7702244b4",
+      "attackTrimFrames": 2744,
+      "frames": 276001,
+      "loopStart": 96600,
+      "loopEnd": 198679
+    },
+    {
+      "root": 76,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 77,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_E4_Main_LongBow_rr2.wav",
+      "sha256": "c5a4b89ad35ad4e36979dd0facc2c75b13cb6d6f974c746981f2055cfdfbc859",
+      "attackTrimFrames": 1307,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222327
+    },
+    {
+      "root": 78,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 78,
+      "keyMax": 79,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_F#4_Main_LongBow_rr1.wav",
+      "sha256": "267f96c92e22650c10823d2f7ed7566271a49d42e8cab0fcf8c959056e2f50cb",
+      "attackTrimFrames": 392,
+      "frames": 308700,
+      "loopStart": 108045,
+      "loopEnd": 222221
+    },
+    {
+      "root": 80,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 81,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_G#4_Main_LongBow_rr1.wav",
+      "sha256": "e4c218392289a921bc3400790bdf9609f68b21d0f0d407e5230b38f190c1a91f",
+      "attackTrimFrames": 0,
+      "frames": 297552,
+      "loopStart": 104143,
+      "loopEnd": 214275
+    },
+    {
+      "root": 82,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 82,
+      "keyMax": 83,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_A#4_Main_LongBow_rr2.wav",
+      "sha256": "7ff17a523bb91a683f7247848e15b8ca98e8fa958e75c9f5977b5c53e9425fcb",
+      "attackTrimFrames": 1158,
+      "frames": 255658,
+      "loopStart": 89480,
+      "loopEnd": 184122
+    },
+    {
+      "root": 84,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 84,
+      "keyMax": 85,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_C5_Main_LongBow_rr1.wav",
+      "sha256": "f1123b88bc2e5e88d75087f61f1bbf3708fc2b99c96fbe4ef5f70d5b5dd19695",
+      "attackTrimFrames": 0,
+      "frames": 287828,
+      "loopStart": 100740,
+      "loopEnd": 207232
+    },
+    {
+      "root": 86,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 86,
+      "keyMax": 87,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_D5_Main_LongBow_rr2.wav",
+      "sha256": "3eeb910716fdfe81cc6b44d2ebbe77dd4bc33ff16397b7b51058d3f811f84d65",
+      "attackTrimFrames": 738,
+      "frames": 249641,
+      "loopStart": 87374,
+      "loopEnd": 179774
+    },
+    {
+      "root": 88,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 88,
+      "keyMax": 89,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_E5_Main_LongBow_rr2.wav",
+      "sha256": "6a25c73fe9f60187677b1a31b91018f551cb9c1e3cc0478995c6018ab50bbd93",
+      "attackTrimFrames": 1878,
+      "frames": 235556,
+      "loopStart": 82445,
+      "loopEnd": 169608
+    },
+    {
+      "root": 90,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 90,
+      "keyMax": 91,
+      "sourcePath": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_F#5_Main_LongBow_rr2.wav",
+      "sha256": "df98b67116639d68983bdd086332ee9c625a8f28231cf7f2673dd762d371fba4",
+      "attackTrimFrames": 4500,
+      "frames": 205118,
+      "loopStart": 71791,
+      "loopEnd": 147674
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

@@ -1,0 +1,2924 @@
+{
+  "name": "GC Tenor Trombone",
+  "file": "GC Tenor Trombone.sf3",
+  "bytes": 4480682,
+  "sha256": "a17c83d197d180d98292dc55a52b5678d9d93f34f56268b47f4da075da26ef15",
+  "sampleRate": 44100,
+  "attackAlignment": "direct",
+  "ffmpeg": "ffmpeg version 2026-03-22-git-9c63742425-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "programs": [
+    {
+      "id": "sustain",
+      "program": 57,
+      "name": "GC Tenor Trombone",
+      "bankMSB": 110,
+      "bankLSB": 0,
+      "loop": true,
+      "releaseMs": 40,
+      "velocities": [
+        45,
+        96,
+        127
+      ],
+      "recordedRange": [
+        40,
+        72
+      ],
+      "samples": [
+        {
+          "root": 40,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 8472,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 54123,
+          "loopCorrelation": 0.99676,
+          "lag": 529.8504431575849,
+          "pitchCorrection": -17,
+          "detectedHz": 83.23103352936906,
+          "correlation": 0.9994998289463876,
+          "frames": 88153,
+          "attackTrimFrames": 5039,
+          "gain": 28,
+          "keyRange": {
+            "min": 0,
+            "max": 40
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 41,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 198386,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53640,
+          "loopCorrelation": 0.99925,
+          "lag": 505.5598086574755,
+          "pitchCorrection": 2,
+          "detectedHz": 87.23003538811453,
+          "correlation": 0.9993288005067549,
+          "frames": 96994,
+          "attackTrimFrames": 2905,
+          "gain": 28,
+          "keyRange": {
+            "min": 41,
+            "max": 41
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 42,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 392183,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53457,
+          "loopCorrelation": 0.98968,
+          "lag": 477.1034405972669,
+          "pitchCorrection": 1,
+          "detectedHz": 92.43278552926165,
+          "correlation": 0.999237452477783,
+          "frames": 92958,
+          "attackTrimFrames": 3411,
+          "gain": 28,
+          "keyRange": {
+            "min": 42,
+            "max": 42
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 43,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 583509,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53661,
+          "loopCorrelation": 0.98911,
+          "lag": 448.7591599268235,
+          "pitchCorrection": -5,
+          "detectedHz": 98.27097458510067,
+          "correlation": 0.9990114924104497,
+          "frames": 95725,
+          "attackTrimFrames": 6645,
+          "gain": 28,
+          "keyRange": {
+            "min": 43,
+            "max": 43
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 44,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 781542,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53489,
+          "loopCorrelation": 0.99529,
+          "lag": 426.2408589543249,
+          "pitchCorrection": 6,
+          "detectedHz": 103.4626293410451,
+          "correlation": 0.9993220997951765,
+          "frames": 94261,
+          "attackTrimFrames": 3873,
+          "gain": 28,
+          "keyRange": {
+            "min": 44,
+            "max": 44
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 45,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 976045,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53578,
+          "loopCorrelation": 0.97222,
+          "lag": 402.5803902517313,
+          "pitchCorrection": 7,
+          "detectedHz": 109.54333859238528,
+          "correlation": 0.9992477781134449,
+          "frames": 95233,
+          "attackTrimFrames": 4313,
+          "gain": 28,
+          "keyRange": {
+            "min": 45,
+            "max": 45
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 46,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1169136,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53576,
+          "loopCorrelation": 0.999,
+          "lag": 380.6158975357194,
+          "pitchCorrection": 10,
+          "detectedHz": 115.8648398175785,
+          "correlation": 0.999199943463997,
+          "frames": 104077,
+          "attackTrimFrames": 3235,
+          "gain": 28,
+          "keyRange": {
+            "min": 46,
+            "max": 46
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 47,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp. E2B2.aiff",
+          "sourceSha256": "a43c6bdc17a47f27faad31189b76cf1b18b50cc3b62c47cd69909699bd61b339",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1372464,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53443,
+          "loopCorrelation": 0.98578,
+          "lag": 359.6055681125894,
+          "pitchCorrection": 12,
+          "detectedHz": 122.63436362084546,
+          "correlation": 0.9980087738817384,
+          "frames": 105265,
+          "attackTrimFrames": 2047,
+          "gain": 28,
+          "keyRange": {
+            "min": 47,
+            "max": 47
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 48,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 90721,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53604,
+          "loopCorrelation": 0.95429,
+          "lag": 343.2191518196522,
+          "pitchCorrection": 31,
+          "detectedHz": 128.48933332010787,
+          "correlation": 0.9989058472181733,
+          "frames": 104030,
+          "attackTrimFrames": 2223,
+          "gain": 28,
+          "keyRange": {
+            "min": 48,
+            "max": 48
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 49,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 296873,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53470,
+          "loopCorrelation": 0.98572,
+          "lag": 322.93928038892324,
+          "pitchCorrection": 26,
+          "detectedHz": 136.5581788220044,
+          "correlation": 0.998764522480486,
+          "frames": 102495,
+          "attackTrimFrames": 5523,
+          "gain": 28,
+          "keyRange": {
+            "min": 49,
+            "max": 49
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 50,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 507967,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53979,
+          "loopCorrelation": 0.99467,
+          "lag": 302.1413121114619,
+          "pitchCorrection": 10,
+          "detectedHz": 145.9581931772747,
+          "correlation": 0.999197028438206,
+          "frames": 101078,
+          "attackTrimFrames": 3763,
+          "gain": 28,
+          "keyRange": {
+            "min": 50,
+            "max": 50
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 51,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 709530,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53496,
+          "loopCorrelation": 0.99877,
+          "lag": 284.8679322839106,
+          "pitchCorrection": 8,
+          "detectedHz": 154.80857970369303,
+          "correlation": 0.9992957461523991,
+          "frames": 107253,
+          "attackTrimFrames": 2883,
+          "gain": 28,
+          "keyRange": {
+            "min": 51,
+            "max": 51
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 52,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 919918,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53908,
+          "loopCorrelation": 0.99752,
+          "lag": 268.35018385995807,
+          "pitchCorrection": 5,
+          "detectedHz": 164.337506185627,
+          "correlation": 0.9996506091944786,
+          "frames": 100260,
+          "attackTrimFrames": 3169,
+          "gain": 28,
+          "keyRange": {
+            "min": 52,
+            "max": 52
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 53,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1121481,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53709,
+          "loopCorrelation": 0.99928,
+          "lag": 252.6582123711562,
+          "pitchCorrection": 1,
+          "detectedHz": 174.54409886830385,
+          "correlation": 0.9994047384327797,
+          "frames": 100465,
+          "attackTrimFrames": 5435,
+          "gain": 28,
+          "keyRange": {
+            "min": 53,
+            "max": 53
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 54,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1324456,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 54001,
+          "loopCorrelation": 0.9967,
+          "lag": 238.62605947454264,
+          "pitchCorrection": 2,
+          "detectedHz": 184.80797988748049,
+          "correlation": 0.9992627602782062,
+          "frames": 103645,
+          "attackTrimFrames": 6491,
+          "gain": 26.94026,
+          "keyRange": {
+            "min": 54,
+            "max": 54
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 55,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1532373,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53591,
+          "loopCorrelation": 0.99889,
+          "lag": 226.11464224405182,
+          "pitchCorrection": 9,
+          "detectedHz": 195.0338092320516,
+          "correlation": 0.9996346057595401,
+          "frames": 104722,
+          "attackTrimFrames": 5061,
+          "gain": 28,
+          "keyRange": {
+            "min": 55,
+            "max": 55
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 56,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1740290,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53603,
+          "loopCorrelation": 0.99262,
+          "lag": 214.17944519947426,
+          "pitchCorrection": 15,
+          "detectedHz": 205.90211146979033,
+          "correlation": 0.9995493156722434,
+          "frames": 101453,
+          "attackTrimFrames": 3741,
+          "gain": 21.75345,
+          "keyRange": {
+            "min": 56,
+            "max": 56
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 57,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1945736,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53606,
+          "loopCorrelation": 0.99732,
+          "lag": 201.0254624925691,
+          "pitchCorrection": 5,
+          "detectedHz": 219.37519482951149,
+          "correlation": 0.9996255509008185,
+          "frames": 107151,
+          "attackTrimFrames": 5809,
+          "gain": 27.24846,
+          "keyRange": {
+            "min": 57,
+            "max": 57
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 58,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 2157889,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53698,
+          "loopCorrelation": 0.99113,
+          "lag": 189.09983811216233,
+          "pitchCorrection": -1,
+          "detectedHz": 233.2101414800927,
+          "correlation": 0.9996823326096603,
+          "frames": 101143,
+          "attackTrimFrames": 3345,
+          "gain": 24.51805,
+          "keyRange": {
+            "min": 58,
+            "max": 58
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 59,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C3B3.aiff",
+          "sourceSha256": "848370002d2e69a63f15a94da9c7d790f691431a9bc73dfc09fd314e4821edd2",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 2356275,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53758,
+          "loopCorrelation": 0.99385,
+          "lag": 179.18444113031438,
+          "pitchCorrection": 6,
+          "detectedHz": 246.11511871127058,
+          "correlation": 0.9996541371893115,
+          "frames": 97858,
+          "attackTrimFrames": 4159,
+          "gain": 27.52391,
+          "keyRange": {
+            "min": 59,
+            "max": 59
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 60,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 91427,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53778,
+          "loopCorrelation": 0.99814,
+          "lag": 168.99605499397404,
+          "pitchCorrection": 4,
+          "detectedHz": 260.9528370444653,
+          "correlation": 0.999787039403509,
+          "frames": 92006,
+          "attackTrimFrames": 2245,
+          "gain": 23.60606,
+          "keyRange": {
+            "min": 60,
+            "max": 60
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 61,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 283812,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53641,
+          "loopCorrelation": 0.99644,
+          "lag": 159.00629608499872,
+          "pitchCorrection": -1,
+          "detectedHz": 277.3475081541791,
+          "correlation": 0.9996631930955931,
+          "frames": 92535,
+          "attackTrimFrames": 2069,
+          "gain": 22.07039,
+          "keyRange": {
+            "min": 61,
+            "max": 61
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 62,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 480433,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53637,
+          "loopCorrelation": 0.9987,
+          "lag": 149.36293261294813,
+          "pitchCorrection": -9,
+          "detectedHz": 295.25397786798015,
+          "correlation": 0.9997578335098487,
+          "frames": 109501,
+          "attackTrimFrames": 2047,
+          "gain": 24.49947,
+          "keyRange": {
+            "min": 62,
+            "max": 62
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 63,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 686938,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53747,
+          "loopCorrelation": 0.99819,
+          "lag": 141.5071576783084,
+          "pitchCorrection": -3,
+          "detectedHz": 311.6450130406377,
+          "correlation": 0.9994773691698907,
+          "frames": 95427,
+          "attackTrimFrames": 4119,
+          "correctedAttackFrames": 1764,
+          "gain": 24.00782,
+          "keyRange": {
+            "min": 63,
+            "max": 63
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 64,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 883912,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53746,
+          "loopCorrelation": 0.98727,
+          "lag": 132.89607740551088,
+          "pitchCorrection": -12,
+          "detectedHz": 331.83823677079636,
+          "correlation": 0.9997971010975294,
+          "frames": 81944,
+          "attackTrimFrames": 1717,
+          "gain": 23.68888,
+          "keyRange": {
+            "min": 64,
+            "max": 64
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 65,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1063589,
+          "mode": "sustain",
+          "loopStart": 32669,
+          "loopEnd": 52831,
+          "loopCorrelation": 0.99967,
+          "lag": 125.33091234543429,
+          "pitchCorrection": -13,
+          "detectedHz": 351.86849895780347,
+          "correlation": 0.9998748091949107,
+          "frames": 79540,
+          "attackTrimFrames": 2003,
+          "gain": 15.7563,
+          "keyRange": {
+            "min": 65,
+            "max": 65
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 66,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1240089,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53784,
+          "loopCorrelation": 0.99331,
+          "lag": 118.70063258059852,
+          "pitchCorrection": -7,
+          "detectedHz": 371.5228726355422,
+          "correlation": 0.9999270610582202,
+          "frames": 86157,
+          "attackTrimFrames": 1387,
+          "gain": 13.93698,
+          "keyRange": {
+            "min": 66,
+            "max": 66
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 67,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1433533,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53665,
+          "loopCorrelation": 0.99776,
+          "lag": 111.90288712765533,
+          "pitchCorrection": -9,
+          "detectedHz": 394.0917087303752,
+          "correlation": 0.9998223427883183,
+          "frames": 92864,
+          "attackTrimFrames": 1387,
+          "gain": 14.11719,
+          "keyRange": {
+            "min": 67,
+            "max": 67
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 68,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1625918,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53687,
+          "loopCorrelation": 0.99869,
+          "lag": 106.34096543790531,
+          "pitchCorrection": 3,
+          "detectedHz": 414.7037768408347,
+          "correlation": 0.9997162980657256,
+          "frames": 94055,
+          "attackTrimFrames": 1255,
+          "gain": 14.38259,
+          "keyRange": {
+            "min": 68,
+            "max": 68
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 69,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 1815832,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53777,
+          "loopCorrelation": 0.99719,
+          "lag": 100.08735101842841,
+          "pitchCorrection": -2,
+          "detectedHz": 440.61511820689674,
+          "correlation": 0.9998695935738328,
+          "frames": 95621,
+          "attackTrimFrames": 1101,
+          "gain": 14.43958,
+          "keyRange": {
+            "min": 69,
+            "max": 69
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 70,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 2009629,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53721,
+          "loopCorrelation": 0.99783,
+          "lag": 94.71025462182307,
+          "pitchCorrection": 2,
+          "detectedHz": 465.6306772280444,
+          "correlation": 0.9997669559766306,
+          "frames": 95798,
+          "attackTrimFrames": 1277,
+          "gain": 15.45255,
+          "keyRange": {
+            "min": 70,
+            "max": 70
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 71,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C4B4.aiff",
+          "sourceSha256": "6e7bde5b891e5f0ac038410fa64df703988a9923708e3e369246b7f37ccd5601",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 2199543,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53680,
+          "loopCorrelation": 0.9947,
+          "lag": 88.35011716593957,
+          "pitchCorrection": -18,
+          "detectedHz": 499.15044161369013,
+          "correlation": 0.9997723839576296,
+          "frames": 82208,
+          "attackTrimFrames": 1453,
+          "gain": 12.89388,
+          "keyRange": {
+            "min": 71,
+            "max": 71
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 72,
+          "layer": 1,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+          "member": "TenorTrombone.pp.C5.aiff",
+          "sourceSha256": "eb3a4d5bf7a8ee8a0ffc628e68e64d649c6254d314c522c68783f2bb81e80b34",
+          "archiveSha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd",
+          "sourceStartFrame": 6707,
+          "mode": "sustain",
+          "loopStart": 33348,
+          "loopEnd": 53688,
+          "loopCorrelation": 0.99591,
+          "lag": 83.73003516197569,
+          "pitchCorrection": -11,
+          "detectedHz": 526.6927204161395,
+          "correlation": 0.9996456899119535,
+          "frames": 81083,
+          "attackTrimFrames": 1519,
+          "gain": 11.0675,
+          "keyRange": {
+            "min": 72,
+            "max": 127
+          },
+          "velocityRange": {
+            "min": 1,
+            "max": 45
+          }
+        },
+        {
+          "root": 40,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 8119,
+          "mode": "sustain",
+          "loopStart": 32145,
+          "loopEnd": 51616,
+          "loopCorrelation": 0.99688,
+          "lag": 524.8061335521652,
+          "pitchCorrection": -34,
+          "detectedHz": 84.03103009011708,
+          "correlation": 0.9975842699406189,
+          "frames": 78349,
+          "attackTrimFrames": 2135,
+          "gain": 28,
+          "keyRange": {
+            "min": 0,
+            "max": 40
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 41,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 181442,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 54110,
+          "loopCorrelation": 0.99254,
+          "lag": 502.3626397358657,
+          "pitchCorrection": -9,
+          "detectedHz": 87.78519044168388,
+          "correlation": 0.9988037643417124,
+          "frames": 95536,
+          "attackTrimFrames": 2245,
+          "gain": 18.2413,
+          "keyRange": {
+            "min": 41,
+            "max": 41
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 42,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 363237,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53876,
+          "loopCorrelation": 0.9946,
+          "lag": 475.4233701143169,
+          "pitchCorrection": -5,
+          "detectedHz": 92.75942827420542,
+          "correlation": 0.9980236706109746,
+          "frames": 94852,
+          "attackTrimFrames": 2223,
+          "gain": 13.43634,
+          "keyRange": {
+            "min": 42,
+            "max": 42
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 43,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 539737,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53657,
+          "loopCorrelation": 0.99878,
+          "lag": 449.95789931624654,
+          "pitchCorrection": 0,
+          "detectedHz": 98.00916945121779,
+          "correlation": 0.9994593918926644,
+          "frames": 99043,
+          "attackTrimFrames": 1915,
+          "gain": 11.4486,
+          "keyRange": {
+            "min": 43,
+            "max": 43
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 44,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 718002,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53558,
+          "loopCorrelation": 0.9979,
+          "lag": 427.19980804387615,
+          "pitchCorrection": 10,
+          "detectedHz": 103.23038346372724,
+          "correlation": 0.99894187522759,
+          "frames": 91061,
+          "attackTrimFrames": 3543,
+          "gain": 13.30257,
+          "keyRange": {
+            "min": 44,
+            "max": 44
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 45,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 887795,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53579,
+          "loopCorrelation": 0.9958,
+          "lag": 401.69816710231095,
+          "pitchCorrection": 3,
+          "detectedHz": 109.78392139082851,
+          "correlation": 0.9991486379489658,
+          "frames": 93993,
+          "attackTrimFrames": 2729,
+          "gain": 13.02978,
+          "keyRange": {
+            "min": 45,
+            "max": 45
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 46,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1065707,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53559,
+          "loopCorrelation": 0.99514,
+          "lag": 378.2705669508847,
+          "pitchCorrection": -1,
+          "detectedHz": 116.5832180797879,
+          "correlation": 0.9991392159457063,
+          "frames": 92691,
+          "attackTrimFrames": 2619,
+          "gain": 12.87308,
+          "keyRange": {
+            "min": 46,
+            "max": 46
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 47,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf. E2B2.aiff",
+          "sourceSha256": "f11ec1c16fae4ff44ac108d85902c1ed74046b085fc59e3c85dd61bebaba8ba9",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1240442,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53130,
+          "loopCorrelation": 0.97456,
+          "lag": 356.57125530189523,
+          "pitchCorrection": -3,
+          "detectedHz": 123.67794471447851,
+          "correlation": 0.9995291942214698,
+          "frames": 94015,
+          "attackTrimFrames": 2707,
+          "gain": 13.32608,
+          "keyRange": {
+            "min": 47,
+            "max": 47
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 48,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 92486,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53703,
+          "loopCorrelation": 0.9957,
+          "lag": 336.13160520695897,
+          "pitchCorrection": -5,
+          "detectedHz": 131.19861184385584,
+          "correlation": 0.9991403791985677,
+          "frames": 91566,
+          "attackTrimFrames": 2685,
+          "gain": 12.54691,
+          "keyRange": {
+            "min": 48,
+            "max": 48
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 49,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 282047,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53550,
+          "loopCorrelation": 0.99089,
+          "lag": 318.46618799178987,
+          "pitchCorrection": 1,
+          "detectedHz": 138.47623912004406,
+          "correlation": 0.9976733866960777,
+          "frames": 90771,
+          "attackTrimFrames": 2421,
+          "gain": 13.40096,
+          "keyRange": {
+            "min": 49,
+            "max": 49
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 50,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 469137,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53544,
+          "loopCorrelation": 0.97692,
+          "lag": 299.6769776159799,
+          "pitchCorrection": -4,
+          "detectedHz": 147.1584515795264,
+          "correlation": 0.9981982251812489,
+          "frames": 88500,
+          "attackTrimFrames": 2927,
+          "gain": 12.40629,
+          "keyRange": {
+            "min": 50,
+            "max": 50
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 51,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 654109,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53923,
+          "loopCorrelation": 0.99403,
+          "lag": 283.42990870649817,
+          "pitchCorrection": 0,
+          "detectedHz": 155.5940239379152,
+          "correlation": 0.998718898703184,
+          "frames": 87858,
+          "attackTrimFrames": 2157,
+          "gain": 12.78376,
+          "keyRange": {
+            "min": 51,
+            "max": 51
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 52,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 839787,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53618,
+          "loopCorrelation": 0.99662,
+          "lag": 267.83563811386983,
+          "pitchCorrection": 2,
+          "detectedHz": 164.65321908076686,
+          "correlation": 0.998614143290364,
+          "frames": 88480,
+          "attackTrimFrames": 10007,
+          "correctedAttackFrames": 7938,
+          "gain": 10.38463,
+          "keyRange": {
+            "min": 52,
+            "max": 52
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 53,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1030760,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53661,
+          "loopCorrelation": 0.99601,
+          "lag": 251.5715698128473,
+          "pitchCorrection": -7,
+          "detectedHz": 175.29802764599953,
+          "correlation": 0.9991472514964513,
+          "frames": 95782,
+          "attackTrimFrames": 3411,
+          "gain": 11.31688,
+          "keyRange": {
+            "min": 53,
+            "max": 53
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 54,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1219615,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53410,
+          "loopCorrelation": 0.99775,
+          "lag": 239.68453119151127,
+          "pitchCorrection": 9,
+          "detectedHz": 183.99184870534464,
+          "correlation": 0.9985826251334197,
+          "frames": 87927,
+          "attackTrimFrames": 3147,
+          "gain": 10.90342,
+          "keyRange": {
+            "min": 54,
+            "max": 54
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 55,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1404940,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53896,
+          "loopCorrelation": 0.98216,
+          "lag": 224.09030527303742,
+          "pitchCorrection": -7,
+          "detectedHz": 196.79566211607155,
+          "correlation": 0.9993674266201996,
+          "frames": 91278,
+          "attackTrimFrames": 2267,
+          "gain": 8.78215,
+          "keyRange": {
+            "min": 55,
+            "max": 55
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 56,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1593442,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53687,
+          "loopCorrelation": 0.99634,
+          "lag": 212.37755597777297,
+          "pitchCorrection": 0,
+          "detectedHz": 207.6490606409249,
+          "correlation": 0.9989122873616807,
+          "frames": 86956,
+          "attackTrimFrames": 3059,
+          "gain": 8.28476,
+          "keyRange": {
+            "min": 56,
+            "max": 56
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 57,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1775237,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53613,
+          "loopCorrelation": 0.99638,
+          "lag": 201.08995434328537,
+          "pitchCorrection": 5,
+          "detectedHz": 219.30483869281633,
+          "correlation": 0.999559933379941,
+          "frames": 85563,
+          "attackTrimFrames": 1981,
+          "gain": 7.87109,
+          "keyRange": {
+            "min": 57,
+            "max": 57
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 58,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1951737,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53530,
+          "loopCorrelation": 0.9944,
+          "lag": 188.59528593758813,
+          "pitchCorrection": -6,
+          "detectedHz": 233.83405253614887,
+          "correlation": 0.9997604236525863,
+          "frames": 96134,
+          "attackTrimFrames": 3059,
+          "gain": 7.77014,
+          "keyRange": {
+            "min": 58,
+            "max": 58
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 59,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C3B3.aiff",
+          "sourceSha256": "d6953bb0ba45a3f6e5df33084acf1bfa86638e50250f357ab7b8643f9f6da790",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 2134944,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53714,
+          "loopCorrelation": 0.99824,
+          "lag": 178.78461739996035,
+          "pitchCorrection": 2,
+          "detectedHz": 246.66551653794448,
+          "correlation": 0.9996038638081216,
+          "frames": 97281,
+          "attackTrimFrames": 2971,
+          "gain": 7.35159,
+          "keyRange": {
+            "min": 59,
+            "max": 59
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 60,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 89309,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53671,
+          "loopCorrelation": 0.99592,
+          "lag": 168.05184672518683,
+          "pitchCorrection": -5,
+          "detectedHz": 262.41901448495355,
+          "correlation": 0.9997430506964888,
+          "frames": 97475,
+          "attackTrimFrames": 1365,
+          "gain": 8.62865,
+          "keyRange": {
+            "min": 60,
+            "max": 60
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 61,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 280988,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53676,
+          "loopCorrelation": 0.99195,
+          "lag": 158.24597778791616,
+          "pitchCorrection": -9,
+          "detectedHz": 278.68006894370194,
+          "correlation": 0.9996492808082711,
+          "frames": 89797,
+          "attackTrimFrames": 1277,
+          "gain": 7.78465,
+          "keyRange": {
+            "min": 61,
+            "max": 61
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 62,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 467019,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53800,
+          "loopCorrelation": 0.99786,
+          "lag": 149.06070126982175,
+          "pitchCorrection": -13,
+          "detectedHz": 295.8526266435076,
+          "correlation": 0.9994986690729729,
+          "frames": 94456,
+          "attackTrimFrames": 2619,
+          "gain": 7.66632,
+          "keyRange": {
+            "min": 62,
+            "max": 62
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 63,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 657992,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53787,
+          "loopCorrelation": 0.98996,
+          "lag": 142.0011161046714,
+          "pitchCorrection": 3,
+          "detectedHz": 310.56093930623155,
+          "correlation": 0.9995795848467168,
+          "frames": 96725,
+          "attackTrimFrames": 1409,
+          "gain": 8.17466,
+          "keyRange": {
+            "min": 63,
+            "max": 63
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 64,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 848612,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53723,
+          "loopCorrelation": 0.99741,
+          "lag": 134.09208075181294,
+          "pitchCorrection": 4,
+          "detectedHz": 328.8784822544695,
+          "correlation": 0.9996071149602095,
+          "frames": 96019,
+          "attackTrimFrames": 1409,
+          "gain": 7.48254,
+          "keyRange": {
+            "min": 64,
+            "max": 64
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 65,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1039232,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53785,
+          "loopCorrelation": 0.99482,
+          "lag": 125.80327348798427,
+          "pitchCorrection": -7,
+          "detectedHz": 350.5473170713009,
+          "correlation": 0.9995579544336995,
+          "frames": 97168,
+          "attackTrimFrames": 2025,
+          "gain": 6.44784,
+          "keyRange": {
+            "min": 65,
+            "max": 65
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 66,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1231970,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53830,
+          "loopCorrelation": 0.99923,
+          "lag": 119.59735595990621,
+          "pitchCorrection": 6,
+          "detectedHz": 368.737248796571,
+          "correlation": 0.9997136482195464,
+          "frames": 96306,
+          "attackTrimFrames": 1475,
+          "gain": 6.66619,
+          "keyRange": {
+            "min": 66,
+            "max": 66
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 67,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1420119,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53752,
+          "loopCorrelation": 0.99836,
+          "lag": 110.97097380249068,
+          "pitchCorrection": -24,
+          "detectedHz": 397.40121663247226,
+          "correlation": 0.999752115919761,
+          "frames": 94894,
+          "attackTrimFrames": 1475,
+          "gain": 6.46223,
+          "keyRange": {
+            "min": 67,
+            "max": 67
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 68,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1608974,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53791,
+          "loopCorrelation": 0.9987,
+          "lag": 105.6449077764665,
+          "pitchCorrection": -9,
+          "detectedHz": 417.4361162140532,
+          "correlation": 0.9995054193803999,
+          "frames": 101050,
+          "attackTrimFrames": 1673,
+          "gain": 6.08049,
+          "keyRange": {
+            "min": 68,
+            "max": 68
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 69,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1803830,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53811,
+          "loopCorrelation": 0.99925,
+          "lag": 99.51641166568528,
+          "pitchCorrection": -12,
+          "detectedHz": 443.1429877933021,
+          "correlation": 0.9990096755802466,
+          "frames": 97167,
+          "attackTrimFrames": 1673,
+          "gain": 6.33913,
+          "keyRange": {
+            "min": 69,
+            "max": 69
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 70,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 1996568,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53693,
+          "loopCorrelation": 0.99443,
+          "lag": 93.69132809474566,
+          "pitchCorrection": -17,
+          "detectedHz": 470.694576507697,
+          "correlation": 0.9995471614318401,
+          "frames": 88584,
+          "attackTrimFrames": 1431,
+          "gain": 7.75522,
+          "keyRange": {
+            "min": 70,
+            "max": 70
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 71,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C4B4.aiff",
+          "sourceSha256": "7403573fe02969a329e98e479c2ab500ab03aacc98d2a0ee4299cad22b59877d",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 2174833,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53819,
+          "loopCorrelation": 0.99727,
+          "lag": 88.31127927008798,
+          "pitchCorrection": -19,
+          "detectedHz": 499.36996003790387,
+          "correlation": 0.9994996862662812,
+          "frames": 92225,
+          "attackTrimFrames": 1673,
+          "gain": 7.18974,
+          "keyRange": {
+            "min": 71,
+            "max": 71
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 72,
+          "layer": 2,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+          "member": "TenorTrombone.mf.C5.aiff",
+          "sourceSha256": "f7996deeb3725373399fb3b79d0d63f4b275ce029cbb8743afbc128b37557f65",
+          "archiveSha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d",
+          "sourceStartFrame": 2471,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53809,
+          "loopCorrelation": 0.99631,
+          "lag": 83.80346092221222,
+          "pitchCorrection": -10,
+          "detectedHz": 526.2312500546291,
+          "correlation": 0.9998278637595207,
+          "frames": 83643,
+          "attackTrimFrames": 1783,
+          "gain": 6.97329,
+          "keyRange": {
+            "min": 72,
+            "max": 127
+          },
+          "velocityRange": {
+            "min": 46,
+            "max": 96
+          }
+        },
+        {
+          "root": 40,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 2471,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53008,
+          "loopCorrelation": 0.97109,
+          "lag": 526.8117539918153,
+          "pitchCorrection": -27,
+          "detectedHz": 83.71111628744174,
+          "correlation": 0.995331130547692,
+          "frames": 82166,
+          "attackTrimFrames": 2201,
+          "gain": 6.36125,
+          "keyRange": {
+            "min": 0,
+            "max": 40
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 41,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 174735,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53617,
+          "loopCorrelation": 0.91759,
+          "lag": 504.68405832164495,
+          "pitchCorrection": -1,
+          "detectedHz": 87.38140084443526,
+          "correlation": 0.9987298489766491,
+          "frames": 92272,
+          "attackTrimFrames": 2685,
+          "gain": 4.80704,
+          "keyRange": {
+            "min": 41,
+            "max": 41
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 42,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 354412,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53422,
+          "loopCorrelation": 0.97801,
+          "lag": 473.91476353419165,
+          "pitchCorrection": -10,
+          "detectedHz": 93.05470813174679,
+          "correlation": 0.9972947552484976,
+          "frames": 94765,
+          "attackTrimFrames": 2663,
+          "gain": 3.94456,
+          "keyRange": {
+            "min": 42,
+            "max": 42
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 43,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 533383,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53361,
+          "loopCorrelation": 0.99439,
+          "lag": 452.0871463165723,
+          "pitchCorrection": 8,
+          "detectedHz": 97.54756435636227,
+          "correlation": 0.9989706210202042,
+          "frames": 101522,
+          "attackTrimFrames": 4731,
+          "gain": 3.29169,
+          "keyRange": {
+            "min": 43,
+            "max": 43
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 44,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 710589,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53620,
+          "loopCorrelation": 0.92711,
+          "lag": 430.0060948429929,
+          "pitchCorrection": 21,
+          "detectedHz": 102.556685890934,
+          "correlation": 0.995856342046753,
+          "frames": 93199,
+          "attackTrimFrames": 2817,
+          "gain": 2.75886,
+          "keyRange": {
+            "min": 44,
+            "max": 44
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 45,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 884971,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 54039,
+          "loopCorrelation": 0.9461,
+          "lag": 404.5824314672865,
+          "pitchCorrection": 16,
+          "detectedHz": 109.00127284337064,
+          "correlation": 0.9955976119079156,
+          "frames": 96904,
+          "attackTrimFrames": 2289,
+          "gain": 2.8491,
+          "keyRange": {
+            "min": 45,
+            "max": 45
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 46,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1062530,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53942,
+          "loopCorrelation": 0.97945,
+          "lag": 378.88185180169285,
+          "pitchCorrection": 2,
+          "detectedHz": 116.39512367850753,
+          "correlation": 0.9983249096929291,
+          "frames": 106525,
+          "attackTrimFrames": 2905,
+          "gain": 3.7747,
+          "keyRange": {
+            "min": 46,
+            "max": 46
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 47,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff. E2B2.aiff",
+          "sourceSha256": "f7f44de55f893a55775026d0981a60891cfd90c302b9d20a6a0b157135e7eb39",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1236559,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53545,
+          "loopCorrelation": 0.96152,
+          "lag": 358.5583013135636,
+          "pitchCorrection": 7,
+          "detectedHz": 122.99255055158801,
+          "correlation": 0.9982585866166696,
+          "frames": 99485,
+          "attackTrimFrames": 2179,
+          "gain": 4.01533,
+          "keyRange": {
+            "min": 47,
+            "max": 47
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 48,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 90015,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53495,
+          "loopCorrelation": 0.9901,
+          "lag": 338.45775979471597,
+          "pitchCorrection": 7,
+          "detectedHz": 130.2969092117961,
+          "correlation": 0.9951833148062906,
+          "frames": 98845,
+          "attackTrimFrames": 2113,
+          "gain": 3.83145,
+          "keyRange": {
+            "min": 48,
+            "max": 48
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 49,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 287695,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53650,
+          "loopCorrelation": 0.96674,
+          "lag": 320.0106871230058,
+          "pitchCorrection": 10,
+          "detectedHz": 137.80789759389762,
+          "correlation": 0.9987331894915201,
+          "frames": 102507,
+          "attackTrimFrames": 1981,
+          "gain": 3.7856,
+          "keyRange": {
+            "min": 49,
+            "max": 49
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 50,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 487846,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53542,
+          "loopCorrelation": 0.86526,
+          "lag": 303.21190189507126,
+          "pitchCorrection": 16,
+          "detectedHz": 145.44283955997588,
+          "correlation": 0.9970180089005024,
+          "frames": 94829,
+          "attackTrimFrames": 1893,
+          "gain": 2.9802,
+          "keyRange": {
+            "min": 50,
+            "max": 50
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 51,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 681290,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53614,
+          "loopCorrelation": 0.99546,
+          "lag": 287.0444863050337,
+          "pitchCorrection": 22,
+          "detectedHz": 153.63472250477662,
+          "correlation": 0.9969477084650172,
+          "frames": 85213,
+          "attackTrimFrames": 3037,
+          "gain": 2.74537,
+          "keyRange": {
+            "min": 51,
+            "max": 51
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 52,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 864850,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53395,
+          "loopCorrelation": 0.96019,
+          "lag": 268.20892784420766,
+          "pitchCorrection": 4,
+          "detectedHz": 164.42405685173912,
+          "correlation": 0.9935859205729801,
+          "frames": 92627,
+          "attackTrimFrames": 8331,
+          "correctedAttackFrames": 5954,
+          "gain": 2.72418,
+          "keyRange": {
+            "min": 52,
+            "max": 52
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 53,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1061824,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53479,
+          "loopCorrelation": 0.99174,
+          "lag": 252.17773922236998,
+          "pitchCorrection": -3,
+          "detectedHz": 174.87665698007024,
+          "correlation": 0.9974365478356862,
+          "frames": 99795,
+          "attackTrimFrames": 2575,
+          "gain": 2.49412,
+          "keyRange": {
+            "min": 53,
+            "max": 53
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 54,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1260563,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53904,
+          "loopCorrelation": 0.99396,
+          "lag": 239.8809709328685,
+          "pitchCorrection": 11,
+          "detectedHz": 183.84117684908625,
+          "correlation": 0.9883966776147829,
+          "frames": 99552,
+          "attackTrimFrames": 2465,
+          "gain": 2.50206,
+          "keyRange": {
+            "min": 54,
+            "max": 54
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 55,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1457890,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53788,
+          "loopCorrelation": 0.99484,
+          "lag": 225.11775314590673,
+          "pitchCorrection": 1,
+          "detectedHz": 195.89747758106506,
+          "correlation": 0.9973648018035343,
+          "frames": 95804,
+          "attackTrimFrames": 3389,
+          "gain": 2.26339,
+          "keyRange": {
+            "min": 55,
+            "max": 55
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 56,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1652040,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53856,
+          "loopCorrelation": 0.86664,
+          "lag": 214.4085744785686,
+          "pitchCorrection": 17,
+          "detectedHz": 205.68207268412232,
+          "correlation": 0.9908170456189843,
+          "frames": 96465,
+          "attackTrimFrames": 3081,
+          "gain": 1.91933,
+          "keyRange": {
+            "min": 56,
+            "max": 56
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 57,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1846190,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53714,
+          "loopCorrelation": 0.89157,
+          "lag": 200.3277810394199,
+          "pitchCorrection": -1,
+          "detectedHz": 220.1392127002202,
+          "correlation": 0.9946087142033295,
+          "frames": 99755,
+          "attackTrimFrames": 4027,
+          "gain": 2.05611,
+          "keyRange": {
+            "min": 57,
+            "max": 57
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 58,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 2044929,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53622,
+          "loopCorrelation": 0.94202,
+          "lag": 188.0330846180435,
+          "pitchCorrection": -11,
+          "detectedHz": 234.5331944619293,
+          "correlation": 0.9985529861491884,
+          "frames": 101189,
+          "attackTrimFrames": 4005,
+          "gain": 2.28311,
+          "keyRange": {
+            "min": 58,
+            "max": 58
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 59,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C3B3.aiff",
+          "sourceSha256": "183c3f143674efe236df512d8b4c4676254b9bb82f4328fc66f498e76b36c6b8",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 2246139,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53601,
+          "loopCorrelation": 0.97611,
+          "lag": 179.79679847876477,
+          "pitchCorrection": 12,
+          "detectedHz": 245.27689243147736,
+          "correlation": 0.9978243191876175,
+          "frames": 97681,
+          "attackTrimFrames": 3983,
+          "gain": 2.23745,
+          "keyRange": {
+            "min": 59,
+            "max": 59
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 60,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 88603,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53920,
+          "loopCorrelation": 0.98689,
+          "lag": 168.84214643141445,
+          "pitchCorrection": 3,
+          "detectedHz": 261.1907093819961,
+          "correlation": 0.9979351330688881,
+          "frames": 97301,
+          "attackTrimFrames": 2245,
+          "gain": 2.43585,
+          "keyRange": {
+            "min": 60,
+            "max": 60
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 61,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 284871,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53814,
+          "loopCorrelation": 0.94784,
+          "lag": 158.59432117798485,
+          "pitchCorrection": -6,
+          "detectedHz": 278.0679640509203,
+          "correlation": 0.9959113072132222,
+          "frames": 102682,
+          "attackTrimFrames": 1453,
+          "gain": 2.10212,
+          "keyRange": {
+            "min": 61,
+            "max": 61
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 62,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 486434,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53804,
+          "loopCorrelation": 0.89583,
+          "lag": 149.079960281549,
+          "pitchCorrection": -13,
+          "detectedHz": 295.81440668962983,
+          "correlation": 0.9988094226986012,
+          "frames": 102353,
+          "attackTrimFrames": 2135,
+          "gain": 2.22389,
+          "keyRange": {
+            "min": 62,
+            "max": 62
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 63,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 689409,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53724,
+          "loopCorrelation": 0.93913,
+          "lag": 141.2661930212711,
+          "pitchCorrection": -6,
+          "detectedHz": 312.17660118694965,
+          "correlation": 0.998685048704898,
+          "frames": 105353,
+          "attackTrimFrames": 1959,
+          "gain": 3.09445,
+          "keyRange": {
+            "min": 63,
+            "max": 63
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 64,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 894502,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53714,
+          "loopCorrelation": 0.97448,
+          "lag": 132.70425937345698,
+          "pitchCorrection": -14,
+          "detectedHz": 332.31789400137916,
+          "correlation": 0.9987622919354787,
+          "frames": 112656,
+          "attackTrimFrames": 2069,
+          "gain": 2.19867,
+          "keyRange": {
+            "min": 64,
+            "max": 64
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 65,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1104537,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53593,
+          "loopCorrelation": 0.9942,
+          "lag": 125.31370084780973,
+          "pitchCorrection": -13,
+          "detectedHz": 351.916827143732,
+          "correlation": 0.9997005641081832,
+          "frames": 111642,
+          "attackTrimFrames": 2377,
+          "gain": 2.65635,
+          "keyRange": {
+            "min": 65,
+            "max": 65
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 66,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1315984,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53875,
+          "loopCorrelation": 0.99717,
+          "lag": 118.36862612530291,
+          "pitchCorrection": -12,
+          "detectedHz": 372.5649392375014,
+          "correlation": 0.9978436029947657,
+          "frames": 112280,
+          "attackTrimFrames": 1739,
+          "gain": 2.96065,
+          "keyRange": {
+            "min": 66,
+            "max": 66
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 67,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1525313,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53761,
+          "loopCorrelation": 0.98842,
+          "lag": 111.3236932638126,
+          "pitchCorrection": -18,
+          "detectedHz": 396.14208536445807,
+          "correlation": 0.9984387907910208,
+          "frames": 116406,
+          "attackTrimFrames": 1849,
+          "gain": 2.94481,
+          "keyRange": {
+            "min": 67,
+            "max": 67
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 68,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1739937,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53730,
+          "loopCorrelation": 0.98893,
+          "lag": 105.86306598298788,
+          "pitchCorrection": -5,
+          "detectedHz": 416.57588121514294,
+          "correlation": 0.9990052008072844,
+          "frames": 119032,
+          "attackTrimFrames": 2047,
+          "gain": 3.29366,
+          "keyRange": {
+            "min": 68,
+            "max": 68
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 69,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 1955973,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53691,
+          "loopCorrelation": 0.99489,
+          "lag": 98.99920497894533,
+          "pitchCorrection": -21,
+          "detectedHz": 445.45812271299525,
+          "correlation": 0.9996630304507589,
+          "frames": 125035,
+          "attackTrimFrames": 2751,
+          "gain": 4.10622,
+          "keyRange": {
+            "min": 69,
+            "max": 69
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 70,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 2179069,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53644,
+          "loopCorrelation": 0.9976,
+          "lag": 94.03271817806741,
+          "pitchCorrection": -10,
+          "detectedHz": 468.9856983235232,
+          "correlation": 0.9991662812129299,
+          "frames": 120113,
+          "attackTrimFrames": 2025,
+          "gain": 4.23244,
+          "keyRange": {
+            "min": 70,
+            "max": 70
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 71,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C4B4.aiff",
+          "sourceSha256": "5aa2f41bc21816bfcc0e8d38bfb0474ede87d6dbd4dd602ba554ee749aa86aea",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 2396517,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53809,
+          "loopCorrelation": 0.995,
+          "lag": 88.2848463602705,
+          "pitchCorrection": -20,
+          "detectedHz": 499.51947381816655,
+          "correlation": 0.9991356181814816,
+          "frames": 120446,
+          "attackTrimFrames": 2751,
+          "gain": 3.96685,
+          "keyRange": {
+            "min": 71,
+            "max": 71
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        },
+        {
+          "root": 72,
+          "layer": 3,
+          "source": "iowa",
+          "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+          "member": "TenorTrombone.ff.C5.aiff",
+          "sourceSha256": "102bf271e0c68a5536c89f69353caefb0f47ecc7b2c75346686399923ccef669",
+          "archiveSha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74",
+          "sourceStartFrame": 7413,
+          "mode": "sustain",
+          "loopStart": 33516,
+          "loopEnd": 53731,
+          "loopCorrelation": 0.99688,
+          "lag": 83.54649874663126,
+          "pitchCorrection": -15,
+          "detectedHz": 527.8497682319475,
+          "correlation": 0.9985428877524533,
+          "frames": 123579,
+          "attackTrimFrames": 2795,
+          "gain": 4.02766,
+          "keyRange": {
+            "min": 72,
+            "max": 127
+          },
+          "velocityRange": {
+            "min": 97,
+            "max": 127
+          }
+        }
+      ]
+    }
+  ],
+  "processing": {
+    "highPassHz": 36,
+    "attackFadeMs": 0.85,
+    "format": "Ogg Vorbis quality 8",
+    "tuning": "Local period autocorrelation against A4 = 440 Hz",
+    "channels": 1,
+    "attackTuning": "Earliest stable pitch within 28 cents of the sustained reference, checked across three windows within 120 ms"
+  },
+  "licenses": {
+    "iowa": {
+      "creator": "University of Iowa Electronic Music Studios",
+      "recording": "July 27, 1997, anechoic chamber, Neumann KM 84, mono",
+      "license": "Unrestricted project use",
+      "sourceUrl": "https://theremin.music.uiowa.edu/MIS.html",
+      "sourceSha256": "231fe88b1b9ea6d8999e7671c904932045bd2edddec0e11a6b6f6f7a8a239874",
+      "catalogUrl": "https://theremin.music.uiowa.edu/MIStenortrombone.html",
+      "filename": "Acoustic Ensemble-iowa-use.txt"
+    }
+  }
+}

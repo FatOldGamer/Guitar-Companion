@@ -1,0 +1,246 @@
+{
+  "id": "hand-chimes",
+  "name": "Handchimes",
+  "family": "Gestemd slagwerk",
+  "category": "idiophone",
+  "excitation": "Een klepel raakt de buis en geeft een langdurig uitklinkende, vrijwel zuivere toon.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Hand%20Chimes.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "dd2d6363ae0a617b72054f29ef4d10743e0b40f02601604668fef92a44c6aa35"
+  },
+  "file": "hand-chimes.sf3",
+  "bytes": 431128,
+  "sha256": "f4635bb02d623b1c5c87217a35f8076b0ad922b7a8284c55e0f10b2f52b75e2f",
+  "program": 14,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 37,
+  "range": [
+    60,
+    97
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "aliases": [
+    "hand chimes"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_C3_r01_main.wav",
+      "sha256": "47bec5759eb7b435c255dd7df38fbbd41306b75a4000a890b951b3640f0af50a",
+      "attackTrimFrames": 45,
+      "frames": 308655
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_D3_r01_main.wav",
+      "sha256": "fc9e1ee181909bf8b1d82b31e26af6379c3a84def609befd98db1752e260a561",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 65,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_E3_r01_main.wav",
+      "sha256": "7bfca4820f7eb14582354809ef297622c60c5f2cda1071859b5f6b9a093b239d",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 66,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 67,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_F#3_r01_main.wav",
+      "sha256": "729347d799fd5e4d09d83033719caa4c24e5ebdfa8a74fd6983e20aa62941de0",
+      "attackTrimFrames": 45,
+      "frames": 308655
+    },
+    {
+      "root": 68,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 68,
+      "keyMax": 69,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_G#3_r01_main.wav",
+      "sha256": "b91c5c191d15a0e455e927c8cafe4ea3761efadab82b085e0fd22361317d177e",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 70,
+      "keyMax": 71,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_A#3_r01_main.wav",
+      "sha256": "2eb505e93627247114582d8e103d77ff427ab2e882bb73e30925d265c09210a4",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 73,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_C4_r01_main.wav",
+      "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 75,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_D4_r01_main.wav",
+      "sha256": "ab6598ca5d49f8d19f14b9e5fdfbdb35353ca7cc83e7d4f78946b6faa9371c67",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 76,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 77,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_E4_r01_main.wav",
+      "sha256": "7196b23009e1acc8e03591c35e54144487991c75cfe22413e84e0bbfeb478caf",
+      "attackTrimFrames": 270,
+      "frames": 303400
+    },
+    {
+      "root": 78,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 78,
+      "keyMax": 79,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_F#4_r01_main.wav",
+      "sha256": "858c506fc9c6c35bcb9e0c08850892cab77c1496a83ccff493377df6e6fb1bd4",
+      "attackTrimFrames": 270,
+      "frames": 201941
+    },
+    {
+      "root": 80,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_G#4_r01_main.wav",
+      "sha256": "e52f03ab7ccd2227581e913f6822f225b8973eec4cc48feb917bae91b3de9c59",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 81,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 81,
+      "keyMax": 82,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_A4_r01_main.wav",
+      "sha256": "43604b3b049f3d7c60c6e5c8601d7027045ded1f124debcd65c2ccef723daaa1",
+      "attackTrimFrames": 225,
+      "frames": 308475
+    },
+    {
+      "root": 84,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 83,
+      "keyMax": 85,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_C5_r01_main.wav",
+      "sha256": "836f13d448c9d6d685da634368615c2f7c03b6fb5b99ac93627e1fbb40368e58",
+      "attackTrimFrames": 254,
+      "frames": 308565
+    },
+    {
+      "root": 86,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 86,
+      "keyMax": 87,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_D5_r01_main.wav",
+      "sha256": "d3c2f3b6bd954993f6a45db8860c4a37d0c3468770d775c743bd10842191e486",
+      "attackTrimFrames": 270,
+      "frames": 308430
+    },
+    {
+      "root": 88,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 88,
+      "keyMax": 89,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_E5_r01_main.wav",
+      "sha256": "2da4e4cbad54362ab0363f5cd54f447cbf86ae7f7130ad0a38fc9e98a8e9fe37",
+      "attackTrimFrames": 225,
+      "frames": 225558
+    },
+    {
+      "root": 90,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 90,
+      "keyMax": 91,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_F#5_r01_main.wav",
+      "sha256": "7bf55316322d46c635be1b1180e0bc8a4988b26e4ebc5cff2d326ecd46b82302",
+      "attackTrimFrames": 251,
+      "frames": 254227
+    },
+    {
+      "root": 92,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 92,
+      "keyMax": 93,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_G#5_r01_main.wav",
+      "sha256": "73d64199cd073ebce1e45b7405ec1aa834e3b2264a3f4db2492c41759c5784ee",
+      "attackTrimFrames": 225,
+      "frames": 213260
+    },
+    {
+      "root": 94,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 94,
+      "keyMax": 95,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_A#5_r01_main.wav",
+      "sha256": "3713c13b8c17f63d482ec9f997aba7f61175cb9e884afe5a6c14beb93a42fb25",
+      "attackTrimFrames": 264,
+      "frames": 179401
+    },
+    {
+      "root": 96,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 96,
+      "keyMax": 97,
+      "sourcePath": "Idiophones/Struck Idiophones/Hand Chimes/sus_C6_r01_main.wav",
+      "sha256": "202a0c95519668c7afb72835c5fd3a9a80805ba3cc9ea8bfc2f40a48d05b0283",
+      "attackTrimFrames": 225,
+      "frames": 158944
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

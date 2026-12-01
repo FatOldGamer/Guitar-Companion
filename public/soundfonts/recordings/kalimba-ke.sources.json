@@ -1,0 +1,160 @@
+{
+  "id": "kalimba-ke",
+  "name": "Kalimba · Kenia",
+  "family": "Tokkelidiofonen",
+  "category": "idiophone",
+  "excitation": "De duimen plukken metalen tongen boven een klankbord. De lengte van iedere tong bepaalt de toonhoogte.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Kenya.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "29fb4d6e1a02e05170a6bb921510d1862e5727cb903a3f24fd866b2c320dc4a9"
+  },
+  "file": "kalimba-ke.sf3",
+  "bytes": 535360,
+  "sha256": "db54042edf4ffa7b9ed8440f0dd2f22fe6fd080386a545870256ed223e6e53ff",
+  "program": 108,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 39,
+  "range": [
+    59,
+    84
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "defaultFor": 108,
+  "aliases": [
+    "duimpiano",
+    "kalimba Kenia"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 59,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 59,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B2_k8_vl3_rr2.wav",
+      "sha256": "b4bd2db5c868be7398e2028ec818a3edc3979e49df620f2250b786f2e45b3905",
+      "attackTrimFrames": 0,
+      "frames": 167405
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#3_k7_vl3_rr2.wav",
+      "sha256": "3ba8ac79db31fbdb68f907de7c59da0c64ae48bc75350a4f7f0c957f72c420cc",
+      "attackTrimFrames": 0,
+      "frames": 202116
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#3_k6_vl3_rr2.wav",
+      "sha256": "429e2a4797dcd79905cbd9cd13a8a221bf0f4dace5c8ff4290aa70087f08a7ce",
+      "attackTrimFrames": 0,
+      "frames": 220500
+    },
+    {
+      "root": 66,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 67,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#3_k10_vl3_rr2.wav",
+      "sha256": "274fff90bf95d9c39408387117a16a8d7732a42094f5ae6d32b9e26528c7fe24",
+      "attackTrimFrames": 45,
+      "frames": 220455
+    },
+    {
+      "root": 68,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 68,
+      "keyMax": 69,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_G#3_k4_vl3_rr2.wav",
+      "sha256": "6b6fd6225b6589e21e49850d51405c7881ba2e297b6e1ec448b09383e0953155",
+      "attackTrimFrames": 0,
+      "frames": 220500
+    },
+    {
+      "root": 71,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 70,
+      "keyMax": 72,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B3_k3_vl3_rr2.wav",
+      "sha256": "d35e8f5773ee989511e376876d9698e0027f44a754eb9e001de01abb29b19808",
+      "attackTrimFrames": 45,
+      "frames": 199271
+    },
+    {
+      "root": 73,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 73,
+      "keyMax": 74,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#4_k2_vl3_rr2.wav",
+      "sha256": "79643a37ffc158acb9995390c3c20aa8d0246375e074e2ea38661313e58b6a5f",
+      "attackTrimFrames": 0,
+      "frames": 212038
+    },
+    {
+      "root": 75,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 75,
+      "keyMax": 76,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_D#4_k13_vl3_rr2.wav",
+      "sha256": "25cee2aabafa43a0acac052a93f95e43b61f12686c0b0f47176f80a06e10deee",
+      "attackTrimFrames": 45,
+      "frames": 132720
+    },
+    {
+      "root": 78,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 77,
+      "keyMax": 79,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#4_k14_vl3_rr2.wav",
+      "sha256": "534754f601c2a16577bd26e87b8c8241b5d76c53a01ed196e54bf53f22cea7bc",
+      "attackTrimFrames": 0,
+      "frames": 181787
+    },
+    {
+      "root": 81,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 80,
+      "keyMax": 82,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_A4_k1_vl3_rr2.wav",
+      "sha256": "153c55100dc25cdbec013b1153018e78fa094e5c0ee0b9f050ee57c2b198a500",
+      "attackTrimFrames": 0,
+      "frames": 145328
+    },
+    {
+      "root": 83,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 83,
+      "keyMax": 84,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_B4_k15_vl3_rr2.wav",
+      "sha256": "b26d42ab0fe80fd54ec8cfb1cea72ef26cd07ef2dae914e1ffa00471a05f1698",
+      "attackTrimFrames": 0,
+      "frames": 144984
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

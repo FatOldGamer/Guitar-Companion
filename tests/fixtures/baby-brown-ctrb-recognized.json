@@ -1,0 +1,6427 @@
+{
+  "title": "Baby Brown",
+  "key": "Ab",
+  "tempo": 90,
+  "measures": [
+    {
+      "start": 0,
+      "length": 2.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "0"
+    },
+    {
+      "start": 2.5,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "1"
+    },
+    {
+      "start": 6.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "2"
+    },
+    {
+      "start": 10.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "3"
+    },
+    {
+      "start": 14.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "4"
+    },
+    {
+      "start": 18.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "5",
+      "repeatStart": true
+    },
+    {
+      "start": 22.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "6"
+    },
+    {
+      "start": 26.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "7"
+    },
+    {
+      "start": 30.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "8"
+    },
+    {
+      "start": 34.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "9"
+    },
+    {
+      "start": 38.75,
+      "length": 4.75,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "10"
+    },
+    {
+      "start": 43.5,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "11"
+    },
+    {
+      "start": 48,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "12"
+    },
+    {
+      "start": 52,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "13"
+    },
+    {
+      "start": 56,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "14"
+    },
+    {
+      "start": 60,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "15"
+    },
+    {
+      "start": 64.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "16"
+    },
+    {
+      "start": 68.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "17"
+    },
+    {
+      "start": 72.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "18"
+    },
+    {
+      "start": 76.5,
+      "length": 4.75,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "19"
+    },
+    {
+      "start": 81.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "20"
+    },
+    {
+      "start": 85.25,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "21"
+    },
+    {
+      "start": 89.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "22"
+    },
+    {
+      "start": 93.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "23"
+    },
+    {
+      "start": 97.5,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "24"
+    },
+    {
+      "start": 102,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "25"
+    },
+    {
+      "start": 106,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "26"
+    },
+    {
+      "start": 110,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "27"
+    },
+    {
+      "start": 114,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "28"
+    },
+    {
+      "start": 118.5,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "29"
+    },
+    {
+      "start": 123,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "30"
+    },
+    {
+      "start": 127.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "31"
+    },
+    {
+      "start": 131.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "32"
+    },
+    {
+      "start": 135.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "33"
+    },
+    {
+      "start": 139.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "34"
+    },
+    {
+      "start": 143.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "35"
+    },
+    {
+      "start": 147.5,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "36"
+    },
+    {
+      "start": 152,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "37"
+    },
+    {
+      "start": 156.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "38"
+    },
+    {
+      "start": 160.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "39"
+    },
+    {
+      "start": 164.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "40",
+      "finalBarline": true,
+      "repeatEnd": 2
+    },
+    {
+      "start": 168.25,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "41"
+    },
+    {
+      "start": 172.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "42"
+    },
+    {
+      "start": 176.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "43"
+    },
+    {
+      "start": 180.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "44"
+    },
+    {
+      "start": 184.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "45",
+      "key": "F"
+    },
+    {
+      "start": 188.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "46"
+    },
+    {
+      "start": 192.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "47"
+    },
+    {
+      "start": 196.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "48"
+    },
+    {
+      "start": 200.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "49"
+    },
+    {
+      "start": 204.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "50"
+    },
+    {
+      "start": 208.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "51"
+    },
+    {
+      "start": 212.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "52"
+    },
+    {
+      "start": 216.5,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "53"
+    },
+    {
+      "start": 220.5,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "54"
+    },
+    {
+      "start": 224.75,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "55"
+    },
+    {
+      "start": 229.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "56"
+    },
+    {
+      "start": 233.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "57"
+    },
+    {
+      "start": 237.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "58"
+    },
+    {
+      "start": 241.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "59"
+    },
+    {
+      "start": 245.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "60"
+    },
+    {
+      "start": 249.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "61"
+    },
+    {
+      "start": 253.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "62"
+    },
+    {
+      "start": 257.25,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "63"
+    },
+    {
+      "start": 261.5,
+      "length": 4.75,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "64"
+    },
+    {
+      "start": 266.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "65"
+    },
+    {
+      "start": 270.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "66"
+    },
+    {
+      "start": 274.25,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "67"
+    },
+    {
+      "start": 278.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "68"
+    },
+    {
+      "start": 282.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "69"
+    },
+    {
+      "start": 286.75,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "70"
+    },
+    {
+      "start": 290.75,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "71"
+    },
+    {
+      "start": 295.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "72"
+    },
+    {
+      "start": 299.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "73"
+    },
+    {
+      "start": 303.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "74"
+    },
+    {
+      "start": 307.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "75"
+    },
+    {
+      "start": 311.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "76"
+    },
+    {
+      "start": 315.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "77"
+    },
+    {
+      "start": 319.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "78"
+    },
+    {
+      "start": 323.25,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "79"
+    },
+    {
+      "start": 327.5,
+      "length": 4.5,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "80"
+    },
+    {
+      "start": 332,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "81"
+    },
+    {
+      "start": 336,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "82"
+    },
+    {
+      "start": 340,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "83"
+    },
+    {
+      "start": 344,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "84"
+    },
+    {
+      "start": 348,
+      "length": 4.25,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "85"
+    },
+    {
+      "start": 352.25,
+      "length": 4,
+      "numerator": 4,
+      "denominator": 4,
+      "label": "86",
+      "finalBarline": true
+    }
+  ],
+  "parts": [
+    {
+      "id": "P1",
+      "name": "B)",
+      "instrument": "other",
+      "program": 53,
+      "clef": "F",
+      "clefLine": 4,
+      "key": "Ab",
+      "notes": [
+        {
+          "beat": 200.5,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 201,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 202,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 203,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 204,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 205,
+          "duration": 1,
+          "midi": 43,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 205,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieStart": true
+        },
+        {
+          "beat": 206,
+          "duration": 2,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 2,
+          "tieEnd": true
+        },
+        {
+          "beat": 208.5,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 209,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 210,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 211,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 212,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 217.75,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 217.75,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        }
+      ],
+      "chords": [
+        {
+          "beat": 200.5,
+          "symbol": "F"
+        },
+        {
+          "beat": 202.5,
+          "symbol": "F7"
+        },
+        {
+          "beat": 210.5,
+          "symbol": "F7"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "2)",
+      "instrument": "other",
+      "program": 53,
+      "clef": "F",
+      "clefLine": 4,
+      "key": "Ab",
+      "notes": [
+        {
+          "beat": 184.5,
+          "duration": 1,
+          "midi": 43,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 184.5,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 187,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 187,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 188.5,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 188.5,
+          "duration": 1,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 191,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 191,
+          "duration": 1,
+          "midi": 59,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 192.5,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 193,
+          "duration": 0.5,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "C",
+            "alter": 1,
+            "octave": 4
+          },
+          "accidental": "sharp",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 193.5,
+          "duration": 0.5,
+          "midi": 62,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 194,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 194.5,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 195,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 195.5,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 196,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 196.5,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 199,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 199.5,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        }
+      ],
+      "chords": [
+        {
+          "beat": 184.5,
+          "symbol": "F"
+        },
+        {
+          "beat": 191,
+          "symbol": "G7"
+        },
+        {
+          "beat": 192.5,
+          "symbol": "F"
+        },
+        {
+          "beat": 194.5,
+          "symbol": "F6"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "na solo",
+      "instrument": "other",
+      "program": 53,
+      "clef": "F",
+      "clefLine": 4,
+      "key": "Ab",
+      "notes": [
+        {
+          "beat": 168.25,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 168.25,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 171,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 171,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 172.5,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 172.5,
+          "duration": 1,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 175,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 175,
+          "duration": 1,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 176.5,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 177,
+          "duration": 0.5,
+          "midi": 64,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 4
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 177.5,
+          "duration": 0.5,
+          "midi": 65,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 178,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 178.5,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "expression": {
+            "articulations": [
+              "marcato"
+            ]
+          },
+          "tieEnd": true
+        },
+        {
+          "beat": 179,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 179.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 180,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 180.5,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 183,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 183.5,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        }
+      ],
+      "chords": []
+    },
+    {
+      "id": "P4",
+      "name": "A)",
+      "instrument": "other",
+      "program": 53,
+      "clef": "F",
+      "clefLine": 4,
+      "key": "Ab",
+      "notes": [
+        {
+          "beat": 18.75,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 19.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 20.25,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 21.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 22.25,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 23.5,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 23.5,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 27.75,
+          "duration": 1,
+          "midi": 44,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 2
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 27.75,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 30.75,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 31.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 32.25,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 33.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 34.25,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 35.25,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 35.25,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        }
+      ],
+      "chords": []
+    },
+    {
+      "id": "P5",
+      "name": "Intro",
+      "instrument": "other",
+      "program": 53,
+      "clef": "F",
+      "clefLine": 4,
+      "key": "Ab",
+      "notes": [
+        {
+          "beat": 0,
+          "duration": 1,
+          "midi": 43,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 0,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 1,
+          "duration": 1,
+          "midi": 44,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 2
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 1,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 2.5,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 2.5,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 5.25,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 5.25,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 6.75,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 6.75,
+          "duration": 1,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 9.25,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 9.25,
+          "duration": 1,
+          "midi": 62,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": 0,
+            "octave": 4
+          },
+          "accidental": "natural",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 10.75,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 11.25,
+          "duration": 0.5,
+          "midi": 64,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": 0,
+            "octave": 4
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 11.75,
+          "duration": 0.5,
+          "midi": 65,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 12.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 12.75,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 13.25,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 13.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 14.25,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 14.75,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 14.75,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 17.75,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 18.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 38.75,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 39.25,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 39.75,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 40.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 40.75,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 42.5,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 42.5,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 43.5,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 44,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 44.5,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 45,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 45.5,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 47,
+          "duration": 1,
+          "midi": 43,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 47,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 48,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 48.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 49,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 49.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 50,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 50.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 51,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 51.5,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 57,
+          "duration": 1,
+          "midi": 41,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 57,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 60,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 60.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 61.5,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 62.5,
+          "duration": 0.75,
+          "midi": 60,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.75
+        },
+        {
+          "beat": 64,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 72.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 73,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 74,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 75,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 76,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 76.5,
+          "duration": 3,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 3,
+          "tieEnd": true
+        },
+        {
+          "beat": 80.25,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 80.25,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 81.25,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 81.75,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 82.25,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 82.75,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 83.25,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 85.25,
+          "duration": 0.75,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.75
+        },
+        {
+          "beat": 86,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 86.5,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 87,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 87.5,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 89.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 90,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 90.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 91,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 91.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 92,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 92.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 93,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 94,
+          "duration": 1,
+          "midi": 49,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 94,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 97.5,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 98,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 99,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 101,
+          "duration": 1,
+          "midi": 49,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 101,
+          "duration": 1,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 102,
+          "duration": 0.5,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 102.5,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 103.5,
+          "duration": 0.5,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 106,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "expression": {
+            "articulations": [
+              "staccato"
+            ]
+          }
+        },
+        {
+          "beat": 106.5,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 107.5,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 108.5,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 109,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 109.5,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 111.25,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 111.25,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 114,
+          "duration": 0.5,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 114.5,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 115.5,
+          "duration": 0.5,
+          "midi": 61,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 117.5,
+          "duration": 1,
+          "midi": 46,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 2
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 117.5,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 118.5,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 119,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 120,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 122,
+          "duration": 1,
+          "midi": 44,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 2
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 122,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 123,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 123.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 124.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 126,
+          "duration": 0.5,
+          "midi": 54,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "G",
+            "alter": -1,
+            "octave": 3
+          },
+          "accidental": "flat",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 126.5,
+          "duration": 0.5,
+          "midi": 54,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "G",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 127,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "G",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 132.5,
+          "duration": 1,
+          "midi": 43,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 132.5,
+          "duration": 1,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 135.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 136,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 137,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 138,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 139,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 140,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 140,
+          "duration": 1,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1,
+          "tieStart": true
+        },
+        {
+          "beat": 141,
+          "duration": 2,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 2,
+          "tieEnd": true
+        },
+        {
+          "beat": 143.5,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 144,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 145,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 146,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 147,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 147.5,
+          "duration": 3,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 3,
+          "tieEnd": true
+        },
+        {
+          "beat": 151,
+          "duration": 1,
+          "midi": 49,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "D",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 151,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 152,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 152.5,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 153,
+          "duration": 0.5,
+          "midi": 63,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 4
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 153.5,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 154,
+          "duration": 1,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 156.25,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 156.75,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 157.25,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 157.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 158.25,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 160.25,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 160.75,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 161.25,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 161.75,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 162.25,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 162.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 163.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 163.75,
+          "duration": 0.5,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 164.25,
+          "duration": 2,
+          "midi": 56,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "A",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 2,
+          "tieEnd": true
+        },
+        {
+          "beat": 166.75,
+          "duration": 0.5,
+          "midi": 51,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "E",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 167.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 220.5,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 221,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 221.5,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 222,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 222.5,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 224.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 225.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 225.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 226.25,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 226.75,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 228.25,
+          "duration": 1,
+          "midi": 41,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 228.25,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 229.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 229.75,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 230.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 230.75,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 231.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 231.75,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 232.25,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 232.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 233.75,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 237.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 237.75,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 238.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 239.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 240.75,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 241.75,
+          "duration": 2,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 2
+        },
+        {
+          "beat": 244.25,
+          "duration": 1,
+          "midi": 41,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 244.25,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 245.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 245.75,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 246.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 247.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 248.75,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 254.5,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 254.5,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 257.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 257.75,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 258.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 258.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 259.25,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 261.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 262,
+          "duration": 0.75,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.75,
+          "tieEnd": true
+        },
+        {
+          "beat": 262.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "slurs": [
+            {
+              "number": 1,
+              "type": "start"
+            }
+          ]
+        },
+        {
+          "beat": 263.25,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "slurs": [
+            {
+              "number": 1,
+              "type": "stop"
+            }
+          ],
+          "tieStart": true
+        },
+        {
+          "beat": 263.75,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 265.25,
+          "duration": 1,
+          "midi": 41,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 265.25,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 266.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "2",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 266.75,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "2",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 267.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "2",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 267.75,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "2",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 268.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 268.75,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 269.25,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 269.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 271,
+          "duration": 1,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 271,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 274.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 274.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 275.75,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 277.75,
+          "duration": 1,
+          "midi": 46,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 2
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 277.75,
+          "duration": 1,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 278.75,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 279.25,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 280.25,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 282.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 283.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 284.25,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 285.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 285.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 286.25,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 287.75,
+          "duration": 1,
+          "midi": 45,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 287.75,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 290.75,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 291.25,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 292.25,
+          "duration": 0.5,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 294.25,
+          "duration": 1,
+          "midi": 45,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 294.25,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 295.25,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 295.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 296.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 299.25,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 299.75,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 300.25,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 303.75,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 307.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 307.75,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 308.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 309.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 310.75,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 311.75,
+          "duration": 1,
+          "midi": 45,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 311.75,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieStart": true
+        },
+        {
+          "beat": 312.75,
+          "duration": 2,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 2,
+          "tieEnd": true
+        },
+        {
+          "beat": 315.25,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 315.75,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 316.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 317.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 318.75,
+          "duration": 0.5,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 319.25,
+          "duration": 3,
+          "midi": 55,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 3,
+          "tieEnd": true
+        },
+        {
+          "beat": 323.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 323.75,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 324.25,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 324.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 325.25,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 327.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 328,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 328.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 329,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 329.5,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 331,
+          "duration": 1,
+          "midi": 41,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 331,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 332,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 332.5,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 333,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 333.5,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 334,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 334.5,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 335,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 335.5,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 336,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1,
+          "tieEnd": true
+        },
+        {
+          "beat": 338.5,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 339,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 340,
+          "duration": 1,
+          "midi": 45,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 340,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 342.5,
+          "duration": 1,
+          "midi": 46,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 2
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 342.5,
+          "duration": 1,
+          "midi": 57,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 344,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 344,
+          "duration": 1,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 346.5,
+          "duration": 1,
+          "midi": 50,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 346.5,
+          "duration": 1,
+          "midi": 59,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "spelling": {
+            "step": "B",
+            "alter": 0,
+            "octave": 3
+          },
+          "accidental": "natural",
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 348,
+          "duration": 1,
+          "midi": 58,
+          "staff": 1,
+          "voice": "1",
+          "stem": "up",
+          "spelling": {
+            "step": "B",
+            "alter": -1,
+            "octave": 3
+          },
+          "beams": [],
+          "writtenDuration": 1
+        },
+        {
+          "beat": 348,
+          "duration": 0.75,
+          "midi": 60,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.75
+        },
+        {
+          "beat": 348.75,
+          "duration": 0.5,
+          "midi": 60,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 349.25,
+          "duration": 0.5,
+          "midi": 62,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 349.75,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieStart": true
+        },
+        {
+          "beat": 350.25,
+          "duration": 0.5,
+          "midi": 57,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "begin"
+            }
+          ],
+          "writtenDuration": 0.5,
+          "tieEnd": true
+        },
+        {
+          "beat": 350.75,
+          "duration": 0.5,
+          "midi": 53,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 351.25,
+          "duration": 0.5,
+          "midi": 50,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "continue"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 351.75,
+          "duration": 0.5,
+          "midi": 48,
+          "staff": 1,
+          "voice": "2",
+          "stem": "down",
+          "beams": [
+            {
+              "number": 1,
+              "type": "end"
+            }
+          ],
+          "writtenDuration": 0.5
+        },
+        {
+          "beat": 352.25,
+          "duration": 1,
+          "midi": 53,
+          "staff": 1,
+          "voice": "1",
+          "stem": "down",
+          "beams": [],
+          "writtenDuration": 1
+        }
+      ],
+      "chords": [
+        {
+          "beat": 43.5,
+          "symbol": "Fm"
+        },
+        {
+          "beat": 118.5,
+          "symbol": "F7"
+        },
+        {
+          "beat": 226.75,
+          "symbol": "G7"
+        },
+        {
+          "beat": 229.25,
+          "symbol": "C7"
+        },
+        {
+          "beat": 237.25,
+          "symbol": "F"
+        },
+        {
+          "beat": 239.25,
+          "symbol": "F7"
+        },
+        {
+          "beat": 247.25,
+          "symbol": "F7"
+        },
+        {
+          "beat": 257.25,
+          "symbol": "F"
+        },
+        {
+          "beat": 274.25,
+          "symbol": "F7"
+        },
+        {
+          "beat": 282.75,
+          "symbol": "F7"
+        },
+        {
+          "beat": 295.25,
+          "symbol": "D7"
+        },
+        {
+          "beat": 307.25,
+          "symbol": "F"
+        },
+        {
+          "beat": 309.25,
+          "symbol": "F7"
+        },
+        {
+          "beat": 317.25,
+          "symbol": "F7"
+        },
+        {
+          "beat": 329.5,
+          "symbol": "G7"
+        },
+        {
+          "beat": 332,
+          "symbol": "C7"
+        },
+        {
+          "beat": 340,
+          "symbol": "F"
+        },
+        {
+          "beat": 346.5,
+          "symbol": "G7"
+        },
+        {
+          "beat": 348,
+          "symbol": "F"
+        },
+        {
+          "beat": 350.25,
+          "symbol": "F6"
+        }
+      ]
+    }
+  ],
+  "origin": {
+    "filename": "Baby brown Ctrb met modulaties.pdf",
+    "format": "PDF",
+    "sourceSha256": "be0a5c8b5f7af53370d92e191aec6b6bdc3c7a214feaccbf5e017ded4fb79e6a"
+  },
+  "recognition": {
+    "engine": "lokale notenherkenning",
+    "reviewRequired": true,
+    "pages": [],
+    "sourceSha256": "be0a5c8b5f7af53370d92e191aec6b6bdc3c7a214feaccbf5e017ded4fb79e6a",
+    "partial": true
+  },
+  "warnings": [
+    "Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.",
+    "Sommige stemmen vullen een maat verschillend. De langste stem bepaalt de maatgrens; aanslagen en nootduren binnen de maat zijn behouden.",
+    "Concept uit notenherkenning. Vergelijk toonhoogten, ritme en partijen met de scan.",
+    "Audiveris meldde een probleem met het ritme. Gebruik dit blad als concept en vergelijk de maten met de scan."
+  ],
+  "fixtureProvenance": {
+    "kind": "actual-unrepaired-OMR",
+    "applicationVersion": "0.4.0",
+    "sourceFilename": "Baby brown Ctrb met modulaties.pdf",
+    "sourceSha256": "be0a5c8b5f7af53370d92e191aec6b6bdc3c7a214feaccbf5e017ded4fb79e6a",
+    "sourceArtifact": "D:/Gitaar/CODEX/verification/workspace-040/portable-input-subset-first/input-2-na-import.guitarist",
+    "notesUnchanged": true
+  }
+}

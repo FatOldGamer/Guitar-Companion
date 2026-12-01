@@ -1,0 +1,227 @@
+{
+  "id": "bongos",
+  "name": "Bongo’s",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "Vingers slaan een hoog en een laag vel met open en gedempte accenten. Beide trommen hebben eigen opnamen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Struck%20Membranophones/Bongos.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "2727f3eef5f57e79745316590292b8618ef9335c616bdde072b5a4a8fffb2e29"
+  },
+  "file": "bongos.sf3",
+  "bytes": 364488,
+  "sha256": "092edd352ab62fc8bfc08001800d2c4fcb376ae9935efd3c987e3f67374d61d5",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 62,
+  "range": [
+    60,
+    65
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "bongos"
+  ],
+  "techniques": [
+    "Open hoog · MIDI 60",
+    "Open laag · MIDI 61",
+    "Gedempte slagen en roffels"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_Hit1_v1_rr1_Mid.wav",
+      "sha256": "7ebcd2149e8a75189446afba67c96b58f42757bf7aa355364f2e11cee705f33f",
+      "attackTrimFrames": 311,
+      "frames": 36337
+    },
+    {
+      "root": 60,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_Hit1_v2_rr1_Mid.wav",
+      "sha256": "dd9b6239a151702966a995937f74ac022c9bb950c967277fbd16beaced0c9e1a",
+      "attackTrimFrames": 345,
+      "frames": 51968
+    },
+    {
+      "root": 60,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_Hit1_v3_rr1_Mid.wav",
+      "sha256": "e93ed5c0fbafc3f122ced7c56c3f08021d8616e96c81c42aa62c5f368111d001",
+      "attackTrimFrames": 307,
+      "frames": 50969
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_HitMuted1_v1_rr1_Mid.wav",
+      "sha256": "64d46278b649476cbefcdf4ceec2618fcc500723348bfecb3620c8950e5d3753",
+      "attackTrimFrames": 302,
+      "frames": 43534
+    },
+    {
+      "root": 63,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_HitMuted1_v2_rr1_Mid.wav",
+      "sha256": "a247267b703a17d7f70190178b3b15ba030a9097b4b6a05a8e476e5733673b6b",
+      "attackTrimFrames": 318,
+      "frames": 46672
+    },
+    {
+      "root": 63,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_HitMuted1_v3_rr1_Mid.wav",
+      "sha256": "8ec81b9724006b8181f7ef8d604a2e0fecd507c1baa22953f9ee25025662532b",
+      "attackTrimFrames": 329,
+      "frames": 53373
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_Roll_v2_rr1_Mid.wav",
+      "sha256": "34f76e30a1fce60efc0e7f91df366352de3eb937427ee3b013e51a88773c2ad0",
+      "attackTrimFrames": 318,
+      "frames": 161340
+    },
+    {
+      "root": 62,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoH_Roll_v3_rr1_Mid.wav",
+      "sha256": "409a689357046784e6c4a13816cf2729422da61e06650917600e193b9ae720cc",
+      "attackTrimFrames": 315,
+      "frames": 140971
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_Hit1_v1_rr1_Mid.wav",
+      "sha256": "746f5c4d37cf956c083f0c98b74dd7b6f7daeda6405d7b1534bbc56f1b741e4a",
+      "attackTrimFrames": 371,
+      "frames": 46212
+    },
+    {
+      "root": 61,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_Hit1_v2_rr1_Mid.wav",
+      "sha256": "0ee22ac30a27a1e91fbba58e0c4b36b28ea6c508dad5f11b10bdb9db07f2b443",
+      "attackTrimFrames": 318,
+      "frames": 41836
+    },
+    {
+      "root": 61,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_Hit1_v3_rr1_Mid.wav",
+      "sha256": "07986a1bc54b31dafd9c7dc250e42a613977b320b33b2e4652d21332064de4eb",
+      "attackTrimFrames": 429,
+      "frames": 51851
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_HitMuted2_v1_rr1_Mid.wav",
+      "sha256": "b3abfaa60f07e8321b41aa8dcc2ef98f8d5355b7a04dd60a95d991150a58f00b",
+      "attackTrimFrames": 371,
+      "frames": 33660
+    },
+    {
+      "root": 64,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_HitMuted2_v2_rr1_Mid.wav",
+      "sha256": "fad3522ab6ecf20c458469ad76cce43876be4b90f82fdc6944458b7ab91919f1",
+      "attackTrimFrames": 310,
+      "frames": 49056
+    },
+    {
+      "root": 64,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_HitMuted2_v3_rr1_Mid.wav",
+      "sha256": "7f4237b693ff76ed43c1ba88e8a15bc9785f2e6d9420f7f57096bebf1526d31b",
+      "attackTrimFrames": 310,
+      "frames": 49549
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_Roll_v2_rr1_Mid.wav",
+      "sha256": "0ed0d8558dbc8eed7dfebe2ca12f1c66509953a0f87501ccc936f990de3ff3c1",
+      "attackTrimFrames": 367,
+      "frames": 142736
+    },
+    {
+      "root": 65,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Membranophones/Struck Membranophones/Bongos/BongoL_Roll_v3_rr1_Mid.wav",
+      "sha256": "8a52008b9268f501d53db6068578ee0e831ff4af2d907724c18979bacf7ace1b",
+      "attackTrimFrames": 347,
+      "frames": 129948
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

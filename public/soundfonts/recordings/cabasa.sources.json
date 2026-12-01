@@ -1,0 +1,72 @@
+{
+  "id": "cabasa",
+  "name": "Cabasa",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Kralen schuren over een geribbelde cilinder of worden in één korte beweging aangeslagen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Cabasa.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "338d32a0b389da1408841295e50e550934d9611a01303ba1b7a2b8cff7f31f92"
+  },
+  "file": "cabasa.sf3",
+  "bytes": 41862,
+  "sha256": "3294da53b79b03d61b39a788fde2a2fea775ae224624c64644e65d9451fee594",
+  "program": 69,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 47,
+  "range": [
+    60,
+    61
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Cabasa/Cabasa1_Hit_rr1_Mid.wav",
+      "sha256": "0290fec6f2e39d3757c6d69562ef50d47c4ec7da2e2947110e7738896b4f378d",
+      "attackTrimFrames": 345,
+      "frames": 35457
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 83,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v1_rr1_Mid.wav",
+      "sha256": "4f2e5f286469423846eff578dbc7c79c280ba272913fbe1f599c3ff3a13b0027",
+      "attackTrimFrames": 631,
+      "frames": 47153
+    },
+    {
+      "root": 61,
+      "velocityMin": 84,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v2_rr1_Mid.wav",
+      "sha256": "f13cba113f7cc65b2f4949108b3aa3a6d4c64fa2cebb6cf83894bbd20f008f28",
+      "attackTrimFrames": 401,
+      "frames": 42997
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

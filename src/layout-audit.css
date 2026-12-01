@@ -1,0 +1,62 @@
+@media screen {
+  .editor-dialog .editor-dialog-heading { align-items:center; padding-block:11px; }
+  .editor-dialog .editor-dialog-heading h2 { font-size:clamp(18px,2.6vw,24px); }
+  .editor-dialog .editor-dialog-heading .icon-button { min-width:34px;min-height:34px; }
+  .editor-dialog .editor-dialog-status:has(.sheet-fit-status:empty):has(#editor-message:empty) { display:none; }
+  .editor-dialog[data-sheet-window="style"] { height:min(900px,calc(100dvh - 38px)); }
+  .editor-dialog[data-sheet-window="style"] .editor-preview-side { display:flex;flex-direction:column;gap:7px;overflow:hidden; }
+  .editor-dialog[data-sheet-window="style"] #editor-preview { flex:1;min-height:0;align-items:start; }
+  .editor-dialog[data-sheet-window="measures"] #editor-preview { min-height:0; }
+
+  .editor-layout-scopes,.editor-visual-choice-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+  .editor-layout-scopes { margin-bottom:13px; }
+  .editor-visual-choice-grid { grid-template-columns:repeat(auto-fit,minmax(76px,1fr)); }
+  .editor-visual-choice-grid:has([data-sheet-choice^="sheetStyle:"]) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .editor-layout-scopes button,.editor-visual-choice-grid button,.editor-markings button,.editor-layer {
+    --editor-choice-bg:white;
+    min-width:0;padding:4px 5px;border:1px solid #c3cfdc;border-radius:6px;
+    color:#263b50;background:var(--editor-choice-bg);cursor:pointer;
+  }
+  .editor-layout-scopes button,.editor-visual-choice-grid button {
+    display:grid;justify-items:center;align-content:center;gap:2px;
+    min-height:50px;font:inherit;font-size:11px;line-height:1.15;text-align:center;
+  }
+  .editor-layout-scopes button:is(:hover,[aria-selected="true"]),.editor-visual-choice-grid button:is(:hover,[aria-pressed="true"]),
+  .editor-markings button:is(:hover,[aria-pressed="true"]),.editor-layer:has(input:checked) { --editor-choice-bg:#e7f1fc;border-color:#6687ae; }
+  .editor-layout-scopes button[aria-selected="true"],.editor-visual-choice-grid button[aria-pressed="true"],.editor-markings button[aria-pressed="true"] {
+    box-shadow:inset 0 -2px #315c8a;color:#17456e;
+  }
+  .editor-layout-scopes button:focus-visible,.editor-visual-choice-grid button:focus-visible,.editor-markings button:focus-visible {
+    outline:2px solid #234f79;outline-offset:2px;
+  }
+  .editor-layout-scopes svg,.editor-visual-choice-grid svg { width:35px;height:24px; }
+  .editor-visual-choices:has([data-sheet-choice^="sheetStyle:"]) svg { width:min(100%,84px);height:35px; }
+  .editor-layout-scopes small { color:#385875;font-variant-numeric:tabular-nums; }
+  .editor-layout-scopes small:empty { display:none; }
+  .editor-layout-panel[hidden] { display:none; }
+  .editor-dialog .paper[data-layout-current-page] { outline:2px solid #356493;outline-offset:-1px; }
+  .editor-dialog #editor-controls [data-form="sheet"] > fieldset { margin-block:0 10px;padding-top:4px; }
+  .editor-dialog #editor-controls [data-form="sheet"] .editor-style-text > div { margin-top:7px; }
+  .editor-style-text summary,.editor-dialog [data-editor-details="markings"] summary { cursor:pointer;font-size:13px;font-weight:650; }
+  .editor-style-text b { margin-inline:4px; }
+
+  .editor-layer { display:inline-flex;align-items:center;gap:5px;padding:4px 6px;font-size:12px; }
+  .editor-layer b { font-size:12px;min-width:18px;text-align:center; }
+  .editor-layer input { accent-color:#2f648d; }
+  .editor-dialog .size-group > summary > span { display:inline-block;min-width:29px;margin-left:4px;text-align:center;color:#234865; }
+  .editor-dialog .layout-target:empty { display:none; }
+  .editor-dialog .editor-markings { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:10px; }
+  .editor-markings fieldset { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:4px; }
+  .editor-markings legend { margin-bottom:3px;font-size:12px; }
+  .editor-markings button { display:grid;place-items:center;min-width:27px;min-height:30px;font:inherit; }
+  .editor-markings button svg { width:16px;height:16px; }
+  .editor-markings button[data-measure-mark*="Barline"] svg { width:21px;height:19px; }
+  .editor-dialog [data-editor-details="markings"][open] summary { margin-bottom:8px; }
+
+  @media (min-width:761px) {
+    .editor-dialog[data-sheet-window="layout"] .editor-dialog-body { grid-template-columns:minmax(0,1fr) minmax(335px,min(37%,410px)); }
+  }
+  @media (max-width:760px) {
+    .editor-dialog[data-sheet-window="style"] .editor-preview-side { height:46vh; }
+  }
+}

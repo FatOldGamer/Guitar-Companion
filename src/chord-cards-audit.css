@@ -1,0 +1,95 @@
+@media screen {
+  .chord-timing-track {
+    display: flex;
+    height: 5px;
+    overflow: hidden;
+    background: #e0e9f2;
+    border-radius: 3px;
+  }
+  .chord-timing-track > span {
+    flex: 0 0 var(--time-share);
+    background: #5588b2;
+    box-shadow: inset -1px 0 #fff;
+  }
+  .chord-timing-track > span:nth-child(2n) { background: #86a8c5; }
+  .chord-timing-track[data-overflow] > span { background: #bd5967; }
+  .chord-timing-track[data-overflow] > span:nth-child(2n) { background: #d78691; }
+
+  .companion-shell .composer-editor .builder-topline { margin-bottom: 10px; }
+  .companion-shell .composer-editor .composer-selection-tools { min-height: 38px; margin-bottom: 8px; }
+  .companion-shell .composer-editor .builder-bars {
+    align-items: stretch;
+    gap: 10px 0;
+    margin-inline: -8px 0;
+  }
+  .builder-measure-slot { display: flex; min-width: 0; max-width: 100%; }
+  .companion-shell .composer-editor .builder-bars .bar-drop { flex: 0 0 8px; min-height: 0; border-width: 0; }
+  .companion-shell .composer-editor .builder-bars .bar-drop.builder-drop-active { background: #3478b3; }
+  .companion-shell .composer-editor .builder-bars .builder-measure {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 141px;
+    max-width: calc(100% - 8px);
+    min-height: 0;
+    padding: 7px;
+  }
+  .companion-shell .composer-editor .builder-bars .builder-measure[data-card-selected] {
+    border-color: #2f76a8;
+    box-shadow: 0 0 0 2px #327bb020;
+  }
+  .composer-editor .builder-measure[data-card-selected] > header { background: #e6f1fb; }
+  .companion-shell .composer-editor .builder-bars .builder-measure[data-invalid] {
+    border-color: #b84555;
+    border-width: 2px;
+    box-shadow: inset 0 0 16px #ee879949;
+    background: #fff8f9;
+  }
+  .companion-shell .composer-editor .builder-measure > header {
+    min-height: 29px;
+    margin: 0;
+    padding-inline: 3px;
+    border-radius: 5px;
+  }
+  .companion-shell .composer-editor .builder-measure .measure-checkbox { width: 17px; height: 17px; }
+  .companion-shell .composer-editor .builder-measure .builder-events {
+    min-height: 0;
+    min-width: 0;
+    padding-block: 2px;
+  }
+  .companion-shell .composer-editor .builder-measure .builder-event {
+    flex: 0 0 clamp(52px, calc(41px + var(--card-beats, 1) * 20px), 156px);
+    min-width: 0;
+    padding: 4px 3px 2px;
+    border-color: #c2d3e4;
+    background: #f7fafd;
+  }
+  .companion-shell .composer-editor .builder-event:focus-within { border-color: #3878b0; background: #e9f3fc; }
+  .companion-shell .composer-editor .builder-event:has([aria-invalid="true"]) { border-color: #b84555; background: #ffeff1; }
+  .companion-shell .composer-editor .builder-event-top { margin: 0 0 2px; }
+  .companion-shell .composer-editor .builder-event-top > :is(.drag-handle, .button.icon-button) {
+    min-width: 20px;
+    width: 20px;
+    height: 25px;
+    min-height: 25px;
+    padding: 2px;
+  }
+  .companion-shell .composer-editor .builder-event input { height: 31px; font-size: 17px; padding: 3px 1px; }
+  .companion-shell .composer-editor .builder-event .event-duration { height: 42px; min-height: 42px; margin: 1px 0 0; }
+  .companion-shell .composer-editor .event-duration .duration-glyph { height: 41px; width: 32px; }
+  .composer-editor .chord-drop { flex-basis: 5px; }
+  .composer-editor .builder-dragging { opacity: .55; }
+  .companion-shell .composer-editor .builder-card-footer { min-height: 27px; margin: 0; }
+  .composer-editor .builder-card-footer .drag-handle { width: 27px; height: 27px; }
+  .companion-shell .composer-editor .builder-card-footer .builder-beat-fill { margin: 0; padding: 0; font-size: 11px; color: #435b75; }
+  .composer-editor .builder-beat-fill::before { content: none; }
+  .companion-shell .composer-editor .builder-measure[data-invalid] .builder-beat-fill { color: #992d3e; }
+  .companion-shell .composer-editor .builder-error { margin: 0; color: #992d3e; }
+  .companion-shell .composer-editor .builder-bars .add-cell { min-height: 90px; margin-inline: 0; }
+
+  @media (forced-colors: active) {
+    .companion-shell .composer-editor .builder-measure[data-card-selected] { outline: 2px solid Highlight; }
+    .companion-shell .composer-editor .builder-measure[data-invalid] { border-style: double; }
+    .chord-timing-track > span { border: 1px solid ButtonText; }
+  }
+}

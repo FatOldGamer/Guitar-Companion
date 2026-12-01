@@ -1,0 +1,2045 @@
+[
+  {
+    "file": "AltoFlute.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altoflute/AltoFlute.ff.zip",
+    "sha256": "89a55e84d7ee4db446141072d4d4eb1bddbeca1be462e517e364a3a74cc68c1a"
+  },
+  {
+    "file": "AltoFlute.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altoflute/AltoFlute.mf.zip",
+    "sha256": "b559fdd8aac45a08727b855c0c837c370a3f0adc1e94476000fc416048299505"
+  },
+  {
+    "file": "AltoFlute.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altoflute/AltoFlute.pp.zip",
+    "sha256": "0c97e48e8e23fa5d72c81ff9df4a5991d13c158d757231448c12ff2a544a71ee"
+  },
+  {
+    "file": "Bass.arco.ff.sulA.A1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.ff.sulA.A1B1.aiff",
+    "sha256": "dc9c29d65e621981429e12b87ef660f4ca21b4208aef752364dbf72ab3636f45",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.ff.sulA.C2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.ff.sulA.C2B2.aiff",
+    "sha256": "1a626fe2f64afcc1e6ba784745986b1e0b796feec5ae3ed1c662b6fcafca90d0",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.ff.sulD.D2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.ff.sulD.D2B2.aiff",
+    "sha256": "036eb8dbeb0bfb9d79d1970efe3f814ae56f4fa4eada1acc4355d7412671315c",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.ff.sulE.E1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.ff.sulE.E1B1.aiff",
+    "sha256": "ebe75b308a51ea7d90a374637e4ffd52f92c721f56feb4b02cd968c01fbe4f11",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.ff.sulG.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.ff.sulG.C3B3.aiff",
+    "sha256": "387639bb08faedbac23baf8f89f426519917696c426517bda0968d8fa4b8084c",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.ff.sulG.C4G4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.ff.sulG.C4G4.aiff",
+    "sha256": "4b856493c786234339c732de9c76284e327ad4864f842e16973b1cb60b35b17e",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.ff.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.ff.sulG.G2B2.aiff",
+    "sha256": "721c46df8ad6564462af5aac9f2f9dcc08e5c9c962266eff85bd2224268d71b3",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.mf.sulA.A1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.mf.sulA.A1B1.aiff",
+    "sha256": "4300fad3045d8490e85dd4b734cae766958a6e8ae359b6feefc1618975a0a263",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.mf.sulA.C2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.mf.sulA.C2B2.aiff",
+    "sha256": "e1ae947a051268e52a51e74130c89b32b987fa0ebd26976f449f919df53e8f92",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.mf.sulD.D2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.mf.sulD.D2B2.aiff",
+    "sha256": "392f2c1e14663b42ad2a238aff4a6b079d845dd6713fafe65fc63d6d7a5ae1f3",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.mf.sulE.E1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.mf.sulE.E1B1.aiff",
+    "sha256": "661b339e4c4aacc0c58712013bd8a473b21b52f3b6f1bb4d603bf2787d25a5a8",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.mf.sulG.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.mf.sulG.C3B3.aiff",
+    "sha256": "9b062e95e5b647aa362ced0ae3d890404f1fba2d48fc1aec31a700b30336db43",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.mf.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.mf.sulG.G2B2.aiff",
+    "sha256": "76285057cbe140e12c47326485371076244be810d349c85cab1db4817ca66811",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.pp.sulA.A1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.pp.sulA.A1B1.aiff",
+    "sha256": "09c595431130712d17b3fa3653489bce608c8fc6d40745d19fe446de497fa80d",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.pp.sulA.C2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.pp.sulA.C2B2.aiff",
+    "sha256": "10f4264e449d0d7d8c799d1516519007c37f363b9f0288c26d050ff785825c57",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.pp.sulD.D2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.pp.sulD.D2B2.aiff",
+    "sha256": "db912668463c87c25f4718109590dc452faf32dd5d80d28f0b27f4930af1c0bc",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.pp.sulE.E1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.pp.sulE.E1B1.aiff",
+    "sha256": "ad4f8ad2dfc153ae3de00e352ac05e873a4f1a94ce6a427cf11607fe9f055980",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.pp.sulG.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.pp.sulG.C3B3.aiff",
+    "sha256": "021ff35a2da03d7ac036fad5d1c0d78b18059ae9decaa1d3c5c1c842b9c9f79b",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.pp.sulG.C4G4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.pp.sulG.C4G4.aiff",
+    "sha256": "ee03ee90a358ddf49264bcbab6d92e43eecc2591aee725bde6079414e63880d6",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.arco.pp.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.arco.pp.sulG.G2B2.aiff",
+    "sha256": "74b0be446b2ba1d223cf1005c1d8e7bc818d48b9e71109504422b21195a17cbe",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.ff.sulA.A1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.ff.sulA.A1B1.aiff",
+    "sha256": "efe5da22f790e4ba773d32120dc5727055eec3c5dd337fd6d9e33caf6276fdfe",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.ff.sulA.C2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.ff.sulA.C2B2.aiff",
+    "sha256": "0474629eb74622fd45385458dc5165e53d0794f0670221a46ce0527655ed0d14",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.ff.sulD.D2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.ff.sulD.D2B2.aiff",
+    "sha256": "8760f81ce4ae774839764b50f7c4ec2616a76d60c33d9f459c66e392156e6d30",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.ff.sulE.E1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.ff.sulE.E1B1.aiff",
+    "sha256": "571a77ee0de34d5e25a149450d87403c71473d8a25912688e98c61e5a1dcf9fe",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.ff.sulG.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.ff.sulG.C3B3.aiff",
+    "sha256": "26f85e662e3ae1ff2bb76917992773ba347c6e84089444b70ceed31a3165644b",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.ff.sulG.C4G4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.ff.sulG.C4G4.aiff",
+    "sha256": "55a4b9cf0aa68308dc24dbcbdcaa0f3c1fbb04f34beff795059e8cfc6f749217",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.ff.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.ff.sulG.G2B2.aiff",
+    "sha256": "517be77ea5b644652a1d66b417eea9653d02efa9db479007a6630be7629744c6",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.mf.sulA.A1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.mf.sulA.A1B1.aiff",
+    "sha256": "a68669205e30ae7cff6d0153cba961b6174e255bd3bd54cfe09e891d92fc50a4",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.mf.sulA.C2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.mf.sulA.C2B2.aiff",
+    "sha256": "3a4ad0919995d7aaf0f50ceeaa3e5da8c33ad145336afb769871f8fb2e77b8e8",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.mf.sulD.D2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.mf.sulD.D2B2.aiff",
+    "sha256": "0217c1d5ddf7c57cc847bff262b6e58cfa15b1864792f46eedf2698d0db9ce75",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.mf.sulE.E1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.mf.sulE.E1B1.aiff",
+    "sha256": "bf162074774e538a570db12a6c8094b19c1b594acc51a3e9d756fe5877207c32",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.mf.sulG.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.mf.sulG.C3B3.aiff",
+    "sha256": "03e653f848e673a965823befc47343048bdadff46fcfa816521a6233db690ebe",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.mf.sulG.C4G4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.mf.sulG.C4G4.aiff",
+    "sha256": "fb89b427876677a98e77495e2082066c0802d2b5cf467f9fe1c665862514d851",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.mf.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.mf.sulG.G2B2.aiff",
+    "sha256": "ca65ec9d365f45ec4acc247518e0335ee247ecb6c49e32f5aa0b98df135e11e9",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.pp.sulA.A1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.pp.sulA.A1B1.aiff",
+    "sha256": "271826702ba2fa5f538bb716c2179ccbd95c837568bd78aa4104fb7165730ca1",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.pp.sulA.C2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.pp.sulA.C2B2.aiff",
+    "sha256": "0f48ce3b6bd1ec42cad7d215055069aa54bf66f83c831db07c67e9fb8614bcfb",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.pp.sulD.D2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.pp.sulD.D2B2.aiff",
+    "sha256": "406f7660a55116d880bf082eea0211535d648d1cb0c510aea73803ddaa14425d",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.pp.sulE.E1B1.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.pp.sulE.E1B1.aiff",
+    "sha256": "282b509a6cf212280f2cda51e1ba0f0ce24284f14cd5d14932a4a01d15195928",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.pp.sulG.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.pp.sulG.C3B3.aiff",
+    "sha256": "f4da26c957cc35bfbcedd6d38e9228f1cae1dfbe21327a771a7d8cf881655d69",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.pp.sulG.C4G4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.pp.sulG.C4G4.aiff",
+    "sha256": "f67153d79ac6394158bb3d3e4eb6031c1029bd90dccf47a2f0030138e33707b8",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "Bass.pizz.pp.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/doublebass/Bass.pizz.pp.sulG.G2B2.aiff",
+    "sha256": "1da50602a767c589f8fe8c57540051aee1199247865ff8d02d09e1156e600bc0",
+    "page": "MISdoublebass.html"
+  },
+  {
+    "file": "BassClarinet.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassclarinet/BassClarinet.ff.zip",
+    "sha256": "f42d2960fd56aa6a0786a685959bc451c034213e8077ba6462ff3013174d371a"
+  },
+  {
+    "file": "BassClarinet.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassclarinet/BassClarinet.mf.zip",
+    "sha256": "b27543d3249c76fb454410667380d7f7610fd5552dfe382f3e3b4fb63b4d179e"
+  },
+  {
+    "file": "BassClarinet.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassclarinet/BassClarinet.pp.zip",
+    "sha256": "62aae8d02bba27acd566e486be46d11def184024c6cba41c32f631ba1d1b67cc"
+  },
+  {
+    "file": "BassFlute.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassflute/BassFlute.ff.zip",
+    "sha256": "b207e5d366b7f41db7f24a7796096be2c133157bc1b3867177a40976b63bd0a7"
+  },
+  {
+    "file": "BassFlute.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassflute/BassFlute.mf.zip",
+    "sha256": "bb592a3d1cae3a56ae17d589403689664e1948b58ec43d456c80760fdc843a73"
+  },
+  {
+    "file": "BassFlute.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassflute/BassFlute.pp.zip",
+    "sha256": "6ad9613b9c8839e6f7acd533f9978df6c1c1970338a7c93c09924d5dd2cb0b1d"
+  },
+  {
+    "file": "Bassoon.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassoon/Bassoon.ff.zip",
+    "sha256": "3133c7f3fb65d2531eb7dc4a03ca043d196d546ae0e7a75e358b98c18aba06fe"
+  },
+  {
+    "file": "Bassoon.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassoon/Bassoon.mf.zip",
+    "sha256": "1b021a21fae61699ba52fb251fd49616eeb6312ab183e82eab763b27f1d7a13b"
+  },
+  {
+    "file": "Bassoon.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/bassoon/Bassoon.pp.zip",
+    "sha256": "34ddc3173ce545dc4b31a5eaf3e8d47718557e0b69b2144dc5237874cb59b168"
+  },
+  {
+    "file": "BassTrombone.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.ff.zip",
+    "sha256": "5a94dadd15f7d47298b4a4e9a7e005e832ea1f010a412387f270800ef64f16e5"
+  },
+  {
+    "file": "BassTrombone.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.mf.zip",
+    "sha256": "fd349ffd178ac0bb7df50f32c495aa723f12ecd83b2e1ad68b7a5c3dd8390fce"
+  },
+  {
+    "file": "BassTrombone.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/basstrombone/BassTrombone.pp.zip",
+    "sha256": "601e5f5e58c9b17f6f2c5699198ec7d4def4e971e72ef0502d932dd8aa1b74dd"
+  },
+  {
+    "file": "BbClar.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.ff.zip",
+    "sha256": "b5afe1b10fad654756fe2a274225530b696518bbf6abf08c2db5fc9031bd549d"
+  },
+  {
+    "file": "BbClar.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.mf.zip",
+    "sha256": "f4f563115285a9715e746020ace3cdc4746a4de67c4d8a69375cc72517683054"
+  },
+  {
+    "file": "BbClar.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Bbclarinet/BbClar.pp.zip",
+    "sha256": "cf7cf3c0d5474e00bd67d6880a695314508a296922630e0953c90b9ffb787f02"
+  },
+  {
+    "file": "Cello.arco.ff.sulA.A3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.ff.sulA.A3B3.aiff",
+    "sha256": "404fc6d966868e0409ef9437c2785ea9ff37bf571ecc089ab97752a148632dea",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.ff.sulA.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.ff.sulA.C4B4.aiff",
+    "sha256": "53cacc8ba58dfd5a8c731d03dc4411d26168a9e863e3e9193f0fae4c972cf33d",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.ff.sulA.C5Bb5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.ff.sulA.C5Bb5.aiff",
+    "sha256": "6241e6103128995a879acd4dc07ca7a358b3e2c5e56d5975edd096ba4b521ea5",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.ff.sulC.C2A2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.ff.sulC.C2A2.aiff",
+    "sha256": "cd1c57b6f2cf5373b1d2aa950beab967652ae2efdf4c6bd243511dae35bcbe8e",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.ff.sulD.D3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.ff.sulD.D3B3.aiff",
+    "sha256": "fb9ca888cd0fd803848b584c4c9664a100648cf64dd06b56841fef5ae60b5bdd",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.ff.sulG.B2Bb3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.ff.sulG.B2Bb3.aiff",
+    "sha256": "1ad2d6bf99d54b36c5eeb24b994bcc7e5f82042c309f44ac0df8e1819011e09c",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.ff.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.ff.sulG.G2B2.aiff",
+    "sha256": "e6e308a363c65c9c55292d7176247ef486a1c3357f71dd6ddcaeab1cafaa7e4e",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.mf.sulA.A3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulA.A3B3.aiff",
+    "sha256": "59d2457357d62df927a0b4ff80e685df8c8b028386322576ac3efa562c61bf9c",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.mf.sulA.C4C5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulA.C4C5.aiff",
+    "sha256": "4d2da113625445434f331e0d453e47f82be01b83795e99b29d43f8551b12d4fc",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.mf.sulA.C5Ab5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulA.C5Ab5.aiff",
+    "sha256": "874f6da697ccc8d0d598aa30903f521e7b3e177545da70d1a85c3bd31c90fe97",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.mf.sulC.C2Ab2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulC.C2Ab2.aiff",
+    "sha256": "8942170087befce24773228679e3a8961c34b8d684ce287db0e551f3a3236fb4",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.mf.sulD.D3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulD.D3B3.aiff",
+    "sha256": "a42352e65954ae2b8ffe427a9044b8ad1f2b7c04b8623c30e205ece0a7485ce5",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.mf.sulG.B2A3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulG.B2A3.aiff",
+    "sha256": "4565c2165d0afe874cd6d39872160f242b153d987d94ef79dc562e04df09a7c2",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.mf.sulG.G2Bb2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulG.G2Bb2.aiff",
+    "sha256": "549afb3c833c7f0ecbf8bf8898719c49c57437c2170baafed84e673ac122c59d",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulA.A3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulA.A3B3.aiff",
+    "sha256": "d034f1279299c8273f954e2f38d42f21df649a554109d5b50c49d9832b03948a",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulA.Ab5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulA.Ab5.aiff",
+    "sha256": "dc51fef017750989b91b45ac584c15f9eaf19c836ae6760baec94e867fe46c03",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulA.B4Ab5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulA.B4Ab5.aiff",
+    "sha256": "08b6b3a3a5030f530f4c1093f8760cd506eea99b3791447e5663030e6f8d47bc",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulA.C4Bb4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulA.C4Bb4.aiff",
+    "sha256": "8d444d8c7bc3f135dcae0fe58dd369f05781a2f61ac13fb6e2b670ed86668080",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulC.C2Gb2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulC.C2Gb2.aiff",
+    "sha256": "2fbf30dfbe08428bd3ea46d1731055d46e1eaaa750839c43dea6b1b449a7a73a",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulC.Gb2D3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulC.Gb2D3.aiff",
+    "sha256": "d6c98e8359261e9f81eba103dbb185912ed0dabbffc91b5d4dc27a9ebbf548e5",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulD.D3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulD.D3B3.aiff",
+    "sha256": "5fd8cc2d35be7230afd5c5b96bc008bcdc9063ddbd8fdbb160c916e7c2c49e3a",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulG.B2A3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulG.B2A3.aiff",
+    "sha256": "3cb5a5517861beb9c84436cbaea14ee1ddddb4602c74a6b864eca4f8e3a99834",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.arco.pp.sulG.G2Bb2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.pp.sulG.G2Bb2.aiff",
+    "sha256": "8b82be1e53a68893159933287c775fc097804259a0f1d2dba06049232d00fc94",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.ff.sulA.A3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.ff.sulA.A3B3.aiff",
+    "sha256": "e5a6d8d8ce6fa2fc53e06e9fb834eb6f60643a512c5b721b64b5621e77847cc8",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.ff.sulA.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.ff.sulA.C4B4.aiff",
+    "sha256": "49d6764e615dfe88e3a5f14a620a1fffaa2e51ab49cf8a3d7b9a0e0c87188d24",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.ff.sulA.C5A5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.ff.sulA.C5A5.aiff",
+    "sha256": "58bbf0f84bfb18d069ed07c3ffe92987461fb2ffeea66bc1c590a6afb68ac175",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.ff.sulC.C2A2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.ff.sulC.C2A2.aiff",
+    "sha256": "4df44ccb2754696d96fa422a13e414fcaffef1dfb50a2d60e7205de77117ae96",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.ff.sulD.D3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.ff.sulD.D3B3.aiff",
+    "sha256": "bb7b5cf318805a48ee2c743ce527b6cb9e1ef5d69bb0dbaeddeb758c94320b9f",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.ff.sulG.B2Ab3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.ff.sulG.B2Ab3.aiff",
+    "sha256": "25e7e9e039275b3190f85c797d353e38004951940ca535299d2f9d151686fbc0",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.ff.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.ff.sulG.G2B2.aiff",
+    "sha256": "2af87cad937f7b65287d2ea4637be79ac33773c0cf34674c09254a8f373c7db0",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.mf.sulA.A3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.mf.sulA.A3B3.aiff",
+    "sha256": "a675687e861ebe4609eb8ac79f65514eab50ca92839d89479f094bbcb1b547a8",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.mf.sulA.B3Bb4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.mf.sulA.B3Bb4.aiff",
+    "sha256": "c44050ba9c9cc3145329d5284f2480b06643eeb7bcee1a2a062cdf25eccc07cf",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.mf.sulA.B4Ab5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.mf.sulA.B4Ab5.aiff",
+    "sha256": "167eabcb664ae21602aba7815223f1aa5d502385496885f5c35c9a08416ba9dc",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.mf.sulC.C2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.mf.sulC.C2B2.aiff",
+    "sha256": "fbf79e62a33cba54baba1139ceda695c4c02ef3971a22c7eea3a1877f02cef8a",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.mf.sulD.D3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.mf.sulD.D3B3.aiff",
+    "sha256": "5c4a954d4dbdbe18c6fc3b820e4ef8de5570151971e3af60a21b4163ad1c67b0",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.mf.sulG.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.mf.sulG.C3B3.aiff",
+    "sha256": "b532220c2b19f458df79d4f857af8091c4b6d3793038048334944beb517c9df8",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.mf.sulG.G2B2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.mf.sulG.G2B2.aiff",
+    "sha256": "144010f899db0d098e40fb09dcf2fa8b65ad50867ef534d98fb4ca80580462ea",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulA.A3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulA.A3B3.aiff",
+    "sha256": "c4a9b641a74d1dd7a7ff888e3338b33ad1f00a903256875284607ce3b9a9cf6e",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulA.Ab5Bb5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulA.Ab5Bb5.aiff",
+    "sha256": "b81fad0c9164904df5ab51e8808ebaa47e4fca996f5ea4e854821e9330170303",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulA.B3Bb4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulA.B3Bb4.aiff",
+    "sha256": "c83a0aed3274d5a6441ea9bb6cbd4d38a11abc6dcaeeaa0e53155b6643e99d6f",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulA.B4Ab5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulA.B4Ab5.aiff",
+    "sha256": "6824572ac227b4c33b2344c84a4f11f9278302835c18de9283e2d5a796be37c5",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulC.C2Bb2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulC.C2Bb2.aiff",
+    "sha256": "9338f3a6a22c3e91f0d979ec0b63d12294fa5e948e05d255d2a1e5a846dc872f",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulD.D3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulD.D3B3.aiff",
+    "sha256": "2c0fb8b52763933500ddfc4c8fa79668282665579096bef95fe38412313e5ea2",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulG.B2C4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulG.B2C4.aiff",
+    "sha256": "759eb2126604a2d3d456da1a0f6e3cb9cf12c2e1ba72738d44818f9a91ef1d27",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "Cello.pizz.pp.sulG.G2Bb2.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.pizz.pp.sulG.G2Bb2.aiff",
+    "sha256": "593564a1946fb9c62d00149a6f8c511b382b84477043371719573df44553ee38",
+    "page": "MIScello.html"
+  },
+  {
+    "file": "EbClar.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Ebclarinet/EbClar.ff.zip",
+    "sha256": "8362dea7d6a46554b70de4230c306fac188ac37a6db1a5d110dbb6a8f76b2216"
+  },
+  {
+    "file": "EbClar.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Ebclarinet/EbClar.mf.zip",
+    "sha256": "e5cea8d28781e6b3beddfeaee3fbd57dd4b3944ca7452c6d3f2d5284596a21f7"
+  },
+  {
+    "file": "EbClar.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/Ebclarinet/EbClar.pp.zip",
+    "sha256": "3ac6c07335162be0548488e29f46f8eea9a5a723f232e422e9b64b0ce1c81505"
+  },
+  {
+    "file": "flute.nonvib.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/flute/flute.nonvib.ff.zip",
+    "sha256": "e57b3e9b6595a9c9a6f00d18d4447b959cc90f729208b2af15f09ee43a02cc3d"
+  },
+  {
+    "file": "flute.nonvib.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/flute/flute.nonvib.mf.zip",
+    "sha256": "9df38c38dd15aee69cfdd52c8d0af1d818ea7fee7f8d4726433c93519722a834"
+  },
+  {
+    "file": "flute.nonvib.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/flute/flute.nonvib.pp.zip",
+    "sha256": "f7702dd287a6b3140877b7ee3a099d3b44fd337085e8df814b50968fdb43d6c4"
+  },
+  {
+    "file": "flute.vib.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/flute/flute.vib.ff.zip",
+    "sha256": "a5645483b64aa3158c3e84fced40a66600caa84c50beec4da1e208950cb8a6f6"
+  },
+  {
+    "file": "flute.vib.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/flute/flute.vib.mf.zip",
+    "sha256": "02509dd0c0cd7d6923e3e4c299e02a348c270bdaa9fbdb8fed1117b62f27ccc2"
+  },
+  {
+    "file": "flute.vib.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/flute/flute.vib.pp.zip",
+    "sha256": "9683ac3f8a7e06399c3c01c6c6dd37a78d66220b7592aaa3c2367defccd6f510"
+  },
+  {
+    "file": "Horn.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/frenchhorn/Horn.ff.zip",
+    "sha256": "ad8afce7a9d7ff0bb1391ffec99f9059450f822b2efe957a4dc920d748006ae3"
+  },
+  {
+    "file": "Horn.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/frenchhorn/Horn.mf.zip",
+    "sha256": "ebdb8810cf2abcc972374ee24d57ff92e41921a22c749053b8475ecfd61d384b"
+  },
+  {
+    "file": "Horn.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/frenchhorn/Horn.pp.zip",
+    "sha256": "40b086dd2cdbe87a25c99bfcb706a8f83417874eeb0e16680268418aa7c30df2"
+  },
+  {
+    "file": "Oboe.ff.Bb3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.ff.Bb3B3.aiff",
+    "sha256": "1cec33095dd208070ff3858971e9a6b04d67a86b7201f8528b8e3cd783d297b0"
+  },
+  {
+    "file": "Oboe.ff.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.ff.C4B4.aiff",
+    "sha256": "2653dbab20b60a79e96d6aa43e27b50d1939e27edb664d1430cfc8466040abba"
+  },
+  {
+    "file": "Oboe.ff.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.ff.C5B5.aiff",
+    "sha256": "4e458466d7a5743bfe5df76a05e12dee4ec6f4965f47314dcb67b91af9f72355"
+  },
+  {
+    "file": "Oboe.ff.C6Ab6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.ff.C6Ab6.aiff",
+    "sha256": "c47d0c689d458cfa9ca9708758c2da33e0c93b0a3a4123dd0050423df2c6d980"
+  },
+  {
+    "file": "Oboe.mf.Bb3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.mf.Bb3B3.aiff",
+    "sha256": "77fb9d8a310d9d3ccdbbe1bd4be01228ffd3913eedf3f9ae3923bbb246c7ef3a"
+  },
+  {
+    "file": "Oboe.mf.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.mf.C4B4.aiff",
+    "sha256": "dacfd06b2005acfa2414359282e123cdf0a5edf7a1884775bcfbeb71605122e5"
+  },
+  {
+    "file": "Oboe.mf.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.mf.C5B5.aiff",
+    "sha256": "8520fa2444a4881e42aab857ee52ac52a2e00688812877f2f17ac15a8798fce9"
+  },
+  {
+    "file": "Oboe.mf.C6Ab6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.mf.C6Ab6.aiff",
+    "sha256": "2e7d358d016f84633fa1183e7f3b952c92a690e2360475ae4e0a3c41ee883335"
+  },
+  {
+    "file": "Oboe.pp.Bb3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.pp.Bb3B3.aiff",
+    "sha256": "5a9568437383f5a4b4722a37d2518d7fa2482e2856fe5699b58dbb742c597d75"
+  },
+  {
+    "file": "Oboe.pp.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.pp.C4B4.aiff",
+    "sha256": "d0a46849f8052ba4a487dce5bfc9e621bdaab104774b09b1db0c23adfe4c2289"
+  },
+  {
+    "file": "Oboe.pp.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.pp.C5B5.aiff",
+    "sha256": "032a6caf220a814169537ff170514833a4c3f922afa52ad7ba81eccf482134d5"
+  },
+  {
+    "file": "Oboe.pp.C6Ab6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/oboe/Oboe.pp.C6Ab6.aiff",
+    "sha256": "165ef6aa05cd0f383a309152342e9285129e194b955f2bf6aed953b1c7775234"
+  },
+  {
+    "file": "SopSax.NoVib.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/sopranosaxophone/SopSax.NoVib.ff.zip",
+    "sha256": "c359a56ad4a8737ea95269fbb82320fe9642018a49b62d9783867317094014a5"
+  },
+  {
+    "file": "SopSax.NoVib.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/sopranosaxophone/SopSax.NoVib.mf.zip",
+    "sha256": "f2245de31b241fba2ef1ed55f6d37a812b3435937121625708e9bee5cbd88a20"
+  },
+  {
+    "file": "SopSax.NoVib.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/sopranosaxophone/SopSax.NoVib.pp.zip",
+    "sha256": "3d140bc5722e98bc6c43a470a42f9ea51699dda0ade33102ea7e530626a526bf"
+  },
+  {
+    "file": "SopSax.Vib.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/sopranosaxophone/SopSax.Vib.ff.zip",
+    "sha256": "cbeae308c9da52e768c33ecbfe4e9c59538232033ce49036c3d750da4b500493"
+  },
+  {
+    "file": "SopSax.Vib.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/sopranosaxophone/SopSax.Vib.mf.zip",
+    "sha256": "c1ac3a4ffdd5ae1550f33c0cd6aef337e65b47565c5094040252b2d4223544ba"
+  },
+  {
+    "file": "SopSax.Vib.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/sopranosaxophone/SopSax.Vib.pp.zip",
+    "sha256": "5188ff0123bf3bab5252d6ed006d91d41abf5abedbf97374fc3409ca311775bd"
+  },
+  {
+    "file": "tuba.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tuba/tuba.ff.zip",
+    "sha256": "e7554e62f2caa561b9d1b7405b618399312ddd4ccfdbfc0210121ddd01f35443"
+  },
+  {
+    "file": "tuba.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tuba/tuba.mf.zip",
+    "sha256": "f49d7fc534cd76b7d4bbf608ca06e6ae2dbc352371648440f6aa56ba4aa54534"
+  },
+  {
+    "file": "tuba.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tuba/tuba.pp.zip",
+    "sha256": "70e5851fe1e6e4d68652a6eb756d2f1bb830b5fded9437c85dfc2d8ce72d5674"
+  },
+  {
+    "file": "Viola.arco.sulA.ff.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.ff.A4B4.aiff",
+    "sha256": "f1c5a9ab792afacb308cd7ebc63341f76b7b5243c1074b4eaa35281f760d7963",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.ff.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.ff.C5B5.aiff",
+    "sha256": "4147580f3d3aa87c70644d234956df03610f8dcb96d6178d9755e44c80ba8dce",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.ff.C6Bb6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.ff.C6Bb6.aiff",
+    "sha256": "e08f44b882355291437d2d64ed492ecc90108aee31017f5b1fe855796e79d6c7",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.mf.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.mf.A4B4.aiff",
+    "sha256": "53bcbf77a8b92d7cca0bc4bc58e242bfe14ef5b1d866b3e9d32fca74594b2284",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.mf.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.mf.C5B5.aiff",
+    "sha256": "38ddcccf6fff4d35f3ef99e73bf7b76a04cee0f6916339243b6e295e225441d5",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.mf.C6Ab6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.mf.C6Ab6.aiff",
+    "sha256": "aa24fbf2311eef8063f17d857b517277936ebdac48beaa78749a4fc4efb76052",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.pp.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.pp.A4B4.aiff",
+    "sha256": "3e73a1970738e58ec80ad36ab7bd9719695a2c783709af19f02cb64ea27e5efb",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.pp.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.pp.C5B5.aiff",
+    "sha256": "ae12e142a107738511ed18a7d2a2e748fa9aca8becfc7288fa3a4b9b924c50c5",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulA.pp.C6G6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulA.pp.C6G6.aiff",
+    "sha256": "2efb51d4b16cd1cb931ee9ab7bbb6d87a782c4baa24d8dea3827d8828796464a",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulC.ff.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulC.ff.C3B3.aiff",
+    "sha256": "7cbc2973460f33195f6799f8805b4d3162b869c2a839b8fc018a91c48a5309a0",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulC.mf.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulC.mf.C3B3.aiff",
+    "sha256": "c718be7173117c1aa0fc0039a2df54191bc3c40582bf4fed1376f482c2f52e1e",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulC.pp.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulC.pp.C3B3.aiff",
+    "sha256": "8f68bead6985602b70babdb899c263489017de82da830062ddbf5ab2e3ab8490",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulD.ff.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulD.ff.D4B4.aiff",
+    "sha256": "a5d419cae973718a3a601f946f5f46be6cdb7cfe361c58810abf14ddffbce74f",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulD.mf.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulD.mf.D4B4.aiff",
+    "sha256": "eefd4a8d9e913da891c716439d5bfd4112a3c51210037c48f5f316051fb7f2ef",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulD.pp.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulD.pp.D4B4.aiff",
+    "sha256": "913280032362d36c4b568fe2c74fadb2b736cbd2ab42494f5518d62539658fac",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulG.ff.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulG.ff.C4B4.aiff",
+    "sha256": "d10f7132abdc2a698b5fbd9ff01e2166fd79548b82d89d026755cef5c59c3413",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulG.ff.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulG.ff.G3B3.aiff",
+    "sha256": "cf94072d4b63b404196b4a74703a31508bbd9e68f340aecd0c3130aefc1f5a82",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulG.mf.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulG.mf.C4B4.aiff",
+    "sha256": "41ba41e8011514508594e19dab5098c38370940825c16cd0940875b49c918a35",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulG.mf.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulG.mf.G3B3.aiff",
+    "sha256": "531cdc507259bdf51a74a7cc42429077e75e0b945e4d5e95a716a327cfc0f97a",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulG.pp.Db4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulG.pp.Db4B4.aiff",
+    "sha256": "9917415943656fef69991e77f60d8d6ba1812683028e825dbe0dad1cd5da1907",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.arco.sulG.pp.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.arco.sulG.pp.G3B3.aiff",
+    "sha256": "60eade21bd37286a61b5b2eac44b30d6837e6aeeef93d7d052f5e5020f1f937a",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.ff.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.ff.A4B4.aiff",
+    "sha256": "15420cf04c5118aaac9c9004909c8505f4e15221e4e0442eb4dfaeca9024e933",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.ff.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.ff.C5B5.aiff",
+    "sha256": "7cc6ea4b9d8dc7218b28df8e5a0d3417789dcb484a0dc3b91bed7c91d9314f63",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.ff.C6Bb6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.ff.C6Bb6.aiff",
+    "sha256": "10b6f4a4d5a36f456506327dd625d16b758ad1c91127280bd0b8ce67671621f3",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.mf.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.mf.A4B4.aiff",
+    "sha256": "fb9ae953f3af750abbcbb352f60346655f7495340876825a87f2ae9eed8c96d7",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.mf.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.mf.C5B5.aiff",
+    "sha256": "3f1d3f9e41896a49096cd81be70a2374fa408e2cfee96f31ad9804dd649b61f3",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.mf.C6Ab6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.mf.C6Ab6.aiff",
+    "sha256": "0434f7ec2f5f7237054ba492adc39e942b1ac85311e0f790c955fc6f51219d46",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.pp.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.pp.A4B4.aiff",
+    "sha256": "5c3af4e977e8a2e4991be76e7574a3e65518da783ffc2253f9142ff7517909b0",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.pp.C5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.pp.C5B5.aiff",
+    "sha256": "c21f5d2b326703d65f6424aab8ac12d6645dd469ac6c0952c5c5057a50799bd9",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulA.pp.C6G6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulA.pp.C6G6.aiff",
+    "sha256": "54af2db0c40c2ac412c540e1170a91ea750e5dfb4a73f6c011ea860fa80b3915",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulC.ff.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulC.ff.C3B3.aiff",
+    "sha256": "c780b812cbe8f03c450ec87fc9aaeb5a1e735446601fd70df34441044151cfdf",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulC.mf.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulC.mf.C3B3.aiff",
+    "sha256": "cbeead1fc3cc7cf4c1dae4ef8174ceaaa2fadbf894cdb2bedffff18a1628cc70",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulC.pp.C3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulC.pp.C3B3.aiff",
+    "sha256": "4691b03f4f229f5167dc6ccc3a6ae0b931d97d6c42abfd8eb9a589243db4cfbb",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulD.ff.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulD.ff.D4B4.aiff",
+    "sha256": "7c1b58e1de2480c66966b258d27f8e679b34e9a37b132c6279ebfbf4cae41221",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulD.mf.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulD.mf.D4B4.aiff",
+    "sha256": "a34a5cc7de348733ba5c12e5ef5c7951bb46dbf543660a74bdc6350c1f6b571a",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulD.pp.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulD.pp.D4B4.aiff",
+    "sha256": "00f080ad52fb7e5c3ae40591027a5e4c43602f43b8e035b5d586224ff037190f",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulG.ff.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulG.ff.C4B4.aiff",
+    "sha256": "4a96e2631873ed8deb1adaaab8f73f6f85185ecccbbbd75e925bbc14bf16c156",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulG.ff.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulG.ff.G3B3.aiff",
+    "sha256": "0571ffac6f98ac6618302e9f27213a16df35c9aef520d664538f95a2bdddfa24",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulG.mf.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulG.mf.C4B4.aiff",
+    "sha256": "cd8af272085aed518939f3be63c44e9efed22e07d5002b2f297ca5824a894788",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulG.mf.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulG.mf.G3B3.aiff",
+    "sha256": "f46a3300354a9ab8ec87f6efd25b164ff3843472913637117eb62699a24beb85",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulG.pp.C4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulG.pp.C4B4.aiff",
+    "sha256": "79d9f8580d27a9d6ec45d7890f583075e6458c1d74e509ee25dae7394e82295d",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Viola.pizz.sulG.pp.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/viola/Viola.pizz.sulG.pp.G3B3.aiff",
+    "sha256": "7cf3012f679fb5cde738c4fd631f7ea97bc4cc3ac5d8e929e41860e87dc6790b",
+    "page": "MISviola.html"
+  },
+  {
+    "file": "Violin.arco.ff.sulA.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.ff.sulA.A4B4.aiff",
+    "sha256": "a16a1281b31a703ec275baa5aed7e538692d049e9f1b01b163c49a40baef24e2",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.ff.sulA.C5Db6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.ff.sulA.C5Db6.aiff",
+    "sha256": "bea3ed0ee046eccf93df15e4352ce55a7cc6c4de692e0f0d2b0ec743a769472f",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.ff.sulD.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.ff.sulD.D4B4.aiff",
+    "sha256": "042b27a88302fa9c03579d8a693ec9ae9a3e8ad8afad0a7d0fb6da3622a9304e",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.ff.sulE.C6Gb7.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.ff.sulE.C6Gb7.aiff",
+    "sha256": "218b4f84f0f505a86839bc58b499226e13eaa6b34d6ecb2789f00951db4594a0",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.ff.sulE.E5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.ff.sulE.E5B5.aiff",
+    "sha256": "6b9f797cb5892192d3a28048c6c6903c2b50d3dcd3ebf26c9be9def68eefffb6",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.ff.sulG.C4Eb5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.ff.sulG.C4Eb5.aiff",
+    "sha256": "d17e195d627161af271c052694b41e2c09d78811cad3d58b2c0d2d1207e133a2",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.ff.sulG.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.ff.sulG.G3B3.aiff",
+    "sha256": "39f124996a859462dccb74ff94ae810b933846cd64c76e162358fca91c3e162a",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.mf.sulA.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.mf.sulA.A4B4.aiff",
+    "sha256": "d314f949de13cd2326e539131e59d8c63fd9c044bc1000baac0684b0d5c3b57b",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.mf.sulA.C5C6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.mf.sulA.C5C6.aiff",
+    "sha256": "6cd86026a7786f6052bb78467e2428fe79c2e95a128b1f89637e10d28d1e3c67",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.mf.sulD.D4A4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.mf.sulD.D4A4.aiff",
+    "sha256": "412bc9f34bc2ba15242aacc18eff105277d746cb52878c478f7704c5f6b079b6",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.mf.sulE.C6Gb7.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.mf.sulE.C6Gb7.aiff",
+    "sha256": "cee2b64078e54e68395234278d259a470b530568e5615003d08530359fef422b",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.mf.sulE.E5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.mf.sulE.E5B5.aiff",
+    "sha256": "aec7ba76149b5bf7fd7cdaf5631a619966bc91ea472a7effaf50726811f4812f",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.mf.sulG.B3B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.mf.sulG.B3B4.aiff",
+    "sha256": "962d27fccc8bbdc30ef4734d99afe58060a1930308ab9c9b00867b1de54ac770",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.mf.sulG.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.mf.sulG.G3B3.aiff",
+    "sha256": "50c53128788531062b239f5007fb48cf17c4e8b4474f9caf871163993d46b80d",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulA.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulA.A4B4.aiff",
+    "sha256": "e2e761ed114eec59eec000cc220d0cccef6a32a9fb06dd89d54c0c667ddaddca",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulA.C5A5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulA.C5A5.aiff",
+    "sha256": "febe4764b4d3831f5b0c6696cff60db8e905df3dd6e09159ff3d2293bc6873e0",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulD.D4Bb4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulD.D4Bb4.aiff",
+    "sha256": "55bbfe5d1b8272758c4dbc5352a37c80113b938f1d2cd26408f5a62c827f2f62",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulE.A5G6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulE.A5G6.aiff",
+    "sha256": "790312b3f1b077dc51ad38ec84c2e60076b630efec24a23ca0c17a6352133aca",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulE.Ab6B7.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulE.Ab6B7.aiff",
+    "sha256": "bad32f044446e441d4ce1b0cb43a0b22c91f6af24814045030b44cb7bfdab00a",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulE.E5A5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulE.E5A5.aiff",
+    "sha256": "faef815aee638d74b1464cd8e284af9aea3316a5b4dc25c11ae970543e479692",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulG.B3Ab4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulG.B3Ab4.aiff",
+    "sha256": "49d2e10936e71c5f34b94e67f5a729d453e8e8a6e8ec19a5312876e77bb44980",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.arco.pp.sulG.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.arco.pp.sulG.G3B3.aiff",
+    "sha256": "d283c884c4143c215634739453b788fea23d4f22d777aabaabda654224baf721",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulA.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulA.A4B4.aiff",
+    "sha256": "ee2553f0690f4abe09d87e572d271e5b39a525dc6c172998a0c664b26ee54074",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulA.B4A5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulA.B4A5.aiff",
+    "sha256": "bda144e729517b669badc8079da2e29445c7dd773b1efb095bb5b4e37570ecb6",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulD.D4Ab4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulD.D4Ab4.aiff",
+    "sha256": "843762a9a5a48e8b235121058aaa0aa15ac3acd7b7b888814467dd6127427ea0",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulE.Ab6Ab7.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulE.Ab6Ab7.aiff",
+    "sha256": "6a6be20715a221db0ac703e6932d1693318c6c87d8fb07fe225d3f3fca4c1db1",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulE.Bb5G6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulE.Bb5G6.aiff",
+    "sha256": "ed42a09b3720745b1cdb5a076ea04b1c4b1b7fa63cf56a251aa75e96e71337e8",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulE.E5A5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulE.E5A5.aiff",
+    "sha256": "19f265a02b095fd5ab8523d904bc899feb3d07f69aaef157f83c0f2dd665c786",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulG.B3C5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulG.B3C5.aiff",
+    "sha256": "c0e2b1c333d9e7680c1f7ff5bb18f0589279a9c437d608535bfb21bf77292467",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.ff.sulG.G3Bb3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.ff.sulG.G3Bb3.aiff",
+    "sha256": "3651fce3427cf399c1e1d09e6fa9d0eae2b10c5656651cf6982fb5b51114fca5",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulA.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulA.A4B4.aiff",
+    "sha256": "21c3f7ca986b6c1b47ca2690d4d788f437f17843229380ec5a11cc8721ca230a",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulA.B4Ab5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulA.B4Ab5.aiff",
+    "sha256": "55e0589c64bf05bbd27dd6ae8ca62703fe17d482a0b0767d55a53006f286a783",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulD.D4Ab4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulD.D4Ab4.aiff",
+    "sha256": "fdc451de00c8707a6b8fb75fd151a38d1c062dfc533bc5f9f5f9d1651d7c0f93",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulE.Ab5F6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulE.Ab5F6.aiff",
+    "sha256": "4400c3c097bce073dd7c6cab40ac1c04e0e541a287eea79695a7145e64e094e4",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulE.E5Ab5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulE.E5Ab5.aiff",
+    "sha256": "232812039406efdd0b95b1d6c9ff29e5b4d3d581ff9d05f8ab1cb1ccda4685a4",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulE.Gb6Gb7.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulE.Gb6Gb7.aiff",
+    "sha256": "76b244aaa8ec58a61a38d52dd487ac145eab3b81067ee021a16236c793337912",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulG.B3A4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulG.B3A4.aiff",
+    "sha256": "5bfe7e432cdf86621a9e3a78436e75b420d261d262becc27a946350cafde83eb",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.mf.sulG.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.mf.sulG.G3B3.aiff",
+    "sha256": "3beeff25c63a1ecc15a080211306cd1db9c7720057a71c61eee57e0e406f9c3c",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulA.A4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulA.A4B4.aiff",
+    "sha256": "9c604c935dfa592b6606d559ee47e0d6eb62c92315f6469df7eb789b8aa6e652",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulA.C5Bb5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulA.C5Bb5.aiff",
+    "sha256": "9b423ad5845af800a4ba6b74e1489994e0f8ffa6637d81611bb616bd7e104112",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulD.D4B4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulD.D4B4.aiff",
+    "sha256": "1a954075a6bbd1f2ade604b8c1504d907b21dfeece3c6932f95aa1d58304ff98",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulE.B5B6.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulE.B5B6.aiff",
+    "sha256": "ffe49e7f9ff85ec157102593e881257e20a5b56a2deb2bd501732544ca5fbe6d",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulE.C7G7.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulE.C7G7.aiff",
+    "sha256": "c9e3bcaf61383b8db54cc9ac0db276f2ef8c9824fffa17f3a1356cd0a2137924",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulE.E5B5.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulE.E5B5.aiff",
+    "sha256": "579fc6b1059e5f82236529ec9245ab58826c44889f405f838b224fd84df9f586",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulG.B3A4.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulG.B3A4.aiff",
+    "sha256": "5935861c23dc6b2f4a4f6c6a1b9800c2fff811cabc94f16d701112e14a76e886",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "Violin.pizz.pp.sulG.G3B3.aiff",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/violin/Violin.pizz.pp.sulG.G3B3.aiff",
+    "sha256": "16904c29cd44d4780fe00cc822761b98363df1aad3cfb4657a1eb0f6177ad089",
+    "page": "MISviolin.html"
+  },
+  {
+    "file": "VSCO2-CE-LICENSE",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/LICENSE",
+    "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "sourcePath": "LICENSE"
+  },
+  {
+    "file": "PiccoloStac.sfz",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/PiccoloStac.sfz",
+    "sha256": "967ae74e7cb6a3f6ed40bacd6d2c9737b77c69b66307c1b5569e5a773734b589",
+    "sourcePath": "PiccoloStac.sfz"
+  },
+  {
+    "file": "PiccoloSus.sfz",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/PiccoloSus.sfz",
+    "sha256": "a52f886b05285275a1003e05de8ddab9249d3fbc6eec66e332a140af740891d3",
+    "sourcePath": "PiccoloSus.sfz"
+  },
+  {
+    "file": "piccolo_A#4_staccato1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%234_staccato1.wav",
+    "sha256": "6ecb70160befbc7f388f8567372734398ead56c7f7f1b56f512c7e69774e7ede",
+    "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#4_staccato1.wav"
+  },
+  {
+    "file": "piccolo_A#5_staccato1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%235_staccato1.wav",
+    "sha256": "5fb29db9708695e664c9f802c650810710295322f8d991b432f0ed9add5638ca",
+    "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#5_staccato1.wav"
+  },
+  {
+    "file": "piccolo_A#6_staccato1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_A%236_staccato1.wav",
+    "sha256": "56e8f0def0c86eb1e7bc354a38808f673889b01ecd2ff5d0897b476a2138807f",
+    "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_A#6_staccato1.wav"
+  },
+  {
+    "file": "piccolo_G5_staccato1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_G5_staccato1.wav",
+    "sha256": "25da0dacfa9cf968e73ad05cb9068f2c3fde8932103aafa8c397c9272d0354b1",
+    "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_G5_staccato1.wav"
+  },
+  {
+    "file": "piccolo_G6_staccato1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Stac/piccolo_G6_staccato1.wav",
+    "sha256": "4c6b7bfe1a90e5e5dda0a894d2ba10443aa18cac3528ef00f49b17ee63acf205",
+    "sourcePath": "Woodwinds/Piccolo/Stac/piccolo_G6_staccato1.wav"
+  },
+  {
+    "file": "piccolo_C5_sustain1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav",
+    "sha256": "d3069f1cf627d1cf9715ea5564e26e0988d321a6e7c5d4ffe8ff5345ff78c09f",
+    "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav"
+  },
+  {
+    "file": "piccolo_C6_sustain1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav",
+    "sha256": "72a4ef9adf0788a3accbf38bd5f1f850220c67c92146f998f2c2b91e30627f43",
+    "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_C6_sustain1.wav"
+  },
+  {
+    "file": "piccolo_G4_sustain1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav",
+    "sha256": "6bdc2e38e2b5982fa5a9a05dc7d8ad5d6a7e0617a1fe4f23df571400757a5a95",
+    "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G4_sustain1.wav"
+  },
+  {
+    "file": "piccolo_G5_sustain1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav",
+    "sha256": "1d12025a1985e51c4223b21b03baa9dc3c4f6a344f0358bcdcfdecce41158cd5",
+    "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav"
+  },
+  {
+    "file": "piccolo_G6_sustain1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/28092772094b2d9f1148d84cea97f4545b8c687d/Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav",
+    "sha256": "a17900c99093951d62a1179f4cafbc14b19b8a8e9ff4375ff0b83e8f0cbebbf6",
+    "sourcePath": "Woodwinds/Piccolo/Sus/piccolo_G6_sustain1.wav"
+  },
+  {
+    "file": "Trumpet.novib.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.pp.zip",
+    "sha256": "ae6207a83d8ba19d03a222a05ad9ed955f36af7a589d9c55eb4dfe1ad86a4a23"
+  },
+  {
+    "file": "Trumpet.novib.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.mf.zip",
+    "sha256": "b34c8c3303994fc6bc1a67b76c00efae8935c850ac1d8d32edafae3e1eb5cc34"
+  },
+  {
+    "file": "Trumpet.novib.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/Bbtrumpet/Trumpet.novib.ff.zip",
+    "sha256": "897b0ccd14f5a17e3d609385a9dbe743e6354f12a5902a75de54387b5805718d"
+  },
+  {
+    "file": "TenorTrombone.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.pp.zip",
+    "sha256": "9d34ce72f96dfbaffd02775e07419e282fc905cf5f311ac01b9766715a936efd"
+  },
+  {
+    "file": "TenorTrombone.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.mf.zip",
+    "sha256": "c722cfdf8ec3fcb14db7a89a16ef8b282b151aa92992845877c77f9c7a11c75d"
+  },
+  {
+    "file": "TenorTrombone.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Brass/tenortrombone/TenorTrombone.ff.zip",
+    "sha256": "cca2b5ff93cf535d53bbecb6ab4780762240adb1a44dfcda5f62a955162c3d74"
+  },
+  {
+    "file": "AltoSax.NoVib.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.NoVib.ff.zip",
+    "sha256": "0f9ee846fab542a5b3472e850e7233931ddca191e39d8eef68c70aa183404335"
+  },
+  {
+    "file": "AltoSax.NoVib.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.NoVib.mf.zip",
+    "sha256": "65402e1f37e45bd1698eaa20907120e51b1c3b742a4df924deb7896e984adb85"
+  },
+  {
+    "file": "AltoSax.NoVib.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.NoVib.pp.zip",
+    "sha256": "b947b746ac1b0ebceb97fcd064cd81d2349d05ed97c8f1e1c9a39c749b4cbf1c"
+  },
+  {
+    "file": "AltoSax.Vib.ff.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.Vib.ff.zip",
+    "sha256": "83db4bb07b50057f4950034beda07eb75064bedf2ede6df2499a5a709436f52b"
+  },
+  {
+    "file": "AltoSax.Vib.mf.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.Vib.mf.zip",
+    "sha256": "82850fb0ffba5341336d6f74673cef64f6fbbac8495a10fa8671e2bcc4299081"
+  },
+  {
+    "file": "AltoSax.Vib.pp.zip",
+    "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Woodwinds/altosaxophone/AltoSax.Vib.pp.zip",
+    "sha256": "bc58deb8f385a14c4b9c35bd5b9f172b90a082e2f3746af9e526d33bcd519b1e"
+  },
+  {
+    "file": "bass-yr--FingerBassYR 20190930.sfz",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/FingerBassYR%2020190930.sfz",
+    "sha256": "ba8c6ad0cd3c26f908382fa6331debedc578c4fc210d6e6bfd65d99775c70d90",
+    "sourcePath": "FingerBassYR 20190930.sfz"
+  },
+  {
+    "file": "bass-yr--LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/LICENSE.txt",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "sourcePath": "LICENSE.txt"
+  },
+  {
+    "file": "bass-yr--PickedBassYR 20190930.sfz",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/PickedBassYR%2020190930.sfz",
+    "sha256": "08e69035ccd7fc6b47ab79f216614858e14a408a900801b89fc517d404a54626",
+    "sourcePath": "PickedBassYR 20190930.sfz"
+  },
+  {
+    "file": "bass-yr--samples--finger--A#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/A%23.flac",
+    "sha256": "561c1c7dacf11e30ad0170cf8dd2027deb81d90b8043fc7fa8935f6be371f0b8",
+    "sourcePath": "samples/finger/A#.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--A.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/A.flac",
+    "sha256": "c7efb91b6f7a668939b3237e8ca82955697cc7c6c59736768d02c535169dd7e2",
+    "sourcePath": "samples/finger/A.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--B.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/B.flac",
+    "sha256": "a06bf84c78e0e001280c540561ff973756753eed2fc82edb8cf2f29efc69f286",
+    "sourcePath": "samples/finger/B.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--C#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/C%23.flac",
+    "sha256": "be3b898339dea26b5e7627e87dd353401d66273827599a0e7404017ff6b057fc",
+    "sourcePath": "samples/finger/C#.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--C.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/C.flac",
+    "sha256": "e612eaeec3e502fa6a90382c698b2c4fa41d9ca5ed8f775a9a207beb9609a6f9",
+    "sourcePath": "samples/finger/C.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--D#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/D%23.flac",
+    "sha256": "f0ed805d30d9db76b59152162ea8d33cf43866b41b270ee9049243b501dcbc22",
+    "sourcePath": "samples/finger/D#.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--D.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/D.flac",
+    "sha256": "bd93958974c455a09d9b887479285535374729a45fb544c8a4bff8206d8158ac",
+    "sourcePath": "samples/finger/D.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--E.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/E.flac",
+    "sha256": "1e6ccfc378443626e2d581ea8ff7c8c455e55467fccdb85d8321344a43e26d46",
+    "sourcePath": "samples/finger/E.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--F#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/F%23.flac",
+    "sha256": "a314889f2f58f87c5db479b88fb19448d83fab6aa7023094d8ddfeb0a4dc3b36",
+    "sourcePath": "samples/finger/F#.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--F.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/F.flac",
+    "sha256": "1ae547465673989bc6d99a4a109fc39a06bad130f6bfb9e1142cb5cb7e1fbcbf",
+    "sourcePath": "samples/finger/F.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--G#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/G%23.flac",
+    "sha256": "0e3093804ce12bfeff996aa3dd5a304aa18e29e22bfd3dfa1b7b7edc4874910d",
+    "sourcePath": "samples/finger/G#.flac"
+  },
+  {
+    "file": "bass-yr--samples--finger--G.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/finger/G.flac",
+    "sha256": "48c14de530c005366b51a534fd7d3179a8765a4fa3c12dd3194c0eab4f87bb51",
+    "sourcePath": "samples/finger/G.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--A#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/A%23.flac",
+    "sha256": "73687cb604b3f689f2556700b818f30f88008439c4183dd320229b99c411eedc",
+    "sourcePath": "samples/pick/A#.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--A.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/A.flac",
+    "sha256": "2addffa45abc40373e2e878d1385b4a06673b99c61e845f82d74571e4f77eb35",
+    "sourcePath": "samples/pick/A.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--B.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/B.flac",
+    "sha256": "921526901e3a377ce20e05b391995788a09ea97100d00bbc79ed4626a0b4d31d",
+    "sourcePath": "samples/pick/B.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--C#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/C%23.flac",
+    "sha256": "6ac9dfefcda934527bf835c2436c3e9cef26a4ca5c8032514a35c35951065f1b",
+    "sourcePath": "samples/pick/C#.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--C.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/C.flac",
+    "sha256": "82401893346e48108ae217deead6cd228da1e305e74227ade91c1e7c2e0c0d95",
+    "sourcePath": "samples/pick/C.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--D#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/D%23.flac",
+    "sha256": "4a1ad4995f0a3b79c28355dde89a997b4564937d478045aab9bb31c9603ca2a1",
+    "sourcePath": "samples/pick/D#.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--D.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/D.flac",
+    "sha256": "2778406fe171395f4d44095dff80ed7a3cc2e85f4c8c6181e665cc4810d8ff18",
+    "sourcePath": "samples/pick/D.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--E.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/E.flac",
+    "sha256": "64759164edef31bafe90920831ee40bb2d1c4ca3e5196ad6efa917ddcd5b5ed1",
+    "sourcePath": "samples/pick/E.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--E2.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/E2.flac",
+    "sha256": "7fc53bd65409dad7c18e8c6141a37f77f2cff744516d42e51768e3fafee59ae5",
+    "sourcePath": "samples/pick/E2.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--F#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/F%23.flac",
+    "sha256": "cbf8ed46549ab215c3348d9ada87405df8b343b20973b04bf93e801bd31e518e",
+    "sourcePath": "samples/pick/F#.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--F.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/F.flac",
+    "sha256": "cbfc49150e357e79e0ffe7197979bf773de628cf495e38db468e243f8a9d1b13",
+    "sourcePath": "samples/pick/F.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--G#.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/G%23.flac",
+    "sha256": "52a6c5963e0bd9b368a2ff1081809f792766d8e949ab7c73506dc627479f1b82",
+    "sourcePath": "samples/pick/G#.flac"
+  },
+  {
+    "file": "bass-yr--samples--pick--G.flac",
+    "url": "https://raw.githubusercontent.com/freepats/electric-bass-YR/8dcb7ea9116f417273ef8c030d15e7b3aa654301/samples/pick/G.flac",
+    "sha256": "6839132e55073e6d69dee7c193dc80e2b453050748b799be4e5c22e98a750513",
+    "sourcePath": "samples/pick/G.flac"
+  },
+  {
+    "file": "growlybass--LICENSE",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/LICENSE",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "sourcePath": "LICENSE"
+  },
+  {
+    "file": "growlybass--growlybass_clean.sfz",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/growlybass_clean.sfz",
+    "sha256": "a912e7e142841e68f04fed16415f9294e5f8e8566cf6a442f9cd636deeeced25",
+    "sourcePath": "growlybass_clean.sfz"
+  },
+  {
+    "file": "growlybass--growlybass_vicious.sfz",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/growlybass_vicious.sfz",
+    "sha256": "2fd01237f0816b3f1f5b68e1bce402c39d2c3b5f40c1705571c80d6fce86b693",
+    "sourcePath": "growlybass_vicious.sfz"
+  },
+  {
+    "file": "growlybass--staccato--a2_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/a2_staccato_rr1.wav",
+    "sha256": "20d5f18caf068dfe0e228419825080785423f8e1f1e1b869125571819cef9a85",
+    "sourcePath": "staccato/a2_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--a3_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/a3_staccato_rr1.wav",
+    "sha256": "b77ef127d14c6e170976c474f363c44e94871f407c1f894bdedfdc617fae5127",
+    "sourcePath": "staccato/a3_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--a4_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/a4_staccato_rr1.wav",
+    "sha256": "ffbe588798dcda090e5cf2b83775eb503824b0652fa2d91f096aabfa044e98d1",
+    "sourcePath": "staccato/a4_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--c3_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/c3_staccato_rr1.wav",
+    "sha256": "6464cbb0f4bf425fb8f0b2ee3064b7d4140b0b118f97a4711dab253a0f612f40",
+    "sourcePath": "staccato/c3_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--c4_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/c4_staccato_rr1.wav",
+    "sha256": "bf4b624140c71327c83c01f6e6611d037679da8e89ea77968bab8147fdbeefe1",
+    "sourcePath": "staccato/c4_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--c5_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/c5_staccato_rr1.wav",
+    "sha256": "373a86555bac08e9dbfb0c7fd0109adb315bb978c0afff438a0e2625b2e4c304",
+    "sourcePath": "staccato/c5_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--db2_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/db2_staccato_rr1.wav",
+    "sha256": "f0cd89b6225d300463e4efc82736dc7f0f0561a2f33b7f23f92a28ba904c9ea2",
+    "sourcePath": "staccato/db2_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--e2_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/e2_staccato_rr1.wav",
+    "sha256": "8b20b77e9b54e437806a5b8a7784121a220e04c4510984f111c02b0d1b2a6d08",
+    "sourcePath": "staccato/e2_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--eb3_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/eb3_staccato_rr1.wav",
+    "sha256": "321e9dcbb1b121611512dafcafa21b49f96335283951c720aa0b6df0e1fbef05",
+    "sourcePath": "staccato/eb3_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--eb4_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/eb4_staccato_rr1.wav",
+    "sha256": "293d3c1671a51ac75c725882ff87233c07d1b6c910d7f0fec8bf6ec2e9837d67",
+    "sourcePath": "staccato/eb4_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--eb5_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/eb5_staccato_rr1.wav",
+    "sha256": "0c100344d380b11501445ee17463b66469d4d5fa8dcebb5a56e40d28dd871707",
+    "sourcePath": "staccato/eb5_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--gb2_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/gb2_staccato_rr1.wav",
+    "sha256": "e9a033c1715cdac6ce4dbc41dc68e84ce2152964b9a92e644aeafbe1b9a87cbd",
+    "sourcePath": "staccato/gb2_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--gb3_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/gb3_staccato_rr1.wav",
+    "sha256": "b22bad9f7bbf92d890ab793b518701bebaf2b28f3a5be49910bc2b54464f4230",
+    "sourcePath": "staccato/gb3_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--staccato--gb4_staccato_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/staccato/gb4_staccato_rr1.wav",
+    "sha256": "8c8e7697424ec91824a9a51a3fcede586626f71d190a305844dd3c1bb6fd10cc",
+    "sourcePath": "staccato/gb4_staccato_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a2_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a2_f_rr1.wav",
+    "sha256": "a82372dfddf56c39ea5879adec1bde79d2f40902fa8fcb75ad2d6f5d90db3bf3",
+    "sourcePath": "sustain/a2_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a2_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a2_ff_rr1.wav",
+    "sha256": "da948b5432378d683dc89d4a877884998c0b38fd7d352fcc85f24900a09d6284",
+    "sourcePath": "sustain/a2_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a2_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a2_p_rr1.wav",
+    "sha256": "090a7c3ad84997af92d41b9176d35ab45db0a663e6087ce7966b9649df1e62f1",
+    "sourcePath": "sustain/a2_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a2_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a2_pp_rr1.wav",
+    "sha256": "64cd024cbef4721719350fac019cd9d438e0594571d9278cc9dde359e259b299",
+    "sourcePath": "sustain/a2_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a3_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a3_f_rr1.wav",
+    "sha256": "990d071388e30c550391c245957c89109437c8bdc1c6fdc94e3d1cf3ce99443d",
+    "sourcePath": "sustain/a3_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a3_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a3_ff_rr1.wav",
+    "sha256": "c1b9741db3827a433ac742f8f16a0dca0c079a39528e75d61592dc1643523ef7",
+    "sourcePath": "sustain/a3_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a3_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a3_p_rr1.wav",
+    "sha256": "dcc8e08275c55d4ec3cdd9ed2aed4ce3a64f53d815384f968c1f1cf8657b5350",
+    "sourcePath": "sustain/a3_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a3_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a3_pp_rr1.wav",
+    "sha256": "84b1e165a9e15af7ff6c27d53dd1c8a19ded8ecdaff592256bcade830c24ef36",
+    "sourcePath": "sustain/a3_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a4_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a4_f_rr1.wav",
+    "sha256": "4b4898bb072ca44eb65ebe76dbb3a1e416919d97a69699711d3a8c2e1d65399c",
+    "sourcePath": "sustain/a4_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a4_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a4_ff_rr1.wav",
+    "sha256": "e9f14e8dbb2d731c9b9da7bd6b84154267ea8d9f1dba486629d4ef622abac8d1",
+    "sourcePath": "sustain/a4_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a4_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a4_p_rr1.wav",
+    "sha256": "e3575876019acdf6f9eab992cea47bfa411fae59ee0c6e7f8818a91d3e5c888d",
+    "sourcePath": "sustain/a4_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--a4_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/a4_pp_rr1.wav",
+    "sha256": "cfcb3856c875855ab8fc2fee666bb32e0b01b93326bd78bb1e4866c527814e87",
+    "sourcePath": "sustain/a4_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c3_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c3_f_rr1.wav",
+    "sha256": "aecf86a56cca457c330e04fab89f1008be44d3d31e48912943ace153089009fb",
+    "sourcePath": "sustain/c3_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c3_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c3_ff_rr1.wav",
+    "sha256": "7414814bab850dd25e7e282e10f021827a87a0acbdacfe35c06e47581eaa04a7",
+    "sourcePath": "sustain/c3_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c3_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c3_p_rr1.wav",
+    "sha256": "c9d7757254ab3587a76e0e3da2791b13784a93611fd7713158cda817c5ae3baf",
+    "sourcePath": "sustain/c3_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c3_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c3_pp_rr1.wav",
+    "sha256": "df90d2bc8a70c1bf3804ea41e68a21f2535ba2e463fdf975b9f971034d121a1a",
+    "sourcePath": "sustain/c3_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c4_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c4_f_rr1.wav",
+    "sha256": "80659acdf74f7d6fc39ff3d6d864a5aa3367f5ed25b966093e369367c3f8311b",
+    "sourcePath": "sustain/c4_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c4_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c4_ff_rr1.wav",
+    "sha256": "2db2db872e184940a1cbfb3ebc5c97784788be84f3344c704b4cf995e89724e1",
+    "sourcePath": "sustain/c4_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c4_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c4_p_rr1.wav",
+    "sha256": "780976fab1a39299733f4a264c2a08a538bfdb77b35812e275e71c60ecff76fd",
+    "sourcePath": "sustain/c4_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c4_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c4_pp_rr1.wav",
+    "sha256": "9975bf28b9255da5afbd8d1038b5c0b0352fd17050db19b779efd22925842114",
+    "sourcePath": "sustain/c4_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c5_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c5_f_rr1.wav",
+    "sha256": "849929b198c9e5ab92d3c2772167a8f18ae0daa7ebae6926b08fef0d551afc8b",
+    "sourcePath": "sustain/c5_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c5_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c5_ff_rr1.wav",
+    "sha256": "80155a75c3cf1764574a3178eeb804842f6a5cc1b91787320103a3eb8270e0f4",
+    "sourcePath": "sustain/c5_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c5_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c5_p_rr1.wav",
+    "sha256": "584af78d1f6eb61a48b119ad7d75c41a0c940dd4f76e85074b94a90e5b3895f6",
+    "sourcePath": "sustain/c5_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--c5_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/c5_pp_rr1.wav",
+    "sha256": "118c1133895a4858fe9a8ba388c0a2a770681eb1f79f5f2d6411c45b1ac97c74",
+    "sourcePath": "sustain/c5_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--db2_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/db2_f_rr1.wav",
+    "sha256": "6a51d063354b0cdc1a6f36d97b6110a6aafb5a88bd97646999997080e0d8bb49",
+    "sourcePath": "sustain/db2_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--db2_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/db2_ff_rr1.wav",
+    "sha256": "f0ec51ed1352a444ba24f8f9a7c4d489bcbe092c8784277ad978db61f7ece679",
+    "sourcePath": "sustain/db2_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--db2_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/db2_p_rr1.wav",
+    "sha256": "11ec8c37d9510d1b23416a611e34c4c6212afa5d51edc51e02768b5b2350f120",
+    "sourcePath": "sustain/db2_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--db2_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/db2_pp_rr1.wav",
+    "sha256": "a0b622090a8fc07c369b81ed80d4bea1fb1d4e60ba9721b17a700d6d2da51ef4",
+    "sourcePath": "sustain/db2_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--e2_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/e2_f_rr1.wav",
+    "sha256": "ab8ea422e3a4210390977d750e7e441bb5d9d3fabcbed5e6702c058ca106e058",
+    "sourcePath": "sustain/e2_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--e2_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/e2_ff_rr1.wav",
+    "sha256": "139e7fa0c1f1e2263996d8664daaafaf926bff47cabf63e0c76a42b70441b2c2",
+    "sourcePath": "sustain/e2_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--e2_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/e2_p_rr1.wav",
+    "sha256": "f70a409ffe1c217faf793366063f5bd62f562d6add7da1a023867dd862436299",
+    "sourcePath": "sustain/e2_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--e2_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/e2_pp_rr1.wav",
+    "sha256": "2c8d85c57e6c817cc8843592b7dddb6910fa042797e7d5fc5d498207008315cf",
+    "sourcePath": "sustain/e2_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb3_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb3_f_rr1.wav",
+    "sha256": "3271914e197edf34a1c366b22be633e0aaac24cb83f653afdb246ffff48ff178",
+    "sourcePath": "sustain/eb3_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb3_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb3_ff_rr1.wav",
+    "sha256": "5dfb3de4f868be9315b6e1d024eec0c257300b5940feb4a982374dcb638f8ba2",
+    "sourcePath": "sustain/eb3_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb3_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb3_p_rr1.wav",
+    "sha256": "d687b3b29d292bc68a46ebecc5fd783b2636cfb3195bf8e871da82a806ec8d35",
+    "sourcePath": "sustain/eb3_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb3_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb3_pp_rr1.wav",
+    "sha256": "6427bd5488746da6443c324807a419a83d770134fbc3cdaf0ada43aea945dbf2",
+    "sourcePath": "sustain/eb3_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb4_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb4_f_rr1.wav",
+    "sha256": "3435959e638aadf6b9e0af6bdbad5f11b32a4cfa00d86267bdcaf8a06883ee1d",
+    "sourcePath": "sustain/eb4_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb4_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb4_ff_rr1.wav",
+    "sha256": "f191dc384b25c6dc5dc442fde66b042dceb8d413bdb8212ac6b12bde6b5d6b69",
+    "sourcePath": "sustain/eb4_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb4_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb4_p_rr1.wav",
+    "sha256": "b5351c47618ef30833fd379937c78365a427c88482454dfe005ba41a350011ad",
+    "sourcePath": "sustain/eb4_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb4_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb4_pp_rr1.wav",
+    "sha256": "e33ce0a4de5583e188f8ac408c8cdb86c7c889011d7d63d19a394b99fd916e2c",
+    "sourcePath": "sustain/eb4_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb5_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb5_f_rr1.wav",
+    "sha256": "f5f3582a416bacb5536d111ebcfba80aa133cc4a956e573e4c197dc41e2de2a2",
+    "sourcePath": "sustain/eb5_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb5_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb5_ff_rr1.wav",
+    "sha256": "bedd6e334df8d64f688c8cb9e619f0151abf98239a58bf7cb7ed3f0e89050a61",
+    "sourcePath": "sustain/eb5_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb5_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb5_p_rr1.wav",
+    "sha256": "77847a5ed4ea3d8976a5c4fb44293c0b4928e41f1149ee623652e35324c8de09",
+    "sourcePath": "sustain/eb5_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--eb5_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/eb5_pp_rr1.wav",
+    "sha256": "c7995439afc4b5c2e13ebb945475cd75e1c3ed1ebe146ed3695fc0575ac62194",
+    "sourcePath": "sustain/eb5_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb2_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb2_f_rr1.wav",
+    "sha256": "ae7199b00fad32a084d3195031fbd8be10713ba9de4b03a27f5c99aaee6eb260",
+    "sourcePath": "sustain/gb2_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb2_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb2_ff_rr1.wav",
+    "sha256": "83f66f8a4146d23bbfaae2db48ba917951d0d36ffabf35e35c9e2e794f96ab58",
+    "sourcePath": "sustain/gb2_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb2_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb2_p_rr1.wav",
+    "sha256": "28c2e486a3899ec650c7d59780acccd3ae37b322b9b4ff6190a93e6bff141ee9",
+    "sourcePath": "sustain/gb2_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb2_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb2_pp_rr1.wav",
+    "sha256": "5813fbcfe3a54da388e3c72d7b3067a00d9bfdb961644d08f5274d89e139afc7",
+    "sourcePath": "sustain/gb2_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb3_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb3_f_rr1.wav",
+    "sha256": "595b0f1c18147c72e1cf3e894afdcdd09a5a21922f09d17072eab95bbbf15a09",
+    "sourcePath": "sustain/gb3_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb3_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb3_ff_rr1.wav",
+    "sha256": "2bdcb9be08d75177a8d220591e6fd37430d9f13d72563e5a83d0b7721f4054f3",
+    "sourcePath": "sustain/gb3_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb3_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb3_p_rr1.wav",
+    "sha256": "4c605f3229d4f43c9ca178c6284741e957f2732886df78aeccf8d862d001b77b",
+    "sourcePath": "sustain/gb3_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb3_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb3_pp_rr1.wav",
+    "sha256": "4922d0bbf351d42ffe13a0053096a899911a41643aeee74626c20ce397d24f1f",
+    "sourcePath": "sustain/gb3_pp_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb4_f_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb4_f_rr1.wav",
+    "sha256": "20d23297773af684643e205527dca55807edfbe62c2550900c26c05cbfd076ad",
+    "sourcePath": "sustain/gb4_f_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb4_ff_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb4_ff_rr1.wav",
+    "sha256": "cd40ac87265bc6847a24852e7bace11a49ba31ab35fe12090fa1f41110420784",
+    "sourcePath": "sustain/gb4_ff_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb4_p_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb4_p_rr1.wav",
+    "sha256": "efb3c05ed932e3ae68af8d82bbad70fa4e82792dbe4a7d35b285ef7405afb0b7",
+    "sourcePath": "sustain/gb4_p_rr1.wav"
+  },
+  {
+    "file": "growlybass--sustain--gb4_pp_rr1.wav",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.growlybass/4f483268fc66b5a6d5781d421c0d11b8d08d3fc6/sustain/gb4_pp_rr1.wav",
+    "sha256": "7d96497846f15bd7aac95cdd08174e3454f66a48799a9519a8996a70f3d77ad0",
+    "sourcePath": "sustain/gb4_pp_rr1.wav"
+  }
+]

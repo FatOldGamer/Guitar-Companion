@@ -1,0 +1,142 @@
+{
+  "id": "cajon",
+  "name": "Cajón",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "De handen slaan het houten voorblad. Een slag in het midden laat een lagere trilling horen dan een slag bij de rand.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Cajon.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "bdc522d0142a5ff1cc1f893f81e24b4b0061db84cbe515230bbf74ccb63f58af"
+  },
+  "file": "cajon.sf3",
+  "bytes": 160366,
+  "sha256": "bdfc896f9240965d032a6e001d84255b1567d1d1815616b5adc1d1b1558cd8f5",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 50,
+  "range": [
+    60,
+    62
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "cajon"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_mp_rr2.wav",
+      "sha256": "f28fcadf95557619fe9f8a1b8ad1af511fbccba67608960c7b2a78040f03f01e",
+      "attackTrimFrames": 0,
+      "frames": 46076
+    },
+    {
+      "root": 60,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr1.wav",
+      "sha256": "18241c7c9f73dc9edfe6402371fefba5584ed5f9bc6fe827d3bba945841301d6",
+      "attackTrimFrames": 0,
+      "frames": 55625
+    },
+    {
+      "root": 60,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_fff_rr2.wav",
+      "sha256": "9d1fbab75425b34800a78ba87cff2cf56e1d5cb54c8d79070c064d4a4adce087",
+      "attackTrimFrames": 0,
+      "frames": 57685
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit2_pp_rr2.wav",
+      "sha256": "0b9dc27d44e880c0cadcaa969aec7970349bc17c90a067043c41122e982ca649",
+      "attackTrimFrames": 0,
+      "frames": 55857
+    },
+    {
+      "root": 61,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit2_mp_rr2.wav",
+      "sha256": "802697b43b68b32c37e717367871164c22508d0baa7310582abbd44ed168756c",
+      "attackTrimFrames": 0,
+      "frames": 57821
+    },
+    {
+      "root": 61,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit2_f_rr1.wav",
+      "sha256": "ad85e345189439370fb54676813affba0e46f5d9f502aa63e995a2ea7a831960",
+      "attackTrimFrames": 0,
+      "frames": 52730
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit3_p_rr2.wav",
+      "sha256": "0619d89ccf9794f840c37814e132b564de6c4491e0d8be33a5f2b11f7896301a",
+      "attackTrimFrames": 90,
+      "frames": 57788
+    },
+    {
+      "root": 62,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit3_mp_rr2.wav",
+      "sha256": "1e46eb5d94105cbd2fdd34876655a4218c2ac26c8d09b2fcba7e52f35e80987d",
+      "attackTrimFrames": 90,
+      "frames": 64804
+    },
+    {
+      "root": 62,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Cajon/Cajon_hit3_f_rr1.wav",
+      "sha256": "be3abbe090a25907177796579442823e9ebb84aab4d616339fb70660eaa43800",
+      "attackTrimFrames": 0,
+      "frames": 62482
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

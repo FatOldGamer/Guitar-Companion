@@ -1,0 +1,312 @@
+{
+  "id": "kalimba-tz",
+  "name": "Kalimba · Tanzania",
+  "family": "Tokkelidiofonen",
+  "category": "idiophone",
+  "excitation": "Aangeslagen metalen tongen dragen hun eigen stemmingen en resonantie van dit Tanzaniaanse exemplaar.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "3baf7f72f4dcb0972fe90f2aaff8a00747955639336828d4b5c6e15f75cf3da9"
+  },
+  "file": "kalimba-tz.sf3",
+  "bytes": 453504,
+  "sha256": "5bf00da456b93cc5a4acb980d3d202a2ef1dd99979a63c42dd5f343338f923b3",
+  "program": 108,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 40,
+  "range": [
+    43,
+    98
+  ],
+  "pitch": "pitched",
+  "oneShot": true,
+  "aliases": [
+    "kalimba Tanzania"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 43,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 43,
+      "keyMax": 43,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G1_k12_50_100_rr2.wav",
+      "sha256": "6cfea58f2b7fc1112bdd05431822080b1c578a7a6637dd1f8af8384c0d0780d3",
+      "attackTrimFrames": 3711,
+      "frames": 192521
+    },
+    {
+      "root": 44,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 44,
+      "keyMax": 45,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G#1_k11_50_100_rr2.wav",
+      "sha256": "0b5d7ed7a2435ecb8245c95bf07348e1f9ca5474ad19e2d41171a7a3aac67be8",
+      "attackTrimFrames": 2717,
+      "frames": 220365
+    },
+    {
+      "root": 47,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 46,
+      "keyMax": 48,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_B1_k13_50_100_rr2.wav",
+      "sha256": "ce548b5b3cb20b0306dfee89d0c6ef87cb912b898c5314bc3e19ab512e7d0c7b",
+      "attackTrimFrames": 4436,
+      "frames": 219555
+    },
+    {
+      "root": 49,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 49,
+      "keyMax": 50,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#2_k10_50_100_rr2.wav",
+      "sha256": "b83ae7fbeec7691e6b6dbfe3c753bca1e21dc79cc7b3379b2d3756e55846e400",
+      "attackTrimFrames": 4415,
+      "frames": 220275
+    },
+    {
+      "root": 51,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 51,
+      "keyMax": 52,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#2_k14_50_100_rr2.wav",
+      "sha256": "5228eeeab0af256d8943b0facb0bc1ad61f3454654b6f2c7a6c8fe30c1ba367e",
+      "attackTrimFrames": 3102,
+      "frames": 193731
+    },
+    {
+      "root": 53,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 53,
+      "keyMax": 54,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F2_k9alt_50_100_rr2.wav",
+      "sha256": "7d287dc67cccfd0fa319a9c944997999ced2a0ef8143b74f1f2e4b1fcf1a8028",
+      "attackTrimFrames": 4370,
+      "frames": 154693
+    },
+    {
+      "root": 55,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 55,
+      "keyMax": 56,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G2_k15_50_100_rr2.wav",
+      "sha256": "eb0b02df1951277ccccefdfdf7689e360c4303cbbdafce9880ddc7d1d7735c4e",
+      "attackTrimFrames": 4377,
+      "frames": 220410
+    },
+    {
+      "root": 58,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 57,
+      "keyMax": 59,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#2_k8_50_100_rr2.wav",
+      "sha256": "35df63d5f879097273978f00c4554d82e6c3126c0572077eebd8319d01640414",
+      "attackTrimFrames": 4422,
+      "frames": 220365
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#3_k16_50_100_rr2.wav",
+      "sha256": "8bf3cbb5812176bd37529babb994123667fa410a837159549795e573e59b8906",
+      "attackTrimFrames": 3480,
+      "frames": 138183
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#3_k7_50_100_rr2.wav",
+      "sha256": "fa56975960f9dc2dce8b092cf80fd77a18c8273e4a880d62996576a95176a7af",
+      "attackTrimFrames": 4435,
+      "frames": 184576
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 66,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F3_k17_50_100_rr2.wav",
+      "sha256": "1dd82312d3202a7cb8e28efe0cbe9e8c1bb3bc65b6a9916da709d169e2491b14",
+      "attackTrimFrames": 4423,
+      "frames": 137583
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 68,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G3_k6_50_100_rr2.wav",
+      "sha256": "f66bcdf337dec1ef6a73aad8dc3e3345a91e37e27679aaa60b640b26f5be1c4c",
+      "attackTrimFrames": 4440,
+      "frames": 143013
+    },
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 69,
+      "keyMax": 71,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#3_k18_50_100_rr2.wav",
+      "sha256": "4982936107dca7fbe370c1f78e3a8c2c609e0700938ff4a391fc7ecdf7c3523d",
+      "attackTrimFrames": 4407,
+      "frames": 98970
+    },
+    {
+      "root": 73,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 73,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#4_k5_50_100_rr2.wav",
+      "sha256": "2d2be2152d784f8013ded81ff863f4d0c5775d546bc1d61723d0c04f25426e45",
+      "attackTrimFrames": 4396,
+      "frames": 105314
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 74,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D4_k19_50_100_rr2.wav",
+      "sha256": "c9b6034cec0ad70c483ac0db87f48f33a5421e2cf594ed590e405a126cfd43c5",
+      "attackTrimFrames": 4371,
+      "frames": 88350
+    },
+    {
+      "root": 75,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 75,
+      "keyMax": 76,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_D#4_k4_50_100_rr2.wav",
+      "sha256": "f2fa1fe9513e2552ad60b610e5553d1651c11912d74a1d3e2301d4400ea544b5",
+      "attackTrimFrames": 4331,
+      "frames": 77986
+    },
+    {
+      "root": 77,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 77,
+      "keyMax": 78,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F4_k21_50_100_rr2.wav",
+      "sha256": "f241c9d2a2b97561f63c455744f9ea99f70a1e7a0cc7c500a8d9161b9d5f5ab2",
+      "attackTrimFrames": 4412,
+      "frames": 69259
+    },
+    {
+      "root": 79,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 79,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G4_k22_50_100_rr2.wav",
+      "sha256": "59fef12af5bf667cd7b3d12454e62377ac47f6893de416fc9f6e12f30043495b",
+      "attackTrimFrames": 4404,
+      "frames": 80507
+    },
+    {
+      "root": 82,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 81,
+      "keyMax": 82,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_A#4_k2_50_100_rr2.wav",
+      "sha256": "8b536bc1941c6a674c59cb3d6f4a3c0c1581b22df0948fa140165aaa0b8abf49",
+      "attackTrimFrames": 4411,
+      "frames": 57031
+    },
+    {
+      "root": 83,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 83,
+      "keyMax": 84,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_B4_k23_50_100_rr2.wav",
+      "sha256": "ae7d7acce2ea9a222f8105542ba940bb546876c3cbaa23fec790cbc9c7731fc1",
+      "attackTrimFrames": 4395,
+      "frames": 44328
+    },
+    {
+      "root": 85,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 85,
+      "keyMax": 86,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#5_k24_50_100_rr2.wav",
+      "sha256": "81cad929b42f5177bbe5d09da860725d2cf5304d2d0fe32443523ef09e508ef3",
+      "attackTrimFrames": 4394,
+      "frames": 82312
+    },
+    {
+      "root": 88,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 87,
+      "keyMax": 89,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_E5_k25_50_100_rr2.wav",
+      "sha256": "becb36f0ad9f00ffab16f70bed644e40eada202dc839eee29bc7012953ab5bb9",
+      "attackTrimFrames": 4398,
+      "frames": 87615
+    },
+    {
+      "root": 90,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 90,
+      "keyMax": 91,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_F#5_k1_50_100_rr2.wav",
+      "sha256": "9f9a138e1e771db5c9a00f26955ed0b011af47cbe8c5ecf4fb24b82f2bc0e07a",
+      "attackTrimFrames": 4381,
+      "frames": 73541
+    },
+    {
+      "root": 92,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 92,
+      "keyMax": 94,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_G#5_k26_50_100_rr2.wav",
+      "sha256": "f16705ce5ccd540c53a2c2d88ce7c4a20b0c04cea54c003fa3ccbea4c2215f15",
+      "attackTrimFrames": 4398,
+      "frames": 70312
+    },
+    {
+      "root": 97,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 95,
+      "keyMax": 98,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Tanzania/MBira3_pluck_Main_C#6_k27_50_100_rr2.wav",
+      "sha256": "a97b6a33a266f15c387ac47e138e35f396bbfb0a407f7e01ec6e90c03c3b12cb",
+      "attackTrimFrames": 4365,
+      "frames": 78911
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

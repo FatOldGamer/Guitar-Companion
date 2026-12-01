@@ -1,0 +1,31 @@
+@media screen {
+  #workspace #ribbon-tools button:has(> svg[data-icon^="nt-dyn-"][viewBox="0 0 32 24"]) {
+    --notation-icon-width: 32px;
+  }
+
+  #workspace #ribbon-tools button:has(> svg[data-icon^="nt-dyn-"][viewBox="0 0 40 24"]) {
+    --notation-icon-width: 40px;
+  }
+
+  #workspace #ribbon-tools[data-command-list="false"] [data-c-command],
+  #workspace #ribbon-tools[data-command-list="false"] .ribbon-view-tools .icon-button {
+    width: max(36px, calc(var(--notation-icon-width, 24px) + 10px));
+    min-width: max(36px, calc(var(--notation-icon-width, 24px) + 10px));
+    height: 36px;
+    min-height: 36px;
+    padding: 4px;
+    justify-content: center;
+  }
+
+  #workspace #ribbon-tools[data-command-list="false"] button > svg.ui-icon,
+  #workspace #ribbon-tools[data-command-list="true"] button > svg.ui-icon[data-icon^="nt-"] {
+    flex: 0 0 var(--notation-icon-width, 24px);
+    width: var(--notation-icon-width, 24px);
+    height: 24px;
+  }
+
+  #workspace #ribbon-tools button:not(:disabled, [aria-disabled="true"]):has(> svg[data-icon="nt-delete"]) {
+    color: #982b31;
+    border-color: #c28285;
+  }
+}
