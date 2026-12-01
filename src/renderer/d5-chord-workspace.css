@@ -13,12 +13,12 @@
 .d5-chord-panel {
   padding: 2px;
 }
-.d5-chord-surface {
+.d5-chord-surface,
+.d5-chord-task,
+.d5-chord-task-body {
   min-width: 0;
-  padding: 12px;
-  border: 1px solid var(--d5-line, #d9d5cb);
-  border-radius: 12px;
-  background: var(--d5-surface, #fff);
+  padding: 8px 0;
+  border-block-end: 1px solid var(--d5-line, #d9d5cb);
 }
 .d5-chord-surface h2,
 .d5-voicings h2 {
@@ -116,15 +116,67 @@
   padding: 2px;
   border-radius: 8px;
 }
+.d5-chord-panel .d5-chord-icon:not(.d5-chord-primary) {
+  border-color: transparent;
+  background: transparent;
+}
+.d5-chord-panel .d5-chord-icon:hover:not(.d5-chord-primary) {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.d5-chord-settings {
+  display: flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.d5-chord-settings .d5-chord-icon {
+  margin-left: 0;
+}
+.d5-chord-taskbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin: 4px 0 0;
+  padding: 6px 7px;
+  border: 1px solid var(--d5-line, #d9d5cb);
+  border-radius: 8px;
+  list-style: none;
+  font-size: 0.72rem;
+  color: var(--d5-muted, #5e636b);
+}
+.d5-chord-taskbar li:not(:last-child)::after {
+  content: '›';
+  padding-inline-start: 7px;
+  color: var(--d5-muted, #5e636b);
+}
+.d5-chord-taskbar [aria-current='step'] {
+  font-weight: 750;
+  color: var(--d5-accent, #a64b0f);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.d5-chord-research {
+  border-block-end: 1px solid var(--d5-line, #d9d5cb);
+  padding-block-end: 7px;
+}
+.d5-chord-research > summary {
+  cursor: pointer;
+  color: var(--d5-muted, #5e636b);
+  font-size: 0.81rem;
+}
+.d5-chord-more {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
 .d5-chord-icon > svg,
 .d5-chord-wide > svg {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   flex: none;
 }
 .d5-chord-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(52px, calc((100% - 42px) / 8)), 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin-top: 5px;
 }
@@ -256,9 +308,6 @@
   gap: 8px;
 }
 .d5-voicings {
-  border: 1px solid var(--d5-line, #d9d5cb);
-  border-radius: 12px;
-  background: var(--d5-surface, #fff);
   min-width: 0;
 }
 .d5-voicings .d5-chord-grip-grid {
@@ -275,6 +324,7 @@
 .d5-voicings .d5-chord-grip {
   position: relative;
   min-width: 0;
+  width: 100%;
   gap: 1px;
   padding: 3px 1px;
   line-height: 1.2;
@@ -289,15 +339,18 @@
 .d5-chord-grip span {
   font-size: 0.78rem;
 }
-.d5-chord-grip span.d5-chord-grip-frets {
+.d5-chord-grip-frets {
   font:
     650 0.76rem ui-monospace,
     monospace;
   white-space: nowrap;
 }
-.d5-voicings .d5-chord-grip span.d5-chord-grip-frets {
+.d5-voicings .d5-chord-grip-frets {
+  display: block;
   max-width: 100%;
   font-size: 0.64rem;
+  line-height: 1;
+  text-align: center;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -337,15 +390,30 @@
   background: var(--d5-accent, #a64b0f);
   border-color: var(--d5-accent, #a64b0f);
   color: var(--d5-accent-ink, #fff);
+  min-height: 42px;
+}
+.d5-chord-panel .d5-chord-icon.d5-chord-primary {
+  width: 42px;
+}
+.d5-chord-panel .d5-chord-primary > svg {
+  width: 24px;
+  height: 24px;
 }
 .d5-chord-panel .d5-chord-primary:hover {
   background: color-mix(in srgb, var(--d5-accent, #a64b0f) 85%, var(--d5-ink, #1b1d21));
 }
 .d5-chord-place {
-  display: grid;
-  justify-items: start;
+  display: flex;
+  align-items: center;
   gap: 6px;
   margin-top: 8px;
+  flex-wrap: wrap;
+}
+.d5-chord-place .d5-chord-wide {
+  flex: 1;
+}
+.d5-chord-place .d5-chord-hint {
+  flex-basis: 100%;
 }
 .d5-chord-next-list {
   display: grid;
@@ -360,9 +428,7 @@
   align-items: center;
   gap: 4px;
   padding: 5px;
-  border: 1px solid var(--d5-line, #d9d5cb);
-  border-left: 4px solid var(--d5-harmonic-role, var(--d5-line, #d9d5cb));
-  border-radius: 7px;
+  border-block-end: 1px solid var(--d5-line, #d9d5cb);
 }
 .d5-chord-next > div {
   display: grid;
@@ -370,19 +436,8 @@
   gap: 2px;
 }
 .d5-chord-card-tools {
-  display: grid;
+  display: flex;
   gap: 5px;
-}
-.d5-chord-card-tools .d5-chord-wide {
-  display: grid;
-  grid-template-columns: 19px minmax(0, 1fr);
-  align-items: start;
-  text-align: start;
-}
-.d5-chord-card-tools .d5-chord-wide > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  align-self: center;
 }
 .d5-chord-reference-grip {
   border: 1px solid var(--d5-line, #d9d5cb);
@@ -434,7 +489,6 @@
       height: 35px;
     }
     .d5-chord-strip {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 3px;
     }
     .d5-chord-cell small {
@@ -484,7 +538,7 @@
     .d5-voicings .d5-chord-grip > svg {
       height: 23px;
     }
-    .d5-voicings .d5-chord-grip span.d5-chord-grip-frets {
+    .d5-voicings .d5-chord-grip-frets {
       font-size: 0.61rem;
       letter-spacing: -0.25px;
       line-height: 1.03;

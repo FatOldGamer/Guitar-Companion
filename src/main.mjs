@@ -4788,6 +4788,7 @@ const commandRegistry = createCommandRegistry({
       get practiceDraft() { return practiceDraft; },
       $, addTempoPoint, applyMetronome, authoredTempoRows, commitTempoControl, composeTempoForm, docking,
       inputGuide, mixerPractice, mixerProperties, notify, partVolume, player, practiceFields,
+  advancedTools:()=>workspaceTools({tab:'chords',commandIndex:true}),
       refreshTempoGraph, render, revealRibbonTask, selectPracticeRange, setDirty, setOptions,
       setPracticeRepeats, setRibbon, state, stopPractice, syncPauseControl, syncSelectionDependents,
       transportPlay, updatePartMix, useSelection, workspaceSnapshot,

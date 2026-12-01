@@ -98,10 +98,10 @@ async function checkChordScoreInView({evalJs,until,screenshot}, screenshotName='
     const staff=[...system.querySelectorAll('.engraving.staff > svg')];
     const tab=[...system.querySelectorAll('.engraving.tab > svg')];
     const lanes=[...staff,...tab].map(el=>el.getBoundingClientRect());
-    const aligned=[...document.querySelectorAll('.d5-chord-card-tools button > span')]
-      .map(el=>[getComputedStyle(el.parentElement).textAlign,el.getBoundingClientRect().left]);
+    const buttons=[...document.querySelectorAll('.d5-chord-card-tools button')];
+    const aligned=buttons.map(el=>el.getBoundingClientRect());
     return {staff:staff.length,tab:tab.length,visible:lanes.every(({top,bottom})=>top>=paper.top-2&&bottom<=paper.bottom+2),
-      zoom:document.querySelector('#zoom').value,aligned:aligned.length===2&&aligned.every(([align,left])=>['left','start'].includes(align)&&Math.abs(aligned[0][1]-left)<2)};
+      zoom:document.querySelector('#zoom').value,aligned:aligned.length===2&&aligned.every(rect=>Math.abs(aligned[0].top-rect.top)<2&&Math.abs(aligned[0].height-rect.height)<2)&&buttons.every(button=>button.title&&button.getAttribute('aria-label')&&button.querySelector('svg'))};
   })()`;
   await until(`(()=>{const row=${layout};return row?.staff&&row.tab&&row.visible;})()`,'Notenbalk en TAB staan samen in beeld');
   const result=await evalJs(layout);

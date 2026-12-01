@@ -4,6 +4,7 @@ import { arrangeScore, createArrangementOptions } from '../src/arrangement.mjs';
 import { applyCompositionEdit } from '../src/composition-model.mjs';
 import { parseChordText } from '../src/sources.mjs';
 import { blankWorkspaceScore } from '../src/workspace-shell.mjs';
+import { workspaceTasks } from '../src/neutral-navigation.mjs';
 import {
   chordAnalysis,
   chordNotes,
@@ -19,6 +20,7 @@ import {
 
 import { createChordWorkspace } from '../src/renderer/d5-chord-workspace.mjs';
 import { chordSystemZoomLimit, createChordScoreFocus } from '../src/renderer/d5-chord-score-focus.mjs';
+import { createChordTaskState } from '../src/renderer/d5-chord-task-state.mjs';
 
 function workspace(source, selection = [], measure = 0, overrides = {}) {
   const partId = source.parts[0].id;
@@ -216,4 +218,81 @@ test('workspace targets update from the real selection, preview plays, and expli
   assert.match(controller.stage(), /Gitaarhals met de tonen van C/);
   assert.match(controller.reference(), /C · maat 3/);
   assert.doesNotMatch(controller.reference(), /<button|data-action=/);
+});
+
+test('the first chord view gives the current task priority without losing the complete catalogue', async () => {
+  const { data } = workspace(parseChordText('| C | F | G | C | Dm | G | C | F |'), [0]);
+  const actions = workspaceTasks('chords').flatMap((task) => task.groups.flatMap((group) => group.actions));
+  assert.equal(new Set(actions).size, 94);
+  let catalogueRenders = 0;
+  const controller = createChordWorkspace({
+    read: () => data,
+    advancedTools: () => {
+      catalogueRenders++;
+      return actions.map((action) => `<button data-catalog-action="${action}">Gereedschap</button>`).join('');
+    },
+    render() {},
+  });
+  const panel = controller.panel();
+  assert.match(panel, /aria-current="step">Voorstellen/);
+  assert.match(panel, /<details class="d5-chord-research"><summary>Onderzoek/);
+  assert.match(panel, /aria-keyshortcuts="Control\+G"/);
+  assert.doesNotMatch(panel, /data-action="d5-chord:quality:/);
+  assert.equal(catalogueRenders, 0);
+  const controls = [
+    ...(controller.stage() + panel)
+      .replace(/<svg\b[\s\S]*?<\/svg>/g, '')
+      .matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g),
+  ];
+  const accented = controls.filter(
+    ([, attributes, body]) =>
+      /d5-chord-primary|aria-pressed="true"/.test(attributes) || body.replace(/<[^>]+>/g, '').trim(),
+  );
+  assert.ok(accented.length <= 7, String(accented.length));
+  assert.equal(controls.filter(([, attributes]) => /d5-chord-primary/.test(attributes)).length, 1);
+  await controller.handle('d5-chord:more');
+  const expanded = controller.panel();
+  assert.match(expanded, /data-action="d5-chord:quality:/);
+  assert.equal(catalogueRenders, 1);
+  assert.deepEqual(
+    [...expanded.matchAll(/data-catalog-action="([^"]+)"/g)].map(([, action]) => action),
+    actions,
+  );
+});
+
+test('Rustig persists by user, only keeps the active task, and leaves actions usable', async () => {
+  const values = new Map(),
+    storage = {
+      getItem: (key) => values.get(key),
+      setItem: (key, value) => values.set(key, value),
+    };
+  const { data } = workspace(song(), [4], 1);
+  let auditioned;
+  const services = {
+    read: () => data,
+    render() {},
+    storage,
+    audition: (notes) => {
+      auditioned = notes;
+    },
+  };
+  const controller = createChordWorkspace(services);
+  await controller.handle('d5-chord:calm');
+  assert.match(controller.panel(), /data-action="d5-chord:phase:grips"/);
+  assert.match(controller.panel(), /d5-chord:place:0/);
+  assert.doesNotMatch(controller.panel(), /progression:cards|Onderzoek|d5-chord:apply-grip/);
+  assert.doesNotMatch(controller.stage(), /class="d5-neck"/);
+  await controller.handle('d5-chord:hear-next:0');
+  assert.ok(auditioned.length);
+  assert.match(controller.panel(), /aria-current="step">Vergelijken/);
+  await controller.handle('d5-chord:phase:grips');
+  assert.match(controller.panel(), /aria-current="step">Grepen/);
+  assert.match(controller.panel(), /d5-chord:apply-grip/);
+  assert.doesNotMatch(controller.panel(), /d5-chord:place:0/);
+  assert.match(controller.stage(), /class="d5-neck"/);
+  const reopened = createChordWorkspace(services);
+  assert.match(reopened.panel(), /data-action="d5-chord:phase:grips"/);
+  assert.equal(createChordTaskState(storage).calm, true);
+  await reopened.handle('d5-chord:more');
+  assert.match(reopened.panel(), /progression:cards/);
 });
