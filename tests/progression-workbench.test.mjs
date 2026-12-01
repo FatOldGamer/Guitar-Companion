@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {createProgressionSession,validateProgressionModel,editProgressionModel,progressionTimeline,proposeProgressions,materializeProgressionProposal,progressionGripOptions,arrangementGripGroups,arrangementCardGripGroups,arrangementGripApplicationGroups,arrangementGripImpact,arrangementGripSuggestions,validateArrangementCustomGrip} from '../src/progression-model.mjs';
+import {createProgressionSession,validateProgressionModel,editProgressionModel,progressionTimeline,proposeProgressions,materializeProgressionProposal,progressionGripOptions,arrangementGripGroups,arrangementCardGripGroups,arrangementGripApplicationGroups,arrangementGripImpact,arrangementGripReview,arrangementGripSuggestions,validateArrangementCustomGrip} from '../src/progression-model.mjs';
 import {arrangeScore,createArrangementOptions} from '../src/arrangement.mjs';
 import {verifyScore,parseProject,projectBytes} from '../src/project.mjs';
 import {scoreToXml,scoreToMidi} from '../src/export.mjs';
@@ -17,6 +17,47 @@ const namedGripRequest=(ctx,choices,options)=>{
   const {signature,range}=createProgressionSession(ctx);
   return {kind:'arrangement-grips',version:1,signature,range,choices,options};
 };
+
+test('grip review and materialization distinguish duplicate, empty and playable occurrences of one name',()=>{
+  const score=fixture(['C','Am','F','G7','F','F']), guitar=score.parts[0];
+  guitar.chords[4].duration=0;
+  guitar.chords.splice(2,0,{symbol:'F',beat:8,duration:4});
+  guitar.notes=score.measures.map(({start},index)=>({eventId:`lead-${index}`,beat:start,duration:1,midi:64,string:1,fret:0}));
+  const ctx=context(score,{startBeat:0,endBeat:24}),groups=arrangementGripGroups(ctx),options={};
+  const choices=groups.slice(0,3).map(group=>({id:group.id,frets:arrangementGripSuggestions(ctx,group,options).candidates[0].frets}));
+  const review=arrangementGripReview(ctx,groups,new Map(choices.map(choice=>[choice.id,choice])),options);
+  assert.equal(review.played,3);
+  assert.equal(review.diagrams,3);
+  assert.deepEqual(review.details.get(groups[2].id).skippedMeasures,[
+    {index:2,label:'3',reasons:['Meerdere akkoorden op dezelfde tel.']},
+    {index:4,label:'5',reasons:['Geen speelduur beschikbaar.']},
+  ]);
+  const request=namedGripRequest(ctx,choices,options), result=materializeProgressionProposal(ctx,request);
+  assert.deepEqual(result.gripImpact,{played:3,diagrams:3,skippedMeasures:review.skippedMeasures});
+  assert.deepEqual(result.affectedChordBeats,[0,4,8,16,20]);
+  assert.match(result.label,/Overgeslagen voor noten: maten 3 en 5/);
+  assert.deepEqual(result.score.parts[0].notes.filter(note=>note.harmonyRole!=='accompaniment').map(note=>note.beat),[8,12,16]);
+  assert.deepEqual(result.score.parts[0].chords.filter(chord=>chord.authoredGrip).map(chord=>chord.beat),[0,4,8,8,16,20]);
+  assert.deepEqual(result.score.parts[1],score.parts[1]);
+  const diagrams=materializeProgressionProposal(ctx,{...request,applyMode:'diagrams'});
+  assert.deepEqual(diagrams.gripImpact,{played:0,diagrams:6,skippedMeasures:[]});
+  assert.deepEqual(diagrams.score.parts[0].notes,guitar.notes);
+  assert.throws(()=>materializeProgressionProposal(ctx,{...request,applyMode:'bad'}),/alleen diagrammen/);
+});
+
+test('diagram-only apply keeps melody while saving pending card symbols',()=>{
+  const score=fixture(['C','Am','F','G7']),guitar=score.parts[0];
+  guitar.notes=[{eventId:'pending-melody',beat:0,duration:2,midi:67,string:1,fret:3}];
+  const ctx=context(score),session=createProgressionSession(ctx),options={};
+  const model=editProgressionModel(session,session.model,{type:'symbol',bar:0,chord:0,value:'D'});
+  const {request:passage}=proposeProgressions(session,'cards',{model}).candidates[0];
+  const card=arrangementCardGripGroups(session,model)[0],frets=[null,null,0,2,3,2];
+  const edited=materializeProgressionProposal(ctx,{...namedGripRequest(ctx,[{id:card.id,frets}],options),passage,applyMode:'diagrams',scope:'cards'});
+  assert.equal(edited.score.parts[0].chords[0].symbol,'D');
+  assert.deepEqual(edited.score.parts[0].chords[0].authoredGrip.frets,frets);
+  assert.deepEqual(notesMusic(edited.score.parts[0]),notesMusic(guitar));
+  assert.doesNotThrow(()=>verifyScore(edited.score));
+});
 
 test('named chord gallery covers long arrangements, keeps slash basses distinct and ranks the fret region across all strings',()=>{
   const score=fixture(['Am','Am/C','Amin','B♭','Bb','A#','N.C.','C7alt',...Array(67).fill('Am')]);

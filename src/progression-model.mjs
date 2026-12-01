@@ -7,6 +7,7 @@ import {materializeHarmonyEdit,voicingChordEnd} from './harmony-material.mjs';
 import {arrangeScore} from './arrangement.mjs';
 import {instrumentDefinition} from './instruments.mjs';
 import {continueStrum,rhythmSymbol,sliceStrumming,strumChordNotes,strumPatternForDuration,validStrumming} from './strumming.mjs';
+import {planGripOccurrences,summarizeGripOccurrences,skippedGripMeasuresText} from './progression-grip-impact.mjs';
 
 const EPS=1e-7,clone=value=>structuredClone(value),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const endOf=n=>n.beat+n.duration,pc=n=>((n%12)+12)%12;
@@ -312,7 +313,7 @@ export function arrangementGripGroups(context){
   const chords=[...part.chords].sort((a,b)=>a.beat-b.beat);
   const groups=new Map();
   for(const [i,chord] of chords.entries()){
-    const endBeat=Math.min(voicingChordEnd(chord,chords[i+1]?.beat,end),chord.duration>0?endOf(chord):Infinity);
+    const endBeat=Math.min(voicingChordEnd(chord,chords[i+1]?.beat,end),Number.isFinite(chord.duration)?endOf(chord):Infinity);
     const sameBeat=nearBeat(chord.beat,chords[i-1]?.beat)||nearBeat(chord.beat,chords[i+1]?.beat);
     addGripOccurrence(groups,chord.symbol,{beat:chord.beat,endBeat,bassStrings:chord.strumming?.bassStrings,duplicate:sameBeat,configuredFrets:configured[sourceIndex.get(chord)]});
   }
@@ -348,16 +349,6 @@ export function arrangementGripApplicationGroups(context,session,model,cardMeasu
 
 function nearBeat(a,b){return Math.abs(a-b)<EPS;}
 
-function wholeGripCheck(group,frets,physical){
-  for(const occurrence of group.occurrences){
-    const {symbol,beat:startBeat,endBeat,bassStrings,duplicate}=occurrence;
-    if(duplicate||endBeat<=startBeat+EPS)return 'Op een inzet staan meerdere akkoorden of is geen speelduur beschikbaar.';
-    const checked=validateManualHarmonyVoicing(frets,{...physical,symbol,startBeat,endBeat,bassStrings});
-    if(!checked.candidate)return checked.error;
-  }
-  return '';
-}
-
 export function arrangementGripSuggestions(context,group,options={}){
   if(!group.occurrences.length)return {...group,candidates:[],reason:'Binnen dit bereik begint geen inzet van dit akkoord. Kies de maat waarin het akkoord begint of gebruik Alle gelijknamige inzetten.'};
   if(group.definition.status!=='known')return {...group,candidates:[],reason:group.definition.status==='ambiguous'?'Kies eerst de concrete gewijzigde tonen van dit akkoord.':'Deze akkoordnaam heeft nog geen herkenbare opbouw.'};
@@ -374,8 +365,7 @@ export function arrangementGripSuggestions(context,group,options={}){
     const bassName=pitchClassName(bass,{preferFlats:!/[#♯]/.test(group.symbol)})+(Math.floor(bass/12)-1);
     existing.set(key,{frets,notes,bass,bassName,configuredCount:1});
   }
-  const proposed=plan.candidates.filter(grip=>!existing.has(JSON.stringify(grip.frets))).slice(0,6)
-    .map(grip=>({...grip,playbackReason:wholeGripCheck(group,grip.frets,physical)}));
+  const proposed=plan.candidates.filter(grip=>!existing.has(JSON.stringify(grip.frets))).slice(0,6);
   return {...group,reason:plan.reason,candidates:[...existing.values(),...proposed]};
 }
 
@@ -388,16 +378,24 @@ export function validateArrangementCustomGrip(context,group,frets,options={}){
   return validateManualHarmonyVoicing(frets,{...physical,symbol:group.symbol});
 }
 
-export function arrangementGripImpact(context,groups,choices,options={}){
+export function arrangementGripReview(context,groups,choices,options={},mode='notes'){
   const physical=optionsFor({context},options);
-  return groups.reduce((impact,group)=>{
+  const grid=context.edited.part.measures??context.edited.score.measures;
+  const details=new Map();
+  const rows=groups.flatMap(group=>{
     const choice=choices.get(group.id);
-    if(!choice)return impact;
+    if(!choice)return [];
     const rules=arrangementGripRules(physical,choice.custom===true);
-    const field=wholeGripCheck(group,choice.frets,rules)?'diagrams':'played';
-    impact[field]+=group.occurrences.length;
-    return impact;
-  },{played:0,diagrams:0});
+    const planned=planGripOccurrences(group,choice.frets,rules,mode);
+    details.set(group.id,summarizeGripOccurrences(planned,grid));
+    return planned;
+  });
+  return {...summarizeGripOccurrences(rows,grid),details};
+}
+
+export function arrangementGripImpact(context,groups,choices,options={},mode='notes'){
+  const {played,diagrams}=arrangementGripReview(context,groups,choices,options,mode);
+  return {played,diagrams};
 }
 
 export function contextWithMaterializedProgression(context,material){
@@ -435,12 +433,13 @@ function materializeProgressionVoicings(context,request){
 function applyArrangementGripChoices(context,request,applicationGroups){
   const choices=request.choices;
   if(!Array.isArray(choices))throw Error('Kies bestaande akkoordgrepen.');
+  const mode=request.applyMode??'notes';
+  if(!['notes','diagrams'].includes(mode))throw Error('Kies noten vervangen of alleen diagrammen.');
   if(!choices.length)return {score:context.source,settings:context.settings,partId:context.partId,changed:Boolean(request.passage),label:'Eerder ingestelde grepen behouden'};
   const physical=optionsFor({context},request.options);
   const groups=new Map(applicationGroups.filter(group=>group.occurrences.length).map(group=>[group.id,group]));
   if(choices.length>groups.size)throw Error('Kies bestaande akkoordgrepen.');
-  const seen=new Set(),byBeat=new Map(),played=[];
-  let diagramsOnly=0;
+  const seen=new Set(),byBeat=new Map(),planned=[];
   for(const {id,frets,custom} of choices){
     const group=groups.get(id);
     if(!group||seen.has(id))throw Error('Kies iedere bestaande akkoordnaam één keer.');
@@ -448,13 +447,14 @@ function applyArrangementGripChoices(context,request,applicationGroups){
     const rules=arrangementGripRules(physical,custom===true);
     const checked=validateManualHarmonyVoicing(frets,{...rules,symbol:group.symbol});
     if(!checked.candidate)throw Error(checked.error);
-    if(wholeGripCheck(group,checked.candidate.frets,rules))diagramsOnly++;
-    else for(const occurrence of group.occurrences)played.push({beat:occurrence.beat,endBeat:occurrence.endBeat,frets:checked.candidate.frets,replaceNotes:true});
+    planned.push(...planGripOccurrences(group,checked.candidate.frets,rules,mode));
     for(const occurrence of group.occurrences){
       if(!byBeat.has(occurrence.beat))byBeat.set(occurrence.beat,new Map());
       byBeat.get(occurrence.beat).set(id,{symbol:occurrence.symbol,frets:checked.candidate.frets,tuning:physical.tuning,capo:physical.capo});
     }
   }
+  const played=planned.filter(row=>row.replaceNotes).map(({occurrence:{beat,endBeat},frets})=>({beat,endBeat,frets,replaceNotes:true}));
+  played.sort((a,b)=>a.beat-b.beat);
   const realized=played.length?materializeProgressionVoicings(context,{kind:'voicings',rows:played,mode:'combined'}):{score:clone(context.source),settings:context.settings,partId:context.partId};
   const part=realized.score.parts.find(row=>row.id===context.partId);
   const effectiveById=new Map(context.edited.part.chords.map(chord=>[chord.editId,chord]));
@@ -466,7 +466,11 @@ function applyArrangementGripChoices(context,request,applicationGroups){
   const settings={...realized.settings};
   if(!settings.chordGripDisplay||settings.chordGripDisplay==='none')settings.chordGripDisplay='inline';
   if(settings.showChords===false)settings.showChords=true;
-  return {...realized,settings,changed:true,label:diagramsOnly?`Grepen ingesteld · ${diagramsOnly} ${diagramsOnly===1?'akkoordnaam alleen als greepdiagram':'akkoordnamen alleen als greepdiagram'}`:request.scope==='cards'?'Grepen ingesteld in het gekozen bereik':'Grepen ingesteld voor de hele partij'};
+  const gripImpact=summarizeGripOccurrences(planned,context.edited.part.measures??context.edited.score.measures);
+  const {diagrams,skippedMeasures}=gripImpact;
+  const counts=`${played.length} met nieuwe noten · ${diagrams} alleen diagram`;
+  const skipped=skippedMeasures.length?` · Overgeslagen voor noten: ${skippedMeasures.length===1?'maat':'maten'} ${skippedGripMeasuresText(skippedMeasures)}`:'';
+  return {...realized,settings,changed:true,label:`Grepen ingesteld · ${counts}${skipped}`,gripImpact,affectedChordBeats:[...byBeat.keys()].sort((a,b)=>a-b)};
 }
 
 function changedTimeline(session,timeline){
@@ -572,7 +576,7 @@ function replaceScopedChords(existing,timeline,range,total,{addBoundary=true}={}
   return [...result,...timeline.map(({beat,duration,symbol,strumming})=>({beat,duration,symbol,...(strumming===undefined?{}:{strumming}),harmonySource:'proposal'}))].sort((a,b)=>a.beat-b.beat);
 }
 
-function materializeResolved(session,candidate,options){
+function materializeResolved(session,candidate,options,{keepExistingNotes=false}={}){
   const context=session.context;if(candidate.id==='original')return {score:context.source,settings:context.settings,partId:context.partId,label:'Geen wijziging',changed:false};
   if(candidate.connection){
     if(candidate.connection.newHarmony){const reason=melodicCompatibility(session,candidate.timeline,options);if(reason)throw Error(reason);}
@@ -600,7 +604,8 @@ function materializeResolved(session,candidate,options){
       if(frets)chord.authoredGrip={symbol:chord.symbol,frets,tuning,capo};
     }
   }
-  const request={kind:'voicings',rows,mode:options.preserveMelody!==false?'combined':'accompaniment'};
+  const request={kind:'voicings',rows,mode:options.preserveMelody!==false?'combined':'accompaniment',
+    ...(keepExistingNotes?{keepExistingNotes:true,range:session.range}:{})};
   const result=cards?materializeProgressionVoicings({...context,edited},request):materializeHarmonyEdit({...context,edited,request});
   const operation=result.score.noteCompositionEdits?.operations.at(-1);if(operation)operation.progression={category:candidate.request.category,id:candidate.id,range:clone(session.range),label:candidate.label};
   return {...result,label:candidate.label};
@@ -609,12 +614,12 @@ function materializeResolved(session,candidate,options){
 /** Apply and audition use this same entry point. Recompute against the current
  * snapshot, never trust a stale dialog or a client-supplied fret array. The
  * caller records this complete result as ONE normal undoable composition edit. */
-export function materializeProgressionProposal(context,request){
+export function materializeProgressionProposal(context,request,{keepExistingNotes=false}={}){
   const session=createProgressionSession(context);
   if(!request||!['progression','arrangement-grips'].includes(request.kind)||request.version!==1||request.signature!==session.signature||!same(request.range,session.range))throw Error('De muziek is intussen gewijzigd. Open de passage opnieuw.');
   if(request.kind==='arrangement-grips'){
     if(request.passage?.kind&&request.passage.kind!=='progression')throw Error('Kies een geldig kaartvoorstel voor de passage.');
-    const material=request.passage?materializeProgressionProposal(context,request.passage):null;
+    const material=request.passage?materializeProgressionProposal(context,request.passage,{keepExistingNotes:request.applyMode==='diagrams'}):null;
     const model=request.passage?.model??session.originalModel;
     const target=contextWithMaterializedProgression(context,material);
     const applicationGroups=request.cardMeasures===undefined&&request.scope===undefined
@@ -625,7 +630,7 @@ export function materializeProgressionProposal(context,request){
   if(request.variantId==='original')return materializeResolved(session,{id:'original'},{});
   const options={...request.options,model:request.model},results=proposeProgressions(session,request.category,options),candidate=results.candidates.find(c=>c.id===request.variantId);
   if(!candidate)throw Error(results.rejected.find(c=>c.id===request.variantId)?.reason??results.rejected[0]?.reason??'Dit voorstel past niet meer bij deze passage.');
-  return candidate.material;
+  return keepExistingNotes&&request.category==='cards'?materializeResolved(session,candidate,options,{keepExistingNotes}):candidate.material;
 }
 
 export function progressionChanged(session,model){return !same(musicOf(model),musicOf(session.originalModel));}

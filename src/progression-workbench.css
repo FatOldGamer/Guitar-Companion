@@ -236,6 +236,11 @@ dialog.progression-grip-dialog { width:min(740px,calc(100vw - 52px)); }
 .progression-arrangement-grips { padding:8px 12px 14px; }
 .progression-song-grip-filters { display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:7px; }
 .progression-song-grip-filters .progression-field { margin:0; }
+.progression-footer-actions .progression-field { margin:0; }
+.progression-grip-outcome { min-width:0;flex:1 1 190px;font-size:12px;line-height:1.35;overflow-wrap:anywhere; }
+.progression-grip-outcome small { margin-inline-start:.35em; }
+.progression-grip-apply { text-align:start; }
+.progression-grip-apply > svg { flex:none; }
 .progression-song-grip-help { margin:8px 0;color:#526b7d;font-size:12px;line-height:1.4; }
 .progression-arrangement-grips > details { margin-top:4px;border:1px solid #d6e2eb;border-radius:5px;background:#fff; }
 .progression-arrangement-grips > details > summary { display:flex;align-items:center;gap:8px;cursor:pointer;padding:5px 8px;color:#244963; }

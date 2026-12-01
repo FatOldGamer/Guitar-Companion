@@ -285,6 +285,12 @@ function applyVoicings(notes,chords,part,settings,request,end,operation){
   return {notes:result,chords,changed:true,count:incoming.length,range:{startBeat:Math.min(...spans.map(s=>s.startBeat)),endBeat:Math.max(...spans.map(s=>s.endBeat))},spans,voicings:rows.map(r=>({beat:r.beat,frets:[...r.frets],...(r.endBeat===undefined?{}:{endBeat:r.endBeat}),...(r.replaceNotes===true?{replaceNotes:true}:{})}))};
 }
 
+function saveChordLayout(notes,chords,range,end){
+  // The card layout is authored, while the existing notes remain the sounding material.
+  for(const chord of chords)if(chord.strumming||rhythmSymbol(chord.symbol))chord.strummingMaterialized=true;
+  return {notes,chords,changed:true,count:0,range:rangeChecked(range,end)};
+}
+
 function voicingPreferences(settings,request,beats){
   const prefs=request.preferences??{};
   for(const [field,value]of Object.entries(prefs)){
@@ -409,7 +415,8 @@ export function materializeHarmonyEdit({source,partId,edited,settings={},request
   let changed;
   if(request.kind==='refinger')changed=refinger(edited.part.notes,notes,edited.part,settings,request);
   else if(request.kind==='connection')changed=connection(notes,chords,edited.part,settings,request,end,operation);
-  else if(request.kind==='voicings')changed=applyVoicings(notes,chords,edited.part,settings,request,end,operation);
+  else if(request.kind==='voicings')changed=request.keepExistingNotes===true
+    ?saveChordLayout(notes,chords,request.range,end):applyVoicings(notes,chords,edited.part,settings,request,end,operation);
   else if(request.kind==='rename')changed=renameChord(notes,chords,request,end);
   else if(request.kind==='reharmonize')changed=reharmonize(notes,chords,edited.part,settings,request,end,operation);
   else changed=transpose(notes,chords,edited.part,settings,request,end,grid);

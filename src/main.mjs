@@ -1064,6 +1064,13 @@ function openProgression(initialCategory,{whole=false,showGrips=false,step}={}){
       const result=materializeProgressionProposal(currentContext(),request);
       if(result.changed){
         commitComposition(result.score,result.settings,state.practice,result.label);
+        const beats=result.affectedChordBeats;
+        if(beats?.length){
+          const first=measureAt(beats[0]),last=measureAt(beats.at(-1));
+          state.selectionMode='chords';
+          useSelection({kind:'chord',first,last,anchor:first,chordBeats:beats},{inspector:'guitar',scroll:true});
+          scrollToMeasure(first);
+        }
         notify(result.label,false,{actions:[['undo','Ongedaan maken']]});
       }else notify('De passage is behouden.');
     },
