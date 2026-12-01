@@ -29,3 +29,4 @@ import './renderer/d5-workspace.css';
 import './renderer/d5-source-workspace.css';
 import './renderer/d5-workplaces.css';
 import './renderer/d5-chord-workspace.css';
+import './ui-icons.css';

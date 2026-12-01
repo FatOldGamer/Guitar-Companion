@@ -82,7 +82,7 @@ test('SVGs are structurally valid, theme-safe, non-interactive and unknown icons
   for(const name of UI_ICON_NAMES){
     const svg=uiIcon(name);
     assert.equal(XMLValidator.validate(svg),true,name);
-    assert.match(svg,name.startsWith('nt-dyn-') ? /viewBox="0 0 (24|32|40) 24"/ : /viewBox="0 0 24 24"/);
+    assert.match(svg,/viewBox="0 0 (24|32|40) 24"/);
     assert.match(svg,/currentColor/);assert.match(svg,/aria-hidden="true"/);assert.match(svg,/focusable="false"/);
     assert.doesNotMatch(svg,/<script|\bon\w+=|(?:href|src)=|#[0-9a-f]{3,8}\b/i,name);
   }

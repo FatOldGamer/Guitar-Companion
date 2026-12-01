@@ -32,16 +32,16 @@
 
   #workspace .export-choices {grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0;}
   #workspace .export-tile {display:grid;grid-template-columns:26px minmax(0,1fr);justify-items:start;align-items:center;column-gap:6px;text-align:left;padding:6px 8px;min-width:0;}
-  .export-tile .ui-icon {grid-row:1/span 3;width:23px;height:23px;color:#295e91;}
+  .export-tile .ui-icon {grid-row:1/span 3;width:23px;height:23px;}
   .export-tile :is(strong,span,small) {grid-column:2;}
   .export-tile span,.export-tile small {font-size:10px;color:#516577;}
   .export-tile small {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   #workspace .export-history {display:grid;gap:3px;margin-top:5px;}
   #workspace .export-card {display:flex;align-items:center;gap:7px;padding:3px 5px;margin:0;}
   #workspace .export-card>strong {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  #workspace .export-card>.ui-icon {width:15px;height:15px;color:#256343;}
+  #workspace .export-card>.ui-icon {width:15px;height:15px;}
   #workspace .tool-window-row {display:flex;align-items:center;gap:6px;min-width:0;min-height:30px;padding:3px 5px;}
-  .tool-window-state .ui-icon {display:block;width:16px;height:16px;color:#2b5d87;}
+  .tool-window-state .ui-icon {display:block;width:16px;height:16px;}
 
   #workspace .transport-bar {min-height:43px;padding:3px 14px;justify-content:flex-start;gap:4px 10px;}
   #workspace .transport-bar #transport-position {margin-left:auto;}

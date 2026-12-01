@@ -1,0 +1,83 @@
+let genre = 'standaard';
+const normalizeGenre = next => ICON_GENRES.includes(next) ? next : 'standaard';
+export function setIconGenre(next) { genre = normalizeGenre(next); return genre; }
+export function getIconGenre() { return genre; }
+
+const entry = (name, g) => {
+  const own = GENRE[g]?.[name];
+  if (own !== undefined) return own;
+  if (Object.hasOwn(ALIAS, name)) return entry(ALIAS[name], g);
+  return BASE[name];
+};
+const inner = e => (typeof e === 'string' ? e : e[0]);
+const width = e => (typeof e === 'string' ? 24 : e[1]);
+
+const tint = (s, a) => {
+  const add = el => el.slice(0, -2) + ` fill="currentColor" fill-opacity="${a}"/>`;
+  s = s.replace(/<path [^>]*\/>/g, el => {
+    if (el.includes('fill=')) return el;
+    const dd = / d="([^"]+)"/.exec(el)[1];
+    const closed = (dd.match(/[Mm]/g) || []).length === 1 && 'Zz'.includes(dd.trim().slice(-1));
+    return closed ? add(el) : el;
+  });
+  return s.replace(/<(?:rect|circle|ellipse) [^>]*\/>/g, el => (el.includes('fill=') ? el : add(el)));
+};
+
+// Het recept toepassen op één tekening. Volgorde: vulling, dubbele lijn, bollen, halo, kanteling, inpassen.
+function compose(name, g, e) {
+  const r = RECIPE[g]; const w = width(e); let s = inner(e);
+  if (r.tint) s = tint(s, r.tint);
+  if (r.nib) s = `<g transform="translate(${-r.nib[0] / 2} ${-r.nib[1] / 2})">${s}</g><g transform="translate(${r.nib[0] / 2} ${r.nib[1] / 2})">${s}</g>`;
+  if (r.balls && ENDS[name]) s += ENDS[name].map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.balls}" fill="currentColor" stroke="none"/>`).join('');
+  if (r.halo) s = `<g class="gi-h" opacity="${r.haloop ?? .3}">${s}</g><g>${s}</g>`;
+  if (r.skew) { const cx = w / 2; s = `<g transform="translate(${cx} 12) skewX(${r.skew}) scale(${r.scale}) translate(${-cx} -12)">${s}</g>`; }
+  // Gebruik de extra marge waar Chromium op de kleinste maat inkt afsnijdt.
+  const f = SCREEN_FIT[g]?.[name] ?? FIT[g]?.[name];
+  if (f && f < 1) { const cx = w / 2; s = `<g transform="translate(${cx} 12) scale(${f}) translate(${-cx} -12)">${s}</g>`; }
+  return s;
+}
+
+export const UI_ICON_NAMES = Object.freeze([...new Set([...Object.keys(BASE), ...Object.keys(ALIAS)])]);
+export function hasUiIcon(name) { return Object.hasOwn(BASE, name) || Object.hasOwn(ALIAS, name); }
+export function iconWidth(name, next = genre) { return width(hasUiIcon(name) ? entry(name, normalizeGenre(next)) : BASE.unknown); }
+export function iconMinSize(name) { return Object.hasOwn(MIN_SIZE, name) ? MIN_SIZE[name] : 16; }
+
+const drawings = new Map(ICON_GENRES.map(name => [name, new Map()]));
+function drawing(name, g) {
+  const cache = drawings.get(g);
+  if (!cache.has(name)) {
+    const e = entry(name, g);
+    cache.set(name, Object.freeze({ inner: compose(name, g, e), width: width(e) }));
+  }
+  return cache.get(name);
+}
+// Een volledige set voor één genre: naam → {inner, width}. Elke set bevat alle iconen.
+export function iconSet(next = genre) {
+  const g = normalizeGenre(next);
+  return Object.freeze(Object.fromEntries(UI_ICON_NAMES.map(name => [name, drawing(name, g)])));
+}
+export function uiIcon(name, next) {
+  const key = hasUiIcon(name) ? name : 'unknown';
+  const g = normalizeGenre(next ?? genre);
+  const e = drawing(key, g);
+  const r = RECIPE[g];
+  return `<svg class="ui-icon" data-icon="${key}" data-genre="${g}" data-min-size="${iconMinSize(key)}" data-icon-width="${e.width}"${next !== undefined ? ' data-genre-static=""' : ''} viewBox="0 0 ${e.width} 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="${r.cap}" stroke-linejoin="${r.join}" aria-hidden="true" focusable="false">${e.inner}</svg>`;
+}
+
+// Sommige vensters gebruiken bij het laden samengestelde HTML. Werk alleen de
+// tekening bij, zodat bestaande focus, labels en knopacties behouden blijven.
+export function refreshUiIcons(scope, next = genre) {
+  const g = normalizeGenre(next);
+  const r = RECIPE[g];
+  for (const svg of scope.querySelectorAll('svg.ui-icon[data-icon]:not([data-genre-static])')) {
+    const { icon: name, genre: current } = svg.dataset;
+    if (current === g || !hasUiIcon(name)) continue;
+    const e = drawing(name, g);
+    svg.dataset.genre = g;
+    svg.dataset.iconWidth = String(e.width);
+    svg.setAttribute('viewBox', `0 0 ${e.width} 24`);
+    svg.setAttribute('stroke-linecap', r.cap);
+    svg.setAttribute('stroke-linejoin', r.join);
+    svg.innerHTML = e.inner;
+  }
+}

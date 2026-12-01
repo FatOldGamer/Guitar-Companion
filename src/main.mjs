@@ -31,7 +31,8 @@ import {reviewFragment} from './score-fragment.mjs';
 import {captureWorkspaceFocus,restoreWorkspaceFocus} from './workspace-focus.mjs';
 import { bindRibbonDisclosureScroll } from './ribbon-disclosure-scroll.mjs';
 
-import {uiIcon,hasUiIcon} from './ui-icons.mjs';
+import {uiIcon,hasUiIcon,ICON_GENRES,ICON_GENRE_LABELS,refreshUiIcons,setIconGenre} from './ui-icons.mjs';
+import {genrePitchText,harmonyProjectGenre,projectGenre} from './project-genre.mjs';
 import {notationIconFor} from './notation-icons.mjs';
 import { CHORD_DURATIONS, validateChordBuilder, builderFromText, builderToText, updateBuilderMetadata, updateBuilderChord, insertBuilderBar, moveBuilderBar, removeBuilderBar, moveBuilderChord, chordDurationText, chordDurationBeats } from './chord-builder-model.mjs';
 import {tempoLine} from './tempo-line.mjs';
@@ -161,7 +162,8 @@ const hasPart = () => Boolean(state.score && state.partId && state.edited);
 const partReady = () => hasPart() && !state.pending;
 const playablePart = part => part && Boolean(part.composed===true || part.notes.length || part.chords.some(chord => parseChord(chord.symbol)));
 const pitchNames = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
-const pitchLabel = midi => `${pitchNames[midi%12]}${Math.floor(midi/12)-1}`;
+const displayMusicText=value=>genrePitchText(value,projectGenre(state.score));
+const pitchLabel = midi => displayMusicText(`${pitchNames[midi%12]}${Math.floor(midi/12)-1}`);
 const sheetDrafts = new Map();
 const sheetDraftForms = new Set(['sheet','layout','note-pitch','chord-symbol','measure-markup','edit-settings']);
 const autoLayoutForms = new Set(['layout','layout-line','layout-page']);
@@ -1041,7 +1043,7 @@ function progressionContext(initialCategory,{whole=false}={}){
   const openWhole=initialCategory==='cards'&&(whole||!state.activeSelection);
   const first=openWhole?0:summary.first,last=openWhole?grid.length-1:summary.last;
   const wholePart=initialCategory==='cards'&&first===0&&last===grid.length-1;
-  return {source:state.score,partId:state.partId,edited:state.edited,settings:state.settings,key:state.edited.score.key,mode:state.edited.score.mode,initialCategory,wholePart,range:{startBeat:grid[first].start,endBeat:grid[last].start+grid[last].length}};
+  return {source:state.score,partId:state.partId,edited:state.edited,settings:state.settings,key:state.edited.score.key,mode:state.edited.score.mode,projectGenre:harmonyProjectGenre(state.score),displayGenre:projectGenre(state.score),initialCategory,wholePart,range:{startBeat:grid[first].start,endBeat:grid[last].start+grid[last].length}};
 }
 let inlineProgression=null;
 function openProgression(initialCategory,{whole=false,showGrips=false,step}={}){
@@ -2085,7 +2087,7 @@ async function d5ProjectMenu(){
     ['new-score','Nieuw blad','note-add'],
     ['parts-manager','Partijen beheren','manage-parts'],
     ['save-project','Opslaan','save'],
-    ['save-project-as','Opslaan als','save'],
+    ['save-project-as','Opslaan als','save-as'],
   ];
   const choice=await dialog({title:'Stuk',body:`<div class="d5-menu">${entries.map(([id,label,icon])=>`<button class="button" type="submit" value="${id}">${uiIcon(icon)}${label}</button>`).join('')}</div>`,buttons:[['cancel','Sluiten']]});
   if(choice?.result&&choice.result!=='cancel')await actions(choice.result);
@@ -2093,7 +2095,8 @@ async function d5ProjectMenu(){
 
 async function d5Settings(){
   const {scale,theme}=readInterfaceAppearance();
-  await dialog({title:'Instellingen',body:`<div class="d5-settings-dialog">
+  const genre=projectGenre(state.score);
+  const pending=dialog({title:'Instellingen',body:`<div class="d5-settings-dialog">
     ${select('Thema','interfaceTheme',theme,interfaceThemes)}
     ${select('Schaal','interfaceScale',scale,interfaceScales.map(value=>[value,`${value}%`]))}
     </div>`,buttons:[['cancel','Gereed',true]]});
@@ -2106,7 +2109,20 @@ async function d5ExactPitch(){
   const {min,max}=definition.guitarCapable?editablePitchRange(state.edited.part,state.settings):{min:0,max:127};
   const pitches=Array.from({length:max-min+1},(_,index)=>[min+index,pitchLabel(min+index)]);
   const result=await dialog({title:'Toonhoogte',body:select('Toonhoogte','d5Pitch',note.midi,pitches),
+    <fieldset class="d5-genre-options"><legend>Genre van dit muziekstuk</legend>
+    ${ICON_GENRES.map(id=>`<button class="button" type="button" data-project-genre="${id}" aria-pressed="${genre===id}">${uiIcon('genre-'+id,id)}${ICON_GENRE_LABELS[id]}</button>`).join('')}
+    </fieldset>
     buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]});
+  const picker=$('dialog[open] .d5-genre-options');
+  picker?.addEventListener('click',event=>{
+    const option=event.target.closest('[data-project-genre]');
+    if(!option||!hasPart()||state.busy)return;
+    const next=option.dataset.projectGenre;
+    if(!ICON_GENRES.includes(next)||projectGenre(state.score)===next)return;
+    commitComposition({...state.score,projectGenre:next},state.settings,state.practice,'Projectgenre wijzigen',{preserveWorkspace:true});
+    for(const button of picker.querySelectorAll('[data-project-genre]'))button.setAttribute('aria-pressed',String(button===option));
+  });
+  await pending;
   if(result?.result==='apply')runNoteOperation({type:'set-note-pitch',midi:Number(result.fields.get('d5Pitch'))});
 }
 
@@ -2266,11 +2282,11 @@ function activeSourceLabel(){
 function activeKeyLabel(){
   const {score,part}=state.edited;
   const written=writtenKeyName(score.key,part.notationTransposition);
-  return written===score.key?score.key:`${written} geschreven · ${score.key} klinkend`;
+  return displayMusicText(written===score.key?score.key:`${written} geschreven · ${score.key} klinkend`);
 }
 function workspaceHeader() {
   const saved=state.dirty?'Niet opgeslagen':state.isExample?'Voorbeeld':state.projectName?'Opgeslagen':'Nieuw muziekstuk';
-  return `<span class="d5-logo" aria-hidden="true">${uiIcon('chords')}</span>
+  return `<span class="d5-project-genre">${iconAction('d5-settings','Genre · '+ICON_GENRE_LABELS[projectGenre(state.score)],'genre')}</span>
     ${action('d5-project-menu','Stuk','','project-folder')}
     <div class="workspace-title"><h1 title="${escape(activeSheetTitle())}">${escape(activeSheetTitle())}</h1>
     <p id="project-state" title="${escape(activeSourceLabel())}">${saved}${sheetDrafts.size?' · onvoltooide invoer':''}</p></div>`;
@@ -2691,11 +2707,11 @@ function workspaceTools({tab=state.ribbonTab,commandIndex=false}={}){
     add('progression:cards','Akkoordkaarten en grepen voorstellen','chords',definition.guitarCapable,'Kies een gitaarpartij.'),
     add('progression:choose','Voorstellen voor de akkoordprogressie','nt-suggest-progression',has&&definition.guitarCapable,definition.guitarCapable?selectionReason:'Kies een gitaarpartij.'),
     add('progression:walkdowns','Walkdown voor deze passage','walkdown',has&&definition.guitarCapable,definition.guitarCapable?selectionReason:'Kies een gitaarpartij.'),
-    add('progression:voice-leading','Omkeringen en kleine bewegingen in de passage','nt-chord-inversions',has&&definition.guitarCapable,definition.guitarCapable?selectionReason:'Kies een gitaarpartij.'),
+    add('progression:voice-leading','Omkeringen en kleine bewegingen in de passage','next-chord',has&&definition.guitarCapable,definition.guitarCapable?selectionReason:'Kies een gitaarpartij.'),
     add('harmony-group:all','Akkoordbewerking zoeken','search',definition.guitarCapable,'Kies een gitaarpartij.'),
-    add('harmony-select:chords','Akkoorden selecteren','chords'),
+    add('harmony-select:chords','Akkoorden selecteren','chord-names'),
     add('harmony-select:notes','Noten selecteren','notes'),
-    add('select-all','Hele partij als matenbereik selecteren','selection-all'),
+    add('select-all','Hele partij als matenbereik selecteren','barline'),
     add('clear-selection','Selectie wissen','close',has,'Er is geen selectie om te wissen.'),
     add('tempo-add','Tempowissel toevoegen','tempo'),
     add('tempo-percent:80','Oefenen op 80% van het tempo','percent'),
@@ -3389,7 +3405,7 @@ function renderEnsembleView(view) {
     renderedEnsemble?.report.destroy();
     renderedEnsemble=null;
     try{
-      const tracks=arrangedPlaybackTracks().map(({arranged,settings})=>({score:arranged.score,settings,
+      const tracks=arrangedPlaybackTracks().map(({arranged,settings})=>({score:arranged.score,settings:{...settings,projectGenre:projectGenre(state.score)},
         ...(state.analysisVisible?{analysisBands:scoreTheoryBands(arranged.score,edited.score.measures)}:{})}));
       const report=renderEnsembleSheet(root,{tracks,activePartId:state.partId,width,height:view.parentElement.clientHeight,initialMeasure:(playbackFrame?.measure??state.measure+1)-1,...(state.analysisVisible?{analysisBand:scoreTheoryBand}:{})});
       renderedEnsemble={root,score,edited,settings,partStates,compact,width,report,analysis:state.analysisVisible};
@@ -3448,7 +3464,7 @@ function ensurePartSheet(){
   if(!sheet)return false;
   if(renderedSheet===sheet&&renderedScore===score&&renderedSettings===state.settings&&sheet.hasAttribute('data-analysis-layer')===showTheory&&sheet.hasAttribute('data-print-theory')===printTheory)return true;
   try{
-    sheetReport=renderSheet(sheet,score,{...state.settings,editable:true},{reuseEngraving:true,
+    sheetReport=renderSheet(sheet,score,{...state.settings,editable:true,projectGenre:projectGenre(state.score)},{reuseEngraving:true,
       ...(showTheory?{analysisBands:scoreTheoryBands(score),
         analysisBand:band=>scoreTheoryBand(band,{editable:!printTheory,printable:printTheory})}:{})});
     soloSystems=[];
@@ -3540,6 +3556,12 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     const body=$('.workspace-body');
     body.toggleAttribute('data-c-pane-open',state.compactPane);
     body.toggleAttribute('data-tool-detached',docking.isDetached(state.ribbonTab));body.dataset.dockArea='ribbon';body.toggleAttribute('data-ribbon-expanded',Boolean(state.ribbonExpanded));
+  const genre=projectGenre(state.score);
+  if(document.documentElement.dataset.genre!==genre){
+    setIconGenre(genre);
+    document.documentElement.dataset.genre=genre;
+    refreshUiIcons(document);
+  }
     body.toggleAttribute('data-panel-closed',!state.panelOpen);
     body.toggleAttribute('data-panel-open',state.panelOpen);
     body.toggleAttribute('data-outline-open',state.outlineOpen);

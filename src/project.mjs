@@ -18,6 +18,7 @@ import {CLICK_OFFSET_MS} from './practice.mjs';
 import {validPracticeMix} from './practice-mix.mjs';
 import {isTempoLadder} from './practice-tempo-ladder.mjs';
 import {sheetSizes} from './sheet-sizes.mjs';
+import {projectGenres} from './project-genre.mjs';
 
 const finite = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
 const text = value => typeof value === 'string' && value.length <= 1000;
@@ -131,6 +132,7 @@ function practiceIsValid(practice){
 /** @param {unknown} score @returns {import('./core/music-model.ts').Score} */
 export function verifyScore(score,{archived=false}={}) {
   validateScoreShape(score);
+  if(!optional(score,'projectGenre',choice(...projectGenres)))throw Error('Kies een geldig projectgenre.');
   verifyMeasureMetadata(score.measures);
   if(Object.hasOwn(score,'noteCompositionEdits')){
     const record=score.noteCompositionEdits;

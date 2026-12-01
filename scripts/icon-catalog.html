@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl" data-genre="standaard" data-interface-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitarist Companion · Iconenset 3</title>
+<style>
+/* APP_CSS */
+:root {
+  color-scheme: light;
+  --page: #e9e5da;
+  --panel: #fbf9f5;
+  --card: #fffdfa;
+  --border: #ded8ce;
+  --ink: #1d2226;
+}
+:root[data-interface-theme='dark'] {
+  color-scheme: dark;
+  --page: #22272d;
+  --panel: #282e34;
+  --card: #30373f;
+  --border: #4a5058;
+  --ink: #f1eee8;
+}
+:root[data-interface-theme='contrast'] {
+  color-scheme: dark;
+  --page: #0e131a;
+  --panel: #171d25;
+  --card: #1b2530;
+  --border: #d3dae2;
+  --ink: #fff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--page); font: 14px/1.35 system-ui, sans-serif; }
+header, main { padding: 18px 24px; }
+header { border-bottom: 1px solid var(--border); background: var(--panel); }
+h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.15; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 14px; }
+.controls label { display: grid; gap: 3px; font-weight: 650; }
+.controls :is(select,input,button) {
+  border: 1px solid var(--border); background: var(--card); color: var(--ink);
+  padding: 6px 9px; border-radius: 6px; font: inherit; min-height: 35px;
+}
+.controls :focus-visible { outline: 2px solid var(--genre-accent); outline-offset: 3px; }
+main { padding-top: 12px; }
+#status { margin: 0 0 8px; }
+#gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 5px; }
+.tile { padding: 4px 6px; min-height: 61px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); }
+.tile header { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: transparent; padding: 0; border: 0; }
+.tile h2 { font-size: 10px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.tile button { border: 0; border-radius: 2px; padding: 0 2px; background: transparent; color: var(--ink); font-size: 9px; }
+.tile button:focus-visible { outline: 2px solid var(--genre-accent); }
+.variants { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; background: var(--panel); border-radius: 4px; }
+.variants.single { grid-template-columns: 1fr; }
+.variant { display: grid; place-items: center; grid-template-rows: 34px 11px; min-width: 0; }
+.variant small { font-size: 9px; }
+.unavailable { color: var(--genre-accent); font-size: 11px; }
+@media(max-width:500px) { :is(main,header) { padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guitarist Companion · Iconenset 3</h1>
+  <div class="controls">
+    <label>Genre <select id="genre"></select></label>
+    <label>Thema <select id="theme">
+      <option value="light">Licht</option><option value="dark">Donker</option><option value="contrast">Hoog contrast</option>
+    </select></label>
+    <label>Maat <select id="size">
+      <option value="all">Alle maten</option><option value="16">16 px</option><option value="20">20 px</option>
+      <option value="24">24 px</option><option value="32">32 px</option>
+    </select></label>
+    <label>Categorie <select id="category"><option value="">Alle categorieën</option></select></label>
+    <label>Zoek <input id="query" type="search" autocomplete="off"></label>
+  </div>
+</header>
+<main><p id="status" role="status"></p><div id="gallery"></div></main>
+<script>
+/* APP_RENDERER */
+const select = id => document.getElementById(id);
+const sizes = [16,20,24,32];
+const sizeTokens = ['s','m','l','xl'];
+for (const name of ICON_GENRES) select('genre').add(new Option(ICON_GENRE_LABELS[name], name));
+for (const category of new Set(Object.values(categories))) select('category').add(new Option(category, category));
+
+function slot(name, genre, size) {
+  const drawing = size < iconMinSize(name)
+    ? `<span class="unavailable" title="Kleinste leesbare maat">≥${iconMinSize(name)}</span>`
+    : uiIcon(name, genre).replace('<svg ', `<svg data-size="${sizeTokens[sizes.indexOf(size)]}" `);
+  return `<span class="variant">${drawing}<small>${size} px</small></span>`;
+}
+
+function redraw() {
+  const genre = select('genre').value, theme = select('theme').value, size = select('size').value,
+    category = select('category').value, query = select('query').value.trim().toLowerCase();
+  document.documentElement.dataset.genre = genre;
+  document.documentElement.dataset.interfaceTheme = theme;
+  const names = UI_ICON_NAMES.filter(name => name.includes(query) && (!category || categories[name] === category));
+  const requested = size === 'all' ? sizes : [Number(size)];
+  select('status').textContent = `${ICON_GENRE_LABELS[genre]} · ${ICON_GENRE_THEMES[genre]} · ${names.length} iconen`;
+  select('gallery').innerHTML = names.map(name => `<article class="tile" data-catalog-icon="${name}">
+    <header><h2>${name}</h2><button type="button" data-export="${name}" aria-label="SVG downloaden · ${name}">SVG</button></header>
+    <div class="variants${requested.length === 1 ? ' single' : ''}">${requested.map(px => slot(name, genre, px)).join('')}</div>
+  </article>`).join('');
+}
+for (const id of ['genre','theme','size','category']) select(id).addEventListener('change', redraw);
+select('query').addEventListener('input', redraw);
+select('gallery').addEventListener('click', event => {
+  const name = event.target.closest('[data-export]')?.dataset.export;
+  if (!name) return;
+  const genre = select('genre').value;
+  const size = Math.max(Number(select('size').value) || 24, iconMinSize(name));
+  const width = size * iconWidth(name, genre) / 24;
+  const css = document.querySelector('style').textContent.split(':root {')[0];
+  const svg = uiIcon(name, genre)
+    .replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${size}" style="--icon-size:${size}px" `)
+    .replace('</svg>', `<style><![CDATA[${css}]]></style></svg>`);
+  const url = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${genre}-${name}.svg`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+redraw();
+</script>
+</body>
+</html>

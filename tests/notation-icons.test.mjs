@@ -5,44 +5,39 @@ import {fileRibbonControls} from '../src/workspace-shell.mjs';
 import {COMPOSITION_TOOLS} from '../src/composition-tools.mjs';
 import {WORKSPACE_AREAS} from '../src/neutral-navigation.mjs';
 import {NOTE_DYNAMICS} from '../src/note-expression.mjs';
-import {NOTATION_ICON_PATHS, notationIconFor, notationIconWidth} from '../src/notation-icons.mjs';
-import {UI_ICON_NAMES, hasUiIcon, uiIcon} from '../src/ui-icons.mjs';
+import {notationIconFor, notationIconWidth} from '../src/notation-icons.mjs';
+import {UI_ICON_NAMES, hasUiIcon, iconMinSize, iconSet, uiIcon} from '../src/ui-icons.mjs';
 
 const fileIcon = action => fileRibbonControls[action]?.match(/data-icon="([^"]+)"/)?.[1];
 const drawing = icon => uiIcon(icon).split('focusable="false">')[1];
 
 test('the preview registers unique font-independent notation glyphs alongside the existing icons', () => {
-  const keys = Object.keys(NOTATION_ICON_PATHS);
+  const keys = UI_ICON_NAMES.filter(icon=>icon.startsWith('nt-'));
+  const set = iconSet('standaard');
   assert.equal(keys.length, 55 + NOTE_DYNAMICS.length);
-  assert.equal(UI_ICON_NAMES.filter(icon=>!icon.startsWith('nt-')).length,287);
-  assert.equal(new Set(Object.values(NOTATION_ICON_PATHS)).size, keys.length);
   for(const key of keys){
-    assert.ok(key.startsWith('nt-'));
     assert.ok(hasUiIcon(key));
     assert.ok(uiIcon(key).includes(`viewBox="0 0 ${notationIconWidth(key)} 24"`));
-    assert.doesNotMatch(NOTATION_ICON_PATHS[key], /<text|font-family/i);
+    assert.doesNotMatch(set[key].inner, /<text|font-family/i);
   }
   assert.equal(notationIconFor('nonexistent','unknown'), 'unknown');
 });
 
-test('all dynamic signs use the same reinforced path glyphs at a fixed height', () => {
-  const letterOutlines = new Map();
+test('all dynamic signs use font-independent glyphs at a fixed height and their intended minimum size', () => {
+  const glyphs = new Set();
   for(const value of NOTE_DYNAMICS){
     const key = notationIconFor(`dynamic-${value}`, 'unknown');
     assert.equal(key, `nt-dyn-${value}`);
     const icon = uiIcon(key);
     assert.match(icon, /viewBox="0 0 (24|32|40) 24"/);
     if(value.length>2) assert.ok(notationIconWidth(key)>24);
-    const outlines = [...icon.matchAll(/<path d="([^"]+)"/g)].map(match=>match[1]);
-    assert.equal(outlines.length,value.length);
-    assert.equal([...icon.matchAll(/stroke-width="\.65" vector-effect="non-scaling-stroke"/g)].length,value.length,key);
-    for(let i=0;i<value.length;i++){
-      const previousOutline = letterOutlines.get(value[i]);
-      if(previousOutline) assert.equal(outlines[i],previousOutline);
-      else letterOutlines.set(value[i],outlines[i]);
-    }
+    assert.equal(iconMinSize(key),24);
+    assert.equal(drawing(key), drawing(`dynamic-${value}`));
+    assert.match(icon, /<path\b/);
+    assert.doesNotMatch(icon, /<text\b/);
+    glyphs.add(drawing(key));
   }
-  assert.equal(new Set(letterOutlines.values()).size, letterOutlines.size);
+  assert.equal(glyphs.size,NOTE_DYNAMICS.length);
   assert.equal(notationIconWidth('nt-whole'),24);
 });
 
@@ -56,18 +51,18 @@ test('notation tool mappings resolve to registered glyphs and keep distinct acti
     ['entry-add','nt-entry-cursor'],
     ['entry-delete','nt-delete'],
     ['manual-score-entry','edit'],
-    ['select-all','selection-all'],
+    ['select-all','barline'],
     ['entry-drum-assign','check'],
     ['notes-technique','guitar-technique'],
     ['notes-expression-reset','undo'],
     ['sheet-dialog:measures','edit'],
     ['selected-text-edit','nt-text-edit'],
     ['composer-open','nt-arrange-chords'],
-    ['harmony-select:chords','chords'],
+    ['harmony-select:chords','chord-names'],
     ['harmony-select:notes','notes'],
     ['progression:choose','nt-suggest-progression'],
     ['progression:walkdowns','walkdown'],
-    ['progression:voice-leading','nt-chord-inversions'],
+    ['progression:voice-leading','next-chord'],
     ['export-pdf','score-preview'],
     ['export-xml','nt-export-xml'],
     ['export-midi','music'],

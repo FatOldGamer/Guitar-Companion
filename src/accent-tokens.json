@@ -1,0 +1,32 @@
+{
+  "standaard": {
+    "light": "#3c6a98",
+    "dark": "#94b8db",
+    "contrast": "#78a5d2"
+  },
+  "akoestisch": {
+    "light": "#96571f",
+    "dark": "#e8a66d",
+    "contrast": "#e08d44"
+  },
+  "klassiek": {
+    "light": "#ac3e6c",
+    "dark": "#e5a1bd",
+    "contrast": "#dc87ab"
+  },
+  "blues": {
+    "light": "#475fbf",
+    "dark": "#a4b2ea",
+    "contrast": "#8c9ee4"
+  },
+  "jazz": {
+    "light": "#247363",
+    "dark": "#4cc7ae",
+    "contrast": "#47b29c"
+  },
+  "rock": {
+    "light": "#be3228",
+    "dark": "#f29e98",
+    "contrast": "#ee827a"
+  }
+}

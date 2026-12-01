@@ -1,6 +1,7 @@
 import { Renderer, Stave, StaveConnector, TabStave, StaveNote, TabNote, GhostNote, Voice, Formatter, Accidental, Dot, StaveTie, TabTie, Barline, Tuplet, Glyph, Beam, Stem, Articulation, Modifier, Ornament, Tremolo, GraceNote, GraceTabNote, GraceNoteGroup, ClefNote } from 'vexflow';
 import { GUITAR_TUNINGS, parseChord, pitchClass, planLines, planPages, voiceChord } from './arrangement.mjs';
 import { sourceAccidental, sourceSpelling } from './pitch-spelling.mjs';
+import { genrePitchText, sharpWrittenScore } from './project-genre.mjs';
 import { fineLabel, isNavigationLabel, navigationLabel, toCodaLabel } from './navigation.mjs';
 import {endingDisplay,endingKey,endingNumbers,hasEnding,validateEndingText} from './ending-data.mjs';
 import { validateBeamMetadata } from './beam-metadata.mjs';
@@ -349,6 +350,11 @@ export function signatureFor(score) {
   const [,name,minor] = tonic;
   const pitch = pitchClass(name);
   return Object.keys(fifths).find(signature => signature.endsWith('m') === Boolean(minor) && pitchClass(signature.replace(/m$/,'')) === pitch) || 'C';
+}
+function genreSignature(key,genre){
+  if(genre!=='rock')return signatureFor(key);
+  const signature=signatureFor({...key,key:genrePitchText(key.key,genre)});
+  return (fifths[signature]??0)<0?'C':signature;
 }
 
 export function writtenPitch(midi, signature, octaveShift = 0, spelling) {
@@ -1246,7 +1252,8 @@ const cachedSheetEngraving = new WeakMap();
 
 export function renderSheet(container, score, settings = {}, {reuseEngraving=false,analysisBands=null,analysisBand} = {}) {
   const soundingScore=score?.parts?.[0]?.measures?{...score,measures:score.parts[0].measures}:score;
-  score=scoreInWrittenPitch(soundingScore);
+  const genre=settings.projectGenre;
+  score=sharpWrittenScore(scoreInWrittenPitch(soundingScore),genre);
   const part = score?.parts?.[0];
   if (!part || !score.measures?.length) throw new Error('De partij bevat geen maten.');
   for(const measure of score.measures)validateEndingText(measure);
@@ -1312,15 +1319,15 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     while (chordIndex < chordsToPrint.length && chordsToPrint[chordIndex].beat < measure.start + measure.length - EPS) {
       const chord = chordsToPrint[chordIndex++];
       if (chord.beat + EPS < measure.start) continue;
-      const label = formatChordLabel(chord.symbol,style);
+      const label = genrePitchText(formatChordLabel(chord.symbol,style),genre);
       const grip = showInlineGrips ? grips.get(chord) : null;
       chords.push({ ...chord, editId:chord.editId, label, grip,
         width:Math.max(18,textWidth(canvas,label,chordFont(textSizes.chordSize,theme)) + 10,grip ? gripWidth : 0) });
     }
     const marks = techniqueMarks(segments,{staff}).map(mark => ({ ...mark, width:textWidth(canvas,mark.label,techFont(textSizes.techniqueSize,theme)) + 7 }));
-    const previousSignature = signatureFor(activeKey);
+    const previousSignature = genreSignature(activeKey,genre);
     if (measure.key) activeKey = { key:measure.key, mode:measure.mode };
-    const signature = instrument.percussion?'C':signatureFor(activeKey);
+    const signature = instrument.percussion?'C':genreSignature(activeKey,genre);
     const cancelSignature = index > 0 && previousSignature !== signature ? previousSignature : undefined;
     const base={segments,approximate,chords,marks,time,signature,cancelSignature,clef:instrument.clef,percussion:instrument.percussion,stringCount:instrument.stringCount,beams:planBeams(segments,measure)};
     const plan=chordOnly?base:engravingPlan(base,staffFrames[index],noteBuckets[index],measure);
@@ -1367,7 +1374,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   };
   const makeHeader = first => {
     const header = element('header','paper-head');
-    const keyName = score.key && `${score.key}${score.mode === 'minor' && !score.key.endsWith('m') ? ' mineur' : ''}`;
+    const keyName = score.key && genrePitchText(`${score.key}${score.mode === 'minor' && !score.key.endsWith('m') ? ' mineur' : ''}`,genre);
     const {edited,label:provenance}=scoreProvenance(score,settings);
     const details = [part.name,keyName,`${Number(Number(score.tempo || 90).toFixed(2))} BPM`,staff ? notationPitchDescription(part,settings) : '',
       showInlineGrips && part.capo ? `Capo ${part.capo}` : '',score.rhythmUnknown ? 'Ritme als leesindeling' : '',edited ? 'Bewerkte partij' : '',provenance];
@@ -1399,7 +1406,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     return header;
   };
   const legendItems = showChordLegend ? summarizeGrips(chordEvents,grips,settings.legendOrder)
-    .map(item=>({...item,label:formatChordLabel(item.symbol,style),...(item.fingers?{measureLabel:`Maat ${score.measures.findIndex(measure=>item.beat>=measure.start-EPS&&item.beat<measure.start+measure.length-EPS)+1}`}:{})})) : [];
+    .map(item=>({...item,label:genrePitchText(formatChordLabel(item.symbol,style),genre),...(item.fingers?{measureLabel:`Maat ${score.measures.findIndex(measure=>item.beat>=measure.start-EPS&&item.beat<measure.start+measure.length-EPS)+1}`}:{})})) : [];
   const makeBlock = (className, width, scale) => {
     const block = element('div',className);
     block.style.cssText = `width:${width}px;margin-inline:auto;zoom:${scale}`;
@@ -1792,7 +1799,8 @@ function compactEnsembleStaves(holders) {
 }
 
 function prepareEnsembleTrack({score,settings={}}, reference) {
-  const written=scoreInWrittenPitch(score),part=written.parts[0];
+  const genre=settings.projectGenre;
+  const written=sharpWrittenScore(scoreInWrittenPitch(score),genre),part=written.parts[0];
   const instrument=notationInstrument(part,settings),chordOnly=settings.notation==='chords';
   const style=Object.hasOwn(styles,settings.sheetStyle)?settings.sheetStyle:'standard';
   const theme={...styles[style],...notationFonts(settings)};
@@ -1804,7 +1812,7 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
   const chordBuckets=reference.map(()=>[]),textScale=.84;
   const native=part.measures??written.measures;
   const staffFrames=chordOnly?[]:planStaffClefs(part,native,reference,instrument,settings);
-  let nativeIndex=-1,chordIndex=0,activeKey={key:part.key??written.key,mode:part.mode??written.mode},lastSignature=signatureFor(activeKey);
+  let nativeIndex=-1,chordIndex=0,activeKey={key:part.key??written.key,mode:part.mode??written.mode},lastSignature=genreSignature(activeKey,genre);
   const measures=[],frames=[];
   for(const [index,bar] of reference.entries()){
     while(native[nativeIndex+1]?.start<=bar.start+EPS){
@@ -1814,14 +1822,14 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
     const source=native[nativeIndex],aligned=source&&nearBeat(source.start,bar.start)&&nearBeat(source.length,bar.length);
     const measure=aligned?{...source,numerator:bar.numerator,denominator:bar.denominator}:{start:bar.start,length:bar.length,numerator:bar.numerator,denominator:bar.denominator};
     measures.push(measure);
-    const signature=instrument.percussion?'C':signatureFor(activeKey);
+    const signature=instrument.percussion?'C':genreSignature(activeKey,genre);
     const previous=reference[index-1],time=!previous||previous.numerator!==bar.numerator||previous.denominator!==bar.denominator;
     frames.push({signature,cancelSignature:index&&signature!==lastSignature?lastSignature:undefined,clef:instrument.clef,time,
       percussion:instrument.percussion,stringCount:instrument.stringCount});
     lastSignature=signature;
     while(chords[chordIndex]?.beat<bar.start+bar.length-EPS){
       const chord=chords[chordIndex++];
-      if(chord.beat>=bar.start-EPS)chordBuckets[index].push({...chord,label:formatChordLabel(chord.symbol,style)});
+      if(chord.beat>=bar.start-EPS)chordBuckets[index].push({...chord,label:genrePitchText(formatChordLabel(chord.symbol,style),genre)});
     }
   }
   const cached=[];

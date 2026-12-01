@@ -55,7 +55,7 @@
   .scope-switch button,.builder-mode-switch button { background:none; border:1px solid transparent; border-radius:5px; min-height:33px; font:inherit; padding:5px 9px; color:#677586; cursor:pointer; flex:1; }
   .scope-switch button[aria-pressed="true"],.builder-mode-switch button[aria-pressed="true"] { background:#fff; color:#22578f; box-shadow:0 1px 4px #22334412; border-color:#dae2eb; }
   .inversion-choice { margin:10px 0; }
-  .inversion-choice .ui-icon { width:17px; height:17px; color:#71839a; }
+  .inversion-choice .ui-icon { width:17px; height:17px; }
   .companion-shell .grip-result { font-size:11px; color:#50657a; line-height:1.5; margin:15px 0 8px; min-height:17px; }
   .grip-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
   .grip-gallery>div { min-width:0; border:1px solid #e2e7ee; border-radius:7px; padding:8px; background:#fafbfd; }
@@ -81,7 +81,7 @@
   .builder-heading>div { display:flex; align-items:center; gap:12px; }
   .home-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:19px; }
   .home-choice { display:flex; align-items:flex-start; flex-direction:column; gap:9px; min-height:177px; padding:25px; border:1px solid #d8e0e8; border-radius:13px; background:#fff; color:#25303c; cursor:pointer; text-align:left; box-shadow:0 3px 10px #1d2c3c04; }
-  .home-choice .ui-icon { color:#3c6e9d; width:29px; height:29px; margin-bottom:12px; }
+  .home-choice .ui-icon { width:29px; height:29px; margin-bottom:12px; }
   .home-choice strong { font-size:19px; font-weight:650; }
   .home-choice span { color:#718091; font-size:12px; }
   .home-choice:hover,.home-choice.chosen { border-color:#85a8cb; background:#f8fbff; box-shadow:0 4px 15px #1f4d7920; }

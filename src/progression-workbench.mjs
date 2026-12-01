@@ -1,4 +1,5 @@
-import {uiIcon} from './ui-icons.mjs';
+import {uiIcon,ICON_GENRE_LABELS} from './ui-icons.mjs';
+import {genrePitchText} from './project-genre.mjs';
 import {CHORD_DURATIONS,chordDurationBeats,chordDurationText} from './chord-builder-model.mjs';
 import {durationGlyph,durationTrack} from './composer-ui.mjs';
 import {createProgressionSession,PROGRESSION_CATEGORIES,validateProgressionModel,editProgressionModel,proposeProgressions,progressionChanged,arrangementGripApplicationGroups,arrangementGripReview,arrangementGripSuggestions,validateArrangementCustomGrip,contextWithMaterializedProgression} from './progression-model.mjs';
@@ -22,6 +23,7 @@ const cardDurationOptions=[...CHORD_DURATIONS.map(d=>[d.id,durationIcon(d.durati
 const customDuration=value=>{const preset=CHORD_DURATIONS.find(d=>Math.abs(d.beats-chordDurationBeats(value))<1e-7);return preset?.id??'custom';};
 const shortDuration=value=>`${Number(chordDurationBeats(value).toFixed(3))} kwarttellen`;
 const firstError=error=>String(error?.message??error??'');
+const genreNames={any:'Vrij',jazz:'Jazz',blues:'Blues',rock:'Rock',acoustic:'Akoestisch',classical:'Klassiek'};
 const compactRoute=names=>names.length>8?[...names.slice(0,6),'…',names.at(-1)]:names;
 function proposalRoute(candidate){
   const bass=candidate.connection?.bassLine;
@@ -72,7 +74,7 @@ export function openProgressionWorkbench(context,actions={}){
   const session=createProgressionSession(context),trigger=document.activeElement,modal=document.createElement(inline?'section':'dialog');
   modal.className=inline?'progression-dialog progression-inline':'modal progression-dialog';modal.setAttribute('aria-labelledby','progression-title');
   const alias={walkdown:'walkdowns',voicelead:'voice-leading'},initial=alias[context.initialCategory]??context.initialCategory;
-  const state={category:PROGRESSION_CATEGORIES.some(c=>c.id===initial)?initial:null,model:session.model,options:{genre:'any',family:context.settings?.family??'auto',bassMode:'any',connectionKind:'walkdown',allowChromatic:true},history:[],future:[],selected:'original',explicitOriginal:false,results:null,error:'',busy:false,preview:'proposal',comparison:false,selectedBars:new Set(),cardMeasure:0,division:'whole',invalidFields:new Map(),draftValues:new Map()};
+  const state={category:PROGRESSION_CATEGORIES.some(c=>c.id===initial)?initial:null,model:session.model,options:{genre:context.projectGenre??'any',family:context.settings?.family??'auto',bassMode:'any',connectionKind:'walkdown',allowChromatic:true},history:[],future:[],selected:'original',explicitOriginal:false,results:null,error:'',busy:false,preview:'proposal',comparison:false,selectedBars:new Set(),cardMeasure:0,division:'whole',invalidFields:new Map(),draftValues:new Map()};
   state.step=context.initialStep??'range';
   const capo=context.edited.part.capo??context.settings?.capo??0,openingFret=Number(context.settings?.neckPosition);
   Object.assign(state.options,{gripMode:'smart',neckPosition:Number.isFinite(openingFret)&&openingFret>0?openingFret+capo:'auto'});
@@ -168,7 +170,7 @@ export function openProgressionWorkbench(context,actions={}){
   function conditions(){
     const options=state.options;
     return `<aside class="progression-options"><h3>${uiIcon('settings')}Wensen</h3>
-      ${select('genre','Stijl',options.genre,[['any','Vrij'],['jazz','Jazz'],['blues','Blues'],['rock','Rock'],['acoustic','Akoestisch'],['classical','Klassiek']])}
+      ${context.projectGenre?`<p class="progression-genre">${uiIcon('genre')} ${esc(ICON_GENRE_LABELS[context.displayGenre]??genreNames[options.genre])} · projectgenre</p>`:select('genre','Stijl',options.genre,Object.entries(genreNames))}
       ${state.category==='walkdowns'?select('connectionKind','Lijn',options.connectionKind,[['walkdown','Dalend'],['walkup','Stijgend'],['target','Benadering doel'],['line-cliche','Mineurlijn'],['turnaround','Turnaround']])+`<label class="progression-check"><input name="allowChromatic" type="checkbox" ${options.allowChromatic?'checked':''}><span>Chromatische stappen</span></label>`:''}
       ${state.category==='walkdowns'&&actions.advancedWalkdown?'<button type="button" class="button" data-p-action="advanced-walkdown">Uitgebreide baslijn</button>':''}
       <details class="progression-preferences" ${state.step==='preferences'?'open':''}><summary>Greepvoorkeur</summary>${select('family','Greep',options.family,[['auto','Vrij'],['open','Open'],['barre','Barré'],['power','Power'],['shell','Shell']])}${options.family==='shell'?'<p>De gewone kwint kan vervallen. Terts en aanwezige septiem blijven bepalend.</p>':options.family==='power'?'<p>De terts vervalt bewust. De greep bepaalt zelf geen majeur of mineur. Uitgebreide karaktertonen worden niet gewist.</p>':''}${select('bassMode','Bas',options.bassMode,[['any','Elke akkoordtoon'],['root','Grondtoon onderaan']])}${select('neckPosition','Positie op de hals',options.neckPosition??'auto',[['auto','Vrij'],...Array.from({length:24},(_,i)=>[String(i+1),`Rond fret ${i+1}`])])}</details>
@@ -291,7 +293,7 @@ export function openProgressionWorkbench(context,actions={}){
     const chips=gallery.groups.map((group,index)=>{
       const stateName=gripGroupStatus(group,gallery),title=`${group.symbol} · ${labels[stateName]}`;
       const mark=stateName==='chosen'?'check':stateName==='skipped'?'harmony-omit':'chevron-down';
-      return `<button type="button" class="button" data-p-action="gallery:group:${index}" data-p-grip-state="${stateName}" ${index===gallery.active?'aria-current="true"':''} title="${esc(title)}" aria-label="${esc(title)}">${esc(group.symbol)}${uiIcon(mark)}</button>`;
+      return `<button type="button" class="button" data-p-action="gallery:group:${index}" data-p-grip-state="${stateName}" ${index===gallery.active?'aria-current="true"':''} title="${esc(genrePitchText(title,context.displayGenre))}" aria-label="${esc(genrePitchText(title,context.displayGenre))}">${esc(genrePitchText(group.symbol,context.displayGenre))}${uiIcon(mark)}</button>`;
     }).join('');
     const previous=galleryKeyAttributes('Vorig akkoord','gallery:previous');
     const next=galleryKeyAttributes('Volgend akkoord','gallery:next');
@@ -306,9 +308,9 @@ export function openProgressionWorkbench(context,actions={}){
   }
   function galleryGripCard(group,index,grip,choice,gallery,selected){
     const pressed=selected?(!selected.custom||selected.existing)&&same(selected.frets,grip.frets):Boolean(grip.configuredCount);
-    const title=`${group.symbol} · ${grip.frets.map(fret=>fret??'×').join(' ')} · Bas ${grip.bassName}${grip.configuredCount?` · Ingesteld bij ${grip.configuredCount}×`:''}`;
+    const title=genrePitchText(`${group.symbol} · ${grip.frets.map(fret=>fret??'×').join(' ')} · Bas ${grip.bassName}${grip.configuredCount?` · Ingesteld bij ${grip.configuredCount}×`:''}`,context.displayGenre);
     const keys=galleryKeyAttributes(title,`gallery:choose-${choice+1}`,'gallery:confirm');
-    return `<button type="button" class="button" data-p-action="arrangement-grip:${index}:${choice}" data-p-arrangement-grip aria-pressed="${pressed}" title="${esc(keys.title)}" aria-keyshortcuts="${esc(keys.aria)}" aria-label="${esc(title)}">${renderGripDiagram(group.symbol,grip,gallery.context)}<span>Bas ${esc(grip.bassName)}</span></button>`;
+    return `<button type="button" class="button" data-p-action="arrangement-grip:${index}:${choice}" data-p-arrangement-grip aria-pressed="${pressed}" title="${esc(keys.title)}" aria-keyshortcuts="${esc(keys.aria)}" aria-label="${esc(title)}">${renderGripDiagram(group.symbol,grip,gallery.context)}<span>Bas ${esc(genrePitchText(grip.bassName,context.displayGenre))}</span></button>`;
   }
   function galleryGripGroup(group,index,gallery,review){
     const selected=gallery.selected.get(group.id),custom=gallery.custom.get(group.id),open=gallery.open.has(index);
@@ -318,7 +320,7 @@ export function openProgressionWorkbench(context,actions={}){
     const recap=picked?`<span class="progression-grip-recap" data-p-grip-recap>${renderGripDiagram(group.symbol,picked,gallery.context)}</span>`:'';
     const customLabel=`Aangepaste greep voor ${group.symbol}`;
     return `<details data-p-arrangement-group="${index}" ${open?'open':''}>
-      <summary><strong>${esc(group.symbol)}</strong><small>${group.occurrences.length}×</small>${gripGroupOutcome(review.details.get(group.id))}${open?'':recap}${uiIcon(open?'chevron-up':'chevron-down')}</summary>
+      <summary><strong>${esc(genrePitchText(group.symbol,context.displayGenre))}</strong><small>${group.occurrences.length}×</small>${gripGroupOutcome(review.details.get(group.id))}${open?'':recap}${uiIcon(open?'chevron-up':'chevron-down')}</summary>
       ${group.reason?`<p class="progression-unavailable">${esc(group.reason)}</p>`:''}
       <div class="progression-song-grip-options">${candidates}${group.occurrences.length?`<button type="button" class="button progression-grip-custom" data-p-action="arrangement-grip-custom:${index}" aria-pressed="${Boolean(selected?.custom&&!selected.existing)}" title="${esc(customLabel)}" aria-label="${esc(customLabel)}">${custom?renderGripDiagram(group.symbol,custom,gallery.context):uiIcon('edit')}<span>Aangepast</span></button>`:''}</div>
     </details>`;

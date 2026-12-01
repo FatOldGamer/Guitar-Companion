@@ -1,0 +1,59 @@
+@import './icon-genre-tokens.css';
+
+svg.ui-icon[data-genre][data-icon] {
+  --icon-min-size: 16px;
+  --icon-aspect: 1;
+  --icon-render-size: max(var(--icon-size, 20px), var(--icon-min-size));
+  --icon-stroke-auto: calc(
+    1.5px +
+    clamp(0px, (var(--icon-render-size) - 20px) * .0625, .25px) +
+    clamp(0px, (var(--icon-render-size) - 24px) * .03125, .25px)
+  );
+  --icon-screen-stroke: calc(var(--icon-stroke, var(--icon-stroke-auto)) * var(--genre-k, 1));
+  height: var(--icon-render-size) !important;
+  width: calc(var(--icon-render-size) * var(--icon-aspect)) !important;
+  flex: none !important;
+  color: inherit !important;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-screen-stroke) !important;
+}
+
+.ui-icon[data-min-size='20'] { --icon-min-size: 20px !important; }
+.ui-icon[data-min-size='24'] { --icon-min-size: 24px !important; }
+.ui-icon[data-icon-width='32'] { --icon-aspect: 1.3333333333 !important; }
+.ui-icon[data-icon-width='40'] { --icon-aspect: 1.6666666667 !important; }
+
+.ui-icon[data-size='s'] { --icon-size: 16px; }
+.ui-icon[data-size='m'] { --icon-size: 20px; }
+.ui-icon[data-size='l'] { --icon-size: 24px; }
+.ui-icon[data-size='xl'] { --icon-size: 32px; }
+
+.ui-icon[data-genre] :is(path, circle, ellipse, rect, line, polyline, polygon) {
+  vector-effect: non-scaling-stroke;
+}
+
+.ui-icon[data-genre='rock'] {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 4;
+}
+
+.ui-icon[data-genre] .gi-h {
+  stroke-width: calc(var(--icon-screen-stroke) * 1.9);
+}
+.ui-icon[data-genre] .gi-h * { fill: none; }
+
+:where(.primary, .d5-station, .genre-choice, [data-genre-choice]) {
+  --icon-size: 24px;
+}
+
+:where([role='menu'], .command-search-results, .command-result, .d5-palette-results) {
+  --icon-size: 16px;
+}
+
+:root[data-genre] button:not(.primary):is([aria-pressed='true'], [aria-current='step']):has(> svg.ui-icon[data-genre]) {
+  color: var(--genre-accent);
+}
+
+:where(button:disabled, button[aria-disabled='true']):has(> svg.ui-icon[data-genre]) { opacity: .45; }
