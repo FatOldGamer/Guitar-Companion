@@ -1,20 +1,25 @@
 {
   "name": "guitarist-companion",
   "productName": "Guitarist Companion",
-  "version": "0.6.0-c.4",
-  "displayVersion": "0.6c.4",
+  "version": "0.6.0-c.5",
+  "displayVersion": "0.6c.5",
   "private": true,
   "description": "Gitaarpartijen vinden, bewerken, spelen en afdrukken",
   "author": "Guitarist Companion",
   "type": "module",
   "main": "desktop/main.cjs",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build --configLoader native",
     "dev": "vite --host 127.0.0.1",
     "start": "electron .",
     "test": "node --test tests/*.test.mjs",
-    "test:desktop": "node tests/desktop.cjs",
-    "portable": "node scripts/package.mjs"
+    "test:desktop": "node scripts/test-desktop.mjs",
+    "portable": "node scripts/package.mjs",
+    "typecheck": "tsc --project tsconfig.json",
+    "check:lint": "eslint --suppressions-location audit/eslint-suppressions.json src desktop",
+    "check:imports": "depcruise --config audit/dependencies.cjs src desktop",
+    "check:format": "prettier --check --no-error-on-unmatched-pattern \"src/{core,renderer}/**/*.{mjs,ts}\" desktop/ipc-contracts.cjs",
+    "check": "npm run typecheck && npm run check:lint && npm run check:imports && npm run check:format && npm test"
   },
   "dependencies": {
     "@coderline/alphatab": "^1.9.0",
@@ -28,11 +33,19 @@
     "vexflow": "4.2.5"
   },
   "devDependencies": {
+    "@typescript-eslint/parser": "8.74.0",
+    "dependency-cruiser": "17.3.2",
     "electron": "^45.2.3",
     "electron-builder": "^26.18.0",
+    "eslint": "10.16.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
     "vite": "^7.2.2"
   },
   "overrides": {
     "minimatch@>=7.0.0 <11.0.1": "11.0.1"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

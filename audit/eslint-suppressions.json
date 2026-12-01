@@ -1,0 +1,426 @@
+{
+  "desktop/main.cjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "desktop/omr-book.cjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "desktop/pdf-chords.cjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "desktop/pdf-info.cjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "desktop/pdf-raster-worker.cjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "desktop/pdf-raster.cjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "desktop/public-requests.cjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "desktop/recent-projects.cjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "desktop/tool-windows.cjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/arrangement.mjs": {
+    "complexity": {
+      "count": 12
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/chord-builder-model.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/chord-inspector.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/composition-model.mjs": {
+    "complexity": {
+      "count": 9
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/composition-operations.mjs": {
+    "complexity": {
+      "count": 6
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/composition-session.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/composition-tools.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/custom-grip-board.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/custom-grip-model.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/edit-history.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/editor-preview.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/ensemble-sheet.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/export.mjs": {
+    "complexity": {
+      "count": 7
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/grip-fingering.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/harmony-connections.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/harmony-explorer.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/harmony-material.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/harmony-preferences.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/harmony-session.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/harmony-theory.mjs": {
+    "complexity": {
+      "count": 7
+    }
+  },
+  "src/harmony-tools.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/harmony-visuals.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/harmony-voicings.mjs": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/harmony-workbench.mjs": {
+    "complexity": {
+      "count": 11
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/input-check.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/instrument-audio.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/instruments.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/main.mjs": {
+    "complexity": {
+      "count": 37
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 5
+    }
+  },
+  "src/manual-score-entry.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/materialization-context.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/neutral-navigation.mjs": {
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/notation.mjs": {
+    "complexity": {
+      "count": 15
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 4
+    }
+  },
+  "src/note-entry.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/note-expression.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/output-dialog.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/parts-workspace.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/practice-expression-events.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/practice-lookahead.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/practice-tone-effects.mjs": {
+    "complexity": {
+      "count": 3
+    }
+  },
+  "src/practice.mjs": {
+    "complexity": {
+      "count": 8
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "src/progression-model.mjs": {
+    "complexity": {
+      "count": 10
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "src/progression-workbench.mjs": {
+    "complexity": {
+      "count": 8
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/project.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/recognized-lead-sheet.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/recognized-measures.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/scan-preview.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/score-theory.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/source-comparison.mjs": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/source-notation.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/sources.mjs": {
+    "complexity": {
+      "count": 15
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "src/staff-clefs.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/strumming-ui.mjs": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/tempo-line.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/tempo-model.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/tool-window.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/verified-pdf.mjs": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "src/workspace-docking.mjs": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/workspace-focus.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/workspace-model.mjs": {
+    "complexity": {
+      "count": 2
+    }
+  }
+}
