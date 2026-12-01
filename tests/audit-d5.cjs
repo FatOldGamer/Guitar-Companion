@@ -192,11 +192,13 @@ async function runAuditD5({win,app,dialog,output}){
         const project=path.join(output,'bronproject.guitarist');
         await fs.copyFile(source,project);
         dialog.showOpenDialog=async()=>({canceled:false,filePaths:[project]});
+        const title=get('.workspace-title h1')+'?.textContent';
+        const opened=title+'!=='+JSON.stringify(await evalJs(title));
         await click(action('d5-project-menu'));
         await click('dialog[open] [value=open-project]');
-        await until('Boolean(document.querySelector("dialog[open] [value=open]")) || document.querySelectorAll("#part-tabs [role=tab]").length===4','Project wordt geopend');
+        await until('Boolean(document.querySelector("dialog[open] [value=open]")) || ('+opened+'&&Boolean('+title+'))','Project wordt geopend');
         if(await evalJs('Boolean(document.querySelector("dialog[open] [value=open]"))'))await click('dialog[open] [value=open]');
-        await until('document.querySelectorAll("#part-tabs [role=tab]").length===4','De vier partijen zijn geladen');
+        await until(opened+'&&document.querySelectorAll("#part-tabs [role=tab]").length===4','De vier partijen uit het project zijn geladen');
         await station('sources');
         await until('Boolean(document.querySelector("[data-d5-original-rendered]"))','De originele PDF is gerenderd',24000);
         assert.equal(await evalJs('document.querySelector("#music-sheet").getAttribute("aria-label")'),'Herkende partij');
