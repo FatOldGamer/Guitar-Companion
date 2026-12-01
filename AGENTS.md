@@ -15,6 +15,7 @@ Installeer met `npm ci` op Node.js 22.18 of nieuwer. Windows-portables gebruiken
 | `npm run test:desktop -- --accept-audit-d5` | Vijf werkplekken, bladbediening, broncontrole en PDF/WAV-export |
 | `npm run test:desktop -- --accept-audit-d6` | Vervolgcontrole van partijbalk, Akkoorden, Uitvoer, bronherkenning en oefenpercentages |
 | `npm run test:desktop -- --accept-audit-d7` | Live vervolgcontrole van TAB, de mixer met vier partijen en de gekoppelde bronselectie |
+| `npm run test:desktop -- --accept-audit-d8` | Vergelijk ook bronakkoorden en controleer herkenningspartijen en behoud van broncontrole |
 | `npm run portable` | Windows-portable bouwen. Gebruikt de gecontroleerde Audiveris- en Poppler-mappen in `.local` |
 
 De lokale muziekproeven voor Antibes en lange oefenlussen draaien als `GC_ANTIBES_PROJECT` en `GC_LONG_PRACTICE_PROJECT` naar de overeenkomstige projectbestanden wijzen. De proeven voor variant D gebruiken `GC_D5_PDF_PROJECT`, een `.guitarist` met vier partijen en een PDF als bron voor de eerste partij. De vervolgcontrole gebruikt ook `GC_D6_SCAN_PDF`, de tweepagina-scan Amazing Grace uit de audit. Testkopieën, installaties en distributies horen buiten Git.

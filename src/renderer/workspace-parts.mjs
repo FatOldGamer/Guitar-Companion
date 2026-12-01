@@ -133,7 +133,7 @@ async function chooseInstrumentPart(
 }
 
 async function configurePart(partId, services) {
-  const { getPartContext, adoptPartsWorkspace, workspaceDocument } = services;
+  const { getPartContext, adoptPartsWorkspace, workspaceDocument, sourceReviewOpen } = services;
   const { score } = getPartContext();
   const existing = partId ? score.parts.find((p) => p.id === partId) : null;
   const config = await chooseInstrumentPart(
@@ -148,7 +148,9 @@ async function configurePart(partId, services) {
   if (!config) return;
   const { instrument: kind, program: p } = config;
   if (!existing) {
-    adoptPartsWorkspace(addWorkspacePart(workspaceDocument(), config), { label: 'Instrumentpartij toevoegen' });
+    const preserveReview = sourceReviewOpen();
+    const next = addWorkspacePart(workspaceDocument(), { ...config, activate: !preserveReview });
+    adoptPartsWorkspace(next, { label: 'Instrumentpartij toevoegen', preserveReview });
     return;
   }
   const next = workspaceDocument(),

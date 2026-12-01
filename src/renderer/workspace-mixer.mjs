@@ -5,7 +5,7 @@ import { practiceMix, monitoredPracticeMix } from '../practice-mix.mjs';
 import { practiceEqView, bindPracticeEq, practiceEqSummary } from '../practice-eq-ui.mjs';
 import { PracticeSession, planPractice } from '../practice.mjs';
 import { harmonyAuditionScore } from '../harmony-session.mjs';
-import { partSymbol } from '../workspace-shell.mjs';
+import { partDisplayNames, partSymbol } from '../workspace-shell.mjs';
 import { uiIcon } from '../ui-icons.mjs';
 
 function recordingDetails(recording, escape) {
@@ -94,17 +94,18 @@ function mixRange(id, kind, label, value, min, max, shown) {
 function mixerView(services) {
   const { action, escape, iconAction, state } = services;
   const monitor = partMonitoring(services);
+  const names = partDisplayNames(state.score.parts);
   return state.score.parts
-    .map((part) => {
+    .map((part, index) => {
       const id = escape(encodeURIComponent(part.id)),
-        name = escape(part.name),
+        name = escape(names[index]),
         preset = mixerPreset(services, part);
       const sample = escape(recordingBank(preset)?.name ?? preset.name);
       const { volume, pan, muted } = practiceMix(mixerPractice(services, part.id)?.mix);
       const { solo, suppressed } = monitor.get(part.id);
       return `<section class="mixer-row" data-mixer-row="${id}" ${muted || suppressed ? 'data-muted' : ''} ${part.id === state.partId ? 'data-active-part' : ''}>
       <div class="mixer-row-heading">${partSymbol(part)}<div><strong title="${name}">${name}</strong><small title="${sample}">${sample}</small></div>
-        ${iconAction('mix-mute:' + id, `Dempen · ${part.name}`, muted || suppressed ? 'mute' : 'volume', `aria-pressed="${muted}"`)}
+        ${iconAction('mix-mute:' + id, `Dempen · ${names[index]}`, muted || suppressed ? 'mute' : 'volume', `aria-pressed="${muted}"`)}
         <button type="button" class="button" data-action="mix-solo:${id}" aria-pressed="${solo}" aria-label="Solo · ${name}" title="Solo · ${name}">S</button>
       </div>
       ${mixRange(id, 'volume', 'Volume', volume, 0, 200, `${volume}%`)}${mixRange(id, 'pan', 'Balans', pan, -100, 100, panLabel(pan))}
@@ -153,12 +154,12 @@ function mixSliderChanged(services, control, commit) {
 
 async function partVolume(services, partId) {
   const { dialog, escape, state } = services;
-  const part = state.score.parts.find((row) => row.id === partId);
-  if (!part) return;
+  const index = state.score.parts.findIndex((row) => row.id === partId);
+  if (index < 0) return;
   const { volume, pan } = practiceMix(mixerPractice(services, partId)?.mix),
     id = escape(encodeURIComponent(partId));
   const waiting = dialog({
-    title: `Volume en balans · ${part.name}`,
+    title: `Volume en balans · ${partDisplayNames(state.score.parts)[index]}`,
     body: `<div class="c-part-volume">${mixRange(id, 'volume', 'Volume', volume, 0, 200, `${volume}%`)}${mixRange(id, 'pan', 'Balans', pan, -100, 100, panLabel(pan))}</div>`,
     buttons: [['cancel', 'Gereed', true]],
   });
@@ -174,12 +175,13 @@ async function partVolume(services, partId) {
 
 async function mixerProperties(services, partId) {
   const { dialog, escape, player, render, state } = services;
-  const part = state.score.parts.find((row) => row.id === partId);
-  if (!part) return;
+  const index = state.score.parts.findIndex((row) => row.id === partId);
+  if (index < 0) return;
+  const part = state.score.parts[index];
   const current = mixerPreset(services, part),
     mix = practiceMix(mixerPractice(services, partId)?.mix);
   const waiting = dialog({
-    title: `Klank · ${part.name}`,
+    title: `Klank · ${partDisplayNames(state.score.parts)[index]}`,
     body: `<div data-mixer-properties>${recordingSelector(current.id, { details: recordingDetails(recordingBank(current), escape) })}<div class="sample-preview"><button type="button" class="button icon-button" data-sample-play aria-label="Beluister de geselecteerde opname" title="Beluister opname" ${state.playing ? 'disabled' : ''}>${uiIcon('volume')}</button><span data-sample-status role="status"></span></div><details class="eq-disclosure" data-eq-disclosure><summary><span data-eq-miniature>${practiceEqSummary(mix)}</span>Equalizer</summary>${practiceEqView(mix)}</details></div>`,
     buttons: [
       ['cancel', 'Annuleren'],

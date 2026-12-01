@@ -88,7 +88,7 @@ async function checkChordLayout({evalJs,screenshot},compact=false){
   return layout;
 }
 
-async function checkChordScoreInView({evalJs,until,screenshot}){
+async function checkChordScoreInView({evalJs,until,screenshot}, screenshotName='d7-noten-en-tab'){
   const layout=`(()=>{
     const stage=document.querySelector('#d5-workspace-content .d5-chord-stage');
     const part=document.querySelector('#sheet .music-bar[data-measure-index="'+stage.dataset.scoreMeasure+'"]');
@@ -107,7 +107,7 @@ async function checkChordScoreInView({evalJs,until,screenshot}){
   const result=await evalJs(layout);
   assert.ok(result.aligned,JSON.stringify(result));
   assert.equal(result.zoom,'fit');
-  await screenshot('d7-noten-en-tab');
+  await screenshot(screenshotName);
   return result;
 }
 
@@ -175,7 +175,52 @@ async function checkLinkedSource({wc,click,evalJs,until,action,screenshot}, issu
   return {firstMeasure:4,linkedOriginalPage:1,switchedOriginalPage:2,manualMarkerRestored:true};
 }
 
-async function checkScanReview(controls,{liveFollowup=false}={}){
+async function checkChordReviewAndParts({click,until,evalJs,screenshot,action,station}){
+  await until('document.querySelector("[data-d5-source-measure-count]")?.textContent.includes("13 maten")&&document.querySelector("[data-d5-source-measure-count]").textContent.includes("21 maten")','De bron en herkenning tonen verschillende maatgetallen');
+  const comparisons=[];
+  for(const [index,symbol] of [[5,'D7'],[7,'G']]){
+    const row='.d5-source-issues '+action('d5-source:measure:'+index);
+    await until(`document.querySelector(${JSON.stringify(row)})?.textContent.includes(${JSON.stringify('heeft '+symbol)})`,'Het gedrukte akkoord staat bij de twijfelmaat');
+    await click(row);
+    await until(`Boolean(document.querySelector('#sheet [data-measure-index="${index}"][data-d5-source-selected]'))`,'De vergeleken maat staat uitgelicht');
+    comparisons.push(await evalJs('document.querySelector('+JSON.stringify(row)+').textContent.trim().replace(/ +/g," ")'));
+  }
+  await screenshot('d13-akkoordcontrole');
+  await click('.d5-source-issues '+action('d5-source:measure:3'));
+  await click('#tool-panel '+action('d5-source:checked:3'));
+  const reviewStatus=()=>evalJs('document.querySelector(".d5-source-progress")?.textContent.trim()??""');
+  const before=await reviewStatus();
+  assert.match(before,/1 van 21 maten bekeken/);
+  const current=await evalJs('document.querySelector("#part-tabs [data-current-part]")?.dataset.action');
+  await click('#part-tabs '+action('part-add'));
+  await until('Boolean(document.querySelector("dialog[open] [name=partName]"))','Naam van de extra partij');
+  await evalJs(`document.querySelector('dialog[open] [name=partName]').value='Klassieke gitaar · lange begeleidingslijn';true`);
+  await click('dialog[open] [value=apply]');
+  await until('document.querySelectorAll("#part-tabs [role=tab]").length===3','De extra partij is toegevoegd');
+  assert.equal(await evalJs('document.querySelector("#workspace").dataset.station'),'sources');
+  assert.equal(await evalJs('document.querySelector("#part-tabs [data-current-part]")?.dataset.action'),current);
+  assert.equal(await reviewStatus(),before);
+  assert.ok(await evalJs('Boolean(document.querySelector("[data-d5-source-marker]:not([hidden])"))'),'De eerder aangewezen bronmaat blijft zichtbaar.');
+  await screenshot('d16-controle-behouden');
+  await click('#part-tabs '+action('ensemble-view'));
+  await station('practice');
+  await until('document.querySelectorAll("#tool-panel .mixer-row").length===3&&document.querySelectorAll("#ensemble-view .ensemble-track-name").length>=3','De drie partijen staan in de mixer en de partijkolom');
+  const names=await evalJs(`(()=>{
+    const mixer=[...document.querySelectorAll('#tool-panel .mixer-row-heading strong')].map(el=>el.textContent);
+    const tracks=[...document.querySelectorAll('#ensemble-view .ensemble-track-name')].slice(0,3).map(el=>el.title);
+    const word=[...document.querySelectorAll('#ensemble-view .ensemble-track-word')].find(el=>el.textContent==='begeleidingslijn');
+    if(!word)return {mixer,tracks,wordKept:false};
+    const style=getComputedStyle(word),box=word.getBoundingClientRect(),lineHeight=parseFloat(style.lineHeight);
+    return {mixer,tracks,wordKept:style.whiteSpace==='nowrap'&&style.textOverflow==='ellipsis'&&box.height<=lineHeight+1&&box.width<=word.parentElement.clientWidth+1};
+  })()`);
+  assert.deepEqual(names.mixer.slice(0,2),['Voice · 1','Voice · 2']);
+  assert.deepEqual(names.tracks,names.mixer);
+  assert.ok(names.wordKept,JSON.stringify(names));
+  await screenshot('d14-d15-partijnamen');
+  return {comparisons,printedMeasures:13,recognizedMeasures:21,checkedCountPreserved:1,sourcePartPreserved:true,...names};
+}
+
+async function checkScanReview(controls,{liveFollowup=false,latestFollowup=false}={}){
   const {click,until,evalJs,screenshot,action,station,dialog,output}=controls;
   const source=process.env.GC_D6_SCAN_PDF;
   assert.ok(source,'De Windows-proef heeft de Amazing Grace-PDF nodig.');
@@ -218,7 +263,8 @@ async function checkScanReview(controls,{liveFollowup=false}={}){
       await until('document.querySelector('+JSON.stringify(issue)+')?.getAttribute("aria-current")==="true"','Selectie springt naar maat 4');
     }
     await screenshot('d8-twijfelmaat-amazing-grace');
-    return {beforeRecognition:true,cancelledWithoutRecognition:true,originalRendered:true,evidence,followup};
+    const latest=latestFollowup?await checkChordReviewAndParts(controls):undefined;
+    return {beforeRecognition:true,cancelledWithoutRecognition:true,originalRendered:true,evidence,followup,latest};
   }finally{
     await evalJs('window.d6ScanUnsubscribe?.();true').catch(()=>{});
   }

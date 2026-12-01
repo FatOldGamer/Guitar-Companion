@@ -26778,16 +26778,16 @@ var big_butter_and_egg_man_default = {
   ]
 };
 
+// src/source-review.mjs
+var reviewedPages = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, new Map(edition.measures.map((bar) => [String(bar.number), bar.page]))]));
+var MAX_BYTES = 20 * 1024 * 1024;
+
 // src/verified-pdf.mjs
 var editions = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, edition]));
 var reviewedCopies = /* @__PURE__ */ new Map([
   ["3328cdb8d2e6d9dba59ee158d47271e18a56d8902c58d06cc40904cfaa4fda4b", baby_brown_default.sha256],
   ["61766c909d5e850faa05ce58bb3d715ba1bed9195754eee88349709401292ed2", big_butter_and_egg_man_default.sha256]
 ]);
-
-// src/source-review.mjs
-var reviewedPages = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, new Map(edition.measures.map((bar) => [String(bar.number), bar.page]))]));
-var MAX_BYTES = 20 * 1024 * 1024;
 
 // src/sources.mjs
 var MAX_BYTES2 = 20 * 1024 * 1024;

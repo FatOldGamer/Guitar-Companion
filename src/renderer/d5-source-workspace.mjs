@@ -146,6 +146,7 @@ function rightPanel(model, source) {
   const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
     <header><h2>${title}</h2>${model.issues.length ? `<span>${model.issues.length}</span>` : ''}</header>
+    ${model.measureMismatch ? `<p class="d5-source-limit" data-d5-source-measure-count>De PDF telt ${model.measureMismatch.printed} maten. De herkenning telt ${model.measureMismatch.recognized} maten.</p>` : ''}
     ${model.issues.length ? `<p class="d5-source-limit">Gebaseerd op signalen uit de herkenning. Vergelijk ook toonhoogte en ritme met het origineel.</p><ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
     ${model.recognized && !model.verified && !model.issues.length && model.confirmed.length < model.grid.length ? '<p>De herkenning gaf geen openstaande aanwijzingen per maat. Vergelijk de overige maten met het origineel.</p>' : ''}
     ${reviewActions(model)}${reviewDetails(model, source)}
@@ -215,6 +216,11 @@ export function createSourceWorkspace() {
     },
     resetSelection() {
       entered.clear();
+    },
+    resetProject() {
+      handled.clear();
+      entered.clear();
+      manualPositions.clear();
     },
     paintMeasure(index) {
       for (const target of document.querySelectorAll('[data-d5-source-selected]'))

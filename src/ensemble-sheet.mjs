@@ -1,5 +1,5 @@
 import {createEnsembleEngraver,notationInstrument} from './notation.mjs';
-import {partSymbol} from './workspace-shell.mjs';
+import {partDisplayNames,partSymbol} from './workspace-shell.mjs';
 
 const views=new WeakMap();
 const sameBeat=(a,b)=>Math.abs(a-b)<1e-6;
@@ -9,6 +9,19 @@ const node=(tag,className,text)=>{
   if(text!==undefined)element.textContent=text;
   return element;
 };
+
+function ensemblePartName(part, text){
+  const heading=node('div','ensemble-track-name');
+  heading.title=text;
+  heading.insertAdjacentHTML('afterbegin',partSymbol(part));
+  const label=node('span','ensemble-track-label');
+  for(const word of text.split(/\s+/)){
+    if(label.childNodes.length)label.append(' ');
+    label.append(node('span','ensemble-track-word',word));
+  }
+  heading.append(label);
+  return heading;
+}
 
 export function matchingMeasureGrid(reference,measures){
   return reference.length===measures.length&&reference.every((bar,index)=>{
@@ -41,6 +54,7 @@ export function renderEnsembleSheet(container,{tracks,activePartId,scrollContain
   const measures=lead.score.measures;
   const viewport=Math.max(300,Math.floor(width||900)),margin=viewport<700?8:16,labelWidth=viewport<640?94:126;
   const minimumMusicWidth=viewport-margin*2-labelWidth-20;
+  const names=partDisplayNames(tracks.map(track=>track.score.parts[0]));
   const warnings=tracks.filter(track=>!matchingMeasureGrid(measures,track.score.measures)).map(track=>track.score.parts[0].name);
   const compact=compactEnsembleHeight(height);
   const engraver=createEnsembleEngraver(tracks,measures,{compact});
@@ -92,15 +106,12 @@ export function renderEnsembleSheet(container,{tracks,activePartId,scrollContain
     }
     music.append(header);
 
-    const holders=tracks.map(({score})=>{
+    const holders=tracks.map(({score}, index)=>{
       const part=score.parts[0],row=node('div','ensemble-track');
       row.dataset.ensemblePart=part.id;
       row.toggleAttribute('data-ensemble-active',part.id===activePartId);
-      row.setAttribute('role','group');row.setAttribute('aria-label',part.name);
-      const name=node('div','ensemble-track-name',part.name);
-      name.insertAdjacentHTML('afterbegin',partSymbol(part));
-      name.title=part.name;
-      row.append(name);
+      row.setAttribute('role','group');row.setAttribute('aria-label',names[index]);
+      row.append(ensemblePartName(part,names[index]));
       const bars=indices.map(index=>{
         const bar=node('div','music-bar ensemble-track-bar');
         bar.dataset.measure=String(index+1);bar.dataset.measureIndex=index;

@@ -8,7 +8,8 @@ const {BrowserWindow} = require('electron');
 const {checkPartTabs,checkChordLayout,checkChordScoreInView,checkOutputLayout,checkScaleLabels,checkScanReview} = require('./audit-d6.cjs');
 
 async function runAuditD5({win,app,dialog,output}){
-  const liveFollowup=process.argv.includes('--accept-audit-d7');
+  const latestFollowup=process.argv.includes('--accept-audit-d8');
+  const liveFollowup=latestFollowup||process.argv.includes('--accept-audit-d7');
   const followup=liveFollowup||process.argv.includes('--accept-audit-d6');
   const wc=win.webContents;
   const report={status:'running',version:app.getVersion(),packaged:app.isPackaged,cases:[],errors:[]};
@@ -31,6 +32,21 @@ async function runAuditD5({win,app,dialog,output}){
   }
   async function fresh(){
     await evalJs('document.fonts.ready.then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))');
+  }
+  async function compactViewport(work){
+    const native=latestFollowup&&win.isVisible();
+    const bounds=native?win.getBounds():null;
+    if(native)win.setContentSize(800,650);
+    else await wc.debugger.sendCommand('Emulation.setDeviceMetricsOverride',{width:800,height:650,deviceScaleFactor:1,mobile:false});
+    try {
+      await until('Math.abs(innerWidth-800)<=1&&Math.abs(innerHeight-650)<=1','Vensterinhoud op 800 × 650 ingesteld');
+      await fresh();
+      return await work(native);
+    } finally {
+      if(native)win.setBounds(bounds);
+      else await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
+      await fresh();
+    }
   }
   async function click(selector){
     const point=await until(`(()=>{
@@ -136,13 +152,12 @@ async function runAuditD5({win,app,dialog,output}){
       });
       if(followup)await step('D4–D5 · Bladhoogte, grepen naast de hals en snaarvolgorde van TAB',async()=>{
         const wide=await checkChordLayout(controls);
-        await wc.debugger.sendCommand('Emulation.setDeviceMetricsOverride',{width:800,height:650,deviceScaleFactor:1,mobile:false});
-        try{
-          await fresh();
-          return {wide,compact:await checkChordLayout(controls,true)};
-        }finally{
-          await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
-        }
+        const compact=await compactViewport(async native=>{
+          const layout=await checkChordLayout(controls,true);
+          if(latestFollowup)layout.staffAndTab=await checkChordScoreInView(controls,'d11-noten-en-tab-smal');
+          return {...layout,native};
+        });
+        return {wide,compact};
       });
       if(liveFollowup)await step('Notenbalk en TAB tegelijk in beeld, greepacties uitgelijnd',()=>checkChordScoreInView(controls));
       await step('Grepen blijven als naslag naast het blad beschikbaar',async()=>{
@@ -150,9 +165,10 @@ async function runAuditD5({win,app,dialog,output}){
         const end=Date.now()+12000;
         while(Date.now()<end){
           const tool=BrowserWindow.getAllWindows().find(item=>item!==win&&item.getTitle()==='Akkoorden · Guitarist Companion');
-          if(tool&&!tool.webContents.isLoading()&&await tool.webContents.executeJavaScript('Boolean(document.querySelector("#tool-content .d5-detached-cards svg"))').catch(()=>false)){
+          if(tool&&(!latestFollowup||!report.visible||tool.isVisible())&&!tool.webContents.isLoading()&&await tool.webContents.executeJavaScript('Boolean(document.querySelector("#tool-content .d5-detached-cards svg"))').catch(()=>false)){
+            const visible=tool.isVisible();
             tool.close();
-            return {nativeWindow:true};
+            return {nativeWindow:true,visible};
           }
           await delay(80);
         }
@@ -227,8 +243,7 @@ async function runAuditD5({win,app,dialog,output}){
         return {bytes:bytes.length,paper:'Letter · 612 × 792 pt'};
       });
       if(followup)await step('D6–D7 · Pagina’s naast het blad en exportlabels op woordgrenzen',()=>checkOutputLayout(controls));
-      await step('Compact venster houdt vijf werkplekken, blad en paneel binnen het scherm',async()=>{
-        await wc.debugger.sendCommand('Emulation.setDeviceMetricsOverride',{width:800,height:650,deviceScaleFactor:1,mobile:false});
+      await step('Compact venster houdt vijf werkplekken, blad en paneel binnen het scherm',()=>compactViewport(async native=>{
         let outputLayout;
         if(followup){
           await station('output');
@@ -239,11 +254,11 @@ async function runAuditD5({win,app,dialog,output}){
         const sizes=await evalJs(`(()=>{const a=document.querySelector('.workspace-tools'),b=document.querySelector('#music-sheet');return {window:innerWidth,edge:Math.round(a.getBoundingClientRect().right),sheet:b.clientWidth,body:document.documentElement.scrollWidth};})()`);
         assert.ok(sizes.edge<=sizes.window&&sizes.sheet>120&&sizes.body<=sizes.window,JSON.stringify(sizes));
         await screenshot('smal-venster');
-        return {...sizes,outputLayout};
-      });
+        return {...sizes,outputLayout,native};
+      }));
       if(followup){
         await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
-        await step('D8–D9 · Echte scan, maat 4 gemarkeerd en opslagkeuze vóór Audiveris',()=>checkScanReview(controls,{liveFollowup}));
+        await step('Echte PDF · opslagkeuze, maatmarkering, akkoord- en partijcontrole',()=>checkScanReview(controls,{liveFollowup,latestFollowup}));
       }
     }
     assert.deepEqual(report.errors,[]);
@@ -256,7 +271,7 @@ async function runAuditD5({win,app,dialog,output}){
     wc.off('console-message',listen);
     dialog.showOpenDialog=originalOpen;
     dialog.showSaveDialog=originalSave;
-    const reportName=liveFollowup?'audit-d7.json':followup?'audit-d6.json':'audit-d5.json';
+    const reportName=latestFollowup?'audit-d8.json':liveFollowup?'audit-d7.json':followup?'audit-d6.json':'audit-d5.json';
     await fs.writeFile(path.join(output,reportName),JSON.stringify(report,null,2)+'\n');
   }
   return report.status==='passed'?0:1;

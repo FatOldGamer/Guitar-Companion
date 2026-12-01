@@ -38,6 +38,11 @@ export function sourceWorkspaceSnapshot({ source, score, partId, measure, attach
   const issues = groupIssues(flagged, checked, grid.length);
   const confirmed = [...checked].filter((index) => index >= 0 && index < grid.length);
   const verified = recognition?.sourceVerified === true;
+  const printedCount = recognition?.printedMeasureCount;
+  const measureMismatch =
+    Number.isInteger(printedCount) && printedCount > 0 && printedCount !== grid.length
+      ? { printed: printedCount, recognized: grid.length }
+      : null;
   const needsReview = recognition && (!verified || issues.length > 0) && confirmed.length < grid.length;
   let stage = filename || recognition ? 4 : 1;
   if (needsReview) stage = 3;
@@ -51,6 +56,7 @@ export function sourceWorkspaceSnapshot({ source, score, partId, measure, attach
     grid,
     confirmed,
     issues,
+    measureMismatch,
     selectedIssue: issues.find((issue) => issue.measure === selected),
     measureLabel: (index) => grid[index]?.label ?? index + 1,
   };

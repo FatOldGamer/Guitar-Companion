@@ -394,6 +394,7 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   const edited = arrangeScore(score, id, settings);
   const sourceDocument=getSourceDocument(score);if(sourceDocument)await rememberSource(sourceDocument);
   await acceptOpenFile(sourceFile);
+  sourceDesk.resetProject();
   stopPractice();
   state.practicePanelOpen=false;
   state.soloParts.clear();
@@ -863,13 +864,19 @@ function commitComposition(score,settings=state.settings,practice=state.practice
   setDirty(true);render({fresh:!preserveWorkspace,restoreFocus:!preserveWorkspace});
 }
 
-function adoptPartsWorkspace(next,{label='Partij toevoegen',changed=true}={}){
+function adoptPartsWorkspace(next,{label='Partij toevoegen',changed=true,preserveReview=false}={}){
   const prepared=changed?prepareEditorWorkspace(next):next;
   const edited=arrangeScore(prepared.score,prepared.partId,prepared.settings);
   stopPractice();sheetDrafts.clear();practiceDraft={};noteEntry.reset();
   if(changed){editHistory??=createWorkspaceHistory();editHistory.commit(workspaceSnapshot(prepared),{label});}
   // Source bytes stay available for history even when their last party is removed.
   const documents={...state.documents,...prepared.documents};
+  if(preserveReview){
+    Object.assign(state,prepared,{documents,edited});
+    if(changed)setDirty(true);
+    render();
+    return;
+  }
   Object.assign(state,prepared,{documents,edited,pending:null,builder:null,view:'edit',measure:0,page:1,selection:[],noteSelection:[],sheetItem:null,activeSelection:null,measureSpan:null,anchor:null,markupAnchor:null,walkdownSearch:null,walkdownAnchor:null,walkdownPick:false,walkdownDraft:null,tempoCursor:undefined,importMode:null,loopLocked:prepared.practice.loopLocked===true});
   practiceAnchor=null;lastGrade=null;
   state.selectionMode=edited.part.chords.length?'chords':'auto';state.guitarScope='global';state.gripFeedback='';
@@ -1218,6 +1225,7 @@ function renderLibraryOverlay(){
 const {chooseInstrumentPart,configurePart,manageParts,saveCurrentPart,partsView}=createWorkspacePartsPanel({
   action,adoptPartsWorkspace,api,bindDialogAudition,dialog,escape,field,notify,playablePart,select,workspaceDocument,
   getPartContext:()=>({score:state.score,partId:state.partId,pending:state.pending,edition:state.edition,hasSelectedPart:hasPart()}),
+  sourceReviewOpen:()=>activeD5Station()==='sources'&&Boolean(activeSourceScore().recognition),
   rememberExport:saved=>{state.exports=[saved,...state.exports].slice(0,8);},
   removeSoloPart:id=>state.soloParts.delete(id),
   runAction:actions,

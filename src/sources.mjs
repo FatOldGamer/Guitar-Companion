@@ -2,6 +2,7 @@
 import {validatedImportScore as checkScore} from './core/music-model.ts';
 import { parseChord, transposeChord } from './arrangement.mjs';
 import { fileByteArray } from './file-bytes.mjs';
+import { reviewRecognizedPdfChords } from './pdf-chord-review.mjs';
 import { mergeRecognizedLeadSheet } from './recognized-lead-sheet.mjs';
 import { joinRecognizedMeasures } from './recognized-measures.mjs';
 import { verifiedPdfTranscription } from './verified-pdf.mjs';
@@ -1309,6 +1310,7 @@ export async function importMusic(file, { recognize, pages, signal, onStatus } =
       retainPdfPositions(score, output.pdfMeasurePositions);
       score = joinRecognizedMeasures(score, output.pdfMeasureJoins, output.pdfFirstMeasureLabel);
       score = verifiedPdfTranscription(score, sourceSha256, pageSelection);
+      reviewRecognizedPdfChords(score, output);
     }
     score = checkScore(score);
   } else if (isLegacyGp(bytes) || /^gp(?:[3-8]|x)?$/.test(ext)) score = await parseGuitarPro(bytes, { name });
