@@ -241,7 +241,7 @@
     scrollbar-color: #bec4b7 #e8e9e1;
     scrollbar-gutter: stable;
   }
-  .music-canvas .sheet-root { gap: 22px; }
+.music-canvas .sheet-root { gap: 22px; min-width: max-content; }
   .music-canvas > .sheet-tools { flex: none; min-height: 39px; padding: 5px 12px; gap: 8px; background: #f0f1e9; border-color: #d8ddce; color: #77816b; font-size: 10px; }
   .music-canvas > .sheet-tools > span { color: #849276; font-weight: 550; }
   .music-canvas > .sheet-tools select { padding: 3px 5px; min-height: 25px; border-color: #d6ddcb; color: #6a7e5b; font-size: 10px; background: #f9fbf2; }
@@ -679,6 +679,49 @@
     .inspector-tabs button { min-height: 31px; padding-block: 6px 7px; }
     .sheet-preview, .music-canvas > .sheet-scroll { padding-block: 12px 24px; }
   }
+}
+
+.score-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.score-zoom-controls > .icon-button {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 3px;
+}
+
+#paper-view,
+#ensemble-view {
+  overflow-anchor: none;
+}
+
+#paper-view > #sheet,
+#ensemble-view > #ensemble-sheet {
+  box-sizing: content-box;
+  width: max-content;
+  min-width: var(--zoom-content-width, 0px);
+}
+
+.d5-project-genre .icon-button {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+}
+
+.d5-genre-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 6px;
+  padding: 8px;
+}
+
+.d5-genre-options legend {
+  padding-inline: 5px;
 }
 
 /* Only the rendered score participates in printing. */

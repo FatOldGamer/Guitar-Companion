@@ -4,6 +4,7 @@ import { createD5Practice } from './renderer/d5-practice.mjs';
 import { createD5Output } from './renderer/d5-output.mjs';
 import { createChordWorkspace } from './renderer/d5-chord-workspace.mjs';
 import { chordSystemZoomLimit,createChordScoreFocus } from './renderer/d5-chord-score-focus.mjs';
+import { ZOOM_PRESETS, attachWheelZoom, ensembleScale, paperScale, wheelScale, zoomAtPoint } from './renderer/score-zoom.mjs';
 import { bindWorkspaceKeyboard } from './renderer/workspace-keyboard.mjs';
 import { resolveWheelShortcut, shortcutForAction } from './renderer/keyboard-shortcuts.mjs';
 import { adjacentNotes, copyNotePassage, measureKeyboardTarget, pastedNotes } from './renderer/note-keyboard.mjs';
@@ -2108,20 +2109,10 @@ async function d5Settings(){
   const pending=dialog({title:'Instellingen',body:`<div class="d5-settings-dialog">
     ${select('Thema','interfaceTheme',theme,interfaceThemes)}
     ${select('Schaal','interfaceScale',scale,interfaceScales.map(value=>[value,`${value}%`]))}
-    </div>`,buttons:[['cancel','Gereed',true]]});
-}
-
-async function d5ExactPitch(){
-  const note=selectedNotes()[0];
-  if(!note||selectedNotes().length!==1)return;
-  const definition=instrumentDefinition(state.edited.part,state.settings);
-  const {min,max}=definition.guitarCapable?editablePitchRange(state.edited.part,state.settings):{min:0,max:127};
-  const pitches=Array.from({length:max-min+1},(_,index)=>[min+index,pitchLabel(min+index)]);
-  const result=await dialog({title:'Toonhoogte',body:select('Toonhoogte','d5Pitch',note.midi,pitches),
     <fieldset class="d5-genre-options"><legend>Genre van dit muziekstuk</legend>
     ${ICON_GENRES.map(id=>`<button class="button" type="button" data-project-genre="${id}" aria-pressed="${genre===id}">${uiIcon('genre-'+id,id)}${ICON_GENRE_LABELS[id]}</button>`).join('')}
     </fieldset>
-    buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]});
+    </div>`,buttons:[['cancel','Gereed',true]]});
   const picker=$('dialog[open] .d5-genre-options');
   picker?.addEventListener('click',event=>{
     const option=event.target.closest('[data-project-genre]');
@@ -2132,6 +2123,16 @@ async function d5ExactPitch(){
     for(const button of picker.querySelectorAll('[data-project-genre]'))button.setAttribute('aria-pressed',String(button===option));
   });
   await pending;
+}
+
+async function d5ExactPitch(){
+  const note=selectedNotes()[0];
+  if(!note||selectedNotes().length!==1)return;
+  const definition=instrumentDefinition(state.edited.part,state.settings);
+  const {min,max}=definition.guitarCapable?editablePitchRange(state.edited.part,state.settings):{min:0,max:127};
+  const pitches=Array.from({length:max-min+1},(_,index)=>[min+index,pitchLabel(min+index)]);
+  const result=await dialog({title:'Toonhoogte',body:select('Toonhoogte','d5Pitch',note.midi,pitches),
+    buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]});
   if(result?.result==='apply')runNoteOperation({type:'set-note-pitch',midi:Number(result.fields.get('d5Pitch'))});
 }
 
@@ -2195,7 +2196,7 @@ function workspace() {
           <main id="music-sheet" class="music-canvas sheet-editor" aria-label="Partituur" tabindex="-1">
             <nav class="score-outline" aria-label="Structuur van het stuk" hidden></nav>
         <div class="selection-bar"></div>
-        <div class="sheet-tools"><span id="sheet-status" role="status">Partituur</span><div id="c-score-tools"></div><label data-part-sheet-tool>Zoom <select id="zoom"><option value="fit">Paginabreedte</option><option value="work">Werkbreedte</option><option value="page">Hele pagina</option><option value="actual">100%</option><option value="large">125%</option></select></label><label data-part-sheet-tool>Pagina <select id="page-select"></select></label></div>
+        <div class="sheet-tools"><span id="sheet-status" role="status">Partituur</span><div id="c-score-tools"></div>${scoreZoomControls()}<label data-part-sheet-tool>Pagina <select id="page-select"></select></label></div>
         <div class="sheet-scroll" id="paper-view"><div id="c-start"></div><div id="c-first-note"></div><div id="sheet" class="sheet-root"></div></div>
         <div class="sheet-scroll" id="ensemble-view" hidden><div id="ensemble-sheet"></div></div>
         <section id="practice-next-system" aria-label="Volgende muziekregel" hidden><header></header><div class="practice-next-score" inert></div></section>
@@ -2777,7 +2778,7 @@ function workspaceTools({tab=state.ribbonTab,commandIndex=false}={}){
       const part=state.score.parts[index];
       return `<button type="button" class="button icon-button" data-action="part-switch:${escape(encodeURIComponent(part.id))}" aria-label="${escape(name)}" title="${escape(name)}" aria-pressed="${state.partId===part.id&&state.sheetView==='part'}">${partSymbol(part)}</button>`;
     }).join('')],
-    ['control:zoom',select('Zoom','ribbonZoom',state.zoom,[['fit','Paginabreedte'],['work','Werkbreedte'],['page','Hele pagina'],['actual','100%'],['large','125%']])],
+    ['control:zoom',select('Zoom','ribbonZoom',state.zoom,zoomOptions())],
     ['control:page-select',select('Pagina','ribbonPage',state.page,Array.from({length:sheetReport?.pages??1},(_,i)=>[String(i+1),String(i+1)]))],
     ['control:selectionLoops',`<label class="field"><span>Aantal herhalingen</span>${practiceRepeatInput('selectionLoops',practiceFields().loops)}</label>`],
     ['context:composer-existing',tool('composer-open','Bestaand schema bewerken','nt-arrange-chords')],
@@ -3239,18 +3240,77 @@ function d5ChordSystem(){
   return index===undefined?undefined:soloSystems[Number(index)];
 }
 
+function scoreZoomControls() {
+  return `<div class="score-zoom-controls" role="group" aria-label="Zoom">
+    ${iconAction('zoom-out','Uitzoomen','zoom-out')}
+    <select id="zoom" aria-label="Zoom">${zoomOptions().map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select>
+    ${iconAction('zoom-in','Inzoomen','zoom-in')}
+    ${iconAction('zoom-fit','Paginabreedte','zoom-fit')}
+  </div>`;
+}
+
+function zoomOptions() {
+  return typeof state.zoom==='number' ? [...ZOOM_PRESETS, [state.zoom,`Aangepast · ${Math.round(state.zoom*100)} %`]] : ZOOM_PRESETS;
+}
+
+function syncZoomControls() {
+  for(const control of document.querySelectorAll('#zoom,[name="ribbonZoom"]')){
+    const key=String(state.zoom);
+    if(typeof state.zoom==='number'&&!Array.from(control.options).some(option=>option.value===key)){
+      while(control.options.length>ZOOM_PRESETS.length)control.remove(ZOOM_PRESETS.length);
+      control.add(new Option(zoomOptions().at(-1)[1],key));
+    }else if(typeof state.zoom!=='number'&&control.options.length>ZOOM_PRESETS.length)control.remove(ZOOM_PRESETS.length);
+    control.value=key;
+  }
+}
+
+function currentZoomView() {
+  return $('#ensemble-view:not([hidden])')??$('#paper-view:not([hidden])');
+}
+
+function setSheetZoom(value,view=currentZoomView(),point) {
+  if(!view||view.hidden)return;
+  const rect=view.getBoundingClientRect();
+  const anchor=point??{x:rect.left+view.clientWidth/2,y:rect.top+view.clientHeight/2};
+  const surface=view.querySelector(view.id==='ensemble-view'?'#ensemble-sheet':'#sheet');
+  zoomAtPoint(view,anchor,view.id==='ensemble-view'?'.ensemble-system':'.paper',()=>{
+    state.zoom=value;
+    zoom();
+  },typeof value==='number'?surface:null);
+  if(typeof value!=='number'&&surface)for(const property of ['paddingLeft','paddingTop','paddingRight','paddingBottom'])surface.style[property]='';
+  syncPageNumber($('#paper-view'));
+  syncD5NoteTools();
+}
+
+function zoomBy(view,point,delta) {
+  const item=view.querySelector(view.id==='ensemble-view'?'.ensemble-stack':'.paper');
+  if(!item)return;
+  setSheetZoom(wheelScale(Number(item.style.zoom||1),delta),view,point);
+}
+
 function zoom() {
   const area = $('#paper-view');
   if (!area) return;
+  if(!area.hidden){
+    const padding=getComputedStyle(area);
+    $('#sheet')?.style.setProperty('--zoom-content-width',Math.max(0,area.clientWidth-parseFloat(padding.paddingLeft)-parseFloat(padding.paddingRight))+'px');
+  }
   const chordLimit=state.zoom==='fit'?chordSystemZoomLimit(area,d5ChordSystem()):Infinity;
   for (const page of area.querySelectorAll('.paper')) {
     const width = parseInt(page.style.getPropertyValue('--paper-width'));
     const height=parseInt(page.style.getPropertyValue('--paper-height'));
-    const scale=state.zoom === 'actual' ? 1 : state.zoom === 'large' ? 1.25 : Math.max(.2, Math.min(state.zoom === 'work' ? 1.45 : 1, (area.clientWidth - 24) / width,...(state.zoom==='page'?[(area.clientHeight-24)/height]:[])));
-    // Keep dense systems legible in very small windows, with scrolling available.
-    const value=Math.round(Math.min(scale,Math.max(chordLimit,scale*.72))*10000)/10000;
+    const value=paperScale(state.zoom,area,{width,height},chordLimit);
     if(Math.abs(Number(page.style.zoom||1)-value)>.00005)page.style.zoom=String(value);
   }
+  const ensemble=$('#ensemble-view');
+  const stack=ensemble?.querySelector('.ensemble-stack');
+  if(stack){
+    const height=stack.querySelector('.ensemble-system')?.offsetHeight||1;
+    const width=renderedEnsemble?.width||ensemble.clientWidth;
+    stack.style.width=width+'px';
+    stack.style.zoom=String(ensembleScale(state.zoom,ensemble.clientHeight,height));
+  }
+  syncZoomControls();
 }
 
 function highlight() {
@@ -3496,6 +3556,12 @@ function ensurePartSheet(){
 function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
   if(pendingPointerAction&&!fresh){pendingRender={fresh,keepPanel,restoreFocus};return;}
   pendingRender=null;
+  const genre=projectGenre(state.score);
+  if(document.documentElement.dataset.genre!==genre){
+    setIconGenre(genre);
+    document.documentElement.dataset.genre=genre;
+    refreshUiIcons(document);
+  }
   rememberRibbonTasks();
   if(!state.builder){builderPreviewObserver?.disconnect();builderPreviewTarget=null;}
   const focusAnchor=fresh||!restoreFocus?null:captureWorkspaceFocus($('#app'));
@@ -3522,6 +3588,11 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
       $('#app').innerHTML=workspace();
       renderedSheet=null;
       const paperView=$('#paper-view'),ensembleView=$('#ensemble-view');
+      for(const view of [paperView,ensembleView])attachWheelZoom(view,{
+        accepts:event=>Boolean(resolveWheelShortcut(event,['score'])),
+        guard:()=>!state.busy&&!$('dialog[open]'),
+        change:zoomBy,
+      });
       paperView.addEventListener('scroll',()=>{
         syncPageNumber(paperView);
         if(activeD5Station()==='output')d5Output.syncPage();
@@ -3533,7 +3604,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
           if(!paperView.isConnected)return;
           if(!paperView.hidden){zoom();if(!state.playing)revealChordSystem(paperView,d5ChordSystem());syncPageNumber(paperView);}
           else if(renderedEnsemble&&(renderedEnsemble.width!==ensembleView.clientWidth||renderedEnsemble.compact!==compactEnsembleHeight(ensembleView.parentElement.clientHeight))){
-            renderEnsembleView(ensembleView);
+            renderEnsembleView(ensembleView);zoom();
           }
           if(playbackFrame)paintPlaybackFrame(playbackFrame,{force:true});
           syncD5NoteTools();
@@ -3565,12 +3636,6 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     const body=$('.workspace-body');
     body.toggleAttribute('data-c-pane-open',state.compactPane);
     body.toggleAttribute('data-tool-detached',docking.isDetached(state.ribbonTab));body.dataset.dockArea='ribbon';body.toggleAttribute('data-ribbon-expanded',Boolean(state.ribbonExpanded));
-  const genre=projectGenre(state.score);
-  if(document.documentElement.dataset.genre!==genre){
-    setIconGenre(genre);
-    document.documentElement.dataset.genre=genre;
-    refreshUiIcons(document);
-  }
     body.toggleAttribute('data-panel-closed',!state.panelOpen);
     body.toggleAttribute('data-panel-open',state.panelOpen);
     body.toggleAttribute('data-outline-open',state.outlineOpen);
@@ -3582,7 +3647,6 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     if(!ensemble||$('#sheet-dialog[open]'))ensurePartSheet();
     if(ensemble)renderEnsembleView(ensembleView);
     if(!ensemble&&renderedSheet&&sheetReport)$('#sheet-status').textContent=`${sheetReport.measures} maten · ${sheetReport.pages} ${sheetReport.pages===1?'pagina':'pagina’s'}`;
-    $('#zoom').value=state.zoom;
     if(!ensemble&&['line','page'].includes(state.activeSelection?.kind)){
       const selection=state.activeSelection;
       const parent=selection.kind==='line'?sheet.querySelector(`.music-bar[data-measure-index="${selection.first}"]`)?.closest('.music-line'):sheet.querySelectorAll('.paper')[selection.page-1];
@@ -3590,7 +3654,8 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
       if(bars.length){state.activeSelection=normalizeSelection({...selection,first:Number(bars[0].dataset.measureIndex),last:Number(bars.at(-1).dataset.measureIndex)},state.edited.score.measures.length);syncSelectionDependents();updateWorkspaceTools();}
     }
     $('#page-select').value=String(state.page);
-    if(!ensemble){zoom();paperView.scrollTop=previousScroll;}
+    zoom();
+    if(!ensemble)paperView.scrollTop=previousScroll;
     const panel=$('#tool-panel');
     if(!keepPanel||panel.dataset.context!==station){
       const sameContext=panel.dataset.context===station;
@@ -4336,12 +4401,8 @@ document.addEventListener('change', event => {
   }
   if(form?.id==='walkdown-search'&&['walkdownBasis','walkdownGenre'].includes(name)&&state.activeSelection){try{searchWalkdowns(...readMeasureSpan(form),form);}catch(error){notify(error.message,true);}}
   if (event.target.id === 'zoom'||event.target.name==='ribbonZoom') {
-    const anchor = paperAnchor();
-    state.zoom = event.target.value;
-    $('#zoom').value=state.zoom;
-    const ribbonZoom=$('[name="ribbonZoom"]');if(ribbonZoom)ribbonZoom.value=state.zoom;
-    zoom();
-    if (anchor) scrollToMeasure(anchor.measure,anchor.offset);
+    const value=event.target.value;
+    setSheetZoom(ZOOM_PRESETS.some(([key])=>key===value)?value:Number(value));
   }
   if (event.target.id === 'page-select'||event.target.name==='ribbonPage') openPaperPage(Number(event.target.value));
   if (event.target.id === 'dimensions-page-select' && sizePreview) {
@@ -4727,6 +4788,7 @@ const chordDesk=createChordWorkspace({
   buildMaterial:(basis,model)=>composerMaterial({basis,model,fromWorkspace:true}),
   commit:result=>commitComposition(result.score,result.settings,result.practice??state.practice,result.label,{...(result.partStates?{partStates:result.partStates}:{})}),
   audition:d5Audition, setOptions, notify,
+  advancedTools:()=>workspaceTools({tab:'chords',commandIndex:true}),
 });
 const d5Practice=createD5Practice({
   state,readFields:practiceFields,readDestination:practiceDestination,openingTempo,mixerView,practicePanel,tempoPanel,
@@ -4768,6 +4830,9 @@ const commandRegistry = createCommandRegistry({
     {ids:['d5-note-pitch'],run:d5ExactPitch},
     {ids:['d5-note-listen'],run:()=>d5Audition(selectedNotes().slice(0,1).map(note=>({...note,beat:0})),{tempo:96})},
     {ids:['d5-card-window'],run:()=>docking.open('chords')},
+    {ids:['zoom-fit'],run:()=>setSheetZoom('fit')},
+    {ids:['zoom-in','zoom-out'],run:name=>{const view=currentZoomView();if(view)zoomBy(view,undefined,name==='zoom-in'?-95:95);}},
+    {ids:[...keyboardActions.keys()],run:name=>executeWorkspaceKey(name)},
     ...d5Practice.routes,
     ...d5Output.routes,
     ...bindCommandContext(navigationCommands, {
@@ -4788,7 +4853,6 @@ const commandRegistry = createCommandRegistry({
       get practiceDraft() { return practiceDraft; },
       $, addTempoPoint, applyMetronome, authoredTempoRows, commitTempoControl, composeTempoForm, docking,
       inputGuide, mixerPractice, mixerProperties, notify, partVolume, player, practiceFields,
-  advancedTools:()=>workspaceTools({tab:'chords',commandIndex:true}),
       refreshTempoGraph, render, revealRibbonTask, selectPracticeRange, setDirty, setOptions,
       setPracticeRepeats, setRibbon, state, stopPractice, syncPauseControl, syncSelectionDependents,
       transportPlay, updatePartMix, useSelection, workspaceSnapshot,
@@ -4831,7 +4895,6 @@ api?.onSaveBeforeClose?.(async()=>{
   try{
     captureSheetDrafts($('#tool-panel'));
     captureSheetDrafts($('#sheet-dialog'));
-    {ids:[...keyboardActions.keys()],run:name=>executeWorkspaceKey(name)},
     if(!state.builder&&sheetDrafts.size){notify('Rond de invoer op het blad af voordat je opslaat en sluit.',true);return;}
     saved=await runSave('project')===true;
     if(saved)await api.setDirty(needsCloseSave());
