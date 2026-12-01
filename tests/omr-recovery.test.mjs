@@ -47,6 +47,25 @@ test('OMR recovery refuses incomplete valid sheets, absent PAGE evidence, missin
  assert.throws(()=>omrRecoveryPlan(zipSync({'book.xml':bytes('<!DOCTYPE book [<!ENTITY x SYSTEM "file:///secret">]><book/>')})),/ongeldige XML/);
  assert.throws(()=>omrRecoveryPlan(zipSync({'book.xml':new Uint8Array(1024*1024+1)})),/metadata/);
 });
+
+test('OMR fallback whole rests with no duration are flagged in their own part, while actual rests are not', async () => {
+ const pitched='<note><pitch><step>G</step><octave>4</octave></pitch><duration>3</duration></note>';
+ const placeholder='<attributes><staff-details print-object="no"/></attributes><note><rest measure="yes"/><duration>0</duration></note>';
+ const actualRest='<note><rest measure="yes"/><duration>3</duration></note>';
+ const first='<attributes><divisions>1</divisions><time><beats>3</beats><beat-type>4</beat-type></time></attributes>';
+ const bars=middle=>[first+pitched,middle,actualRest].map((content,index)=>`<measure number="${index+1}">${content}</measure>`).join('');
+ const xml=`<score-partwise><part-list><score-part id="A"><part-name>Gitaar</part-name></score-part><score-part id="B"><part-name>Melodie</part-name></score-part></part-list><part id="A">${bars(placeholder)}</part><part id="B">${bars(pitched)}</part></score-partwise>`;
+ const result=await parseMusicXml(xml,{recognizedPdf:true,sourcePages:[2]});
+ const [issue]=sourceReviewIssues(result,'A');
+ assert.equal(issue.measure,1);
+ assert.match(issue.reason,/rust zonder duur/);
+ assert.deepEqual(result.parts[0].notes.map(n=>[n.beat,n.midi]),[[0,67]]);
+ assert.equal(result.parts[0].measures[1].sourcePage,2);
+ assert.equal(result.parts[0].measures[2].reviewRequired,undefined);
+ assert.equal(sourceReviewIssues(result,'B').length,0);
+ assert.deepEqual(sourceReviewIssues(parseProject(projectBytes(result,'A',{})).score,'A'),[issue]);
+ assert.equal(sourceReviewIssues(await parseMusicXml(xml),'A').length,0);
+});
 test('recovered PDF import keeps actual original page numbers, skipped-page warnings and project roundtrip without invented music',async()=>{
  const measure=(number,step,print='')=>'<measure number="'+number+'">'+print+'<attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes><note><pitch><step>'+step+'</step><octave>4</octave></pitch><duration>4</duration></note></measure>';
  const xml='<score-partwise><part-list><score-part id="G"><part-name>Guitar</part-name></score-part></part-list><part id="G">'+measure(1,'C')+measure(2,'G','<print new-page="yes"/>')+'</part></score-partwise>';

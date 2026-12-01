@@ -13,9 +13,10 @@ Installeer met `npm ci` op Node.js 22.18 of nieuwer. Windows-portables gebruiken
 | `npm run test:desktop` | Windows-rooktest via Electron met een tijdelijk profiel. Bouw eerst de productiebundel |
 | `npm run test:desktop -- --accept-audit-c-files` | Zoek-, import- en exportroute |
 | `npm run test:desktop -- --accept-audit-d5` | Vijf werkplekken, bladbediening, broncontrole en PDF/WAV-export |
+| `npm run test:desktop -- --accept-audit-d6` | Vervolgcontrole van partijbalk, Akkoorden, Uitvoer, bronherkenning en oefenpercentages |
 | `npm run portable` | Windows-portable bouwen. Gebruikt de gecontroleerde Audiveris- en Poppler-mappen in `.local` |
 
-De lokale muziekproeven voor Antibes en lange oefenlussen draaien als `GC_ANTIBES_PROJECT` en `GC_LONG_PRACTICE_PROJECT` naar de overeenkomstige projectbestanden wijzen. De proef `--accept-audit-d5` gebruikt `GC_D5_PDF_PROJECT`, een `.guitarist` met vier partijen en een PDF als bron voor de eerste partij. Testkopieën, installaties en distributies horen buiten Git.
+De lokale muziekproeven voor Antibes en lange oefenlussen draaien als `GC_ANTIBES_PROJECT` en `GC_LONG_PRACTICE_PROJECT` naar de overeenkomstige projectbestanden wijzen. De proeven voor variant D gebruiken `GC_D5_PDF_PROJECT`, een `.guitarist` met vier partijen en een PDF als bron voor de eerste partij. De vervolgcontrole gebruikt ook `GC_D6_SCAN_PDF`, de tweepagina-scan Amazing Grace uit de audit. Testkopieën, installaties en distributies horen buiten Git.
 
 ## Architectuur en grenzen
 

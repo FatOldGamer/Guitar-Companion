@@ -97,7 +97,55 @@
     border: 0;
     padding: 0;
     max-inline-size: 100%;
-    overflow-x: auto;
+  }
+
+  #workspace[data-station] .workspace-part-tabs {
+    gap: 7px;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+  }
+
+  #workspace[data-station] .workspace-part-tabs > [role="tablist"] {
+    max-inline-size: none;
+    overflow: auto hidden;
+    padding: 2px;
+    scrollbar-width: thin;
+    overscroll-behavior-inline: contain;
+  }
+
+  #workspace[data-station] .workspace-part-tabs [role="tab"] {
+    max-inline-size: 210px;
+    scroll-margin-inline: 2px;
+  }
+
+  #workspace[data-station] .workspace-part-tabs [role="tab"] > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #workspace[data-station] .part-tab-actions {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 5px;
+  }
+
+  #workspace[data-station] .part-tab-actions :is(.button, .ensemble-view-toggle) {
+    min-block-size: 32px;
+    color: var(--d5-ink);
+    background: var(--d5-card);
+    border: 1px solid var(--d5-line);
+    cursor: pointer;
+  }
+
+  #workspace[data-station] .part-tab-actions :is(.button:hover, .ensemble-view-toggle:hover, [aria-pressed="true"]) {
+    background: var(--d5-tint);
+    border-color: var(--d5-accent);
+  }
+
+  #workspace[data-station] .part-tab-actions .icon-button {
+    min-inline-size: 32px;
   }
 
   #workspace[data-station] .d5-logo {
@@ -440,7 +488,6 @@
     #workspace[data-station] .workspace-header #part-tabs {
       grid-column: 1 / -1;
       grid-row: 2;
-      max-height: 40px;
     }
 
     #workspace[data-station] .d5-project .workspace-title {

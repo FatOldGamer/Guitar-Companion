@@ -67,3 +67,86 @@ test('project saving reuses the active file until Save As is requested', async (
   assert.equal(state.projectFileId, 'tweede');
   assert.deepEqual(dirty, [false, false]);
 });
+
+const xml = new TextEncoder().encode('<score-partwise><part-list><score-part id="G"><part-name>Gitaar</part-name></score-part></part-list><part id="G"><measure number="1"><note><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration></note></measure></part></score-partwise>');
+
+test('scan confirmation happens before recognition and cancellation preserves the dirty project', async () => {
+  const calls = [];
+  const state = { score, partId: 'guitar', dirty: true };
+  const file = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], 'voorbeeld.png');
+  const approval = { work: state.score };
+  let accept = false;
+  const files = createProjectFiles({
+    state,
+    api: {
+      info: async () => ({ omr: true }),
+      recognize: async ({ bytes }) => {
+        calls.push('recognize');
+        assert.deepEqual([...bytes], [0x89, 0x50, 0x4e, 0x47]);
+        return { name: 'voorbeeld.musicxml', bytes: xml };
+      },
+    },
+    dialog: async () => {
+      calls.push('scan');
+      return { result: 'scan', fields: new Map() };
+    },
+    escape: String,
+    confirmScanImport: async () => {
+      calls.push('confirm');
+      return accept ? approval : false;
+    },
+    clearUnchosenSource: () => false,
+    task: async (run) => run({ signal: new AbortController().signal }),
+    chooseImported: async (_, useApproval) => {
+      calls.push('import');
+      assert.equal(useApproval, approval);
+      assert.deepEqual(state.importSource.bytes, await file.bytes());
+      return true;
+    },
+  });
+  await files.openLocal(file);
+  assert.deepEqual(calls, ['scan', 'confirm']);
+  assert.equal(state.score, score);
+  assert.equal(state.dirty, true);
+  accept = true;
+  await state.retryImport();
+  assert.deepEqual(calls, ['scan', 'confirm', 'scan', 'confirm', 'recognize', 'import']);
+});
+
+test('retrying recognition for an appended part retains its intent after the command has closed', async () => {
+  const state = { score, importMode: 'append', dirty: true };
+  const file = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], 'extra.png');
+  const confirmations = [], destinations = [];
+  let fail = true;
+  const files = createProjectFiles({
+    state,
+    api: {
+      info: async () => ({ omr: true }),
+      recognize: async () => {
+        if (fail) throw Error('Tijdelijk probleem');
+        return { name: 'extra.musicxml', bytes: xml };
+      },
+    },
+    dialog: async () => ({ result: 'scan', fields: new Map() }),
+    escape: String,
+    confirmScanImport: async (mode) => {
+      confirmations.push(mode);
+      return null;
+    },
+    clearUnchosenSource: () => false,
+    task: async (run) => run({ signal: new AbortController().signal }),
+    render() {},
+    chooseImported: async (_, _approval, { mode }) => {
+      destinations.push(mode);
+      return true;
+    },
+  });
+  await files.openLocal(file);
+  assert.match(state.importFailure.message, /Tijdelijk probleem/);
+  state.importMode = null;
+  fail = false;
+  await state.retryImport();
+  assert.deepEqual(confirmations, ['append', 'append']);
+  assert.deepEqual(destinations, ['append']);
+  assert.equal(state.score, score);
+});

@@ -1,10 +1,11 @@
 import { arrangeScore } from '../arrangement.mjs';
 import { scoreToMidi, scoreToXml } from '../export.mjs';
+import { fileByteArray } from '../file-bytes.mjs';
 import { openOutputDialog } from '../output-dialog.mjs';
 import { appendWorkspaceScore, switchWorkspacePart } from '../parts-workspace.mjs';
 import { parseProject, projectBytes } from '../project.mjs';
 import { previewScan } from '../scan-preview.mjs';
-import { importMusic } from '../sources.mjs';
+import { getSourceDocument, importMusic } from '../sources.mjs';
 import { partDisplayNames } from '../workspace-shell.mjs';
 
 function filePicker(services) {
@@ -28,7 +29,7 @@ async function acceptOpenFile(services, file) {
 
 async function openProjectFile(services, file) {
   const { startProject } = services;
-  const saved = parseProject(file.bytes ?? new Uint8Array(await file.arrayBuffer()));
+  const saved = parseProject(await fileByteArray(file));
   return startProject(saved.score, saved.partId, saved, { sourceFile: file });
 }
 
@@ -74,19 +75,28 @@ async function openChosenFile(services) {
   await openLocal(services, file);
 }
 
-async function openLocal(services, file, { previousPages = '' } = {}) {
-  const { adoptPartsWorkspace, chooseImported, clearUnchosenSource, notify, render, state, task, workspaceDocument } =
-    services;
+async function openLocal(services, file, { previousPages = '', mode = services.state.importMode } = {}) {
+  const {
+    adoptPartsWorkspace,
+    chooseImported,
+    clearUnchosenSource,
+    confirmScanImport,
+    notify,
+    render,
+    state,
+    task,
+    workspaceDocument,
+  } = services;
   if (!file) return;
-  state.retryImport = () => openLocal(services, file, { previousPages });
+  state.retryImport = () => openLocal(services, file, { previousPages, mode });
   state.importFailure = null;
   try {
     if (file.project || /\.guitarist$/i.test(file.name || '')) {
-      if (state.importMode !== 'append') {
+      if (mode !== 'append') {
         await openProjectFile(services, file);
         return;
       }
-      const saved = parseProject(file.bytes ?? new Uint8Array(await file.arrayBuffer()));
+      const saved = parseProject(await fileByteArray(file));
       adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(), saved), {
         label: 'Zelfstandige partij toevoegen',
       });
@@ -99,8 +109,10 @@ async function openLocal(services, file, { previousPages = '' } = {}) {
       notify('Geannuleerd. Je project is ongewijzigd.');
       return;
     }
+    const scanApproval = isScan ? await confirmScanImport(mode) : undefined;
+    if (scanApproval === false) return;
     if (clearUnchosenSource()) render();
-    state.retryImport = () => openLocal(services, file, { previousPages: scan.pages ?? '' });
+    state.retryImport = () => openLocal(services, file, { previousPages: scan.pages ?? '', mode });
     await task(
       async (context) => {
         const score = await importMusic(file, { ...context, ...scan });
@@ -108,9 +120,9 @@ async function openLocal(services, file, { previousPages = '' } = {}) {
         if (!score) return 'Geannuleerd. Je project is ongewijzigd.';
         state.importScore = score;
         state.importSource = isScan
-          ? { name: file.name, bytes: file.bytes ?? new Uint8Array(await file.arrayBuffer()) }
+          ? (getSourceDocument(score) ?? { name: file.name, bytes: await fileByteArray(file) })
           : undefined;
-        if (!(await chooseImported(score))) return 'Je project is ongewijzigd.';
+        if (!(await chooseImported(score, scanApproval, { mode }))) return 'Je project is ongewijzigd.';
         await acceptOpenFile(services, file);
         return state.pending
           ? 'Muziek ingelezen. Kies je partij.'

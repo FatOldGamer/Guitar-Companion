@@ -48,6 +48,12 @@ function thumbnailLayout(paper) {
     .join('');
 }
 
+function thumbnail(paper) {
+  const letter = paper?.dataset.paperSize === 'letter';
+  const landscape = paper?.parentElement?.classList.contains('landscape');
+  return `<span class="d5-page-thumbnail"${letter ? ' data-paper-letter' : ''}${landscape ? ' data-paper-landscape' : ''} aria-hidden="true">${thumbnailLayout(paper)}</span>`;
+}
+
 function pageButtons(papers, current) {
   let prior = 0;
   return pagesAround(current, Math.max(1, papers.length))
@@ -55,9 +61,18 @@ function pageButtons(papers, current) {
       const ellipsis = page - prior > 1 ? '<span class="d5-page-gap" aria-hidden="true">…</span>' : '';
       prior = page;
       return `${ellipsis}<button type="button" data-action="d5-output-page:${page}" aria-label="Pagina ${page}" ${page === current ? 'aria-current="page"' : ''}>
-      <span class="d5-page-thumbnail" ${papers[page - 1]?.dataset.paperSize === 'letter' ? 'data-paper-letter' : ''} aria-hidden="true">${thumbnailLayout(papers[page - 1])}</span><strong>${page}</strong></button>`;
+      ${thumbnail(papers[page - 1])}<strong>${page}</strong></button>`;
     })
     .join('');
+}
+
+function revealCurrentThumbnail(pages) {
+  const selection = pages.querySelector('[aria-current="page"]');
+  if (!selection || pages.clientHeight >= pages.scrollHeight) return;
+  const rail = pages.getBoundingClientRect(),
+    tile = selection.getBoundingClientRect();
+  if (tile.top < rail.top) pages.scrollTop += tile.top - rail.top - 5;
+  else if (tile.bottom > rail.bottom) pages.scrollTop += tile.bottom - rail.bottom + 5;
 }
 
 function layerTiles(state) {
@@ -132,6 +147,7 @@ export function createD5Output({ state, readPages, setOptions, openPage, exports
     pages.innerHTML = updated;
     lastPages = pages;
     lastMarkup = updated;
+    revealCurrentThumbnail(pages);
     if (action)
       [...pages.querySelectorAll('button')]
         .find((button) => button.dataset.action === action)

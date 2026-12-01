@@ -59,3 +59,13 @@ test('an original scan is shown without inventing comparison data for a new or n
   assert.doesNotMatch(image.panel, /data-action="source-compare"/);
   assert.equal(image.preview.kind, 'jpeg');
 });
+
+test('absence of detected issues still invites users to compare recognized measures', () => {
+  const context = recognizedContext();
+  const view = createSourceWorkspace().view({ ...context, partId: 'piano', measure: 0,
+    score: { ...context.score, measures: context.score.measures.slice(0, 1) } });
+  assert.match(view.panel, /Twijfelmaten/);
+  assert.match(view.panel, /Vergelijk de overige maten met het origineel/);
+  assert.match(view.top, /0 van 1 maten bekeken/);
+  assert.doesNotMatch(view.top, /Bron eerder gecontroleerd/);
+});

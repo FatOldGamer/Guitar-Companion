@@ -315,6 +315,17 @@ async function allowNew() {
   return true;
 }
 
+async function confirmScanImport(mode=state.importMode) {
+  if(mode==='append')return null;
+  if(!await allowNew())return false;
+  return {score:state.score,edited:state.edited,settings:state.settings,builder:state.builder};
+}
+
+function scanImportConfirmed(approval) {
+  return approval&&approval.score===state.score&&approval.edited===state.edited&&
+    approval.settings===state.settings&&approval.builder===state.builder;
+}
+
 function defaults(score, id) {
   const part = score.parts.find(item => item.id === id);
   const hasNotes = Boolean(part.notes.length);
@@ -373,11 +384,11 @@ function changeView(view) {
   render();
 }
 
-async function startProject(score, id, saved = null, {builderCommit=false,pristine=false,isExample=false,offerStart=false,initialSettings={},sourceFile,projectFileId=sourceFile?.localFileId}={}) {
+async function startProject(score, id, saved = null, {builderCommit=false,pristine=false,isExample=false,offerStart=false,initialSettings={},sourceFile,projectFileId=sourceFile?.localFileId,scanApproval}={}) {
   verifyScore(score);
   const part = score.parts.find(item => item.id === id);
   if (!playablePart(part)) throw new Error('Kies een partij met speelbare noten of akkoorden.');
-  if (!(builderCommit&&state.builder?.score===score&&state.builder.valid)&&!await allowNew()) return false;
+  if (!scanImportConfirmed(scanApproval)&&!(builderCommit&&state.builder?.score===score&&state.builder.valid)&&!await allowNew()) return false;
   const settings = { ...defaults(score, id), ...(saved?.settings || {}), ...sheetSizeSettings(saved?.settings),...initialSettings };
   const edited = arrangeScore(score, id, settings);
   const sourceDocument=getSourceDocument(score);if(sourceDocument)await rememberSource(sourceDocument);
@@ -414,24 +425,24 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   return true;
 }
 
-function setPending(score) {
+function setPending(score, scanApproval) {
   verifyScore(score);
   if (!score.parts.some(playablePart)) throw new Error('Deze bron bevat geen partij met bruikbare toonhoogten of akkoorden.');
-  state.pending = { score };
+  state.pending = { score, scanApproval };
   state.view = 'parts';
   stopPractice();
 }
 
-async function chooseImported(score) {
+async function chooseImported(score, scanApproval, {mode=state.importMode}={}) {
   verifyScore(score);
-  if(state.importMode==='append'){
+  if(mode==='append'){
     adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),score,{source:state.importScore===score?state.importSource:getSourceDocument(score)}),{label:'Muziekpartijen toevoegen'});
     return true;
   }
   const parts=score.parts.filter(playablePart);
   if(!parts.length)throw Error('Deze bron bevat geen speelbare partij. Je huidige muziek blijft behouden.');
-  if(parts.length===1)return startProject(score,parts[0].id);
-  setPending(score);return true;
+  if(parts.length===1)return startProject(score,parts[0].id,null,{scanApproval});
+  setPending(score,scanApproval);return true;
 }
 
 function clearUnchosenSource() {
@@ -1999,7 +2010,7 @@ function d5NoteTheory(note){
 
 function d5Inspector(station,desk){
   if(station==='sources')return desk?.panel??'';
-  if(station==='chords')return chordDesk.panel()+d5CardWindowAction();
+  if(station==='chords')return chordDesk.panel({canDetach:docking.supported});
   if(station==='practice')return d5Practice.panel();
   if(station==='output')return d5Output.panel();
   const notes=selectedNotes(), single=notes.length===1?notes[0]:null;
@@ -2045,11 +2056,6 @@ function syncD5NoteTools(){
   toolbar.style.left=Math.min(parent.width-toolbar.offsetWidth-5,Math.max(5,left))+'px';
   const above=mark.top-parent.top-toolbar.offsetHeight-12;
   toolbar.style.top=Math.round(above>=view.top-parent.top?above:mark.bottom-parent.top+9)+'px';
-}
-
-function d5CardWindowAction(){
-  if(!docking.supported||!instrumentDefinition(state.edited.part,state.settings).guitarCapable)return '';
-  return `<div class="d5-card-window">${action('d5-card-window','Grepen naast het blad openen','','window-restore')}</div>`;
 }
 
 async function d5ProjectMenu(){
@@ -2258,6 +2264,27 @@ function updateWorkspaceHeader(){
   if(!project)return;
   updateChrome(project,workspaceHeader());
   header.querySelector('[data-action="save-project"]').classList.toggle('amber',state.dirty);
+}
+
+function revealCurrentPartTab(list=$('#part-tabs [role=tablist]')){
+  list?.querySelector('[data-current-part]')?.scrollIntoView({
+    block:'nearest',inline:'nearest',container:'nearest',behavior:'instant',
+  });
+}
+
+function updatePartTabs(ensemble){
+  const host=$('#part-tabs'),previous=host.querySelector('[role=tablist]');
+  const activeAction=previous?.querySelector('[data-current-part]')?.dataset.action;
+  const focused=previous?.contains(document.activeElement)?document.activeElement?.dataset.action:null;
+  const scroll=previous?.scrollLeft??0;
+  updateChrome(host,partTabsMarkup(state.score.parts,state.partId,ensemble,partMonitoring()));
+  const list=host.querySelector('[role=tablist]');
+  if(list===previous)return;
+  list.scrollLeft=scroll;
+  const tab=list.querySelector('[data-current-part]');
+  const changed=tab?.dataset.action!==activeAction;
+  if(focused)list.querySelector(`[data-action="${CSS.escape(changed?tab?.dataset.action??focused:focused)}"]`)?.focus({preventScroll:true});
+  if(changed)revealCurrentPartTab(list);
 }
 
 const specialistChordTasks=new Set(['chords:akkoord-bouwen','chords:grepen-zoeken','chords:ladders-en-functies','chords:verbinden-en-moduleren']);
@@ -3459,7 +3486,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     ensembleView.hidden=!ensemble;
     for(const control of document.querySelectorAll('[data-part-sheet-tool]'))control.hidden=ensemble;
     updateWorkspaceHeader();
-    updateChrome($('#part-tabs'),partTabsMarkup(state.score.parts,state.partId,ensemble,partMonitoring()));
+    updatePartTabs(ensemble);
     const shell=$('#workspace');
     shell.dataset.station=station;
     shell.dataset.ribbonTab=state.ribbonTab;
@@ -3470,7 +3497,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     const emptyPart=state.edited.part.composed&&!state.edited.part.notes.length&&!state.edited.part.chords.length;
     updateChrome($('#c-first-note'),station==='write'&&emptyPart&&!state.offerStart&&!noteEntry.cursor?emptyEntryGuide(state.settings.notation):'');
     const analysis=action('analysis-toggle','Analyse','','harmony-function').replace('data-action=',`aria-pressed="${state.analysisVisible}" title="Harmonische functies op het blad tonen of verbergen" data-action=`);
-    updateChrome($('#c-score-tools'),`<div class="ribbon-group" role="group" aria-label="Lagen op het blad">${Object.values(ribbonLayerButtons(definition)).join('')}${analysis}</div>${iconAction('score-theory','Wat is dit? · Muzikale uitleg bij de selectie','harmony-explain')}${action('toggle-outline','Structuur','','parts').replace('data-action=',`aria-expanded="${state.outlineOpen}" data-action=`)}`);
+    updateChrome($('#c-score-tools'),`<div class="ribbon-group" role="group" aria-label="Lagen op het blad">${Object.values(ribbonLayerButtons(definition)).join('')}${analysis}</div>${iconAction('score-theory','Wat is dit? · Muzikale uitleg bij de selectie','harmony-explain')}${action('toggle-outline','Structuur','','parts').replace('data-action=',`aria-expanded="${state.outlineOpen}" title="Structuur van het stuk" data-action=`)}`);
     updateWorkspaceTools();
     updateChrome($('.selection-bar'),selectionBar(),{preserveValues:true});
     $('#workspace').dataset.selectionMode=state.selectionMode;
@@ -3736,38 +3763,40 @@ async function showWalkdown(index) {
   notify(chosen.result==='skip'?'Geen walkdown toegepast.':'Gekozen walkdown toegepast.');
 }
 
-async function selectPartAt(index,{previousPages=''}={}) {
-  if (state.pending?.choices) {
-    const choice = state.pending.choices[index];
-    if (!choice) return;
-    let acceptedAlternative = false;
-    if (choice.requiresConsent) {
-      acceptedAlternative = Boolean(await dialog({ title:'Deze andere uitgave gebruiken?', body:`<p>${escape(choice.sourceName || choice.filename)}</p>`, buttons:[['cancel','Annuleren'],['use','Gebruik deze uitgave',true]] }));
-      if (!acceptedAlternative) return;
-    }
-    state.retryImport=()=>selectPartAt(index,{previousPages});
-    let scan={};
-    if(/\.(pdf|png|jpe?g|tiff?)$/i.test(choice.filename)){
-      let file;
-      await task(async context=>{file=await previewMusicPart(choice,{request,acceptedAlternative,...context});},'Bronvoorbeeld downloaden…',true,{importName:choice.filename});
-      if(!file)return;
-      scan=await chooseScan(file,previousPages);
-    }
-    if(!scan){notify('Geannuleerd. Je project is ongewijzigd.');return;}
-    state.retryImport=()=>selectPartAt(index,{previousPages:scan.pages??''});
-    await task(async context => {
-      const resolved = await resolveMusicPart(choice, { request, acceptedAlternative, ...scan, ...context });
-      context.signal.throwIfAborted();
-      if (!resolved) return 'Geannuleerd. Je project is ongewijzigd.';
-      if (resolved.partId) await startProject(resolved.score, resolved.partId);
-      else await chooseImported(resolved.score);
-    }, 'Partij uit de bron openen…',true,{recognizing:Boolean(scan.recognize),importName:choice.filename});
-    return;
+async function openCatalogPart(choice,index,previousPages) {
+  if (!choice) return;
+  let acceptedAlternative = false;
+  if (choice.requiresConsent) {
+    acceptedAlternative = Boolean(await dialog({ title:'Deze andere uitgave gebruiken?', body:`<p>${escape(choice.sourceName || choice.filename)}</p>`, buttons:[['cancel','Annuleren'],['use','Gebruik deze uitgave',true]] }));
+    if (!acceptedAlternative) return;
   }
+  state.retryImport=()=>selectPartAt(index,{previousPages});
+  let scan={};
+  if(/\.(pdf|png|jpe?g|tiff?)$/i.test(choice.filename)){
+    let file;
+    await task(async context=>{file=await previewMusicPart(choice,{request,acceptedAlternative,...context});},'Bronvoorbeeld downloaden…',true,{importName:choice.filename});
+    if(!file)return;
+    scan=await chooseScan(file,previousPages);
+  }
+  if(!scan){notify('Geannuleerd. Je project is ongewijzigd.');return;}
+  const scanApproval=scan.recognize?await confirmScanImport():undefined;
+  if(scanApproval===false)return;
+  state.retryImport=()=>selectPartAt(index,{previousPages:scan.pages??''});
+  await task(async context => {
+    const resolved = await resolveMusicPart(choice, { request, acceptedAlternative, ...scan, ...context });
+    context.signal.throwIfAborted();
+    if (!resolved) return 'Geannuleerd. Je project is ongewijzigd.';
+    if (resolved.partId) await startProject(resolved.score, resolved.partId,null,{scanApproval});
+    else await chooseImported(resolved.score,scanApproval);
+  }, 'Partij uit de bron openen…',true,{recognizing:Boolean(scan.recognize),importName:choice.filename});
+}
+
+async function selectPartAt(index,{previousPages=''}={}) {
+  if (state.pending?.choices) return openCatalogPart(state.pending.choices[index],index,previousPages);
   const score = state.pending?.score || state.score, id = score?.parts[index]?.id;
   if (!id) return;
   if (!state.pending && id === state.partId) { changeView('edit'); return; }
-  await startProject(score, id);
+  await startProject(score, id,null,{scanApproval:state.pending?.scanApproval});
 }
 
 function commitWorkspaceControl(form,control) {
@@ -4562,7 +4591,7 @@ document.addEventListener('pointerdown',event=>{
   }
 },true);
 
-window.addEventListener('resize',()=>{refreshEditorPreview();fitBuilderPreview();});
+window.addEventListener('resize',()=>{refreshEditorPreview();fitBuilderPreview();revealCurrentPartTab();});
 document.addEventListener('click',event=>{const summary=event.target.closest?.('#tool-panel details>summary');if(summary&&!summary.parentElement.open&&!docking.isDetached(state.ribbonTab)&&!state.ribbonExpanded){const details=summary.parentElement;setTimeout(()=>{if(details.isConnected&&details.open){state.ribbonExpanded=true;render();}},0);}});
 document.addEventListener('toggle',event=>{if(event.target.matches?.('dialog'))docking.rendered();if(event.target.matches?.('.builder-live-preview')&&event.target.open)updateBuilderPreview();},true);
 
@@ -4605,7 +4634,7 @@ const ribbonDialogs = createRibbonCommandDialogs({
 const { openGlobalRibbonSearch, openRibbonHelp } = ribbonDialogs;
 const { filePicker, acceptOpenFile, openProjectFile, chooseScan, openChosenFile, openLocal, runSave, exportDialog } =
   createProjectFiles({
-    activeSheetTitle, adoptPartsWorkspace, api, chooseImported, clearUnchosenSource, dialog, docking,
+    activeSheetTitle, adoptPartsWorkspace, api, chooseImported, clearUnchosenSource, confirmScanImport, dialog, docking,
     ensurePartSheet, escape, field, hasPart, notify, openSheetDialog, refreshRecents, render, saveBuilderProject,
     setDirty, setRibbon, startProject, state, task, workspaceDocument, workspaceSaveTitle,
   });

@@ -96,7 +96,7 @@ function renderPracticePanel({ state, readFields, mixerView, practicePanel, temp
   const fields = readFields();
   const ladder = tempoLadderSettings(fields.tempoLadder);
   return `<div class="d5-work-panel d5-practice-panel" data-screen-only>
-    <section class="d5-work-block"><h2>Tempo</h2><div class="d5-preset-row" aria-label="Tempo in procenten">${tempoSteps.map((percent) => `<button class="d5-work-preset" data-action="tempo-percent:${percent}" type="button" aria-pressed="${(fields.tempoPercent ?? 100) === percent}" aria-label="${percent}%">${percent}</button>`).join('')}</div>
+    <section class="d5-work-block"><h2>Tempo</h2><div class="d5-tempo-presets" role="group" aria-label="Tempo in procenten">${tempoSteps.map((percent) => `<button class="d5-work-preset" data-action="tempo-percent:${percent}" type="button" aria-pressed="${(fields.tempoPercent ?? 100) === percent}" aria-label="${percent}%">${percent}%</button>`).join('')}</div>
     <output data-d5-practice-tempo>${value.readout}</output></section>
     ${ladderPanel(ladder)}${accompaniment(fields, state)}
     <section class="d5-work-block"><h2>Mixer</h2><div class="d5-practice-mixer">${mixerView()}</div></section>

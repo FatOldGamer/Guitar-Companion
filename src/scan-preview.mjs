@@ -1,3 +1,5 @@
+import {fileByteArray} from './file-bytes.mjs';
+
 const MAX_BYTES=20*1024*1024,MAX_PAGES=500,MAX_PIXELS=16_000_000,MAX_SIDE=8192;
 const clean=value=>String(value??'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,240);
 const destroy=async value=>{try{await value?.destroy();}catch{/* Closing a preview must remain safe during a pending parse. */}};
@@ -78,8 +80,7 @@ export async function readPdf(bytes,{signal}={}){
 
 async function fileBytes(file){
   if(Number(file?.size)>MAX_BYTES)throw Error('Kies een PDF van maximaal 20 MB.');
-  const value=file?.bytes??(typeof file?.arrayBuffer==='function'?await file.arrayBuffer():null);
-  const bytes=value instanceof Uint8Array?value:value instanceof ArrayBuffer?new Uint8Array(value):null;
+  const bytes=await fileByteArray(file);
   if(!bytes||bytes.length<5||bytes.length>MAX_BYTES||String.fromCharCode(...bytes.subarray(0,5))!=='%PDF-')
     throw Error('Kies een geldige PDF van maximaal 20 MB.');
   return bytes.slice();

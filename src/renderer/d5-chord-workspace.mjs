@@ -44,25 +44,22 @@ function schema(model, offset) {
     .slice(offset, end)
     .map((row, i) => chordCell(row, offset + i, model.current))
     .join('');
-  return `<section class="d5-chord-surface" aria-labelledby="d5-schema-title">
+  return `<section class="d5-chord-surface d5-chord-schema" aria-labelledby="d5-schema-title">
     <div class="d5-chord-toolbar"><h2 id="d5-schema-title">Akkoordenschema</h2>${key ? `<span class="d5-key-chip">${escape(key)}</span>` : ''}
       <div class="d5-chord-legend"><span data-harmony-role="T">T · tonica</span><span data-harmony-role="S">S · subdominant</span><span data-harmony-role="D">D · dominant</span></div>
-      ${model.measures.length < 1500 ? iconButton('d5-chord:measure-add', 'Maat toevoegen', 'plus') : ''}
+      <div class="d5-chord-pages">
+        ${offset > 0 ? iconButton('d5-chord:page:back', 'Vorige akkoorden', 'back') : ''}
+        ${model.chords.length > windowSize ? `<span>${offset + 1}–${end} van ${model.chords.length}</span>` : ''}
+        ${end < model.chords.length ? iconButton('d5-chord:page:next', 'Volgende akkoorden', 'next') : ''}
+        ${model.measures.length < 1500 ? iconButton('d5-chord:measure-add', 'Maat toevoegen', 'plus') : ''}
+      </div>
     </div>
     ${chords ? `<div class="d5-chord-strip">${chords}</div>` : message('Kies rechts een akkoord om te beginnen.')}
-    ${
-      model.chords.length > windowSize
-        ? `<div class="d5-chord-pages">
-      ${offset > 0 ? iconButton('d5-chord:page:back', 'Vorige akkoorden', 'back') : ''}
-      <span>${offset + 1}–${end} van ${model.chords.length}</span>
-      ${end < model.chords.length ? iconButton('d5-chord:page:next', 'Volgende akkoorden', 'next') : ''}
-    </div>`
-        : ''
-    }
   </section>`;
 }
 
 function qualityRow(row, selected) {
+  if (!row) return '';
   if (parseHarmonyChord(row.chord.symbol).status !== 'known') return '';
   const carried = parseHarmonyChord(row.chord.symbol);
   const choices = qualityChoices.map((quality) => {
@@ -70,44 +67,48 @@ function qualityRow(row, selected) {
     const value = quality || 'maj';
     return `<button type="button" class="d5-chord-chip" data-action="d5-chord:quality:${value}" aria-pressed="${current === quality}">${value}</button>`;
   });
-  return `<div class="d5-chord-qualities" aria-label="Akkoordtype" role="group"><strong>${escape(carried.rootName)}</strong>${choices.join('')}</div>`;
+  return `<div class="d5-chord-qualities" aria-label="Akkoordtype" role="group">${choices.join('')}</div>`;
 }
 
-const stringY = (index) => 24 + index * 25;
-const fretX = (fret) => (fret === 0 ? 48 : 90 + (fret - 0.5) * 55);
+const neckStart = 49;
+const neckFretWidth = 37;
+const stringY = (index) => 15 + (5 - index) * 17;
 
 function guitarNeck(symbol, tuning, capo, maxFret, grip) {
-  const frets = (grip?.frets ?? []).filter((value) => value !== null);
-  const fretCount = Math.min(maxFret - capo, Math.max(12, ...frets));
+  const fretCount = Math.min(maxFret - capo, 12);
   if (fretCount < 1) return '';
-  const end = 90 + fretCount * 55;
-  const board = `<rect class="d5-neck-wood" x="90" y="12" width="${end - 90}" height="149" rx="4"/>`;
-  const wires = Array.from({ length: fretCount + 1 }, (_, fret) => {
-    const boundary = 90 + 55 * fret;
-    const number = fret || capo ? `<text x="${fretX(fret)}" y="184" text-anchor="middle">${capo + fret}</text>` : '';
-    return `<path class="d5-neck-wire" d="M${boundary} 12V161" stroke-width="${fret ? '1' : '3'}"/>${number}`;
+  const last = Math.max(fretCount, ...(grip?.frets ?? []).filter(Number.isInteger));
+  const first = last - fretCount + 1;
+  const end = neckStart + fretCount * neckFretWidth;
+  const fretX = (fret) => (fret === 0 ? 32 : neckStart + (fret - first + 0.5) * neckFretWidth);
+  const board = `<rect class="d5-neck-wood" x="${neckStart}" y="5" width="${end - neckStart}" height="105" rx="4"/>`;
+  const wires = Array.from({ length: fretCount + 1 }, (_, index) => {
+    const fret = first + index - 1;
+    const boundary = neckStart + neckFretWidth * index;
+    const number = index ? `<text x="${fretX(fret)}" y="123" text-anchor="middle">${capo + fret}</text>` : '';
+    return `<path class="d5-neck-wire" d="M${boundary} 5V110" stroke-width="${!index && first === 1 ? '3' : '1'}"/>${number}`;
   }).join('');
-  const strings = tuning
-    .map(
-      (_, index) =>
-        `<text x="13" y="${stringY(index) + 4}" text-anchor="middle">${6 - index}</text><path class="d5-neck-wire" d="M31 ${stringY(index)}H${end}" stroke-width="${2.1 - index * 0.18}"/>`,
-    )
-    .join('');
-  const markers = fretToneRows(tuning, capo, fretCount, symbol)
+  const strings = Array.from({ length: tuning.length }, (_, position) => {
+    const index = tuning.length - 1 - position;
+    const y = stringY(index);
+    return `<text class="d5-neck-string" data-string="${6 - index}" x="11" y="${y + 3.5}" text-anchor="middle">${6 - index}</text><path class="d5-neck-wire" d="M20 ${y}H${end}" stroke-width="${2.1 - index * 0.18}"/>`;
+  }).join('');
+  const markers = fretToneRows(tuning, capo, last, symbol)
+    .filter(({ fret }) => fret === 0 || fret >= first)
     .map(({ stringIndex, fret, name, degree }) => {
       const x = fretX(fret),
         y = stringY(stringIndex),
         selected = grip?.frets[stringIndex] === fret;
       return `<g class="d5-neck-marker" data-degree="${degree}"${selected ? ' data-voiced' : ''}>
-      ${selected ? `<circle class="d5-neck-ring" cx="${x}" cy="${y}" r="13"/>` : ''}
-      <circle cx="${x}" cy="${y}" r="9.5"/><text x="${x}" y="${y + 3.8}" text-anchor="middle">${escape(name)}</text>
+      ${selected ? `<circle class="d5-neck-ring" cx="${x}" cy="${y}" r="10.5"/>` : ''}
+      <circle cx="${x}" cy="${y}" r="7.8"/><text x="${x}" y="${y + 3.5}" text-anchor="middle">${escape(name)}</text>
     </g>`;
     })
     .join('');
-  return `<section class="d5-chord-surface" aria-labelledby="d5-neck-title">
+  return `<section class="d5-chord-surface d5-neck-surface" aria-labelledby="d5-neck-title">
       <div class="d5-chord-toolbar"><h2 id="d5-neck-title">Gitaarhals</h2>
       <div class="d5-chord-legend"><span data-tone-degree="1">Grondtoon</span><span data-tone-degree="3">Terts</span><span data-tone-degree="5">Kwint</span></div></div>
-      <div class="d5-neck-scroll"><svg class="d5-neck" viewBox="0 0 ${end + 17} 192" role="img" aria-label="Gitaarhals met de tonen van ${escape(symbol)}">${board}${wires}${strings}${markers}</svg></div>
+      <svg class="d5-neck" viewBox="0 0 ${end + 7} 128" role="img" aria-label="Gitaarhals met de tonen van ${escape(symbol)}, fret ${capo + first} tot ${capo + last}">${board}${wires}${strings}${markers}<text x="${fretX(0)}" y="123" text-anchor="middle">${capo}</text></svg>
     </section>`;
 }
 
@@ -124,11 +125,10 @@ function grips(symbol, options, chosen, tuning, capo) {
   if (!options.candidates.length) return message(options.reason || 'Voor deze keuze is geen gitaarhouding berekend.');
   const cards = options.candidates
     .map((candidate, index) => {
-      const caption = gripCaption(candidate);
       const saved = sameFrets(options.pinned, candidate.frets);
-      return `<button type="button" class="d5-chord-grip" aria-pressed="${candidate.id === chosen?.id}" data-action="d5-chord:grip:${index}">
-      ${gripDiagram(symbol, candidate, tuning, capo)}${gripFrets(candidate)}
-      <span>${caption}${saved ? ' · op het blad' : ''}</span>
+      const label = `${symbol} · ${gripCaption(candidate)}${saved ? ' · op het blad' : ''}`;
+      return `<button type="button" class="d5-chord-grip" aria-pressed="${candidate.id === chosen?.id}" data-action="d5-chord:grip:${index}" title="${escape(label)}">
+      ${gripDiagram(symbol, candidate, tuning, capo)}${gripFrets(candidate)}${saved ? `<span class="d5-grip-saved" aria-label="Op het blad">${uiIcon('check')}</span>` : ''}
     </button>`;
     })
     .join('');
@@ -165,7 +165,7 @@ function gripButtons(snapshot, matching) {
         ${options.replaceNotes ? message('Deze greep vervangt de bestaande noten binnen het akkoord.') : ''}</div>`;
 }
 
-function inspector(snapshot, matching) {
+function inspector(snapshot, { matching, quality }, canDetach) {
   const { model, target, suggestions } = snapshot;
   const analysis = chordAnalysis(model.active?.chord.symbol, model.tonality);
   const heading = model.active?.chord.symbol ?? 'Akkoord toevoegen';
@@ -175,8 +175,9 @@ function inspector(snapshot, matching) {
       <div class="d5-chord-toolbar"><h2>${escape(heading)}</h2>${model.active ? `<span class="d5-chord-hint">${escape(key)}</span>` : ''}</div>
       ${analysis.roleName ? `<strong class="d5-chord-degree" data-harmony-role="${analysis.role}">${escape(analysis.label)} · ${escape(analysis.roleName)}</strong>` : ''}
       ${analysis.detail ? message(analysis.detail + '.') : ''}
+      ${model.guitarCapable ? qualityRow(model.active, quality) : ''}
       ${analysis.degree ? `<button type="button" class="d5-chord-wide" data-action="d5-chord:hear-current">${uiIcon('play')}Hoor in het schema</button>` : ''}
-      ${gripButtons(snapshot, matching)}
+      ${gripButtons(snapshot, Boolean(matching))}
     </section>
     ${
       target && suggestions.length
@@ -185,7 +186,14 @@ function inspector(snapshot, matching) {
       <ul class="d5-chord-next-list">${suggestions.map((option, index) => suggestionCard(option, index, target)).join('')}</ul></section>`
         : ''
     }
-    ${model.guitarCapable ? `<button type="button" class="d5-chord-wide" data-action="progression:cards">${uiIcon('chords')}Akkoordkaarten</button>` : ''}
+    ${
+      model.guitarCapable
+        ? `<section class="d5-chord-surface d5-chord-card-tools" aria-label="Kaarten">
+      <button type="button" class="d5-chord-wide" data-action="progression:cards">${uiIcon('chords')}Akkoordkaarten</button>
+      ${canDetach ? `<button type="button" class="d5-chord-wide" data-action="d5-card-window">${uiIcon('window-restore')}Grepen naast het blad openen</button>` : ''}
+    </section>`
+        : ''
+    }
   </div>`;
 }
 
@@ -359,8 +367,11 @@ function stageView(current, ui) {
     return `<div class="d5-chord-stage">${header}</div>`;
   const capo = model.part.capo ?? current.data.settings.capo ?? 0;
   const maxFret = Math.min(24, (current.data.settings.maxFret ?? 24) + capo);
-  return `<div class="d5-chord-stage">${header}${qualityRow(model.active, ui.draft.quality)}
-    ${guitarNeck(symbol, model.tuning, capo, maxFret, selected)}${grips(symbol, options, selected, model.tuning, capo)}</div>`;
+  return `<div class="d5-chord-stage">${header}
+    <div class="d5-chord-instruments">
+      ${guitarNeck(symbol, model.tuning, capo, maxFret, selected)}
+      ${grips(symbol, options, selected, model.tuning, capo)}
+    </div></div>`;
 }
 
 function referenceView(current) {
@@ -391,9 +402,9 @@ export function createChordWorkspace({ read, ...services }) {
   return {
     stage: () => stageView(snapshot(), ui),
     reference: () => referenceView(snapshot()),
-    panel() {
+    panel({ canDetach = false } = {}) {
       const current = snapshot();
-      return current ? inspector(current, Boolean(ui.draft.matching)) : '';
+      return current ? inspector(current, ui.draft, canDetach) : '';
     },
     async handle(name, _control, event) {
       const current = snapshot();

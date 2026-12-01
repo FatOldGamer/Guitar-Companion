@@ -26,3 +26,13 @@ test('independent part tabs retain unique identifiers and escape source names',(
   assert.match(fileRibbonControls['library-search'],/data-action="library-search"/);
   assert.match(fileRibbonControls['part-import'],/data-action="part-import"/);
 });
+
+test('three or more parts keep the ensemble action outside the scrolling tabs and leave mixing to the mixer',()=>{
+  const parts=['Gitaar 1','Gitaar 2','Gitaar 3'].map((name,index)=>({id:String(index+1),name}));
+  const monitor=new Map([['1',{muted:true,solo:false,volume:50}]]);
+  const html=partTabsMarkup(parts,'3',false,monitor);
+  assert.match(html,/data-action="part-switch:3" aria-selected="true" data-current-part/);
+  assert.match(html,/<\/div>\s*<div class="part-tab-actions"><button[^>]*data-action="ensemble-view"/);
+  assert.doesNotMatch(html,/mix-mute:|mix-solo:|mix-volume:|part-symbol/);
+  assert.match(partTabsMarkup(parts.slice(0,2),'1',false,monitor),/data-action="mix-mute:1"/);
+});

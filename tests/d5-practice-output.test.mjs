@@ -176,6 +176,12 @@ test('the practice workplace changes tempo ladder and locked range through regis
       .find((item) => item.ids?.includes(name) || item.prefixes?.some((prefix) => name.startsWith(prefix)))
       .run(name);
   assert.match(workplace.panel(), /72 van 120 BPM/);
+  for (const percent of [50, 60, 70, 80, 90, 100]) {
+    assert.match(
+      workplace.panel(),
+      new RegExp(`data-action="tempo-percent:${percent}"[^>]+aria-label="${percent}%">${percent}%</button>`),
+    );
+  }
   assert.equal((workplace.panel().match(/id="practice-form"/g) ?? []).length, 1);
   run('d5-practice-ladder');
   run('d5-practice-every:2');
@@ -196,7 +202,11 @@ test('the output workplace updates the real layout and invokes the native export
   };
   const output = createD5Output({
     state,
-    readPages: () => [],
+    readPages: () => [{
+      dataset: { paperSize: 'letter' },
+      parentElement: { classList: { contains: (name) => name === 'landscape' } },
+      querySelectorAll: () => [],
+    }],
     setOptions: (patch, options) => {
       assert.deepEqual(options, { layoutOnly: true });
       Object.assign(state.settings, patch);
@@ -223,4 +233,5 @@ test('the output workplace updates the real layout and invokes the native export
   assert.match(output.panel(), /data-action="d5-output-paper:letter" aria-pressed="true"/);
   assert.match(output.panel(), /data-action="export-dialog:pdf"/);
   assert.match(output.stage(), /aria-current="page"/);
+  assert.match(output.stage(), /class="d5-page-thumbnail" data-paper-letter data-paper-landscape/);
 });

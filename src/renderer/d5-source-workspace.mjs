@@ -134,11 +134,11 @@ function reviewDetails(model, source) {
 
 function rightPanel(model, source) {
   const compare = model.kind === 'pdf' ? action('source-compare', 'Vergelijking vergroten', 'score-preview') : '';
-  const title = model.recognized ? 'Te controleren' : 'Bronnen';
+  const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
     <header><h2>${title}</h2>${model.issues.length ? `<span>${model.issues.length}</span>` : ''}</header>
     ${model.issues.length ? `<ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
-    ${model.recognized && !model.verified && !model.issues.length ? '<p>Geen controlepunten gemarkeerd.</p>' : ''}
+    ${model.recognized && !model.verified && !model.issues.length && model.confirmed.length < model.grid.length ? '<p>De herkenning gaf geen openstaande aanwijzingen per maat. Vergelijk de overige maten met het origineel.</p>' : ''}
     ${reviewActions(model)}${reviewDetails(model, source)}
     ${compare ? `<div class="d5-source-actions">${compare}</div>` : ''}
     ${model.filename ? `<details class="d5-source-details"><summary>Andere bron openen</summary>${sourceActions()}</details>` : sourceActions()}

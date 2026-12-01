@@ -27167,7 +27167,28 @@ function recognizedMeasureIndexes(partEntries) {
   }
   return indexes;
 }
-function musicXmlBars(partEntries, catalog, score, recognizedPdf, sourcePages = [], composedParts = []) {
+function recognitionMeasureIssue(bar, overflow) {
+  const [event, ...others] = bar.measure.filter((row) => row.note);
+  const rest = event?.note.find((row) => row.rest);
+  if (!others.length && attrs(rest).measure === "yes" && numberAt(event.note, "duration", NaN) === 0)
+    return "De herkenner leverde alleen een maatvullende rust zonder duur. Controleer de noten en akkoorden in het origineel.";
+  if (overflow) return "De herkende noten duren samen langer dan de maat. Controleer het ritme in het origineel.";
+}
+function markRecognitionMeasures(part, score, timeline, { aligned, singlePart }) {
+  const grid = part.measures ?? score.measures;
+  const missing = aligned && timeline.filter(Boolean).length < grid.length;
+  if (!missing && !timeline.some((entry) => entry?.reviewReason)) return;
+  const marked = grid.map((bar, index) => {
+    const page = bar.sourcePage ? ` op bronpagina ${bar.sourcePage}` : "";
+    const reviewReason = timeline[index]?.reviewReason ?? (missing && !timeline[index] ? `De herkenner mist maat ${bar.label} in partij ${part.name}${page}. Vergelijk deze plaats met de oorspronkelijke PDF; er zijn geen noten aangevuld.` : void 0);
+    if (!reviewReason) return bar;
+    if (!timeline[index]) score.warnings.push(reviewReason);
+    return { ...bar, reviewRequired: true, reviewReason };
+  });
+  if (singlePart && !part.measures) score.measures = marked;
+  else part.measures = marked;
+}
+function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedScan, sourcePages, composedParts }) {
   const tempos = /* @__PURE__ */ new Map(), warnings = /* @__PURE__ */ new Set(), tempoReadings = [], barReadings = [], timelines = [];
   const expressionState = /* @__PURE__ */ new WeakMap();
   const alignedIndexes = recognizedPdf ? recognizedMeasureIndexes(partEntries) : null;
@@ -27514,7 +27535,9 @@ function musicXmlBars(partEntries, catalog, score, recognizedPdf, sourcePages = 
         previous.length = Math.max(previous.length, length);
         previous.details = { ...details, ...previous.details };
       }
-      if (used > meteredLength + 1e-7 && part.notes.length > notesBefore) warnings.add("Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.");
+      const overflow = used > meteredLength + 1e-7 && part.notes.length > notesBefore;
+      if (overflow) warnings.add("Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.");
+      const reviewReason = recognizedScan ? recognitionMeasureIssue(bar, overflow) : void 0;
       const graceGroups = Map.groupBy(writtenGraces, (grace) => `${grace.beat}:${grace.staff}:${grace.voice}`), noteGroups = Map.groupBy(part.notes.slice(notesBefore), (note) => `${note.beat}:${note.staff}:${note.voice}`);
       for (const [key2, notes] of noteGroups) {
         const graces = graceGroups.get(key2) ?? [];
@@ -27530,7 +27553,7 @@ function musicXmlBars(partEntries, catalog, score, recognizedPdf, sourcePages = 
         if (Object.keys(expression2).length) note.expression = expression2;
         else delete note.expression;
       }
-      timeline[index] = { notesBefore, chordsBefore, gracesBefore, notesAfter: part.notes.length, chordsAfter: part.chords.length, gracesAfter: part.graceNotes?.length || 0 };
+      timeline[index] = { notesBefore, chordsBefore, gracesBefore, notesAfter: part.notes.length, chordsAfter: part.chords.length, gracesAfter: part.graceNotes?.length || 0, reviewReason };
     }
     if (sourceNotation.transpositions.length || sourceNotation.clefOctaves.length) retainSourceNotation(part, sourceNotation, warnings, { allowWrittenPreset: writtenPresetEligible });
   }
@@ -27549,14 +27572,7 @@ function musicXmlBars(partEntries, catalog, score, recognizedPdf, sourcePages = 
     }
   }
   for (const { part, timeline, writtenDirections, staffClefs } of timelines) {
-    if (alignedIndexes && timeline.filter(Boolean).length < score.measures.length) {
-      part.measures = (part.measures ?? score.measures).map((bar, index) => {
-        if (timeline[index]) return { ...bar };
-        const reviewReason = `De herkenner mist maat ${bar.label} in partij ${part.name}${bar.sourcePage ? ` op bronpagina ${bar.sourcePage}` : ""}. Vergelijk deze plaats met de oorspronkelijke PDF; er zijn geen noten aangevuld.`;
-        warnings.add(reviewReason);
-        return { ...bar, reviewRequired: true, reviewReason };
-      });
-    }
+    if (recognizedScan) markRecognitionMeasures(part, score, timeline, { aligned: Boolean(alignedIndexes), singlePart: timelines.length === 1 });
     const simpleRecognizedClef = recognizedPdf && staffClefs.size === 1 && staffClefs.get(0)?.length === 1 && staffClefs.get(0).every((change) => change.staff === 1 && change.offset === 0 && change.sign === part.clef && !change.hidden && change.octaveChange === void 0 && (change.sign !== "TAB" || change.line === void 0));
     if (staffClefs.size && !simpleRecognizedClef) part.measures = (part.measures ?? score.measures).map((bar, index) => {
       const changes = staffClefs.get(index);
@@ -27597,7 +27613,7 @@ function musicXmlBars(partEntries, catalog, score, recognizedPdf, sourcePages = 
   score.warnings.push(...warnings);
   return score;
 }
-async function parseMusicXml(text4, { name = "Partituur.musicxml", recognizedPdf = false, sourcePages = [] } = {}) {
+async function parseMusicXml(text4, { name = "Partituur.musicxml", recognizedPdf = false, recognizedScan = recognizedPdf, sourcePages = [] } = {}) {
   const tree = await xmlTree(String(text4));
   const root = child(tree, "score-partwise");
   if (!root) throw new Error("Kies MusicXML in het score-partwise-formaat.");
@@ -27620,7 +27636,7 @@ async function parseMusicXml(text4, { name = "Partituur.musicxml", recognizedPdf
   } catch {
     badComposed = true;
   }
-  const result = musicXmlBars(parts, child(root, "part-list") || [], score, recognizedPdf, sourcePages, composedParts);
+  const result = musicXmlBars(parts, child(root, "part-list") || [], score, { recognizedPdf, recognizedScan, sourcePages, composedParts });
   const notationMetadata = (child(identification, "miscellaneous") || []).filter((row) => row["miscellaneous-field"] && attrs(row).name === "guitarist-companion-source-notation");
   if (notationMetadata.length) {
     try {

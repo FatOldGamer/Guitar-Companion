@@ -45,13 +45,15 @@ export function clefDiagram(clef){
 }
 
 export function partTabsMarkup(parts,activeId,ensemble=false,monitor=new Map()){
+  const compact=parts.length>=3;
   const all=parts.length>1?`<button type="button" class="ensemble-view-toggle" data-action="ensemble-view" aria-pressed="${ensemble}" title="Partijen onder elkaar tonen">${uiIcon('parts')}<span>Alle partijen</span></button>`:'';
   const names=partDisplayNames(parts);
   const tabs=parts.map((part,i)=>{
     const id=esc(encodeURIComponent(part.id)),name=esc(names[i]),levels=monitor.get(part.id);
     const status=levels?.muted?'Gedempt':levels?.suppressed?'Stil door solo':levels?.solo?'Solo':'Hoorbaar';
-    const tab=`<button type="button" role="tab" data-action="part-switch:${id}" aria-selected="${!ensemble&&part.id===activeId}" ${levels?`aria-description="${status}"`:''} title="${name}">${partSymbol(part)}<span>${name}</span></button>`;
-    if(!levels)return tab;
+    const active=part.id===activeId;
+    const tab=`<button type="button" role="tab" data-action="part-switch:${id}" aria-selected="${!ensemble&&active}" ${active?'data-current-part ':''}${levels?`aria-description="${status}"`:''} title="${name}">${compact?'':partSymbol(part)}<span>${name}</span></button>`;
+    if(compact||!levels)return tab;
     const {muted,solo,suppressed,volume}=levels;
     return `<div class="c-monitored-part" role="presentation" data-part-audibility="${status}" ${muted||suppressed?'data-quiet':''}>
       ${tab}
@@ -60,7 +62,13 @@ export function partTabsMarkup(parts,activeId,ensemble=false,monitor=new Map()){
       <button type="button" data-action="mix-volume:${id}" title="Volume · ${name}" aria-label="Volume · ${name} · ${volume}%" aria-haspopup="dialog">${uiIcon('settings')}<span aria-hidden="true" data-part-volume="${id}">${volume}%</span></button>
     </div>`;
   }).join('');
-  return `<nav class="workspace-part-tabs" aria-label="Instrumentpartijen"><div role="tablist" aria-label="Muziekbladen">${tabs}</div>${all}<button type="button" class="button icon-button" data-action="part-add" aria-label="Instrumentpartij toevoegen" title="Instrumentpartij toevoegen">${uiIcon('plus')}</button><button type="button" class="button icon-button" data-action="parts-manager" aria-label="Partijen en bronbestanden" title="Partijen en bronbestanden">${uiIcon('manage-parts')}</button></nav>`;
+  return `<nav class="workspace-part-tabs" aria-label="Instrumentpartijen">
+    <div role="tablist" aria-label="Muziekbladen">${tabs}</div>
+    <div class="part-tab-actions">${all}
+      <button type="button" class="button icon-button" data-action="part-add" aria-label="Instrumentpartij toevoegen" title="Instrumentpartij toevoegen">${uiIcon('plus')}</button>
+      <button type="button" class="button icon-button" data-action="parts-manager" aria-label="Partijen en bronbestanden" title="Partijen en bronbestanden">${uiIcon('manage-parts')}</button>
+    </div>
+  </nav>`;
 }
 
 export function ribbonGroupMarkup(id,label,icon,content,{open=false,compositionId,harmonyId}={}){

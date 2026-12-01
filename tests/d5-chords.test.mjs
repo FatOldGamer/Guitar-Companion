@@ -153,8 +153,17 @@ test('workspace targets update from the real selection, preview plays, and expli
     },
   });
   assert.match(controller.stage(), /Gitaarhals met de tonen van F/);
+  const strings = [...controller.stage().matchAll(/data-string="(\d)" x="11" y="([\d.]+)"/g)];
+  assert.deepEqual(
+    strings.map(([, number]) => Number(number)),
+    [1, 2, 3, 4, 5, 6],
+  );
+  assert.ok(strings.every((row, i) => !i || Number(row[2]) > Number(strings[i - 1][2])));
   assert.match(controller.panel(), /Wat kan erna\?/);
   assert.match(controller.panel(), /G · Vervang in maat 3/);
+  assert.doesNotMatch(controller.panel(), /d5-card-window/);
+  const [cardTools] = controller.panel({ canDetach: true }).match(/aria-label="Kaarten">[\s\S]*?<\/section>/);
+  assert.match(cardTools, /progression:cards[\s\S]*d5-card-window/);
   await controller.handle('d5-chord:grip:1');
   assert.equal(preview.options.title, 'F');
   assert.ok(preview.notes.every(({ beat, duration }) => beat === 0 && duration === 2));

@@ -5,8 +5,10 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
 const {BrowserWindow} = require('electron');
+const {checkPartTabs,checkChordLayout,checkOutputLayout,checkScaleLabels,checkScanReview} = require('./audit-d6.cjs');
 
 async function runAuditD5({win,app,dialog,output}){
+  const followup=process.argv.includes('--accept-audit-d6');
   const wc=win.webContents;
   const report={status:'running',version:app.getVersion(),packaged:app.isPackaged,cases:[],errors:[]};
   const get=selector=>'document.querySelector('+JSON.stringify(selector)+')';
@@ -78,12 +80,18 @@ async function runAuditD5({win,app,dialog,output}){
     await click(match);
     await until('!document.querySelector("dialog[open] [data-c-global-query]")','Opdrachtenzoeker sluit');
   }
+  const controls={wc,click,until,evalJs,screenshot,action,station,dialog,output};
 
   try{
     wc.on('console-message',listen);
     wc.debugger.attach('1.3');
     await wc.debugger.sendCommand('Emulation.setFocusEmulationEnabled',{enabled:true});
     await until('Boolean(document.querySelector("#workspace[data-station=write]"))','Schrijven opent op een leeg blad');
+    if(process.argv.includes('--visible-tool-windows')){
+      for(let attempt=0;attempt<30&&!win.isVisible();attempt++)await delay(50);
+      assert.equal(win.isVisible(),true,'De proef gebruikt een zichtbaar Windows-venster.');
+    }
+    report.visible=win.isVisible();
     await step('Vijf werkplekken behouden het blad en de transportbalk',async()=>{
       const panes=await evalJs(`[...document.querySelectorAll('.d5-stations button')].map(node=>node.textContent.trim())`);
       assert.deepEqual(panes,['Schrijven','Akkoorden','Oefenen','Bronnen','Uitvoer']);
@@ -125,6 +133,16 @@ async function runAuditD5({win,app,dialog,output}){
         await screenshot('akkoorden-grepen');
         return {grips:count};
       });
+      if(followup)await step('D4–D5 · Bladhoogte, grepen naast de hals en snaarvolgorde van TAB',async()=>{
+        const wide=await checkChordLayout(controls);
+        await wc.debugger.sendCommand('Emulation.setDeviceMetricsOverride',{width:800,height:650,deviceScaleFactor:1,mobile:false});
+        try{
+          await fresh();
+          return {wide,compact:await checkChordLayout(controls,true)};
+        }finally{
+          await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
+        }
+      });
       await step('Grepen blijven als naslag naast het blad beschikbaar',async()=>{
         await click(action('d5-card-window'));
         const end=Date.now()+12000;
@@ -153,6 +171,7 @@ async function runAuditD5({win,app,dialog,output}){
         await click('#transport-stop');
         return {running};
       });
+      if(followup)await step('D10 · Oefentempo noemt procenten op de knoppen',()=>checkScaleLabels(controls));
       await step('WAV via Uitvoer schrijft hoorbare PCM-audio',async()=>{
         await station('output');
         const target=path.join(output,'Variant-D-Mix.wav');
@@ -166,6 +185,7 @@ async function runAuditD5({win,app,dialog,output}){
         assert.ok(bytes.subarray(44).some(value=>value!==0),'De mix bevat hoorbare audio.');
         return {sampleRate:bytes.readUInt32LE(24),frames:(bytes.length-44)/4};
       });
+      if(followup)await step('D1–D3 · Actieve partij zichtbaar, tabs compact en vaste acties bruikbaar',()=>checkPartTabs(controls));
       await step('Originele PDF naast de herkende partij',async()=>{
         const source=process.env.GC_D5_PDF_PROJECT;
         assert.ok(source,'De Windows-proef heeft een project met een originele PDF nodig.');
@@ -202,14 +222,25 @@ async function runAuditD5({win,app,dialog,output}){
         assert.ok(paper,'Het geëxporteerde formaat is Letter.');
         return {bytes:bytes.length,paper:'Letter · 612 × 792 pt'};
       });
+      if(followup)await step('D6–D7 · Pagina’s naast het blad en exportlabels op woordgrenzen',()=>checkOutputLayout(controls));
       await step('Compact venster houdt vijf werkplekken, blad en paneel binnen het scherm',async()=>{
         await wc.debugger.sendCommand('Emulation.setDeviceMetricsOverride',{width:800,height:650,deviceScaleFactor:1,mobile:false});
+        let outputLayout;
+        if(followup){
+          await station('output');
+          await until('Boolean(document.querySelector("[data-d5-output-pages] button"))','Paginavoorbeelden in een smal venster');
+          outputLayout=await checkOutputLayout(controls,'d6-uitvoer-smal');
+        }
         await station('write');
         const sizes=await evalJs(`(()=>{const a=document.querySelector('.workspace-tools'),b=document.querySelector('#music-sheet');return {window:innerWidth,edge:Math.round(a.getBoundingClientRect().right),sheet:b.clientWidth,body:document.documentElement.scrollWidth};})()`);
         assert.ok(sizes.edge<=sizes.window&&sizes.sheet>120&&sizes.body<=sizes.window,JSON.stringify(sizes));
         await screenshot('smal-venster');
-        return sizes;
+        return {...sizes,outputLayout};
       });
+      if(followup){
+        await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
+        await step('D8–D9 · Echte scan, maat 4 gemarkeerd en opslagkeuze vóór Audiveris',()=>checkScanReview(controls));
+      }
     }
     assert.deepEqual(report.errors,[]);
     report.status='passed';
@@ -221,7 +252,7 @@ async function runAuditD5({win,app,dialog,output}){
     wc.off('console-message',listen);
     dialog.showOpenDialog=originalOpen;
     dialog.showSaveDialog=originalSave;
-    await fs.writeFile(path.join(output,'audit-d5.json'),JSON.stringify(report,null,2)+'\n');
+    await fs.writeFile(path.join(output,followup?'audit-d6.json':'audit-d5.json'),JSON.stringify(report,null,2)+'\n');
   }
   return report.status==='passed'?0:1;
 }
