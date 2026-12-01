@@ -5,10 +5,18 @@ import {zipSync} from 'fflate';
 import {importMusic,parseMusicXml} from '../src/sources.mjs';
 import {parseProject,projectBytes} from '../src/project.mjs';
 import {sourceReviewIssues} from '../src/source-review.mjs';
-const require=createRequire(import.meta.url),{omrRecoveryPlan,omrIncompletePages}=require('../desktop/omr-book.cjs');
+const require=createRequire(import.meta.url),{omrRecoveryPlan,omrIncompletePages,omrCompletedPages}=require('../desktop/omr-book.cjs');
 const bytes=text=>new TextEncoder().encode(text);
 const stub=(number,{invalid=false,complete=true,page=number}={})=>'<sheet number="'+number+'"'+(invalid?' invalid="true"':'')+'><input><number>'+page+'</number></input><steps>'+ (complete?'LOAD BINARY SCALE GRID PAGE':'LOAD BINARY')+'</steps>'+ (complete?'<page id="1"><system><part logical-id="1"/></system></page>':'')+'</sheet>';
 const book=rows=>zipSync({'book.xml':bytes('<book>'+rows.join('')+'</book>')});
+
+test('completed page links are backed by the recognition book and reject omitted or incomplete sheets', () => {
+ assert.deepEqual(omrCompletedPages(book([stub(1),stub(2)])),[1,2]);
+ assert.deepEqual(omrCompletedPages(book([stub(1),stub(2,{page:4})]),{requestedPages:[2]}),[4]);
+ for (const second of [stub(2,{invalid:true}),stub(2,{complete:false}),stub(2,{page:1})])
+   assert.equal(omrCompletedPages(book([stub(1),second])),undefined);
+ assert.equal(omrCompletedPages(book([stub(1)]),{requestedPages:[1,2]}),undefined);
+});
 
 test('OMR recovery exports all completed selected sheets and excludes only explicitly invalid source pages',()=>{
  const input=book([stub(1,{invalid:true,complete:false}),stub(2,{invalid:true,complete:false}),...Array.from({length:5},(_,i)=>stub(i+3)),stub(8,{invalid:true,complete:false})]),before=input.slice();

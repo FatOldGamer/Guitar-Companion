@@ -69,7 +69,7 @@
   .d5-ladder-frequency .d5-preset-row {flex:1;}
   .d5-ladder-frequency .d5-work-preset {min-height:32px;}
   .d5-practice-mixer {display:grid;gap:7px;}
-  .d5-practice-mixer .mixer-row {border-color:var(--d5-work-border);background:var(--d5-work-card);padding:6px 8px;}
+  .d5-practice-mixer .mixer-row {grid-template-columns:minmax(0,1fr);border-color:var(--d5-work-border);background:var(--d5-work-card);padding:6px 8px;}
   .d5-practice-mixer .mixer-row[data-active-part] {border-color:var(--d5-work-accent);}
   .d5-practice-mixer .mixer-row[data-muted] {background:var(--d5-work-hover);}
   .d5-practice-mixer .mixer-row-heading :is(strong,small) {color:var(--d5-work-ink);}

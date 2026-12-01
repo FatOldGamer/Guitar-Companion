@@ -3,7 +3,34 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-async function checkPartTabs({wc, click, until, evalJs, screenshot, action}){
+async function checkEnsembleMixer({click,key,until,evalJs,screenshot,station}){
+  await station('practice');
+  const row='#tool-panel [data-mixer-row]:first-child';
+  await until('document.querySelectorAll("#tool-panel [data-mixer-row]").length===4','De mixer heeft vier instrumenten');
+  const volume=row+' input[data-mix-field="volume"]';
+  const mute=row+' [data-action^="mix-mute:"]';
+  await click(volume);
+  await key('End','End',35);
+  await until('document.querySelector('+JSON.stringify(volume)+')?.getAttribute("aria-valuetext")==="200%"','De schuifregelaar past het partijvolume aan');
+  await click(mute);
+  await until('document.querySelector('+JSON.stringify(mute)+')?.getAttribute("aria-pressed")==="true"','Eén instrument staat gedempt');
+  assert.equal(await evalJs('document.querySelectorAll("#tool-panel [data-mixer-row][data-muted]").length'),1);
+  assert.equal(await evalJs('document.querySelector("#ensemble-view").hidden'),false);
+  await screenshot('d7-mixer-vier-partijen');
+  await click(mute);
+  await until('document.querySelector('+JSON.stringify(mute)+')?.getAttribute("aria-pressed")==="false"','Instrument is weer hoorbaar');
+  const solo=row+' [data-action^="mix-solo:"]';
+  await click(solo);
+  await until('document.querySelectorAll("#tool-panel [data-mixer-row][data-muted]").length===3','Solo dempt de drie overige partijen');
+  await click(solo);
+  await until('document.querySelectorAll("#tool-panel [data-mixer-row][data-muted]").length===0','Na solo zijn alle partijen weer hoorbaar');
+  const fits=await evalJs('(()=>{const panel=document.querySelector(".workspace-tools");return panel.scrollWidth<=panel.clientWidth+1;})()');
+  assert.ok(fits,'Langere partijnamen houden de mixer binnen het paneel.');
+  return {rows:4,volume:'200%',individualMute:true,solo:true,ensembleVisible:true};
+}
+
+async function checkPartTabs(controls,{testMixer=false}={}){
+  const {wc,click,until,evalJs,screenshot,action}=controls;
   await wc.debugger.sendCommand('Emulation.setDeviceMetricsOverride',{width:1120,height:800,deviceScaleFactor:1,mobile:false});
   const tabs='#part-tabs [role=tablist]';
   const layout=()=>evalJs(`(()=>{
@@ -38,7 +65,8 @@ async function checkPartTabs({wc, click, until, evalJs, screenshot, action}){
     assert.ok(switched.visible&&switched.name==='Gitaar 1',JSON.stringify(switched));
     await click('#part-tabs '+action('ensemble-view'));
     await until('document.querySelector("#ensemble-view:not([hidden])")?.querySelector(".ensemble-system")','Alle partijen staan onder elkaar');
-    return {tabs:snapshots,switched};
+    const mixer=testMixer?await checkEnsembleMixer(controls):undefined;
+    return {tabs:snapshots,switched,mixer};
   }finally{
     await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
   }
@@ -58,6 +86,29 @@ async function checkChordLayout({evalJs,screenshot},compact=false){
   assert.deepEqual(layout.strings,['1','2','3','4','5','6']);
   await screenshot(compact?'d4-d5-akkoorden-smal':'d4-d5-akkoorden');
   return layout;
+}
+
+async function checkChordScoreInView({evalJs,until,screenshot}){
+  const layout=`(()=>{
+    const stage=document.querySelector('#d5-workspace-content .d5-chord-stage');
+    const part=document.querySelector('#sheet .music-bar[data-measure-index="'+stage.dataset.scoreMeasure+'"]');
+    const system=part?.closest('.music-line');
+    if(!system)return null;
+    const paper=document.querySelector('#paper-view').getBoundingClientRect();
+    const staff=[...system.querySelectorAll('.engraving.staff > svg')];
+    const tab=[...system.querySelectorAll('.engraving.tab > svg')];
+    const lanes=[...staff,...tab].map(el=>el.getBoundingClientRect());
+    const aligned=[...document.querySelectorAll('.d5-chord-card-tools button > span')]
+      .map(el=>[getComputedStyle(el.parentElement).textAlign,el.getBoundingClientRect().left]);
+    return {staff:staff.length,tab:tab.length,visible:lanes.every(({top,bottom})=>top>=paper.top-2&&bottom<=paper.bottom+2),
+      zoom:document.querySelector('#zoom').value,aligned:aligned.length===2&&aligned.every(([align,left])=>['left','start'].includes(align)&&Math.abs(aligned[0][1]-left)<2)};
+  })()`;
+  await until(`(()=>{const row=${layout};return row?.staff&&row.tab&&row.visible;})()`,'Notenbalk en TAB staan samen in beeld');
+  const result=await evalJs(layout);
+  assert.ok(result.aligned,JSON.stringify(result));
+  assert.equal(result.zoom,'fit');
+  await screenshot('d7-noten-en-tab');
+  return result;
 }
 
 async function checkOutputLayout({click,until,evalJs,screenshot},screenshotName='d6-d7-uitvoer'){
@@ -93,7 +144,39 @@ async function checkScaleLabels({evalJs}){
   return {labels:labels.map(row=>row.label)};
 }
 
-async function checkScanReview({click,until,evalJs,screenshot,action,station,dialog,output}){
+async function checkLinkedSource({wc,click,evalJs,until,action,screenshot}, issue){
+  const marker='[data-d5-source-marker]:not([hidden])';
+  const highlight=index=>`#sheet .music-bar[data-measure-index="${index}"][data-d5-source-selected]`;
+  const original=page=>`[data-d5-source-original] canvas[data-d5-original-rendered="${page}"]`;
+  const matched='[data-d5-source-match]';
+  const query=selector=>'document.querySelector('+JSON.stringify(selector)+')';
+  await until(query(issue)+'?.getAttribute("aria-current")==="true"&&Boolean('+query(highlight(3))+')','De eerste twijfelmaat wordt automatisch geselecteerd en uitgelicht');
+  await until(query(matched)+'?.textContent.includes("Maat 4 · bronpagina 1")','De originele bronpagina hoort bij maat 4');
+  assert.equal(await evalJs('Boolean('+query(marker)+')'),false);
+  await screenshot('d7-eerste-twijfelmaat');
+  await click('[data-d5-source-point]');
+  const points=await evalJs(`(()=>{
+    const r=document.querySelector('[data-d5-source-original] canvas[data-d5-marking]').getBoundingClientRect();
+    return [[.057,.38],[.34,.59]].map(([x,y])=>({x:r.left+r.width*x,y:r.top+r.height*y}));
+  })()`);
+  for(const [type,buttons,point] of [['mousePressed',1,points[0]],['mouseMoved',1,points[1]],['mouseReleased',0,points[1]]]){
+    await wc.debugger.sendCommand('Input.dispatchMouseEvent',{type,buttons,button:type==='mouseMoved'?'none':'left',clickCount:1,...point});
+  }
+  await until('Boolean('+query(marker)+')&&'+query(matched)+'?.textContent.includes("zelf aangewezen")','De handmatig aangewezen bronmaat krijgt een kader');
+  const markWidth=await evalJs(query(marker)+'.getBoundingClientRect().width');
+  assert.ok(markWidth>35);
+  await screenshot('d7-twijfelmaat-op-beide-bladen');
+
+  await click('.d5-source-issues '+action('d5-source:measure:18'));
+  await until('Boolean('+query(highlight(18))+')&&Boolean('+query(original(2))+')','Maat 19 opent de tweede originele bronpagina');
+  assert.equal(await evalJs('Boolean('+query(marker)+')'),false);
+  await click(issue);
+  await until('Boolean('+query(highlight(3))+')&&Boolean('+query(original(1))+')&&Boolean('+query(marker)+')','De aanwijzing keert terug bij dezelfde bronmaat');
+  return {firstMeasure:4,linkedOriginalPage:1,switchedOriginalPage:2,manualMarkerRestored:true};
+}
+
+async function checkScanReview(controls,{liveFollowup=false}={}){
+  const {click,until,evalJs,screenshot,action,station,dialog,output}=controls;
   const source=process.env.GC_D6_SCAN_PDF;
   assert.ok(source,'De Windows-proef heeft de Amazing Grace-PDF nodig.');
   const copy=path.join(output,path.basename(source));
@@ -128,13 +211,17 @@ async function checkScanReview({click,until,evalJs,screenshot,action,station,dia
     const issue='.d5-source-issues '+action('d5-source:measure:3');
     await until('Boolean(document.querySelector('+JSON.stringify(issue)+'))','Maat 4 staat bij Twijfelmaten');
     const evidence=await evalJs('document.querySelector('+JSON.stringify(issue)+').textContent.trim().replace(/ +/g," ")');
-    await click(issue);
-    await until('document.querySelector('+JSON.stringify(issue)+')?.getAttribute("aria-current")==="true"','Selectie springt naar maat 4');
+    let followup;
+    if(liveFollowup)followup=await checkLinkedSource(controls,issue);
+    else {
+      await click(issue);
+      await until('document.querySelector('+JSON.stringify(issue)+')?.getAttribute("aria-current")==="true"','Selectie springt naar maat 4');
+    }
     await screenshot('d8-twijfelmaat-amazing-grace');
-    return {beforeRecognition:true,cancelledWithoutRecognition:true,originalRendered:true,evidence};
+    return {beforeRecognition:true,cancelledWithoutRecognition:true,originalRendered:true,evidence,followup};
   }finally{
     await evalJs('window.d6ScanUnsubscribe?.();true').catch(()=>{});
   }
 }
 
-module.exports={checkPartTabs,checkChordLayout,checkOutputLayout,checkScaleLabels,checkScanReview};
+module.exports={checkPartTabs,checkChordLayout,checkChordScoreInView,checkOutputLayout,checkScaleLabels,checkScanReview};

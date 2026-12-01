@@ -81,9 +81,18 @@ function originalPanel(model) {
       <div><h2 id="d5-original-title">Origineel</h2><p title="${escape(model.filename)}">${escape(model.filename)}</p></div>
       <span data-d5-source-page role="status"></span>${navigation}
     </header>
+    ${
+      model.kind === 'pdf'
+        ? `<div class="d5-source-match">
+      <p data-d5-source-match role="status" hidden></p>
+      <button type="button" class="button" data-d5-source-point aria-pressed="false" hidden>Wijs maat aan</button>
+    </div>`
+        : ''
+    }
     <div class="d5-source-original-media">
       <p data-d5-source-message role="status"></p>
       <canvas aria-label="Originele bronpagina" hidden></canvas>
+      <span data-d5-source-marker hidden aria-hidden="true"></span>
       <img alt="Originele partituurscan" hidden>
     </div>
   </section>`;
@@ -137,7 +146,7 @@ function rightPanel(model, source) {
   const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
     <header><h2>${title}</h2>${model.issues.length ? `<span>${model.issues.length}</span>` : ''}</header>
-    ${model.issues.length ? `<ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
+    ${model.issues.length ? `<p class="d5-source-limit">Gebaseerd op signalen uit de herkenning. Vergelijk ook toonhoogte en ritme met het origineel.</p><ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
     ${model.recognized && !model.verified && !model.issues.length && model.confirmed.length < model.grid.length ? '<p>De herkenning gaf geen openstaande aanwijzingen per maat. Vergelijk de overige maten met het origineel.</p>' : ''}
     ${reviewActions(model)}${reviewDetails(model, source)}
     ${compare ? `<div class="d5-source-actions">${compare}</div>` : ''}
@@ -145,12 +154,14 @@ function rightPanel(model, source) {
   </section>`;
 }
 
-function previewInput(context, model, identity) {
+function previewInput(context, model, identity, manualPositions) {
   const { source, score, partId, readSource } = context;
   return {
     ...identity,
     kind: model.kind,
     selected: model.selected,
+    label: model.recognized ? model.measureLabel(model.selected) : undefined,
+    manualPositions,
     partId,
     readSource,
     score: { ...score, origin: source.origin, recognition: source.recognition },
@@ -159,6 +170,8 @@ function previewInput(context, model, identity) {
 
 export function createSourceWorkspace() {
   const handled = new Map();
+  const entered = new Set();
+  const manualPositions = new Map();
   const identities = new WeakMap();
   let sequence = 0;
   let preview;
@@ -169,15 +182,24 @@ export function createSourceWorkspace() {
       if (!base.hash && context.attached && !identities.has(context.attached))
         identities.set(context.attached, ++sequence);
       const identity = { ...base, key: base.key + (identities.get(context.attached) ?? '') };
-      const model = sourceWorkspaceSnapshot(context, handled.get(identity.key));
+      const checked = handled.get(identity.key);
+      let model = sourceWorkspaceSnapshot(context, checked);
+      const initialMeasure =
+        model.recognized && !model.verified && !entered.has(identity.key) ? model.issues[0]?.measure : undefined;
+      if (model.recognized) entered.add(identity.key);
+      if (initialMeasure !== undefined && initialMeasure !== model.selected)
+        model = sourceWorkspaceSnapshot({ ...context, measure: initialMeasure }, checked);
+      if (!manualPositions.has(identity.key)) manualPositions.set(identity.key, new Map());
       active = { key: identity.key, model };
       return {
         top: `<div class="d5-source-pipeline">${stages(model)}${progress(model)}</div>${issueNotice(model)}`,
         original: originalPanel(model),
         panel: rightPanel(model, context.source),
         selectedIssue: model.selectedIssue,
+        selected: model.recognized ? model.selected : undefined,
+        initialMeasure,
         recognized: model.recognized,
-        preview: previewInput(context, model, identity),
+        preview: previewInput(context, model, identity, manualPositions.get(identity.key)),
       };
     },
     async mount(host, view) {
@@ -190,6 +212,18 @@ export function createSourceWorkspace() {
       preview?.dispose();
       preview = undefined;
       active = undefined;
+    },
+    resetSelection() {
+      entered.clear();
+    },
+    paintMeasure(index) {
+      for (const target of document.querySelectorAll('[data-d5-source-selected]'))
+        delete target.dataset.d5SourceSelected;
+      if (!Number.isInteger(index)) return;
+      for (const target of document.querySelectorAll(
+        `#sheet .music-bar[data-measure-index="${index}"],#ensemble-view .music-bar[data-measure-index="${index}"]`,
+      ))
+        target.dataset.d5SourceSelected = '';
     },
     setChecked(index, checked) {
       if (!active?.model.recognized || !Number.isInteger(index) || index < 0 || index >= active.model.grid.length) {

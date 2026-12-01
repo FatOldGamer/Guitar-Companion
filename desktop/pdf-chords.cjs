@@ -142,13 +142,35 @@ function systemScale(stave,system) {
   return Number.isFinite(scale) && Math.abs(scale*10/stave.spacing-1) <= .07 ? scale : null;
 }
 
+function staffBarlines(stave, lines) {
+  const bottom = stave.top + 4*stave.spacing, tolerance = stave.spacing*.25;
+  return lines.filter(([x,y,x2,y2]) => Math.abs(x-x2) < .2 && Math.abs(Math.min(y,y2)-stave.top) < tolerance &&
+    Math.abs(Math.max(y,y2)-bottom) < tolerance).map(([x]) => x);
+}
+
+function measurePositions(stave, system, lines, [x0,y0,x1,y1], page) {
+  const scale = systemScale(stave,system);
+  if (!scale) return [];
+  const tolerance=stave.spacing*.45, width=x1-x0, height=y1-y0;
+  const barlines=staffBarlines(stave,lines);
+  const expected=system.measures.map(row => stave.left+row.start*scale).concat(stave.right);
+  const edges=expected.map(x => barlines.filter(edge => Math.abs(x-edge)<=tolerance).sort((a,b) => Math.abs(a-x)-Math.abs(b-x))[0]);
+  // The left edge can be the start of the actual staff. Every other edge must
+  // match a drawn barline and there must be no unexplained internal barline.
+  edges[0]??=stave.left;
+  if(edges.some((edge,index)=>edge===undefined||index>0&&edge<=edges[index-1])||
+    barlines.some(edge=>edge>stave.left+tolerance&&edge<stave.right-tolerance&&!expected.some(x=>Math.abs(x-edge)<=tolerance)))return [];
+  return system.measures.map(({measureIndex}, index) => ({
+    measureIndex,page,left:(edges[index]-x0)/width,right:(edges[index+1]-x0)/width,
+    top:Math.max(0,stave.top-stave.spacing*3)/height,bottom:Math.min(height,stave.top+stave.spacing*5)/height,
+  }));
+}
+
 function findVectorJoins(stave,system,lines) {
   const scale = systemScale(stave,system);
   if (!scale) return [];
-  const bottom = stave.top + 4*stave.spacing;
   const tolerance = stave.spacing*.5;
-  const barlines = lines.filter(([x,y,x2,y2]) => Math.abs(x-x2) < .2 && Math.abs(Math.min(y,y2)-stave.top) < tolerance*.5 &&
-    Math.abs(Math.max(y,y2)-bottom) < tolerance*.5).map(([x]) => x);
+  const barlines = staffBarlines(stave,lines);
   const isPrintedEdge = x => [stave.left,...barlines,stave.right].some(edge => Math.abs(edge-x) <= tolerance);
   const joins = [];
   for (let index=0; index<system.measures.length-1; index++) {
@@ -259,14 +281,14 @@ async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], sig
     const document = await task.promise;
     const pages = selectedPages.length ? [...new Set(selectedPages)].sort((a,b)=>a-b) : Array.from({ length:document.numPages },(_,index)=>index+1);
     if (pages.length > 32 || geometry.systems.at(-1).page >= pages.length) return { parts:[],warnings:[] };
-    const recovered = [], warnings = [], joins = [], systemNumbers = [];
+    const recovered = [], warnings = [], joins = [], systemNumbers = [], positions = [];
     let matches = 0, partial = false;
     for (const [index,pageNumber] of pages.entries()) {
       signal?.throwIfAborted();
       const page = await document.getPage(pageNumber);
       if (page.rotate) { partial = true; continue; }
       const text = (await page.getTextContent({ disableNormalization:true })).items.filter(entry => typeof entry.str === 'string');
-      if (!text.length || text.length > 40000) { partial = true; continue; }
+      if (text.length > 40000) { partial = true; continue; }
       const ops = await page.getOperatorList();
       if (ops.fnArray.length > 150000) { partial = true; continue; }
       const lines = straightLines(ops,OPS,page.view[3]);
@@ -277,6 +299,7 @@ async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], sig
       const fonts = new Set(evidence.flatMap(system=>[...system.qualityFonts]));
       for (const [i,entry] of evidence.entries()) {
         joins.push(...findVectorJoins(staves[i],systems[i],lines));
+        positions.push(...measurePositions(staves[i],systems[i],lines,page.view,pageNumber));
         const number = printedSystemNumber(text,staves[i],page.view[3]);
         const first = systems[i].measures[0].measureIndex;
         if (first > 0 && number !== null) systemNumbers.push({ number,first });
@@ -295,6 +318,7 @@ async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], sig
     const starts = systemNumbers.map(({number,first}) => number-first+joins.filter(join=>join.firstIndex<first).length);
     const firstMeasureLabel = !partial && starts.length >= 2 && starts[0] >= 0 && starts.every(number=>number===starts[0]) ? starts[0] : undefined;
     return { parts:matches ? [{ partId:geometry.partId,chords:recovered,complete:false }] : [],warnings,...(joins.length ? { joins } : {}),
+      ...(positions.length ? { positions: { partId:geometry.partId,measures:positions } } : {}),
       ...(firstMeasureLabel !== undefined ? { firstMeasureLabel } : {}) };
   } finally {
     signal?.removeEventListener('abort',abort);

@@ -373,8 +373,16 @@
   display: grid;
   gap: 5px;
 }
-.d5-chord-card-tools button {
-  justify-content: flex-start;
+.d5-chord-card-tools .d5-chord-wide {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr);
+  align-items: start;
+  text-align: start;
+}
+.d5-chord-card-tools .d5-chord-wide > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  align-self: center;
 }
 .d5-chord-reference-grip {
   border: 1px solid var(--d5-line, #d9d5cb);
@@ -490,7 +498,9 @@
       min-height: 30px;
       padding: 3px;
     }
-    #workspace[data-station='chords'] #c-score-tools button:is([data-action='analysis-toggle'], [data-action='toggle-outline']) {
+    #workspace[data-station='chords']
+      #c-score-tools
+      button:is([data-action='analysis-toggle'], [data-action='toggle-outline']) {
       font-size: 0;
       gap: 0;
     }

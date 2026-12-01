@@ -2,6 +2,13 @@ import { monitoredPracticeMix } from '../practice-mix.mjs';
 import { CLICK_OFFSET_MS, readManualHits, summarizeAttempts } from '../practice.mjs';
 import { beatGrid, manualHitsFromGrid } from '../workspace-model.mjs';
 
+function refreshMixer({ render }, command) {
+  const active = document.activeElement;
+  const panel = active?.dataset.action === command ? active.closest('#part-tabs,#tool-panel,#practice-mixer') : null;
+  render();
+  panel?.querySelector(`[data-action="${CSS.escape(command)}"]`)?.focus({ preventScroll: true });
+}
+
 export const practiceCommands = [
   {
     ids: ['compose-tempo-point', 'compose-tempo-ramp', 'compose-tempo-percent', 'compose-count-in'],
@@ -51,22 +58,24 @@ export const practiceCommands = [
   },
   {
     prefixes: ['mix-solo:'],
-    run: ({ mixerPractice, player, render, state }, name) => {
+    run: (services, name) => {
+      const { mixerPractice, player, state } = services;
       const id = decodeURIComponent(name.slice(9));
       if (state.soloParts.has(id)) state.soloParts.delete(id);
       else state.soloParts.add(id);
       for (const part of state.score.parts)
         player.changePartMix(part.id, monitoredPracticeMix(mixerPractice(part.id)?.mix, part.id, state.soloParts));
-      render({ keepPanel: true });
+      refreshMixer(services, name);
     },
   },
   {
     prefixes: ['mix-mute:'],
-    run: ({ mixerPractice, render, updatePartMix }, name) => {
+    run: (services, name) => {
+      const { mixerPractice, updatePartMix } = services;
       const id = decodeURIComponent(name.slice(9)),
         muted = !mixerPractice(id)?.mix?.muted;
       updatePartMix(id, { muted }, { label: muted ? 'Partij dempen' : 'Partij weer hoorbaar maken' });
-      render({ keepPanel: true });
+      refreshMixer(services, name);
     },
   },
   {

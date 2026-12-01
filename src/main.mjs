@@ -3,6 +3,7 @@ import { createSourceWorkspace } from './renderer/d5-source-workspace.mjs';
 import { createD5Practice } from './renderer/d5-practice.mjs';
 import { createD5Output } from './renderer/d5-output.mjs';
 import { createChordWorkspace } from './renderer/d5-chord-workspace.mjs';
+import { chordSystemZoomLimit,createChordScoreFocus } from './renderer/d5-chord-score-focus.mjs';
 import {createWorkspacePartsPanel} from './renderer/workspace-parts.mjs';
 import './workspace-styles.mjs';
 import { createPageLayout, layoutUnits } from './renderer/page-layout.mjs';
@@ -1974,6 +1975,10 @@ function renderD5Stage(station){
     desk=sourceDesk.view({source:activeSourceScore(),score:state.edited.score,partId:state.edited.part.id,measure:state.measure,
       readSource:()=>getWorkspacePartSource(workspaceDocument(),state.partId),
       attached:state.documents?.[state.score.parts.find(part=>part.id===state.partId)?.sourceId]});
+    if(desk.initialMeasure!==undefined){
+      const index=desk.initialMeasure;
+      applySelection({kind:'measure',first:index,last:index,anchor:index});
+    }
     center=desk.top;
   }else sourceDesk.unmount();
   updateChrome(stage,center);
@@ -2199,7 +2204,7 @@ function syncSelectionDependents() {
   if(state.walkdownSearch&&(state.walkdownSearch.first!==summary.first||state.walkdownSearch.last!==summary.last))state.walkdownSearch=null;
 }
 
-function useSelection(selection,{item=null,notes=[],inspector,scroll=false,keepCursor=false}={}) {
+function applySelection(selection,{item=null,notes=[],inspector,keepCursor=false}={}) {
   state.activeSelection=normalizeSelection(selection,state.edited.score.measures.length);
   if(state.activeSelection?.kind!=='note'&&!keepCursor)noteEntry.reset();
   state.noteSelection=notes;
@@ -2218,8 +2223,13 @@ function useSelection(selection,{item=null,notes=[],inspector,scroll=false,keepC
     state.panelOpen=true;
   }
   if(state.activeSelection?.kind==='chord')state.guitarScope='selection';
+  return summary;
+}
+
+function useSelection(selection,options={}) {
+  const summary=applySelection(selection,options);
   render();
-  if(scroll&&state.activeSelection)scrollToMeasure(summary.first);
+  if(options.scroll&&state.activeSelection)scrollToMeasure(summary.first);
 }
 
 function activeSourceScore(){
@@ -3182,13 +3192,23 @@ function applyMetronome(enabled) {
   }
 }
 
+const revealChordSystem=createChordScoreFocus();
+function d5ChordSystem(){
+  if(activeD5Station()!=='chords')return undefined;
+  const index=$('#d5-workspace-content > [data-score-measure]')?.dataset.scoreMeasure;
+  return index===undefined?undefined:soloSystems[Number(index)];
+}
+
 function zoom() {
   const area = $('#paper-view');
   if (!area) return;
+  const chordLimit=state.zoom==='fit'?chordSystemZoomLimit(area,d5ChordSystem()):Infinity;
   for (const page of area.querySelectorAll('.paper')) {
     const width = parseInt(page.style.getPropertyValue('--paper-width'));
     const height=parseInt(page.style.getPropertyValue('--paper-height'));
-    const value=Math.round((state.zoom === 'actual' ? 1 : state.zoom === 'large' ? 1.25 : Math.max(.2, Math.min(state.zoom === 'work' ? 1.45 : 1, (area.clientWidth - 24) / width,...(state.zoom==='page'?[(area.clientHeight-24)/height]:[]))))*10000)/10000;
+    const scale=state.zoom === 'actual' ? 1 : state.zoom === 'large' ? 1.25 : Math.max(.2, Math.min(state.zoom === 'work' ? 1.45 : 1, (area.clientWidth - 24) / width,...(state.zoom==='page'?[(area.clientHeight-24)/height]:[])));
+    // Keep dense systems legible in very small windows, with scrolling available.
+    const value=Math.round(Math.min(scale,Math.max(chordLimit,scale*.72))*10000)/10000;
     if(Math.abs(Number(page.style.zoom||1)-value)>.00005)page.style.zoom=String(value);
   }
 }
@@ -3450,6 +3470,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
   const previousScroll=fresh?0:$('#paper-view')?.scrollTop||0;
   const panelScroll=$('#tool-panel')?.scrollTop||0;
   const station=activeD5Station();
+  if(fresh)sourceDesk.resetSelection();
   const panelDisclosure=$('#tool-panel')?.dataset.context===station?inspectorDisclosures($('#tool-panel')):new Map();
   const existing=$('#workspace');
   if(working){
@@ -3470,7 +3491,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
         cancelAnimationFrame(resizeFrame);
         resizeFrame=requestAnimationFrame(()=>{
           if(!paperView.isConnected)return;
-          if(!paperView.hidden){zoom();syncPageNumber(paperView);}
+          if(!paperView.hidden){zoom();if(!state.playing)revealChordSystem(paperView,d5ChordSystem());syncPageNumber(paperView);}
           else if(renderedEnsemble&&(renderedEnsemble.width!==ensembleView.clientWidth||renderedEnsemble.compact!==compactEnsembleHeight(ensembleView.parentElement.clientHeight))){
             renderEnsembleView(ensembleView);
           }
@@ -3555,6 +3576,9 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     if(!ensemble){highlight();paintNoteEntryCursor();updateMeasureButton();reportSheetFit();}
     refreshTempoGraph();
     if(anchor&&renderedSheet&&!ensemble)scrollToMeasure(anchor.measure,anchor.offset);
+    if(!state.playing)revealChordSystem(paperView,d5ChordSystem());
+    if(desk?.initialMeasure!==undefined)scrollToMeasure(desk.initialMeasure);
+    sourceDesk.paintMeasure(desk?.selected);
     syncPageNumber(paperView);
     if(playbackFrame)paintPlaybackFrame(playbackFrame,{force:true});
     syncD5NoteTools();

@@ -18,6 +18,7 @@ import {
 } from '../src/renderer/d5-chord-model.mjs';
 
 import { createChordWorkspace } from '../src/renderer/d5-chord-workspace.mjs';
+import { chordSystemZoomLimit, createChordScoreFocus } from '../src/renderer/d5-chord-score-focus.mjs';
 
 function workspace(source, selection = [], measure = 0, overrides = {}) {
   const partId = source.parts[0].id;
@@ -28,6 +29,44 @@ function workspace(source, selection = [], measure = 0, overrides = {}) {
 }
 
 const song = () => parseChordText('{title: Werkplek akkoordproef}\n{key: C}\n| Am | F | C | F |');
+
+test('the chord workspace reveals the current full system while leaving manual scrolling alone', () => {
+  const viewport = { innerHeight: 819, innerWidth: 1456 };
+  const view = {
+    scrollTop: 0,
+    clientHeight: 296,
+    ownerDocument: { defaultView: viewport },
+    getBoundingClientRect() {
+      return { top: 100, bottom: 100 + this.clientHeight, height: this.clientHeight, width: 900 };
+    },
+  };
+  const system = {
+    getBoundingClientRect() {
+      return { top: 470 - view.scrollTop, bottom: 680 - view.scrollTop, height: 210 };
+    },
+    querySelector() {
+      return {};
+    },
+    closest() {
+      return { style: { zoom: 0.7 } };
+    },
+  };
+  assert.equal(chordSystemZoomLimit(view, system), 280 / 300);
+  const reveal = createChordScoreFocus();
+  reveal(view, system);
+  assert.equal(view.scrollTop, 362);
+  view.scrollTop = 90;
+  view.clientHeight = 255;
+  reveal(view, system);
+  assert.equal(view.scrollTop, 90);
+  viewport.innerWidth = 800;
+  reveal(view, system);
+  assert.equal(view.scrollTop, 362);
+  view.scrollTop = 90;
+  reveal(view, undefined);
+  reveal(view, system);
+  assert.equal(view.scrollTop, 362);
+});
 
 test('an active F in C major offers actual continuation chords with accessible harmonic roles', () => {
   const { model } = workspace(song(), [4], 1);

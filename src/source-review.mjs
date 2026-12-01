@@ -20,12 +20,29 @@ export function sourceReviewIssues(score,partId){
   for(const note of part.notes){const index=at(note.beat),bar=grid[index];if(note.duration>bar.length*2&&!note.tieStart&&!note.tieEnd)result.push({measure:index,reason:'Een nootduur is langer dan twee maten. Controleer de bron.',kind:'note'});}
   return [...new Map(result.map(row=>[`${row.measure}:${row.kind}`,row])).values()];
 }
-export function sourcePageForMeasure(score,index,pageCount=1,partId){
+function matchingSourceBar(score,index,partId){
   const grid=score.parts?.find(part=>part.id===partId)?.measures??score.measures;
-  if(grid[index]?.compositionInserted===true||grid[index]?.sourceMeasureIndex===null)return null;
-  const bar=grid[index],page=bar?.sourcePage??reviewedPages.get(score.origin?.sourceSha256??score.recognition?.sourceSha256)?.get(String(bar?.label));
+  const bar=grid[index];
+  return bar&&bar.compositionInserted!==true&&bar.sourceMeasureIndex!==null?bar:null;
+}
+export function sourcePageForMeasure(score,index,pageCount=1,partId){
+  const bar=matchingSourceBar(score,index,partId);
+  if(!bar)return null;
+  const page=bar.sourcePage??measureSourcePosition(score,index,pageCount,partId)?.page??reviewedPages.get(score.origin?.sourceSha256??score.recognition?.sourceSha256)?.get(String(bar.label));
   // Unknown page coordinates are never invented from the layout of the result.
   return Number.isInteger(page)&&page>=1&&page<=pageCount?page:null;
+}
+export function validSourceRectangle(rect,pageCount=500){
+  if(!rect||typeof rect!=='object')return false;
+  const {page,left,top,right,bottom}=rect;
+  return Number.isInteger(page)&&page>=1&&page<=pageCount&&
+    [left,top,right,bottom].every(value=>Number.isFinite(value)&&value>=0&&value<=1)&&left<right&&top<bottom;
+}
+export function measureSourcePosition(score,index,pageCount=1,partId){
+  const bar=matchingSourceBar(score,index,partId);
+  if(!bar)return null;
+  const position=bar.sourceRectangle;
+  return validSourceRectangle(position,pageCount)&&(!bar.sourcePage||bar.sourcePage===position.page)?position:null;
 }
 async function database(){
   if(!globalThis.indexedDB)return null;

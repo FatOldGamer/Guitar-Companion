@@ -5,10 +5,11 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {setTimeout: delay} = require('node:timers/promises');
 const {BrowserWindow} = require('electron');
-const {checkPartTabs,checkChordLayout,checkOutputLayout,checkScaleLabels,checkScanReview} = require('./audit-d6.cjs');
+const {checkPartTabs,checkChordLayout,checkChordScoreInView,checkOutputLayout,checkScaleLabels,checkScanReview} = require('./audit-d6.cjs');
 
 async function runAuditD5({win,app,dialog,output}){
-  const followup=process.argv.includes('--accept-audit-d6');
+  const liveFollowup=process.argv.includes('--accept-audit-d7');
+  const followup=liveFollowup||process.argv.includes('--accept-audit-d6');
   const wc=win.webContents;
   const report={status:'running',version:app.getVersion(),packaged:app.isPackaged,cases:[],errors:[]};
   const get=selector=>'document.querySelector('+JSON.stringify(selector)+')';
@@ -80,7 +81,7 @@ async function runAuditD5({win,app,dialog,output}){
     await click(match);
     await until('!document.querySelector("dialog[open] [data-c-global-query]")','Opdrachtenzoeker sluit');
   }
-  const controls={wc,click,until,evalJs,screenshot,action,station,dialog,output};
+  const controls={wc,click,key,until,evalJs,screenshot,action,station,dialog,output};
 
   try{
     wc.on('console-message',listen);
@@ -143,6 +144,7 @@ async function runAuditD5({win,app,dialog,output}){
           await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
         }
       });
+      if(liveFollowup)await step('Notenbalk en TAB tegelijk in beeld, greepacties uitgelijnd',()=>checkChordScoreInView(controls));
       await step('Grepen blijven als naslag naast het blad beschikbaar',async()=>{
         await click(action('d5-card-window'));
         const end=Date.now()+12000;
@@ -185,7 +187,7 @@ async function runAuditD5({win,app,dialog,output}){
         assert.ok(bytes.subarray(44).some(value=>value!==0),'De mix bevat hoorbare audio.');
         return {sampleRate:bytes.readUInt32LE(24),frames:(bytes.length-44)/4};
       });
-      if(followup)await step('D1–D3 · Actieve partij zichtbaar, tabs compact en vaste acties bruikbaar',()=>checkPartTabs(controls));
+      if(followup)await step('D1–D3 · Actieve partij zichtbaar, tabs compact en vaste acties bruikbaar',()=>checkPartTabs(controls,{testMixer:liveFollowup}));
       await step('Originele PDF naast de herkende partij',async()=>{
         const source=process.env.GC_D5_PDF_PROJECT;
         assert.ok(source,'De Windows-proef heeft een project met een originele PDF nodig.');
@@ -241,7 +243,7 @@ async function runAuditD5({win,app,dialog,output}){
       });
       if(followup){
         await wc.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');
-        await step('D8–D9 · Echte scan, maat 4 gemarkeerd en opslagkeuze vóór Audiveris',()=>checkScanReview(controls));
+        await step('D8–D9 · Echte scan, maat 4 gemarkeerd en opslagkeuze vóór Audiveris',()=>checkScanReview(controls,{liveFollowup}));
       }
     }
     assert.deepEqual(report.errors,[]);
@@ -254,7 +256,8 @@ async function runAuditD5({win,app,dialog,output}){
     wc.off('console-message',listen);
     dialog.showOpenDialog=originalOpen;
     dialog.showSaveDialog=originalSave;
-    await fs.writeFile(path.join(output,followup?'audit-d6.json':'audit-d5.json'),JSON.stringify(report,null,2)+'\n');
+    const reportName=liveFollowup?'audit-d7.json':followup?'audit-d6.json':'audit-d5.json';
+    await fs.writeFile(path.join(output,reportName),JSON.stringify(report,null,2)+'\n');
   }
   return report.status==='passed'?0:1;
 }

@@ -15,6 +15,7 @@ import {parseHarmonyChord,transposeSpelledPitch} from './harmony-theory.mjs';
 import {retainSourceNotation,sourceWrittenPreset} from './source-notation.mjs';
 import {MAX_STAVES,staffCount,validStaffClef} from './staff-clefs.mjs';
 import {instrumentProgramFromName} from './instruments.mjs';
+import { validSourceRectangle } from './source-review.mjs';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_BARS = 1500;
@@ -480,6 +481,26 @@ function recognitionMeasureIssue(bar, overflow) {
   if (overflow) return 'De herkende noten duren samen langer dan de maat. Controleer het ritme in het origineel.';
 }
 
+const recognizedAlterations = { 'flat-flat': -2, flat: -1, natural: 0, sharp: 1, 'double-sharp': 2, 'sharp-sharp': 2 };
+
+function recognitionPitchConflict(data, pitch) {
+  const accidental = data.find((row) => row.accidental);
+  if (!pitch || !accidental) return false;
+  const flags = attrs(accidental);
+  if (['cautionary', 'editorial', 'parentheses', 'bracket'].some((key) => flags[key] === 'yes')) return false;
+  const kind = value(accidental.accidental);
+  const alter = numberAt(pitch, 'alter');
+  return Object.hasOwn(recognizedAlterations, kind) && Number.isInteger(alter) && recognizedAlterations[kind] !== alter;
+}
+
+function collectRecognitionNoteIssues(issues, data, pitch, note) {
+  if (has(data, 'cue')) return;
+  if (recognitionPitchConflict(data, pitch))
+    issues.add('Voorteken en ingelezen toonhoogte spreken elkaar tegen. Vergelijk de noot met het origineel.');
+  if (note.writtenDuration && !has(data, 'time-modification') && Math.abs(note.writtenDuration - note.duration) > 1e-7)
+    issues.add('Geschreven nootwaarde en ingelezen duur spreken elkaar tegen. Vergelijk het ritme met het origineel.');
+}
+
 function markRecognitionMeasures(part, score, timeline, { aligned, singlePart }) {
   const grid = part.measures ?? score.measures;
   const missing = aligned && timeline.filter(Boolean).length < grid.length;
@@ -534,6 +555,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       const notesBefore = part.notes.length, chordsBefore = part.chords.length, gracesBefore = part.graceNotes?.length || 0;
       let cursor = 0, used = 0, onset = 0, barMeter = meter, details = activeVolta ? { volta: activeVolta } : {};
       const writtenGraces=[],clefsInBar=new Map();
+      const noteIssues = recognizedScan ? new Set() : null;
       if(recognizedPdf&&Number.isInteger(sourcePages[sourcePageIndex]))details.sourcePage=sourcePages[sourcePageIndex];
       if(activeEndingText!==undefined)details.endingText=activeEndingText;
       for (const event of bar.measure) {
@@ -734,6 +756,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
           const unit={long:16,breve:8,whole:4,half:2,quarter:1,eighth:.5,'16th':.25,'32nd':.125,'64th':.0625,'128th':.03125,'256th':.015625,'512th':.0078125,'1024th':.00390625}[writtenType];
           if(unit)note.writtenDuration=unit*(2-2**-children(data,'dot').length);
         }
+        if (noteIssues) collectRecognitionNoteIssues(noteIssues, data, pitch, note);
         const notations = child(data, 'notations');
         const expressionRows=(notations??[]).filter(row=>row['other-notation']&&value(row['other-notation']).startsWith('guitarist-companion-expression:'));
         let validExpressionMetadata=false;
@@ -807,7 +830,8 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       }
       const overflow = used > meteredLength + 1e-7 && part.notes.length > notesBefore;
       if (overflow) warnings.add('Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.');
-      const reviewReason = recognizedScan ? recognitionMeasureIssue(bar, overflow) : undefined;
+      const barIssue = recognizedScan ? recognitionMeasureIssue(bar, overflow) : undefined;
+      const reviewReason = noteIssues && [barIssue, ...noteIssues].filter(Boolean).join(' ');
       const graceGroups=Map.groupBy(writtenGraces,grace=>`${grace.beat}:${grace.staff}:${grace.voice}`),noteGroups=Map.groupBy(part.notes.slice(notesBefore),note=>`${note.beat}:${note.staff}:${note.voice}`);
       for(const [key,notes]of noteGroups){
         const graces=graceGroups.get(key)??[];
@@ -1231,6 +1255,22 @@ function restorePrintedChords(score, recovery) {
   }
 }
 
+function retainPdfPositions(score, evidence) {
+  const part = score.parts.find((row) => row.id === evidence?.partId);
+  if (!part || !Array.isArray(evidence.measures) || evidence.measures.length > MAX_BARS) return;
+  const grid = part.measures ?? score.measures;
+  const seen = new Set();
+  for (const rect of evidence.measures) {
+    if (!validSourceRectangle(rect) || !Number.isInteger(rect.measureIndex)) continue;
+    const bar = grid[rect.measureIndex];
+    if (!bar || bar.sourcePage && bar.sourcePage !== rect.page) continue;
+    if (seen.has(rect.measureIndex)) { delete bar.sourceRectangle; continue; }
+    const { page, left, top, right, bottom } = rect;
+    bar.sourceRectangle = { page, left, top, right, bottom };
+    seen.add(rect.measureIndex);
+  }
+}
+
 async function readMusicXml(bytes, name, options) {
   const text = extension(name) === 'mxl' ? await compressedScore(bytes) : decode.decode(bytes);
   return parseMusicXml(text, { name, ...options });
@@ -1266,6 +1306,7 @@ export async function importMusic(file, { recognize, pages, signal, onStatus } =
     if (ext === 'pdf') {
       score = mergeRecognizedLeadSheet(score);
       restorePrintedChords(score, output.pdfChords);
+      retainPdfPositions(score, output.pdfMeasurePositions);
       score = joinRecognizedMeasures(score, output.pdfMeasureJoins, output.pdfFirstMeasureLabel);
       score = verifiedPdfTranscription(score, sourceSha256, pageSelection);
     }

@@ -69,3 +69,20 @@ test('absence of detected issues still invites users to compare recognized measu
   assert.match(view.top, /0 van 1 maten bekeken/);
   assert.doesNotMatch(view.top, /Bron eerder gecontroleerd/);
 });
+
+test('opening a source selects its first unresolved measure once and later follows the chosen measure', () => {
+  const desk = createSourceWorkspace();
+  const context = recognizedContext();
+  const initial = desk.view({ ...context, measure: 0 });
+  assert.equal(initial.initialMeasure, 1);
+  assert.equal(initial.selected, 1);
+  assert.match(initial.panel, /data-action="d5-source:measure:1" aria-current="true"/);
+  assert.match(initial.original, /data-d5-source-match/);
+  const next = desk.view({ ...context, measure: 0 });
+  assert.equal(next.initialMeasure, undefined);
+  assert.equal(next.preview.selected, 0);
+  desk.setChecked(1, true);
+  desk.unmount();
+  desk.resetSelection();
+  assert.equal(desk.view({ ...context, measure: 0 }).initialMeasure, undefined);
+});

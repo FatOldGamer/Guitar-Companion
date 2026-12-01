@@ -23,7 +23,7 @@ const inspectPdf=createPdfInspector();
 const {publicUrl,createPublicRequests,musicSearchUrl}=require('./public-requests.cjs');
 const publicRequests=createPublicRequests();
 const requestPublic=publicRequests.request;
-const {omrRecoveryPlan,omrIncompletePages}=require('./omr-book.cjs');
+const {omrRecoveryPlan,omrIncompletePages,omrCompletedPages}=require('./omr-book.cjs');
 
 const entry = path.resolve(__dirname, '../dist/index.html');
 const entryUrl = pathToFileURL(entry).href;
@@ -335,12 +335,18 @@ async function recognize({ name, bytes: value, pages }) {
     const [result] = recognizedFiles.sort((a,b) => a.localeCompare(b, 'en', { numeric:true }));
     if(!result&&incompletePages.length)throw new Error(`De notenherkenning kon bronpagina’s ${incompletePages.join(', ')} niet afronden. Daardoor kon geen volledige bewerkbare partij worden gemaakt. De oorspronkelijke PDF is niet gewijzigd. Bekijk deze pagina’s in het bronvoorbeeld of kies een ander bereik.`);
     if (!result) throw new Error(`Audiveris vond geen bewerkbare partituur. ${tail.trim().split(/\r?\n/).slice(-3).join(' ').slice(-400)}`);
-    let pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel;
+    let pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions, sourcePages;
     const warnings = partial ? ['Audiveris meldde een probleem met het ritme. Gebruik dit blad als concept en vergelijk de maten met de scan.'] : [];
     if(rasterizedPages.length)warnings.push(`Bronpagina’s ${rasterizedPages.join(', ')} zijn na een herkenningsfout opnieuw gelezen via een verliesloze lokale scan. De oorspronkelijke PDF is ongewijzigd. Dit blijft een herkenningsconcept: controleer de noten en ritmen aan de bron.`);
     if(recoveryPlan)warnings.push(`Bronpagina’s ${recoveryPlan.skippedPages.join(', ')} zijn door de herkenner als ongeldig gemarkeerd en niet overgenomen. De overige herkende pagina’s zijn behouden. Vergelijk deze selectie met de oorspronkelijke PDF.`);
     if (recognizedFiles.length > 1) warnings.push(`De herkenner vond ${recognizedFiles.length} afzonderlijke partituren. Deze import opent het eerste deel. Kies de pagina’s van een volgend deel om het apart te openen.`);
     if (extension === '.pdf') {
+      if(!recoveryPlan&&!rasterizedPages.length&&recognizedFiles.length===1&&recognizedBooks.length===1){
+        try {
+          sourcePages=omrCompletedPages(await readBounded(recognizedBooks[0]),{requestedPages:pages,
+            runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined});
+        } catch { job.controller.signal.throwIfAborted(); }
+      }
       job.progress.update('recover','Akkoordtekens en maatposities uit de oorspronkelijke PDF controleren.');
       const signal = AbortSignal.any([job.controller.signal, AbortSignal.timeout(30000)]);
       try {
@@ -351,6 +357,7 @@ async function recognize({ name, bytes: value, pages }) {
         pdfChords = recovery?.parts;
         pdfMeasureJoins = recovery?.joins;
         pdfFirstMeasureLabel = recovery?.firstMeasureLabel;
+        pdfMeasurePositions = recovery?.positions;
         warnings.push(...(recovery?.warnings || []));
       } catch (error) {
         job.controller.signal.throwIfAborted();
@@ -362,9 +369,10 @@ async function recognize({ name, bytes: value, pages }) {
     const resultBytes=await readBounded(result);
     outcome='completed';
     return { name: path.parse(name).name+path.extname(result), bytes: resultBytes, recognition:{ partial:partial||Boolean(recoveryPlan)||Boolean(rasterizedPages.length),jobId:job.progress.jobId,
+      ...(sourcePages?.length?{sourcePages}:{}),
       ...(rasterizedPages.length?{rasterized:true,rasterizedPages,...(!recoveryPlan?{sourcePages:pages.length?[...new Set(pages)].sort((a,b)=>a-b):rasterSourcePages}:{})}:{}),
       ...(recoveryPlan?{recovered:true,sourcePages:recoveryPlan.sourcePages,skippedPages:recoveryPlan.skippedPages}:{}) },
-      warnings, pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel };
+      warnings, pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions };
   } catch (error) {
     if (job.canceled) {outcome='canceled';return { canceled:true };}
     throw error;

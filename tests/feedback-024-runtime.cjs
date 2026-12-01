@@ -26785,8 +26785,12 @@ var reviewedCopies = /* @__PURE__ */ new Map([
   ["61766c909d5e850faa05ce58bb3d715ba1bed9195754eee88349709401292ed2", big_butter_and_egg_man_default.sha256]
 ]);
 
-// src/sources.mjs
+// src/source-review.mjs
+var reviewedPages = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, new Map(edition.measures.map((bar) => [String(bar.number), bar.page]))]));
 var MAX_BYTES = 20 * 1024 * 1024;
+
+// src/sources.mjs
+var MAX_BYTES2 = 20 * 1024 * 1024;
 var MAX_BARS2 = 1500;
 var MAX_NOTES = 5e4;
 var MAX_PARTS = 128;
@@ -26993,7 +26997,7 @@ function reconcileWrittenDirections(part, directions, grid, metadataState, warni
   }
 }
 async function xmlTree(input) {
-  if (input.length > MAX_BYTES) throw new Error("Kies een kleiner MusicXML-bestand.");
+  if (input.length > MAX_BYTES2) throw new Error("Kies een kleiner MusicXML-bestand.");
   const text4 = input.replace(/<!DOCTYPE\s+[\w:-]+(?:\s+(?:PUBLIC|SYSTEM)\s+(?:"[^"<>]*"|'[^'<>]*')(?:\s+(?:"[^"<>]*"|'[^'<>]*'))?)?\s*>/gi, "");
   if (/<!DOCTYPE|<!ENTITY/i.test(text4)) throw new Error("Een MusicXML-bestand mag geen eigen documenttype of entiteiten defini\xEBren.");
   const { XMLParser: XMLParser2, XMLValidator: XMLValidator2 } = await Promise.resolve().then(() => (init_fxp(), fxp_exports));
@@ -27174,6 +27178,23 @@ function recognitionMeasureIssue(bar, overflow) {
     return "De herkenner leverde alleen een maatvullende rust zonder duur. Controleer de noten en akkoorden in het origineel.";
   if (overflow) return "De herkende noten duren samen langer dan de maat. Controleer het ritme in het origineel.";
 }
+var recognizedAlterations = { "flat-flat": -2, flat: -1, natural: 0, sharp: 1, "double-sharp": 2, "sharp-sharp": 2 };
+function recognitionPitchConflict(data, pitch2) {
+  const accidental2 = data.find((row) => row.accidental);
+  if (!pitch2 || !accidental2) return false;
+  const flags = attrs(accidental2);
+  if (["cautionary", "editorial", "parentheses", "bracket"].some((key2) => flags[key2] === "yes")) return false;
+  const kind = value(accidental2.accidental);
+  const alter = numberAt(pitch2, "alter");
+  return Object.hasOwn(recognizedAlterations, kind) && Number.isInteger(alter) && recognizedAlterations[kind] !== alter;
+}
+function collectRecognitionNoteIssues(issues, data, pitch2, note) {
+  if (has(data, "cue")) return;
+  if (recognitionPitchConflict(data, pitch2))
+    issues.add("Voorteken en ingelezen toonhoogte spreken elkaar tegen. Vergelijk de noot met het origineel.");
+  if (note.writtenDuration && !has(data, "time-modification") && Math.abs(note.writtenDuration - note.duration) > 1e-7)
+    issues.add("Geschreven nootwaarde en ingelezen duur spreken elkaar tegen. Vergelijk het ritme met het origineel.");
+}
 function markRecognitionMeasures(part, score, timeline, { aligned, singlePart }) {
   const grid = part.measures ?? score.measures;
   const missing = aligned && timeline.filter(Boolean).length < grid.length;
@@ -27228,6 +27249,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       const notesBefore = part.notes.length, chordsBefore = part.chords.length, gracesBefore = part.graceNotes?.length || 0;
       let cursor = 0, used = 0, onset = 0, barMeter = meter, details = activeVolta ? { volta: activeVolta } : {};
       const writtenGraces = [], clefsInBar = /* @__PURE__ */ new Map();
+      const noteIssues = recognizedScan ? /* @__PURE__ */ new Set() : null;
       if (recognizedPdf && Number.isInteger(sourcePages[sourcePageIndex])) details.sourcePage = sourcePages[sourcePageIndex];
       if (activeEndingText !== void 0) details.endingText = activeEndingText;
       for (const event of bar.measure) {
@@ -27451,6 +27473,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
           const unit = { long: 16, breve: 8, whole: 4, half: 2, quarter: 1, eighth: 0.5, "16th": 0.25, "32nd": 0.125, "64th": 0.0625, "128th": 0.03125, "256th": 0.015625, "512th": 78125e-7, "1024th": 390625e-8 }[writtenType];
           if (unit) note.writtenDuration = unit * (2 - 2 ** -children(data, "dot").length);
         }
+        if (noteIssues) collectRecognitionNoteIssues(noteIssues, data, pitch2, note);
         const notations = child(data, "notations");
         const expressionRows = (notations ?? []).filter((row) => row["other-notation"] && value(row["other-notation"]).startsWith("guitarist-companion-expression:"));
         let validExpressionMetadata = false;
@@ -27537,7 +27560,8 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       }
       const overflow = used > meteredLength + 1e-7 && part.notes.length > notesBefore;
       if (overflow) warnings.add("Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.");
-      const reviewReason = recognizedScan ? recognitionMeasureIssue(bar, overflow) : void 0;
+      const barIssue = recognizedScan ? recognitionMeasureIssue(bar, overflow) : void 0;
+      const reviewReason = noteIssues && [barIssue, ...noteIssues].filter(Boolean).join(" ");
       const graceGroups = Map.groupBy(writtenGraces, (grace) => `${grace.beat}:${grace.staff}:${grace.voice}`), noteGroups = Map.groupBy(part.notes.slice(notesBefore), (note) => `${note.beat}:${note.staff}:${note.voice}`);
       for (const [key2, notes] of noteGroups) {
         const graces = graceGroups.get(key2) ?? [];

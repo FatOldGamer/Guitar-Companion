@@ -189,8 +189,8 @@ function inspector(snapshot, { matching, quality }, canDetach) {
     ${
       model.guitarCapable
         ? `<section class="d5-chord-surface d5-chord-card-tools" aria-label="Kaarten">
-      <button type="button" class="d5-chord-wide" data-action="progression:cards">${uiIcon('chords')}Akkoordkaarten</button>
-      ${canDetach ? `<button type="button" class="d5-chord-wide" data-action="d5-card-window">${uiIcon('window-restore')}Grepen naast het blad openen</button>` : ''}
+      <button type="button" class="d5-chord-wide" data-action="progression:cards">${uiIcon('chords')}<span>Akkoordkaarten</span></button>
+      ${canDetach ? `<button type="button" class="d5-chord-wide" data-action="d5-card-window">${uiIcon('window-restore')}<span>Grepen naast het blad openen</span></button>` : ''}
     </section>`
         : ''
     }
@@ -363,11 +363,12 @@ function stageView(current, ui) {
   if (!current) return '<div class="d5-chord-panel"><p>Open een partij om met akkoorden te werken.</p></div>';
   const { model, symbol, options, selected } = current;
   const header = schema(model, ui.offset);
+  const measure = model.active?.index ?? current.data.measure;
   if (!model.guitarCapable || !model.active || parseHarmonyChord(symbol).status !== 'known')
-    return `<div class="d5-chord-stage">${header}</div>`;
+    return `<div class="d5-chord-stage" data-score-measure="${measure}">${header}</div>`;
   const capo = model.part.capo ?? current.data.settings.capo ?? 0;
   const maxFret = Math.min(24, (current.data.settings.maxFret ?? 24) + capo);
-  return `<div class="d5-chord-stage">${header}
+  return `<div class="d5-chord-stage" data-score-measure="${measure}">${header}
     <div class="d5-chord-instruments">
       ${guitarNeck(symbol, model.tuning, capo, maxFret, selected)}
       ${grips(symbol, options, selected, model.tuning, capo)}

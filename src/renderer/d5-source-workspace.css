@@ -176,6 +176,50 @@
   display: none !important;
 }
 
+.d5-source-match {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.d5-source-match:has([data-d5-source-match]:not([hidden])) {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--d5-line, #d9d5cb);
+}
+
+.d5-source-match .button {
+  padding-block: 3px;
+  min-height: 28px;
+}
+
+[data-d5-source-marker] {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #954700;
+  background-color: #fbbc6433;
+  box-shadow: inset 0 0 0 1px #fff;
+  pointer-events: none;
+}
+
+.d5-source-original canvas[data-d5-marking] {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.d5-source-limit {
+  font-size: 12px;
+}
+
+@media screen {
+  #workspace[data-station='sources'] [data-d5-source-selected] {
+    outline: 2px solid var(--d5-accent, #954700);
+    outline-offset: -2px;
+  }
+}
+
 .d5-source-callout {
   display: flex;
   align-items: center;

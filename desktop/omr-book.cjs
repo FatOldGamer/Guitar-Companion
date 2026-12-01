@@ -43,5 +43,9 @@ function omrRecoveryPlan(bytes,options={}){
 function omrIncompletePages(bytes,options={}){
  return selectedOmrSheets(bytes,options)?.filter(sheet=>!sheet.invalid&&!sheet.complete).map(sheet=>sheet.sourcePage)??[];
 }
-module.exports={omrRecoveryPlan,omrIncompletePages};
+function omrCompletedPages(bytes,options={}){
+ const sheets=selectedOmrSheets(bytes,options);
+ return sheets?.every(sheet=>!sheet.invalid&&sheet.complete)?sheets.map(sheet=>sheet.sourcePage):undefined;
+}
+module.exports={omrRecoveryPlan,omrIncompletePages,omrCompletedPages};
 

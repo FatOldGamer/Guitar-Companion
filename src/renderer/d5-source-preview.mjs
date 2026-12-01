@@ -1,5 +1,6 @@
 import { readPdf, scanCanvasBounds } from '../scan-preview.mjs';
-import { loadSource, sourceDigest, sourcePageForMeasure } from '../source-review.mjs';
+import { loadSource, measureSourcePosition, sourceDigest, sourcePageForMeasure } from '../source-review.mjs';
+import { createOriginalMarkers } from './d5-source-markers.mjs';
 
 function showStatus(host, state, message) {
   const status = host.querySelector('[data-d5-source-message]');
@@ -45,34 +46,86 @@ function mappedPage(view, pageCount) {
   return sourcePageForMeasure(view.score, view.selected, pageCount, view.partId);
 }
 
+function markKey(view) {
+  const bar = (view.score.parts.find((part) => part.id === view.partId)?.measures ?? view.score.measures)[
+    view.selected
+  ];
+  if (!bar || bar.compositionInserted === true || bar.sourceMeasureIndex === null) return null;
+  return bar.sourceMeasureIndex ?? view.selected;
+}
+
+function sourcePosition(view, pageCount) {
+  if (markKey(view) === null) return null;
+  return (
+    view.manualPositions.get(markKey(view)) ?? measureSourcePosition(view.score, view.selected, pageCount, view.partId)
+  );
+}
+
+function paintPdfPage(canvas, page) {
+  const natural = page.getViewport({ scale: 1 });
+  const bounds = scanCanvasBounds(natural.width, natural.height);
+  canvas.width = bounds.width;
+  canvas.height = bounds.height;
+  return page.render({
+    canvasContext: canvas.getContext('2d', { alpha: false }),
+    viewport: page.getViewport({ scale: bounds.scale }),
+  });
+}
+
+function bindPageNavigation(host, signal, shift, dispose) {
+  host.querySelector('[data-d5-source-prev]').addEventListener('click', () => shift(-1), { signal });
+  host.querySelector('[data-d5-source-next]').addEventListener('click', () => shift(1), { signal });
+  signal.addEventListener('abort', dispose, { once: true });
+}
+
+function finishPage(host, canvas, number) {
+  canvas.hidden = false;
+  canvas.dataset.d5OriginalRendered = String(number);
+  showStatus(host, 'ready', '');
+}
+
 function createPdfViewer(host, pdf, signal) {
   const canvas = host.querySelector('canvas');
   let pageNumber = 0;
   let ticket = 0;
   let drawing;
   let queued = Promise.resolve();
+  let view;
+  const markers = createOriginalMarkers(host, canvas, {
+    signal,
+    onPosition: (position) => {
+      view.manualPositions.set(markKey(view), position);
+      syncMarker();
+    },
+  });
+  function syncMarker() {
+    if (!view) return;
+    const definition = sourcePosition(view, pdf.numPages);
+    const page = Number(canvas.dataset.d5OriginalRendered);
+    markers.show({
+      label: view.label,
+      measure: view.selected,
+      page,
+      expectedPage: mappedPage(view, pdf.numPages),
+      definition,
+      canMark: markKey(view) !== null,
+    });
+  }
   async function renderPage(number, version) {
     if (signal.aborted || version !== ticket) return;
     try {
       const page = await pdf.getPage(number);
       if (signal.aborted || version !== ticket) return;
-      const natural = page.getViewport({ scale: 1 });
-      const bounds = scanCanvasBounds(natural.width, natural.height);
-      canvas.width = bounds.width;
-      canvas.height = bounds.height;
-      drawing = page.render({
-        canvasContext: canvas.getContext('2d', { alpha: false }),
-        viewport: page.getViewport({ scale: bounds.scale }),
-      });
+      drawing = paintPdfPage(canvas, page);
       await drawing.promise;
       if (signal.aborted || version !== ticket) return;
-      canvas.hidden = false;
-      canvas.dataset.d5OriginalRendered = String(number);
-      showStatus(host, 'ready', '');
+      finishPage(host, canvas, number);
+      syncMarker();
     } catch (error) {
       if (!signal.aborted && version === ticket && error.name !== 'RenderingCancelledException') {
         canvas.hidden = true;
         delete canvas.dataset.d5OriginalRendered;
+        syncMarker();
         showStatus(host, 'error', 'De bronpagina kan niet worden weergegeven.');
       }
     } finally {
@@ -85,6 +138,7 @@ function createPdfViewer(host, pdf, signal) {
     pageNumber = number;
     const version = ++ticket;
     delete canvas.dataset.d5OriginalRendered;
+    syncMarker();
     if (drawing) drawing.cancel();
     showStatus(host, 'loading', '');
     updateNavigation(host, pageNumber, pdf.numPages);
@@ -92,17 +146,25 @@ function createPdfViewer(host, pdf, signal) {
     return queued;
   }
 
-  signal.addEventListener(
-    'abort',
+  bindPageNavigation(
+    host,
+    signal,
+    (offset) => void show(pageNumber + offset),
     () => {
       drawing?.cancel();
       void queued.then(() => closePdf(pdf));
     },
-    { once: true },
   );
-  host.querySelector('[data-d5-source-prev]').addEventListener('click', () => void show(pageNumber - 1), { signal });
-  host.querySelector('[data-d5-source-next]').addEventListener('click', () => void show(pageNumber + 1), { signal });
-  return { show, pageCount: pdf.numPages };
+  return {
+    focus(next) {
+      const changed = !view || view.selected !== next.selected;
+      view = next;
+      const target = sourcePosition(view, pdf.numPages)?.page ?? mappedPage(view, pdf.numPages);
+      if (!pageNumber || (changed && target && target !== pageNumber)) return show(target ?? 1);
+      syncMarker();
+      return queued;
+    },
+  };
 }
 
 function showSourceImage(host, kind, bytes, signal) {
@@ -160,19 +222,14 @@ export function createOriginalPreview(host, firstView) {
           throw Error('Het bronbestand heeft geen weer te geven pagina’s.');
         }
         viewer = createPdfViewer(host, pdf, signal);
-        await viewer.show(mappedPage(view, viewer.pageCount) ?? 1);
+        await viewer.focus(view);
       } catch (error) {
         if (!signal.aborted) showStatus(host, 'error', error.message || 'De bron kan niet worden geopend.');
       }
     },
     update(next) {
-      const previous = view;
       view = next;
-      if (!viewer) return;
-      const page = mappedPage(view, viewer.pageCount);
-      if (page && (previous.selected !== view.selected || page !== mappedPage(previous, viewer.pageCount))) {
-        void viewer.show(page);
-      }
+      if (viewer) void viewer.focus(next);
     },
     dispose: () => controller.abort(),
   };

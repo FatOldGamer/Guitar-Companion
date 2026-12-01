@@ -62,6 +62,17 @@ test('leaves unsupported geometry and multiple possible parts without inferred c
   assert.deepEqual(result,{ parts:[],warnings:[] });
 });
 
+test('exact source measure rectangles require the drawn barline endpoints in the original PDF', async () => {
+  const edge = x => `${x} 220 m ${x} 240 l S`;
+  const original = [staff,edge(160),edge(300)].join('\n');
+  const result = await exercise(original);
+  assert.equal(result.positions.partId,'P1');
+  assert.deepEqual(result.positions.measures.map(({measureIndex,page,left,right})=>[measureIndex,page,left*350,right*350]),
+    [[0,1,20,160],[1,1,160,300]]);
+  assert.equal((await exercise(original+'\n'+edge(230))).positions,undefined);
+  assert.equal((await exercise([staff,edge(300)].join('\n'))).positions,undefined);
+});
+
 test('joins exact one- and three-beat fragments only between supported vector boundaries', async () => {
   const fragments = score.replace('<measure number="2" width="280">'+note(32,2)+note(156,2)+'</measure>',
     `<measure number="2" width="80">${note(26,1)}</measure><measure number="3" width="200">${note(26,3)}</measure>`);
