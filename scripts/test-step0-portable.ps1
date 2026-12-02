@@ -5,8 +5,9 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel')]
-    [string[]] $Case = @('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel'),
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden')]
+    [string[]] $Case,
+    [string] $ColourPlan,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
     [string] $ToolsReport = 'd29-gereedschappen.json',
     [ValidateRange(10, 1800)] [int] $TimeoutSeconds = 240,
@@ -126,6 +127,17 @@ $routes = @{
     style = @{ arguments = @('--accept-audit-d10-style', '--d29-colors'); reports = @('stijl-proef.json', 'd29-themas.json') }
     tools = @{ arguments = @('--accept-audit-d29-tools'); reports = @($ToolsReport) }
     wheel = @{ arguments = @('--accept-audit-d10-proof'); reports = @('opdracht-11-desktop.json') }
+    genre = @{ arguments = @('--accept-audit-d30-genre'); reports = @('d30-genrewissels.json') }
+    bouwstenen = @{ arguments = @('--accept-audit-op14-style'); reports = @('opdracht-14-bouwstenen.json') }
+    repertoire = @{ arguments = @('--accept-audit-d8'); reports = @('audit-d8.json') }
+}
+
+if ($ColourPlan) {
+    $plan = (Resolve-Path -LiteralPath $ColourPlan).ProviderPath
+    $routes.kleurbeelden = @{
+        arguments = @('--accept-audit-d10-style', "--b6-preview=$plan")
+        reports = @('stijl-proef.json', 'b6-kleurvoorstellen.json')
+    }
 }
 
 $portablePath = (Resolve-Path -LiteralPath $Portable).ProviderPath
@@ -134,8 +146,19 @@ $portableDirectory = Split-Path -Parent $portablePath
 $versions = @{
     'Guitarist-Companion-0.6d.11-stap-0-Portable.exe' = @('0.6d.11-stap-0', '0.6.0-d.11-step.0')
     'Guitarist-Companion-0.6d.11-Portable.exe' = @('0.6d.11', '0.6.0-d.11')
+    'Guitarist-Companion-0.6d.11-opmaak-Portable.exe' = @('0.6d.11-opmaak','0.6.0-d.11-layout.0')
 }[$portableName]
-if (!$versions) { throw 'Kies de Portable van 0.6d.11-stap-0 of 0.6d.11.' }
+if (!$versions) { throw 'Kies de Portable van 0.6d.11-stap-0, 0.6d.11-opmaak of 0.6d.11.' }
+if (!$Case) {
+    $Case = @('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel')
+    if ($versions[0] -ne '0.6d.11-stap-0') { $Case += @('genre', 'bouwstenen', 'repertoire') }
+}
+if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
+if ($Case -contains 'repertoire') {
+    foreach ($fixture in $env:GC_D5_PDF_PROJECT, $env:GC_D6_SCAN_PDF) {
+        if (!$fixture -or !(Test-Path -LiteralPath $fixture -PathType Leaf)) { throw 'De repertoireproef vereist een project met vier partijen en de Amazing Grace-scan.' }
+    }
+}
 if (!$Checksums) { $Checksums = Join-Path $portableDirectory 'SHA256SUMS.txt' }
 $checksumsPath = (Resolve-Path -LiteralPath $Checksums).ProviderPath
 $expected = Get-ExpectedHash $checksumsPath $portableName

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl" data-genre="standaard" data-interface-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guitarist Companion · Bouwstenen</title>
+</head>
+<body>
+  <main class="music-entry">
+    <header class="ui-panel-head"><h1>Bouwstenen</h1></header>
+    <div class="work-actions">
+      <label class="field">Thema <select name="theme"></select></label>
+      <label class="field">Genre <select name="genre"></select></label>
+    </div>
+    <section class="d5-work-panel" aria-label="Voorbeelden">
+      <header class="d5-panel-heading ui-panel-head"><span data-demo-emblem></span><div class="ui-panel-titles">
+        <h2>Ruimte op de pagina</h2><p>Kies een verdeling voor het blad.</p>
+      </div></header>
+      <div class="d5-work-buttons" role="group" aria-label="Paginaformaat">
+        <button type="button" class="d5-work-tile ui-choice" aria-pressed="true">A4</button>
+        <button type="button" class="d5-work-tile ui-choice" aria-pressed="false">Letter</button>
+      </div>
+      <div class="ui-dialog-foot">
+        <button type="button" class="btn btn-secondary" value="cancel" data-demo-reset>Herstellen</button>
+        <button type="button" class="btn btn-primary" data-demo-open>Keuze bekijken</button>
+      </div>
+      <div class="paper-head"><h2>Bladkop</h2><p class="paper-credit">Voorbeeld voor gitaar</p></div>
+    </section>
+  </main>
+  <dialog class="modal" aria-labelledby="demo-title">
+    <header class="ui-panel-head"><h2 id="demo-title">Paginaformaat</h2><button class="btn btn-icon" type="button" data-demo-close aria-label="Sluiten">×</button></header>
+    <p data-demo-value></p>
+    <form method="dialog" class="ui-dialog-foot">
+      <button class="btn btn-secondary" value="cancel">Annuleren</button>
+      <button class="btn btn-primary" value="confirm">Keuze bevestigen</button>
+    </form>
+  </dialog>
+  <script type="module" src="./style-demo.mjs"></script>
+</body>
+</html>

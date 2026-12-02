@@ -76,7 +76,7 @@ export function openOutputDialog({parts,activeId,title,suggested='pdf',getPart,a
   modal.className='modal score-export';
   modal.setAttribute('aria-labelledby','output-title');
   modal.innerHTML=`<form>
-    <header class="score-export-head"><h2 id="output-title">Exporteren</h2><button type="button" class="button" data-output-close aria-label="Exportvenster sluiten">×</button></header>
+    <header class="score-export-head ui-panel-head"><h2 id="output-title">Exporteren</h2><button type="button" class="button" data-output-close aria-label="Exportvenster sluiten">×</button></header>
     <div class="score-export-body">
       <div class="score-export-options">
         <label for="output-format">Formaat</label><select id="output-format" name="format"></select><p data-output-purpose></p>
@@ -96,7 +96,7 @@ export function openOutputDialog({parts,activeId,title,suggested='pdf',getPart,a
         <div class="score-export-page" data-output-image></div>
       </section>
     </div>
-    <footer class="score-export-footer"><p data-output-status role="status"></p><div><button type="button" class="button" data-output-cancel>Annuleren</button><button type="submit" class="button primary btn btn-primary" data-output-save disabled>${uiIcon('output')}Exporteer bestand</button></div></footer>
+    <footer class="score-export-footer"><p data-output-status role="status"></p><div class="ui-dialog-foot"><button type="button" class="button" data-output-cancel>Annuleren</button><button type="submit" class="button primary btn btn-primary" data-output-save disabled>${uiIcon('output')}Exporteer bestand</button></div></footer>
   </form>`;
   const $=selector=>modal.querySelector(selector),form=$('form');
   const {part,format,previewPart,pages}=form.elements;

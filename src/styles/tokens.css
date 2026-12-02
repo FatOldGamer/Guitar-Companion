@@ -1,3 +1,29 @@
+/* Maten voor appbediening. Bladopmaak behoudt eigen drukmaten. */
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-round: 999px;
+  --type-11: 11px;
+  --type-12: 12px;
+  --type-13: 13px;
+  --type-14: 14px;
+  --type-16: 16px;
+  --type-20: 20px;
+  --type-24: 24px;
+  --layer-local: 1;
+  --layer-sticky: 4;
+  --layer-flyout: 5;
+  --layer-popover: 12;
+  --layer-status: 100;
+}
+
 /* Gedeelde kleurrollen voor werkruimte, vensters en bediening. Papier behoudt eigen drukinkten. */
 :root {
   color-scheme: light;

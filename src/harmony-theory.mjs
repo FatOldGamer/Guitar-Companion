@@ -5,6 +5,12 @@
  * module, never the other way round.
  */
 export const mod12=n=>((n%12)+12)%12;
+export function sameHarmony(before, after) {
+  return ['known', 'ambiguous'].includes(before.status) && before.status === after.status &&
+    before.root === after.root && before.bass === after.bass &&
+    before.intervals.length === after.intervals.length &&
+    before.intervals.every((interval, index) => interval === after.intervals[index]);
+}
 const LETTERS='CDEFGAB';
 const NATURAL=[0,2,4,5,7,9,11];
 const CHROMATIC_DEGREES=[1,2,2,3,3,4,4,5,6,6,7,7];

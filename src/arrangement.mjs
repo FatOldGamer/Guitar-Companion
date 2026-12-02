@@ -3,7 +3,7 @@ import { validateEndingText } from './ending-data.mjs';
 import {effectiveChordPreferences} from './harmony-preferences.mjs';
 import {minimumGripFingers} from './grip-fingering.mjs';
 import {applyExpressionOverrides,transposeExpressionPitches,noteExpressionBendTarget} from './note-expression.mjs';
-import {parseHarmonyChord} from './harmony-theory.mjs';
+import {parseHarmonyChord,sameHarmony} from './harmony-theory.mjs';
 import {harmonyNeckRegion} from './harmony-voicings.mjs';
 import {instrumentDefinition} from './instruments.mjs';
 import {bassStringMatches,continueStrum,rhythmSymbol,strumChordNotes} from './strumming.mjs';
@@ -952,7 +952,10 @@ export function arrangeScore(score, partId, settings={}) {
     const bar=measures.find(bar=>note.beat>=bar.start-EPS&&note.beat<bar.start+bar.length-EPS);
     if(bar?.referenceOnly)note.playbackMuted=true;
     const instruction=bar?.conditionalHarmonyInstruction;
-    if(instruction?.omitOnFinalPass&&note.chord===transposeChord(instruction.symbol,shift,options.targetKey.includes('b')))note.omitOnFinalPass=true;
+    if(instruction?.omitOnFinalPass){
+      const expected=transposeChord(instruction.symbol,shift,options.targetKey.includes('b'));
+      if(note.chord===expected||sameHarmony(parseHarmonyChord(note.chord),parseHarmonyChord(expected)))note.omitOnFinalPass=true;
+    }
   }
   if(passage){
     const outside=[...sliceNotes(notes,0,passage.startBeat),...sliceNotes(notes,passage.endBeat,Infinity)];

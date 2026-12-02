@@ -249,6 +249,8 @@ function compareColors(before, after) {
 async function runAuditD10Style({ win, app, dialog, output }) {
   const before = process.argv.includes('--style-before');
   const c = controls(win, output);
+  const previewInput = process.argv.find(arg=>arg.startsWith('--b6-preview='))?.slice(13);
+  const preview = previewInput ? await require('./audit-b6-previews.cjs').loadPreview(previewInput, output, app) : null;
   const auditColors = process.argv.includes('--d29-colors');
   const colors = { status: 'running', version: app.getVersion(), before, packaged: app.isPackaged, views: {}, findings: [] };
   const saveColors = () => fs.writeFile(path.join(output, 'd29-themas.json'), JSON.stringify(colors, null, 2) + '\n');
@@ -283,7 +285,8 @@ async function runAuditD10Style({ win, app, dialog, output }) {
       colors.findings.push(...checkColors(theme, name, result));
       await fs.writeFile(path.join(output, theme + '-' + name + '.png'), image.toPNG());
       await saveColors();
-    } else await c.screenshot(theme + '-' + name);
+    } else if (preview) await preview.capture(c,theme,name);
+    else await c.screenshot(theme + '-' + name);
     await save();
   };
   const registerIcons = async (selector, surface, state) => {
@@ -305,7 +308,7 @@ async function runAuditD10Style({ win, app, dialog, output }) {
       report.visible = win.isVisible();
       assert.ok(report.visible, 'Zichtbaar Windows-venster vereist');
     }
-    for (const theme of themes) {
+    for (const theme of preview ? themes.slice(0,2) : themes) {
       report.views[theme] = {};
       await station('write');
       await openTheme(c, theme);
@@ -363,6 +366,7 @@ async function runAuditD10Style({ win, app, dialog, output }) {
     }
     report.status = report.failures.length ? 'failed' : 'passed';
     await save();
+    await preview?.finish(report.visible);
     dialog.showOpenDialog = originalOpen;
     if (c.wc.debugger.isAttached()) c.wc.debugger.detach();
   }

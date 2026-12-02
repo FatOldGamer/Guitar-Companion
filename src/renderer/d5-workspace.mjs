@@ -86,7 +86,7 @@ function notePositionButtons(positions) {
 function noteProperties(services) {
   const { notes, draw, positions, action, iconAction, selectionLabel, theory, escape } = services;
   const title = notes.length === 1 ? '1 noot' : notes.length + ' noten';
-  const heading = `<header class="d5-panel-heading">${uiIcon('notes')}<div><h2>${title}</h2><p>${escape(selectionLabel)}</p></div>
+  const heading = `<header class="d5-panel-heading ui-panel-head">${uiIcon('notes')}<div class="ui-panel-titles"><h2>${title}</h2><p>${escape(selectionLabel)}</p></div>
     ${iconAction('clear-selection', 'Selectie wissen', 'close')}</header>`;
   const sections = noteGroups.map(([label, ids]) => toolbar(label, tools(ids, draw)));
   const where = toolbar('Snaar en fret', notePositionButtons(positions));
@@ -104,7 +104,7 @@ function noteProperties(services) {
 
 function measureProperties(services) {
   const { draw, action, iconAction, selectionLabel, cursor, escape } = services;
-  return `<header class="d5-panel-heading">${uiIcon('meter')}<div><h2>${escape(selectionLabel)}</h2></div>
+  return `<header class="d5-panel-heading ui-panel-head">${uiIcon('meter')}<div class="ui-panel-titles"><h2>${escape(selectionLabel)}</h2></div>
     ${iconAction('clear-selection', 'Selectie wissen', 'close')}</header>
     ${toolbar('Maat en vorm', tools(measureTools, draw))}
     ${toolbar(
@@ -120,11 +120,11 @@ export function d5WritePanel(services) {
   if (services.notes.length) return noteProperties(services);
   if (services.measureSelected) return measureProperties(services);
   if (services.chordEditor) {
-    return `<header class="d5-panel-heading">${uiIcon('chords')}<h2>Akkoord</h2></header>
+    return `<header class="d5-panel-heading ui-panel-head">${uiIcon('chords')}<h2>Akkoord</h2></header>
       ${services.chordEditor}${services.action('station:chords', 'Naar Akkoorden', '', 'chords')}`;
   }
   const { action, cursor, hasNotes } = services;
-  return `<header class="d5-panel-heading">${uiIcon('edit')}<h2>Schrijven</h2></header>
+  return `<header class="d5-panel-heading ui-panel-head">${uiIcon('edit')}<h2>Schrijven</h2></header>
     <p class="d5-context-hint">${cursor ? 'Voeg een noot toe op de gekozen plek.' : 'Klik op de notenbalk of sleep een kader om te bewerken.'}</p>
     ${toolbar(
       'Invoeren',

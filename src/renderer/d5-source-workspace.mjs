@@ -157,7 +157,7 @@ function rightPanel(model, source) {
   const compare = model.kind === 'pdf' ? action('source-compare', 'Vergelijking vergroten', 'score-preview') : '';
   const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
-    <header><h2>${title}</h2>${model.issues.length ? `<span>${model.issues.length}</span>` : ''}</header>
+    <header class="ui-panel-head"><h2>${title}</h2>${model.issues.length ? `<span>${model.issues.length}</span>` : ''}</header>
     ${model.stage === 1 ? action('part-import', 'Kies een bronbestand', 'open', 'primary btn btn-primary') : ''}
     ${model.stage === 4 ? action('station:write', 'Gebruik deze partij', 'check', 'primary btn btn-primary') : ''}
     ${model.measureMismatch ? `<p class="d5-source-limit" data-d5-source-measure-count>De PDF telt ${model.measureMismatch.printed} maten. De herkenning telt ${model.measureMismatch.recognized} maten.</p>` : ''}

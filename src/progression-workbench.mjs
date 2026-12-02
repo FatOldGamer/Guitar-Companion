@@ -1,3 +1,4 @@
+import { applyCountLabel, applyToLabel } from './ui/labels.mjs';
 import {uiIcon,ICON_GENRE_LABELS} from './ui-icons.mjs';
 import {asciiPitchText,genrePitchText} from './project-genre.mjs';
 import {CHORD_DURATIONS,chordDurationBeats,chordDurationText} from './chord-builder-model.mjs';
@@ -121,7 +122,7 @@ export function openProgressionWorkbench(context,actions={}){
   function gripModeControls(){
     if(state.category!=='cards')return '';
     const choices=[['smart','Slim toepassen','harmony-voicelead'],['manual','Handmatig invullen','edit'],['suggest','Grepen voorstellen','harmony-grip']];
-    return `<div class="progression-grip-modes" role="group" aria-label="Grepen kiezen">${choices.map(([mode,label,icon])=>`<button type="button" class="button" data-p-action="grip-mode:${mode}" aria-pressed="${mode===state.options.gripMode}">${uiIcon(icon)}${label}</button>`).join('')}</div>`;
+    return `<div class="progression-grip-modes" role="group" aria-label="Grepen kiezen">${choices.map(([mode,label,icon])=>`<button type="button" class="button ui-choice" data-p-action="grip-mode:${mode}" aria-pressed="${mode===state.options.gripMode}">${uiIcon(icon)}${label}</button>`).join('')}</div>`;
   }
   function cardHtml(card,barIndex,index){
     const key=`${barIndex}:${index}`,value=customDuration(card.duration);
@@ -277,7 +278,7 @@ export function openProgressionWorkbench(context,actions={}){
   }
   function galleryFooter(gallery,review,{comparing,canApply,chosenCount,step}){
     const status=gallery.error||(gallery.pendingInvalid?'Controleer eerst de open kaartwijzigingen.':`${chosenCount} van ${gallery.groups.length} akkoordnamen gekozen`);
-    const label=review.played||review.diagrams?`Toepassen: ${gripCounts(review)} · ${galleryRange(gallery)}`:`Toepassen op ${galleryRange(gallery)}`;
+    const label=applyCountLabel(review.played||review.diagrams?gripCounts(review):'',galleryRange(gallery));
     const applyKey=galleryKeyAttributes(label,'gallery:apply');
     const applyStyle=step==='apply'?'primary btn-primary':'btn-secondary';
     const compareNow=step==='compare';
@@ -315,7 +316,7 @@ export function openProgressionWorkbench(context,actions={}){
     const pressed=selected?(!selected.custom||selected.existing)&&same(selected.frets,grip.frets):Boolean(grip.configuredCount);
     const title=genrePitchText(`${group.symbol} · ${grip.frets.map(fret=>fret??'×').join(' ')} · Bas ${grip.bassName}${grip.configuredCount?` · Ingesteld bij ${grip.configuredCount}×`:''}`,context.displayGenre);
     const keys=galleryKeyAttributes(title,`gallery:choose-${choice+1}`,'gallery:confirm');
-    return `<button type="button" class="button" data-p-action="arrangement-grip:${index}:${choice}" data-p-arrangement-grip aria-pressed="${pressed}" title="${esc(keys.title)}" aria-keyshortcuts="${esc(keys.aria)}" aria-label="${esc(title)}">${renderGripDiagram(group.symbol,grip,gallery.context)}<span>Bas ${esc(genrePitchText(grip.bassName,context.displayGenre))}</span></button>`;
+    return `<button type="button" class="button ui-choice" data-p-action="arrangement-grip:${index}:${choice}" data-p-arrangement-grip aria-pressed="${pressed}" title="${esc(keys.title)}" aria-keyshortcuts="${esc(keys.aria)}" aria-label="${esc(title)}">${renderGripDiagram(group.symbol,grip,gallery.context)}<span>Bas ${esc(genrePitchText(grip.bassName,context.displayGenre))}</span></button>`;
   }
   function galleryGripGroup(group,index,gallery,review){
     const selected=gallery.selected.get(group.id),custom=gallery.custom.get(group.id),open=gallery.open.has(index);
@@ -327,7 +328,7 @@ export function openProgressionWorkbench(context,actions={}){
     return `<details data-p-arrangement-group="${index}" ${open?'open':''}>
       <summary><strong>${esc(genrePitchText(group.symbol,context.displayGenre))}</strong><small>${group.occurrences.length}×</small>${gripGroupOutcome(review.details.get(group.id))}${open?'':recap}${uiIcon(open?'chevron-up':'chevron-down')}</summary>
       ${group.reason?`<p class="progression-unavailable">${esc(group.reason)}</p>`:''}
-      <div class="progression-song-grip-options">${candidates}${group.occurrences.length?`<button type="button" class="button progression-grip-custom" data-p-action="arrangement-grip-custom:${index}" aria-pressed="${Boolean(selected?.custom&&!selected.existing)}" title="${esc(customLabel)}" aria-label="${esc(customLabel)}">${custom?renderGripDiagram(group.symbol,custom,gallery.context):uiIcon('edit')}<span>Aangepast</span></button>`:''}</div>
+      <div class="progression-song-grip-options">${candidates}${group.occurrences.length?`<button type="button" class="button progression-grip-custom ui-choice" data-p-action="arrangement-grip-custom:${index}" aria-pressed="${Boolean(selected?.custom&&!selected.existing)}" title="${esc(customLabel)}" aria-label="${esc(customLabel)}">${custom?renderGripDiagram(group.symbol,custom,gallery.context):uiIcon('edit')}<span>Aangepast</span></button>`:''}</div>
     </details>`;
   }
   function renderArrangementGrips(focus){
@@ -342,11 +343,11 @@ export function openProgressionWorkbench(context,actions={}){
     const step=comparing||state.step==='apply'?'apply':canApply&&!unanswered?'compare':'preferences';
     const review=arrangementGripReview(gallery.context,gallery.groups,gallery.selected,state.options,gallery.applyMode);
     const gripGroups=gallery.groups.map((group,index)=>galleryGripGroup(group,index,gallery,review)).join('');
-    modal.innerHTML=`<header class="progression-header"><div><span class="progression-scope">${esc(partName)} · ${esc(galleryRange(gallery))} · ${occurrenceCount(gallery.total)}</span><h2 id="progression-title">Grepen voorstellen</h2></div><div>${iconButton('arrangement-grips-back','Terug naar kaarten','back')}${iconButton('close','Sluiten zonder toepassen','close')}</div></header>
+    modal.innerHTML=`<header class="progression-header ui-panel-head"><div><span class="progression-scope">${esc(partName)} · ${esc(galleryRange(gallery))} · ${occurrenceCount(gallery.total)}</span><h2 id="progression-title">Grepen voorstellen</h2></div><div>${iconButton('arrangement-grips-back','Terug naar kaarten','back')}${iconButton('close','Sluiten zonder toepassen','close')}</div></header>
       ${chordWorkflowMarkup({active:step,
         available:step=>step==='apply'?canApply:step==='compare'?galleryCanCompare(gallery):true})}
       ${galleryNavigationMarkup(gallery)}
-      <div class="progression-body progression-arrangement-grips">${comparing?`<div class="progression-preview-toolbar"><div role="group" aria-label="Origineel en grepen vergelijken"><button type="button" class="button" aria-pressed="${state.preview==='original'}" data-p-action="preview:original">A · Origineel</button><button type="button" class="button" aria-pressed="${state.preview==='proposal'}" data-p-action="preview:proposal">B · Gekozen grepen</button></div><div role="group" aria-label="Vergelijking beluisteren"><button type="button" class="button" data-p-action="grip-listen-original">${uiIcon('play')}Origineel beluisteren</button><button type="button" class="button" data-p-action="grip-listen-choice">${uiIcon('play')}Grepen beluisteren</button></div></div><div class="progression-sheet-preview" data-p-sheet></div>`:`<div class="progression-song-grip-filters">
+      <div class="progression-body progression-arrangement-grips">${comparing?`<div class="progression-preview-toolbar"><div role="group" aria-label="Origineel en grepen vergelijken"><button type="button" class="button ui-choice" aria-pressed="${state.preview==='original'}" data-p-action="preview:original">A · Origineel</button><button type="button" class="button ui-choice" aria-pressed="${state.preview==='proposal'}" data-p-action="preview:proposal">B · Gekozen grepen</button></div><div role="group" aria-label="Vergelijking beluisteren"><button type="button" class="button" data-p-action="grip-listen-original">${uiIcon('play')}Origineel beluisteren</button><button type="button" class="button" data-p-action="grip-listen-choice">${uiIcon('play')}Grepen beluisteren</button></div></div><div class="progression-sheet-preview" data-p-sheet></div>`:`<div class="progression-song-grip-filters">
         ${select('neckPosition','Positie op de hals',state.options.neckPosition,[['auto','Vrij'],...Array.from({length:maxFret},(_,i)=>[String(i+1),`Rond fret ${i+1}`])])}
         ${select('family','Greepvorm',state.options.family,[['auto','Vrij'],['open','Open'],['barre','Barré'],['power','Power'],['shell','Shell']])}
         ${select('bassMode','Basnoot',state.options.bassMode,[['any','Elke akkoordtoon'],['root','Grondtoon']])}
@@ -386,9 +387,9 @@ export function openProgressionWorkbench(context,actions={}){
     const showingCards=state.category==='cards'&&!state.comparison;
     modal.toggleAttribute('data-compact-walkdown',state.category==='walkdowns'&&!state.comparison&&!(state.results?.candidates.length));
     modal.toggleAttribute('data-cards-view',showingCards);
-    const header=`<header class="progression-header"><div><span class="progression-scope">${esc(partName)} · ${esc(scope)} · ${session.model.bars.length} ${session.model.bars.length===1?'maat':'maten'}</span><h2 id="progression-title">${esc(category?.label??'Wat wil je met deze passage?')}</h2></div><div>${iconButton('undo','Ongedaan maken','undo',state.history.length?'':'disabled')}${iconButton('redo','Opnieuw','redo',state.future.length?'':'disabled')}<button type="button" class="button progression-exit" data-p-action="close">${uiIcon('close')}Sluiten zonder toepassen</button></div></header>`;
+    const header=`<header class="progression-header ui-panel-head"><div><span class="progression-scope">${esc(partName)} · ${esc(scope)} · ${session.model.bars.length} ${session.model.bars.length===1?'maat':'maten'}</span><h2 id="progression-title">${esc(category?.label??'Wat wil je met deze passage?')}</h2></div><div>${iconButton('undo','Ongedaan maken','undo',state.history.length?'':'disabled')}${iconButton('redo','Opnieuw','redo',state.future.length?'':'disabled')}<button type="button" class="button progression-exit" data-p-action="close">${uiIcon('close')}Sluiten zonder toepassen</button></div></header>`;
     const sidebar=state.category?conditions():'';
-    const footer=`<footer class="progression-footer"><div role="status" class="progression-status ${state.error?'is-error':''}">${esc(status)}</div><div class="progression-footer-actions">${iconButton('stop','Stoppen','stop')}${state.category?`<button type="button" class="button" data-p-action="listen-original">${uiIcon('play')}Origineel</button><button type="button" class="button" data-p-action="listen-proposal" ${canPreview&&!state.busy?'':'disabled'}>${uiIcon('play')}Voorstel</button><button type="button" class="button" data-p-action="compare" ${canPreview&&!state.busy?'':'disabled'}>${uiIcon('harmony-compare')}Vergelijken</button><button type="button" class="button primary btn btn-primary progression-apply" data-p-action="apply" ${canApply?'':'disabled'}>${uiIcon(original?'check':'save')}${original?'Origineel behouden':`Toepassen op ${esc(target)}`}</button>`:`<button type="button" class="button" data-p-action="close">Gereed</button>`}</div></footer>`;
+    const footer=`<footer class="progression-footer"><div role="status" class="progression-status ${state.error?'is-error':''}">${esc(status)}</div><div class="progression-footer-actions">${iconButton('stop','Stoppen','stop')}${state.category?`<button type="button" class="button" data-p-action="listen-original">${uiIcon('play')}Origineel</button><button type="button" class="button" data-p-action="listen-proposal" ${canPreview&&!state.busy?'':'disabled'}>${uiIcon('play')}Voorstel</button><button type="button" class="button" data-p-action="compare" ${canPreview&&!state.busy?'':'disabled'}>${uiIcon('harmony-compare')}Vergelijken</button><button type="button" class="button primary btn btn-primary progression-apply" data-p-action="apply" ${canApply?'':'disabled'}>${uiIcon(original?'check':'save')}${original?'Origineel behouden':esc(applyToLabel(target))}</button>`:`<button type="button" class="button" data-p-action="close">Gereed</button>`}</div></footer>`;
     const workflow=state.category==='cards'?chordWorkflowMarkup({active:state.step}):'';
     const proposals=state.category&&!state.comparison?choices():'';
     if(showingCards&&grid){

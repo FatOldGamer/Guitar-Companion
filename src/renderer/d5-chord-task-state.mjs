@@ -1,3 +1,4 @@
+import { applyToLabel } from '../ui/labels.mjs';
 export const CHORD_TASK_STEPS = Object.freeze([
   ['choose', 'Kiezen', 'selection-all'],
   ['suggest', 'Voorstellen', 'next-chord'],
@@ -55,7 +56,7 @@ function primaryAction(step, { hasChord, canGrip, proposalName, comparisonIndex,
     default:
       return {
         action: canGrip ? 'd5-chord:apply-grip' : `d5-chord:place:${comparisonIndex ?? 0}`,
-        label: applied ? `Toegepast op ${scope}` : `Toepassen op ${scope}`,
+        label: applied ? `Toegepast op ${scope}` : applyToLabel(scope),
         icon: 'check',
         disabled: applied,
       };

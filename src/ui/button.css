@@ -4,18 +4,18 @@
     align-items: center;
     justify-content: center;
     font: inherit;
-    gap: 6px;
+    gap: var(--space-4);
     min-block-size: 38px;
-    padding: 6px 11px;
+    padding: var(--space-4) var(--space-12);
     border: 1px solid var(--control-border);
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     color: var(--text);
     background: var(--elevated);
     cursor: pointer;
   }
-  .btn.btn-sm { min-block-size: 31px; padding: 4px 7px; }
+  .btn.btn-sm { min-block-size: 31px; padding: var(--space-4) var(--space-8); }
   .btn.btn-lg { min-block-size: 42px; }
-  .btn.btn-icon { min-inline-size: 34px; padding-inline: 5px; }
+  .btn.btn-icon { min-inline-size: 34px; padding-inline: var(--space-4); }
   .btn.btn-secondary { background: var(--elevated); color: var(--text); }
   .btn.btn-quiet { border-color: transparent; background: transparent; }
   button.btn.btn-primary {

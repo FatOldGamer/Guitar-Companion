@@ -8,7 +8,7 @@
 .d5-source-split:has(.d5-source-original),
 #workspace[data-station='sources'] .d5-source-split {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--space-12);
 }
 
 #workspace[data-station='sources'] .d5-source-split {
@@ -29,20 +29,20 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-8);
 }
 
 .d5-source-pipeline {
   justify-content: space-between;
   min-width: 0;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
 }
 
 .d5-source-progress {
   display: grid;
   gap: 2px;
   min-width: 133px;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 
 .d5-source-progress progress {
@@ -52,8 +52,8 @@
 }
 
 .d5-source-verified {
-  gap: 5px;
-  font-size: 12px;
+  gap: var(--space-4);
+  font-size: var(--type-12);
 }
 
 .d5-source-original {
@@ -63,13 +63,13 @@
   min-height: 240px;
   max-height: 100%;
   border: 1px solid var(--d5-line, var(--palette-d9d5cb));
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   overflow: hidden;
   background: var(--d5-surface, var(--sheet-white));
 }
 
 .d5-source-original > header {
-  padding: 8px 12px;
+  padding: var(--space-8) var(--space-12);
   min-width: 0;
   background: var(--d5-surface, var(--sheet-white));
   border-bottom: 1px solid var(--d5-line, var(--palette-d9d5cb));
@@ -91,14 +91,14 @@
 
 .d5-source-original h2,
 .d5-source-panel h2 {
-  font-size: 14px;
+  font-size: var(--type-14);
 }
 
 .d5-source-original header p {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 
 .d5-source-pager {
@@ -110,7 +110,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  padding: 12px;
+  padding: var(--space-12);
   background: var(--d5-bg, var(--palette-d9d5cb));
 }
 
@@ -127,18 +127,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 5px 8px;
+  gap: var(--space-4) var(--space-8);
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 
 .d5-source-match:has([data-d5-source-match]:not([hidden])) {
-  padding: 5px 10px;
+  padding: var(--space-4) var(--space-8);
   border-bottom: 1px solid var(--d5-line, var(--palette-d9d5cb));
 }
 
 .d5-source-match .button {
-  padding-block: 3px;
+  padding-block: var(--space-4);
   min-height: 28px;
 }
 
@@ -157,7 +157,7 @@
 }
 
 .d5-source-limit {
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 
 @media screen {
@@ -171,11 +171,11 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
   border: 1px solid var(--d5-accent, var(--palette-b27723));
-  border-radius: 9px;
-  margin-bottom: 12px;
+  border-radius: var(--radius-8);
+  margin-bottom: var(--space-12);
   background: var(--d5-tint, var(--palette-f8e9ce));
 }
 
@@ -184,13 +184,13 @@
 }
 
 .d5-source-callout p {
-  margin-top: 3px;
-  font-size: 13px;
+  margin-top: var(--space-4);
+  font-size: var(--type-13);
 }
 
 .d5-source-panel {
   display: grid;
-  gap: 14px;
+  gap: var(--space-12);
   min-width: 0;
 }
 
@@ -198,12 +198,12 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-8);
 }
 
 .d5-source-issues {
   display: grid;
-  gap: 7px;
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
   max-height: 42vh;
@@ -215,11 +215,11 @@
   display: grid;
   grid-template-columns: 19px minmax(0, 1fr) 15px;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   width: 100%;
   border: 1px solid var(--d5-line, var(--palette-d9d5cb));
-  border-radius: 8px;
-  padding: 8px;
+  border-radius: var(--radius-8);
+  padding: var(--space-8);
   color: inherit;
   background: var(--d5-surface, var(--sheet-white));
   text-align: left;
@@ -249,8 +249,8 @@
 }
 
 .d5-source-review-controls h3 {
-  font-size: 13px;
-  margin-bottom: 6px;
+  font-size: var(--type-13);
+  margin-bottom: var(--space-4);
 }
 
 .d5-source-details > summary {
@@ -259,7 +259,7 @@
 
 .d5-source-details p,
 .d5-source-details .d5-source-actions {
-  margin-top: 6px;
+  margin-top: var(--space-4);
 }
 
 @media (max-width: 1100px) {

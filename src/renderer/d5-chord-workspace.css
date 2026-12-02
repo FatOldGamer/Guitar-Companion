@@ -2,13 +2,13 @@
 .d5-chord-panel {
   display: grid;
   min-width: 0;
-  gap: 12px;
+  gap: var(--space-12);
   color: var(--d5-ink, var(--palette-1b1d21));
   align-content: start;
 }
 .d5-chord-stage {
-  gap: 7px;
-  padding: 8px;
+  gap: var(--space-8);
+  padding: var(--space-8);
 }
 .d5-chord-panel {
   padding: 2px;
@@ -17,7 +17,7 @@
 .d5-chord-task,
 .d5-chord-task-body {
   min-width: 0;
-  padding: 8px 0;
+  padding: var(--space-8) 0;
   border-block-end: 1px solid var(--d5-line, var(--palette-d9d5cb));
 }
 .d5-chord-surface h2,
@@ -28,13 +28,13 @@
   font-weight: 750;
 }
 .d5-voicings h2 {
-  padding-bottom: 5px;
+  padding-bottom: var(--space-4);
 }
 .d5-chord-toolbar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 10px;
+  gap: var(--space-8) var(--space-8);
 }
 .d5-chord-toolbar .d5-chord-icon {
   margin-left: auto;
@@ -42,7 +42,7 @@
 .d5-chord-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 13px;
+  gap: var(--space-8) var(--space-12);
   font-size: 0.73rem;
   color: var(--d5-muted, var(--palette-5e636b));
 }
@@ -67,8 +67,8 @@
   content: '';
   width: 9px;
   height: 9px;
-  margin-right: 5px;
-  border-radius: 50%;
+  margin-right: var(--space-4);
+  border-radius: var(--radius-round);
   background: var(--d5-harmonic-role, var(--d5-muted, var(--palette-5e636b)));
 }
 .d5-chord-legend [data-tone-degree='1']::before {
@@ -83,10 +83,10 @@
 }
 .d5-key-chip,
 .d5-chord-chip {
-  padding: 3px 9px;
+  padding: var(--space-4) var(--space-8);
   font-size: 0.8rem;
   border: 1px solid var(--d5-line, var(--palette-d9d5cb));
-  border-radius: 15px;
+  border-radius: var(--radius-12);
   white-space: nowrap;
 }
 .d5-chord-stage button,
@@ -114,7 +114,7 @@
   width: 36px;
   min-width: 36px;
   padding: 2px;
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 }
 .d5-chord-panel .d5-chord-icon:not(.d5-chord-primary) {
   border-color: transparent;
@@ -125,7 +125,7 @@
 }
 .d5-chord-settings {
   display: flex;
-  gap: 4px;
+  gap: var(--space-4);
   margin-inline-start: auto;
 }
 .d5-chord-settings .d5-chord-icon {
@@ -133,7 +133,7 @@
 }
 .d5-chord-research {
   border-block-end: 1px solid var(--d5-line, var(--palette-d9d5cb));
-  padding-block-end: 7px;
+  padding-block-end: var(--space-8);
 }
 .d5-chord-research > summary {
   cursor: pointer;
@@ -142,7 +142,7 @@
 }
 .d5-chord-more {
   display: grid;
-  gap: 6px;
+  gap: var(--space-4);
   min-width: 0;
 }
 .d5-chord-icon > svg,
@@ -154,8 +154,8 @@
 .d5-chord-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 5px;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
 }
 .d5-chord-strip .d5-chord-cell {
   display: grid;
@@ -163,9 +163,9 @@
   position: relative;
   min-width: 0;
   gap: 2px;
-  padding: 4px 6px;
+  padding: var(--space-4) var(--space-4);
   text-align: left;
-  border-radius: 8px;
+  border-radius: var(--radius-8);
   border-top: 4px solid var(--d5-harmonic-role, var(--d5-line, var(--palette-d9d5cb)));
 }
 .d5-chord-cell strong {
@@ -200,7 +200,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-8);
 }
 .d5-chord-pages {
   justify-content: flex-end;
@@ -218,29 +218,29 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(248px, 36%, 320px);
   align-items: start;
-  gap: 7px;
+  gap: var(--space-8);
 }
 .d5-chord-stage .d5-chord-surface,
 .d5-chord-stage .d5-voicings {
-  padding: 7px;
+  padding: var(--space-8);
 }
 .d5-chord-qualities {
-  gap: 5px;
-  margin-block: 7px;
+  gap: var(--space-4);
+  margin-block: var(--space-8);
 }
 .d5-chord-panel .d5-chord-qualities button {
   min-height: 27px;
-  padding: 2px 6px;
+  padding: 2px var(--space-4);
 }
 .d5-neck {
   display: block;
   width: 100%;
   max-height: 107px;
-  margin-top: 3px;
+  margin-top: var(--space-4);
 }
 .d5-neck text {
   fill: var(--d5-muted, var(--palette-5e636b));
-  font-size: 13px;
+  font-size: var(--type-13);
   font-weight: 600;
 }
 .d5-neck-wood {
@@ -270,7 +270,7 @@
 }
 .d5-neck-marker > text {
   fill: var(--d5-tone-foreground);
-  font-size: 10px;
+  font-size: var(--type-11);
 }
 .d5-neck-marker[data-voiced] {
   opacity: 1;
@@ -282,28 +282,28 @@
 .d5-chord-grip-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
-  gap: 8px;
+  gap: var(--space-8);
 }
 .d5-voicings {
   min-width: 0;
 }
 .d5-voicings .d5-chord-grip-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--space-4);
 }
 .d5-chord-grip {
   display: grid;
   justify-items: center;
-  gap: 4px;
-  padding: 6px;
-  border-radius: 9px;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-8);
 }
 .d5-voicings .d5-chord-grip {
   position: relative;
   min-width: 0;
   width: 100%;
   gap: 1px;
-  padding: 3px 1px;
+  padding: var(--space-4) 1px;
   line-height: 1.2;
 }
 .d5-chord-grip svg {
@@ -341,14 +341,14 @@
   height: 13px;
 }
 .d5-chord-hint {
-  margin: 5px 0;
+  margin: var(--space-4) 0;
   color: var(--d5-muted, var(--palette-5e636b));
   font-size: 0.81rem;
   line-height: 1.38;
 }
 .d5-chord-degree {
   display: block;
-  margin-top: 8px;
+  margin-top: var(--space-8);
   color: var(--d5-harmonic-role, var(--d5-ink, var(--palette-1b1d21)));
   font-size: 0.89rem;
 }
@@ -357,9 +357,9 @@
   width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 5px 8px;
-  border-radius: 8px;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-8);
   font-size: 0.83rem;
   font-weight: 650;
 }
@@ -382,8 +382,8 @@
 .d5-chord-place {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 8px;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
   flex-wrap: wrap;
 }
 .d5-chord-place .d5-chord-wide {
@@ -394,17 +394,17 @@
 }
 .d5-chord-next-list {
   display: grid;
-  gap: 5px;
+  gap: var(--space-4);
   padding: 0;
-  margin: 8px 0 0;
+  margin: var(--space-8) 0 0;
   list-style: none;
 }
 .d5-chord-next {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content max-content;
   align-items: center;
-  gap: 4px;
-  padding: 5px;
+  gap: var(--space-4);
+  padding: var(--space-4);
   border-block-end: 1px solid var(--d5-line, var(--palette-d9d5cb));
 }
 .d5-chord-next > div {
@@ -414,7 +414,7 @@
 }
 .d5-chord-card-tools {
   display: flex;
-  gap: 5px;
+  gap: var(--space-4);
 }
 .d5-chord-reference-grip {
   border: 1px solid var(--d5-line, var(--palette-d9d5cb));
@@ -456,7 +456,7 @@
       height: 35px;
     }
     .d5-chord-strip {
-      gap: 3px;
+      gap: var(--space-4);
     }
     .d5-chord-cell small {
       font-size: 0.68rem;
@@ -465,11 +465,11 @@
 
   @media (max-height: 740px) {
     #workspace[data-station='chords'] .d5-chord-stage {
-      gap: 4px;
-      padding: 5px;
+      gap: var(--space-4);
+      padding: var(--space-4);
     }
     #workspace[data-station='chords'] .d5-chord-stage :is(.d5-chord-surface, .d5-voicings) {
-      padding: 4px 6px;
+      padding: var(--space-4) var(--space-4);
     }
     .d5-chord-stage .d5-chord-pages .d5-chord-icon {
       min-height: 24px;
@@ -478,13 +478,13 @@
     }
     .d5-chord-strip .d5-chord-cell {
       gap: 0 2px;
-      padding: 3px 4px;
+      padding: var(--space-4) var(--space-4);
     }
     .d5-chord-stage .d5-neck {
       max-height: 85px;
     }
     .d5-neck-surface .d5-chord-legend {
-      gap: 3px 6px;
+      gap: var(--space-4) var(--space-4);
       font-size: 0.63rem;
     }
     .d5-voicings .d5-chord-grip > svg {
@@ -497,7 +497,7 @@
       max-height: 47%;
     }
     .d5-voicings .d5-chord-grip-grid {
-      gap: 3px;
+      gap: var(--space-4);
     }
     .d5-voicings .d5-chord-grip {
       padding: 1px;
@@ -511,13 +511,13 @@
       line-height: 1.03;
     }
     #workspace[data-station='chords'] .sheet-tools {
-      gap: 4px;
-      padding-inline: 5px;
+      gap: var(--space-4);
+      padding-inline: var(--space-4);
     }
     #workspace[data-station='chords'] #c-score-tools button {
       min-width: 30px;
       min-height: 30px;
-      padding: 3px;
+      padding: var(--space-4);
     }
     #workspace[data-station='chords']
       #c-score-tools

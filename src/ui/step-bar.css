@@ -3,7 +3,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
-    gap: 5px;
+    gap: var(--space-4);
     min-inline-size: 0;
     margin: 0;
   }
@@ -11,16 +11,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 5px;
+    gap: var(--space-4);
     min-block-size: 35px;
-    padding: 4px 6px;
+    padding: var(--space-4) var(--space-4);
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: var(--radius-8);
     background: var(--elevated);
     color: var(--text);
     text-align: start;
     font: inherit;
-    font-size: 12px;
+    font-size: var(--type-12);
     line-height: 1.2;
     white-space: normal;
   }
@@ -39,14 +39,14 @@
     flex: none;
     inline-size: 20px;
     block-size: 20px;
-    border-radius: 50%;
+    border-radius: var(--radius-round);
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 700;
   }
   .step-bar-marker svg { --icon-size: 16px; }
-  .step-bar-label { display: inline-flex; align-items: center; gap: 4px; min-inline-size: 0; }
-  .step-bar-compact { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding: 3px; }
+  .step-bar-label { display: inline-flex; align-items: center; gap: var(--space-4); min-inline-size: 0; }
+  .step-bar-compact { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding: var(--space-4); }
   nav.step-bar-compact > .step-bar-item { min-block-size: 31px; white-space: nowrap; }
   .d5-source-steps { flex-wrap: wrap; }
   .chord-workflow-steps > .step-bar-item { flex: 1 1 100px; }

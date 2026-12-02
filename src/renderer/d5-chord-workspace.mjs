@@ -80,7 +80,7 @@ function qualityRow(row, selected) {
   const choices = qualityChoices.map((quality) => {
     const current = selected ?? carried.quality;
     const value = quality || 'maj';
-    return `<button type="button" class="d5-chord-chip" data-action="d5-chord:quality:${value}" aria-pressed="${current === quality}">${value}</button>`;
+    return `<button type="button" class="d5-chord-chip ui-choice" data-action="d5-chord:quality:${value}" aria-pressed="${current === quality}">${value}</button>`;
   });
   return `<div class="d5-chord-qualities" aria-label="Akkoordtype" role="group">${choices.join('')}</div>`;
 }
@@ -142,7 +142,7 @@ function grips(symbol, options, chosen, tuning, capo) {
     .map((candidate, index) => {
       const saved = sameFrets(options.pinned, candidate.frets);
       const label = `${symbol} · ${gripCaption(candidate)}${saved ? ' · op het blad' : ''}`;
-      return `<div class="d5-chord-grip-option"><button type="button" class="d5-chord-grip" aria-pressed="${candidate.id === chosen?.id}" data-action="d5-chord:grip:${index}" title="${escape(label)}">
+      return `<div class="d5-chord-grip-option"><button type="button" class="d5-chord-grip ui-choice" aria-pressed="${candidate.id === chosen?.id}" data-action="d5-chord:grip:${index}" title="${escape(label)}">
       ${gripDiagram(symbol, candidate, tuning, capo)}${saved ? `<span class="d5-grip-saved" aria-label="Op het blad">${uiIcon('check')}</span>` : ''}
     </button>${gripFrets(candidate)}</div>`;
     })

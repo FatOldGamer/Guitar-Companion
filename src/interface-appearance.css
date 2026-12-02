@@ -8,21 +8,21 @@
   .companion-shell :is(.outline-item,.outline-section,.outline-page) small,
   .companion-shell #tool-status,
   #workspace .c-key-help {
-    font-size: 12px;
+    font-size: var(--type-12);
     color: var(--text-muted);
   }
   #workspace .c-key-help { min-height: 23px; height: auto; line-height: 1.3; }
   #music-sheet .sheet-tools :is(label, select), #music-sheet .sheet-tools > span {
-    font-size: 12px;
+    font-size: var(--type-12);
     color: var(--text);
   }
   #music-sheet .sheet-tools select:not([disabled]) { background-color: var(--sheet-white); border-color: var(--palette-91a8bc); }
   .interface-appearance {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(110px,1fr));
-    gap: 8px;
+    gap: var(--space-8);
     width: 100%;
-    padding: 8px;
+    padding: var(--space-8);
     margin: 0;
     border: 0;
   }
@@ -45,7 +45,7 @@
   .native-tool-window #tool-content { overflow-x: hidden; }
   .native-tool-window .tool-window-header { min-width: 0; flex-wrap: wrap; }
   .native-tool-window #tool-drag, .native-tool-window #tool-title { min-width: 0; }
-  .native-tool-window #tool-content .tool-properties { padding: 8px; }
+  .native-tool-window #tool-content .tool-properties { padding: var(--space-8); }
   .native-tool-window #tool-content > #ribbon-tools > .ribbon-view-tools { display: none; }
 
 }

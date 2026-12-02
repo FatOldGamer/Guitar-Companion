@@ -10,7 +10,7 @@ const escape = (value) =>
 
 function tile(id, label, icon, { pressed, text = false, disabled = false } = {}) {
   const picture = icon === 'minus' ? '<span class="d5-work-minus" aria-hidden="true">−</span>' : uiIcon(icon);
-  return `<button type="button" class="d5-work-tile" data-action="${id}" ${pressed === undefined ? '' : `aria-pressed="${pressed}"`} ${disabled ? 'disabled' : ''} title="${escape(label)}" aria-label="${escape(label)}">${picture}${text ? `<span>${escape(label)}</span>` : ''}</button>`;
+  return `<button type="button" class="d5-work-tile${pressed === undefined ? '' : ' ui-choice'}" data-action="${id}" ${pressed === undefined ? '' : `aria-pressed="${pressed}"`} ${disabled ? 'disabled' : ''} title="${escape(label)}" aria-label="${escape(label)}">${picture}${text ? `<span>${escape(label)}</span>` : ''}</button>`;
 }
 
 function tempoReadout(base, percent) {
@@ -43,18 +43,18 @@ function loopStage(state, fields, focused) {
 }
 
 function ladderPanel(ladder) {
-  return `<section class="d5-work-block"><h2>Automatisch opvoeren</h2><div class="d5-ladder-controls">
+  return `<section class="d5-work-block"><h2 class="ui-section-title">Automatisch opvoeren</h2><div class="d5-ladder-controls">
     <button class="d5-ladder-switch" type="button" role="switch" aria-checked="${ladder.enabled}" aria-label="Automatisch opvoeren" data-action="d5-practice-ladder"><span></span></button>
     <span>+${ladder.step}% na ${ladder.every} ${ladder.every === 1 ? 'ronde' : 'rondes'}</span>
     ${tile('d5-practice-step:-1', 'Kleinere stap', 'minus', { disabled: !ladder.enabled || ladder.step <= 1 })}
     ${tile('d5-practice-step:1', 'Grotere stap', 'plus', { disabled: !ladder.enabled || ladder.step >= 25 })}
-  </div>${ladder.enabled ? `<div class="d5-ladder-frequency"><span>Opvoeren na</span><div class="d5-preset-row" aria-label="Rondes per tempowissel">${[1, 2, 4, 8].map((every) => `<button class="d5-work-preset" type="button" data-action="d5-practice-every:${every}" aria-pressed="${ladder.every === every}">${every}×</button>`).join('')}</div></div>` : ''}</section>`;
+  </div>${ladder.enabled ? `<div class="d5-ladder-frequency"><span>Opvoeren na</span><div class="d5-preset-row" aria-label="Rondes per tempowissel">${[1, 2, 4, 8].map((every) => `<button class="d5-work-preset ui-choice" type="button" data-action="d5-practice-every:${every}" aria-pressed="${ladder.every === every}">${every}×</button>`).join('')}</div></div>` : ''}</section>`;
 }
 
 function accompaniment(fields, state) {
   const onlyBackers = state.score.parts.length > 1;
   const mute = `mix-mute:${escape(encodeURIComponent(state.partId))}`;
-  return `<section class="d5-work-block"><h2>Meespelen</h2><div class="d5-work-buttons">
+  return `<section class="d5-work-block"><h2 class="ui-section-title">Meespelen</h2><div class="d5-work-buttons">
     ${tile('d5-practice-mic', 'Meeluisteren', 'microphone', { pressed: fields.listen === true, disabled: state.playing })}
     ${tile('tempo-click', 'Metronoom', 'metronome', { pressed: fields.click === true })}
     ${tile('tempo-countin', 'Eerst één maat aftellen', 'countdown', { pressed: (fields.countInBars ?? 0) > 0 })}
@@ -96,10 +96,10 @@ function renderPracticePanel({ state, readFields, mixerView, practicePanel, temp
   const fields = readFields();
   const ladder = tempoLadderSettings(fields.tempoLadder);
   return `<div class="d5-work-panel d5-practice-panel" data-screen-only>
-    <section class="d5-work-block"><h2>Tempo</h2><div class="d5-tempo-presets" role="group" aria-label="Tempo in procenten">${tempoSteps.map((percent) => `<button class="d5-work-preset" data-action="tempo-percent:${percent}" type="button" aria-pressed="${(fields.tempoPercent ?? 100) === percent}" aria-label="${percent}%">${percent}%</button>`).join('')}</div>
+    <section class="d5-work-block"><h2 class="ui-section-title">Tempo</h2><div class="d5-tempo-presets" role="group" aria-label="Tempo in procenten">${tempoSteps.map((percent) => `<button class="d5-work-preset ui-choice" data-action="tempo-percent:${percent}" type="button" aria-pressed="${(fields.tempoPercent ?? 100) === percent}" aria-label="${percent}%">${percent}%</button>`).join('')}</div>
     <output data-d5-practice-tempo>${value.readout}</output></section>
     ${ladderPanel(ladder)}${accompaniment(fields, state)}
-    <section class="d5-work-block"><h2>Mixer</h2><div class="d5-practice-mixer">${mixerView()}</div></section>
+    <section class="d5-work-block"><h2 class="ui-section-title">Mixer</h2><div class="d5-practice-mixer">${mixerView()}</div></section>
     <details class="d5-work-details"><summary>Bereik en herhalingen</summary>${practicePanel()}</details>
     <details class="d5-work-details"><summary>Tempoverloop en metronoom</summary>${tempoPanel()}</details>
   </div>`;

@@ -1,8 +1,9 @@
-import { genrePitchText } from './project-genre.mjs';
-import { mod12, parseSpelledPitch, scaleFamily } from './harmony-theory.mjs';
+import { asciiPitchText, genrePitchText } from './project-genre.mjs';
+import { mod12, parseSpelledPitch, pitchClassName, scaleFamily } from './harmony-theory.mjs';
 
 const majors = ['Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
 const minors = ['Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'A#'];
+export const compositionKeys = Object.freeze(['Cb', 'C', 'C#', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']);
 const signatureForPitch = (keys) => Object.fromEntries(keys.map((name, index) => [parseSpelledPitch(name).pitchClass, index - 7]));
 const majorFifths = signatureForPitch(majors);
 const minorFifths = signatureForPitch(minors);
@@ -44,6 +45,15 @@ export function measureTonalities(score, part = score.parts?.[0]) {
 export function tonalityLabel(tonality, genre) {
   if (!tonality.key) return '—';
   return genrePitchText(`${tonality.key} ${tonality.mode === 'minor' ? 'klein' : 'groot'}`, genre);
+}
+
+export function keyForGenre(value, genre) {
+  const parsed = /^([A-G](?:[#b]{0,2}|x))(m?)$/.exec(asciiPitchText(value));
+  if (!parsed) return value;
+  const [, tonic, mode] = parsed;
+  if (genre !== 'rock' && compositionKeys.includes(tonic)) return tonic + mode;
+  const pitch = parseSpelledPitch(tonic).pitchClass;
+  return pitchClassName(pitch, { preferFlats: genre !== 'rock' }) + mode;
 }
 
 /** VexFlow supports at most seven sharps in a conventional key signature. */

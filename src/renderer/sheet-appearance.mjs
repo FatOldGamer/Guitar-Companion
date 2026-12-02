@@ -77,7 +77,7 @@ function focusDimension(preview, name, fromPreview, refresh) {
 
 function sheetVisualChoices(select, label, name, value, options, illustration) {
   return `<fieldset class="editor-visual-choices"><legend>${label}</legend><div class="editor-visual-choice-grid">
-    ${options.map(([id, title]) => `<button type="button" data-sheet-choice="${name}:${id}" aria-pressed="${id === value}">${illustration(id)}<span>${title}</span></button>`).join('')}
+    ${options.map(([id, title]) => `<button type="button" class="ui-choice" data-sheet-choice="${name}:${id}" aria-pressed="${id === value}">${illustration(id)}<span>${title}</span></button>`).join('')}
     </div><div hidden>${select(label, name, value, options)}</div></fieldset>`;
 }
 

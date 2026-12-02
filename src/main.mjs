@@ -38,7 +38,8 @@ import { bindRibbonDisclosureScroll } from './ribbon-disclosure-scroll.mjs';
 
 import {uiIcon,hasUiIcon,ICON_GENRES,ICON_GENRE_LABELS,refreshUiIcons,setIconGenre} from './ui-icons.mjs';
 import {asciiPitchText,genreKeyChoices,genrePitchText,harmonyProjectGenre,projectGenre} from './project-genre.mjs';
-import {measureTonalities,rockAccidentalsExplanation,rockExplicitKey,tonalityLabel} from './score-tonality.mjs';
+import {compositionKeys,measureTonalities,rockAccidentalsExplanation,rockExplicitKey,tonalityLabel} from './score-tonality.mjs';
+import {changeProjectGenre} from './genre-transition.mjs';
 import {createGenreTextView} from './renderer/genre-text-view.mjs';
 import {notationIconFor} from './notation-icons.mjs';
 import { CHORD_DURATIONS, validateChordBuilder, builderFromText, builderToText, updateBuilderMetadata, updateBuilderChord, insertBuilderBar, moveBuilderBar, removeBuilderBar, moveBuilderChord, chordDurationText, chordDurationBeats } from './chord-builder-model.mjs';
@@ -299,8 +300,11 @@ function dialog({ title, body, buttons }) {
   return new Promise(resolve => {
     const modal = document.createElement('dialog');
     modal.className = 'modal';
-    modal.innerHTML = `<h2>${escape(title)}</h2><form method="dialog">${body}<div class="modal-actions">${buttons.map(([value, label, primary]) => `<button class="button ${primary ? 'primary' : ''}" value="${value}" ${value === 'cancel' ? 'formnovalidate' : ''}>${escape(label)}</button>`).join('')}</div></form>`;
+    modal.setAttribute('aria-label',title);
+    modal.innerHTML = `<header class="ui-panel-head"><h2>${escape(title)}</h2><button class="button icon-button" type="button" data-ui-close aria-label="Sluiten">${uiIcon('close')}</button></header><form method="dialog">${body}<div class="modal-actions ui-dialog-foot">${buttons.map(([value, label, primary]) => `<button class="button ${primary ? 'primary' : ''}" value="${value}" ${value === 'cancel' ? 'formnovalidate' : ''}>${escape(label)}</button>`).join('')}</div></form>`;
     const form = modal.querySelector('form');
+    const close = modal.querySelector('[data-ui-close]');
+    close.addEventListener('click',()=>modal.close('cancel'));
     form.addEventListener('keydown',event=>{
       if(event.key!=='Enter'||event.isComposing||!event.target.matches('input:not([type="checkbox"]):not([type="radio"])'))return;
       const submit=form.querySelector('button.primary:not(:disabled)');
@@ -317,6 +321,7 @@ function dialog({ title, body, buttons }) {
     }, { once:true });
     document.body.append(modal);
     modal.showModal();
+    if(document.activeElement===close) form.querySelector(':is(input:not([type="hidden"]),select,textarea,button):not(:disabled)')?.focus();
     docking.rendered();
   });
 }
@@ -1923,7 +1928,7 @@ function openSheetDialog(kind,{inRibbon=false,enlarged=false}={}) {
       <button type="button" class="button" id="dimensions-next-page" data-action="dimensions-page:next" aria-label="Volgende pagina">›</button></div>
     <div class="layout-preview-zoom" role="group" aria-label="Voorvertoning vergroten">${action('dimensions-preview:page','Hele pagina')}${action('dimensions-preview:width','Paginabreedte')}</div>
   </div><h3 id="editor-preview-label" class="dimensions-page-label">Voorvertoning</h3>`;
-  window.innerHTML = `<header class="editor-dialog-heading"><div><h2 id="editor-title" tabindex="-1">${title}</h2><p class="c-print-note">Wijzigingen gelden direct.</p></div>
+  window.innerHTML = `<header class="editor-dialog-heading ui-panel-head"><div><h2 id="editor-title" tabindex="-1">${title}</h2><p class="c-print-note">Wijzigingen gelden direct.</p></div>
     <div class="tool-actions">${iconAction('undo','Ongedaan maken','undo')}${iconAction('redo','Opnieuw uitvoeren','redo')}${mount?action('sheet-dialog:enlarge','Vergroot','','window-restore'):''}${action('sheet-dialog-close','Gereed','primary')}</div></header>
     <div class="editor-dialog-body"><section class="editor-preview-side" aria-label="Uitleg en voorvertoning">
       ${isLayout ? `${previewTools}<details id="layout-help"><summary>Uitleg over de indeling</summary>${diagram}</details>` : dimensions ? `${dimensionTools}<details id="dimensions-help"><summary>Uitleg over afmetingen</summary>${diagram}</details>` : `<details><summary>Uitleg</summary>${diagram}</details><h3 id="editor-preview-label">Voorvertoning</h3>`}
@@ -2122,7 +2127,7 @@ async function d5Settings(){
     ${select('Thema','interfaceTheme',theme,interfaceThemes)}
     ${select('Schaal','interfaceScale',scale,interfaceScales.map(value=>[value,`${value}%`]))}
     <fieldset class="d5-genre-options"><legend>Genre van dit muziekstuk</legend>
-    ${ICON_GENRES.map(id=>`<button class="button" type="button" data-project-genre="${id}" aria-pressed="${genre===id}">${uiIcon('genre-'+id,id)}${ICON_GENRE_LABELS[id]}</button>`).join('')}
+    ${ICON_GENRES.map(id=>`<button class="button ui-choice" type="button" data-project-genre="${id}" aria-pressed="${genre===id}">${uiIcon('genre-'+id,id)}${ICON_GENRE_LABELS[id]}</button>`).join('')}
     </fieldset>
     </div>`,buttons:[['cancel','Gereed',true]]});
   const picker=$('dialog[open] .d5-genre-options');
@@ -2131,7 +2136,8 @@ async function d5Settings(){
     if(!option||!hasPart()||state.busy)return;
     const next=option.dataset.projectGenre;
     if(!ICON_GENRES.includes(next)||projectGenre(state.score)===next)return;
-    commitComposition({...state.score,projectGenre:next},state.settings,state.practice,'Projectgenre wijzigen',{preserveWorkspace:true});
+    const changed=changeProjectGenre(state,next);
+    commitComposition(changed.score,changed.settings,state.practice,'Projectgenre wijzigen',{partStates:changed.partStates,preserveWorkspace:true});
     for(const button of picker.querySelectorAll('[data-project-genre]'))button.setAttribute('aria-pressed',String(button===option));
   });
   await pending;
@@ -2585,9 +2591,8 @@ async function compositionDialog(name){
 }
 async function changeMeasureKey(index){
   const {key,mode}=measureTonalities(state.edited.score,state.edited.part)[index];
-  const choices=['Cb','C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
   const genre=projectGenre(state.score);
-  const body=`<div data-composition-dialog="key">${keySelect('Toonsoort','key',key,choices)}${select('Toongeslacht','mode',mode,[['major','Majeur'],['minor','Mineur']])}<p class="hint" role="status" data-rock-accidentals-hint hidden>${rockAccidentalsExplanation}</p></div>`;
+  const body=`<div data-composition-dialog="key">${keySelect('Toonsoort','key',key,compositionKeys)}${select('Toongeslacht','mode',mode,[['major','Majeur'],['minor','Mineur']])}<p class="hint" role="status" data-rock-accidentals-hint hidden>${rockAccidentalsExplanation}</p></div>`;
   const choice=await compositionInput({title:`Toonsoort vanaf maat ${measureLabel(index)}`,body,buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]},{kind:'key',setup:form=>{
     const keyField=form.elements.namedItem('key'),modeField=form.elements.namedItem('mode');
     const hint=form.querySelector('[data-rock-accidentals-hint]');

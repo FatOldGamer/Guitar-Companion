@@ -34,4 +34,5 @@
 @import './surfaces.css' layer(app);
 @import '../ui/step-bar.css' layer(app);
 @import '../ui/button.css' layer(app);
+@import '../ui/panel.css' layer(app);
 @import './utilities.css' layer(utilities);

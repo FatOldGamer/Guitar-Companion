@@ -1,6 +1,6 @@
 import {uiIcon} from './ui-icons.mjs';
 import {HARMONY_GROUPS,HARMONY_TOOLS,harmonyTool,harmonyToolAvailability,harmonyToolLabel} from './harmony-tools.mjs';
-import {parseHarmonyChord,constructHarmonyChord,parseSpelledPitch,pitchClassName,HARMONY_QUALITIES,SCALE_FAMILIES,scaleFamily,diatonicChords,romanNumeral,harmonyAlternatives,analyseHarmonyNotes,compareVoiceLeading,transposeSpelledPitch} from './harmony-theory.mjs';
+import {parseHarmonyChord,constructHarmonyChord,parseSpelledPitch,pitchClassName,HARMONY_QUALITIES,SCALE_FAMILIES,scaleFamily,diatonicChords,romanNumeral,harmonyAlternatives,analyseHarmonyNotes,compareVoiceLeading,sameHarmony,transposeSpelledPitch} from './harmony-theory.mjs';
 import {generateHarmonyVoicings,validateManualHarmonyVoicing,rankHarmonyVoicings,harmonyNeckRegion} from './harmony-voicings.mjs';
 import {planHarmonyConnections} from './harmony-connections.mjs';
 import {pitchCircle,intervalStack,guitarNeck,voiceLeadingDiagram,fifthsWheel,toneLegend} from './harmony-visuals.mjs';
@@ -109,7 +109,9 @@ export function openHarmonyWorkbench(toolId,context,actions={}){
   const noteRoot=spelling?spelling.step+(spelling.alter<0?'b'.repeat(-spelling.alter):'#'.repeat(spelling.alter)):rootNote?pitchClassName(rootNote.midi):null;
   const startSymbol=tool.panel==='construct'&&noteRoot?noteRoot:moment.chord?.symbol||context.key;
   const initial=parseHarmonyChord(startSymbol);
-  const known=initial.status==='known',hasFormula=['known','ambiguous'].includes(initial.status),savedContext=(context.settings.harmonyContexts||[]).find(row=>row.beat===moment.chord?.beat&&row.symbol===moment.chord?.symbol);
+  const known=initial.status==='known',hasFormula=['known','ambiguous'].includes(initial.status);
+  const savedContext=(context.settings.harmonyContexts||[]).find(row=>row.beat===moment.chord?.beat&&
+    (row.symbol===moment.chord.symbol||sameHarmony(parseHarmonyChord(row.symbol),parseHarmonyChord(moment.chord.symbol))));
   const s={scope:context.chords.length||context.notes.length?'selection':'global',index:0,symbol:startSymbol,root:hasFormula?initial.rootName:context.key,
     quality:hasFormula&&HARMONY_QUALITIES.some(q=>q.id===initial.quality)?initial.quality:'',bass:initial.bassName||'',customDegrees:known?initial.degrees.map(d=>d.label):null,buildMode:'symbol',
     family:context.preferences.family||'auto',neck:context.preferences.neckPosition==='auto'?'auto':Math.min(context.maxFret,context.preferences.neckPosition+context.capo),symbolEdit:['original','melody'].includes(context.mode)?'notation':'music',

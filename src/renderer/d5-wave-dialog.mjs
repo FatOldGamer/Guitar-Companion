@@ -27,7 +27,7 @@ function durationLabel(duration) {
 
 function waveDialogMarkup() {
   return `<form>
-    <header class="score-export-head"><h2 id="d5-wave-title">WAV exporteren</h2><button type="button" class="button" data-wave-cancel aria-label="Sluiten">×</button></header>
+    <header class="score-export-head ui-panel-head"><h2 id="d5-wave-title">WAV exporteren</h2><button type="button" class="button" data-wave-cancel aria-label="Sluiten">×</button></header>
     <div class="d5-wave-options">
       <label data-wave-range hidden>Bereik <select name="range"><option value="all">Hele stuk</option><option value="selection">Geselecteerde passage</option></select></label>
       <p data-wave-length></p>
@@ -35,7 +35,7 @@ function waveDialogMarkup() {
       <progress max="100" value="0" aria-label="Voortgang geluidsopname" hidden></progress>
       <p role="status" data-wave-status></p>
     </div>
-    <footer class="score-export-footer"><div><button type="button" class="button" data-wave-cancel>Annuleren</button><button type="submit" class="button primary">Opnemen en exporteren</button></div></footer>
+    <footer class="score-export-footer"><div class="ui-dialog-foot"><button type="button" class="button" data-wave-cancel>Annuleren</button><button type="submit" class="button primary">Opnemen en exporteren</button></div></footer>
   </form>`;
 }
 

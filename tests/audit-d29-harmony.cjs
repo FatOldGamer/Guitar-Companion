@@ -131,7 +131,6 @@ async function runAuditD29Harmony({ win, app, dialog, output }) {
     await c.until(`document.querySelector('.workspace-title h1')?.textContent === ${JSON.stringify(source.score.title)}`, 'Werkmap laden');
     report.standard = await chordFunctions(c, 'standaard-akkoorden', 'B♭ groot');
     await setRock(c);
-    await applyKey(c, 'A#', 'Toonsoort is nu A♯ groot.');
     report.rock = await chordFunctions(c, 'rock-akkoorden', 'A♯ groot');
     assertFunctions(report.standard, 'B♭', 'E♭');
     assertFunctions(report.rock, 'A♯', 'D♯');

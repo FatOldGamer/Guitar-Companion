@@ -19,7 +19,7 @@ function tile(id, label, { icon, pressed, style = '', text = false } = {}) {
     : icon
       ? uiIcon(icon) + (text ? `<span>${label}</span>` : '')
       : label;
-  return `<button type="button" class="d5-work-tile${style ? ' ' + style : ''}" data-action="${id}" ${pressed === undefined ? '' : `aria-pressed="${pressed}"`} title="${label}" aria-label="${label}">${picture}</button>`;
+  return `<button type="button" class="d5-work-tile${pressed === undefined ? '' : ' ui-choice'}${style ? ' ' + style : ''}" data-action="${id}" ${pressed === undefined ? '' : `aria-pressed="${pressed}"`} title="${label}" aria-label="${label}">${picture}</button>`;
 }
 
 function exportTile(id, label, description, icon, primary = false) {
@@ -101,14 +101,14 @@ function paperTiles(settings) {
 function renderOutputPanel(state, exports, audio) {
   const settings = state.settings;
   return `<div class="d5-work-panel d5-output-panel" data-screen-only>
-    <section class="d5-work-block"><h2>Stijl</h2>${styleTiles(state)}</section>
-    <section class="d5-work-block"><h2>Ruimte op de pagina</h2><div class="d5-work-buttons">
+    <section class="d5-work-block"><h2 class="ui-section-title">Stijl</h2>${styleTiles(state)}</section>
+    <section class="d5-work-block"><h2 class="ui-section-title">Ruimte op de pagina</h2><div class="d5-work-buttons">
       ${['compact', 'normal', 'loose'].map((preset, index) => tile('d5-output-density:' + preset, ['Compact', 'Normaal', 'Ruim'][index], { icon: preset, pressed: activeDensity(settings, preset) })).join('')}</div></section>
-    <section class="d5-work-block"><h2>Wat staat erop</h2>${layerTiles(state)}</section>
-    <section class="d5-work-block"><h2>Pagina</h2>${paperTiles(settings)}<div class="d5-work-buttons d5-output-more">
+    <section class="d5-work-block"><h2 class="ui-section-title">Wat staat erop</h2>${layerTiles(state)}</section>
+    <section class="d5-work-block"><h2 class="ui-section-title">Pagina</h2>${paperTiles(settings)}<div class="d5-work-buttons d5-output-more">
       ${tile('sheet-dialog:layout', 'Pagina-indeling', { icon: 'layout', text: true })}${tile('sheet-dialog:dimensions', 'Afmetingen', { icon: 'zoom-fit', text: true })}${tile('sheet-dialog:style', 'Bladstijl', { icon: 'settings', text: true })}</div>
       <p class="sheet-fit-status" role="status"></p></section>
-    <section class="d5-work-block d5-export-section"><h2>Bewaren als</h2><div class="d5-export-grid">
+    <section class="d5-work-block d5-export-section"><h2 class="ui-section-title">Bewaren als</h2><div class="d5-export-grid">
       ${exportTile('export-dialog:pdf', 'PDF', 'Afdrukken en delen', 'output', true)}
       ${exportTile('export-dialog:xml', 'MusicXML', 'Voor notatiesoftware', 'score-file')}
       ${exportTile('export-dialog:midi', 'MIDI', 'Voor muzieksoftware', 'music')}

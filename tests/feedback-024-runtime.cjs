@@ -14006,6 +14006,9 @@ var cacheLimit = 64 * 1024 * 1024;
 
 // src/harmony-theory.mjs
 var mod12 = (n) => (n % 12 + 12) % 12;
+function sameHarmony(before, after) {
+  return ["known", "ambiguous"].includes(before.status) && before.status === after.status && before.root === after.root && before.bass === after.bass && before.intervals.length === after.intervals.length && before.intervals.every((interval, index) => interval === after.intervals[index]);
+}
 var LETTERS = "CDEFGAB";
 var NATURAL = [0, 2, 4, 5, 7, 9, 11];
 var unique = (values) => [...new Set(values)];
@@ -16200,7 +16203,10 @@ function arrangeScore(score, partId, settings = {}) {
     const bar = measures.find((bar2) => note.beat >= bar2.start - EPS6 && note.beat < bar2.start + bar2.length - EPS6);
     if (bar?.referenceOnly) note.playbackMuted = true;
     const instruction = bar?.conditionalHarmonyInstruction;
-    if (instruction?.omitOnFinalPass && note.chord === transposeChord(instruction.symbol, shift, options.targetKey.includes("b"))) note.omitOnFinalPass = true;
+    if (instruction?.omitOnFinalPass) {
+      const expected = transposeChord(instruction.symbol, shift, options.targetKey.includes("b"));
+      if (note.chord === expected || sameHarmony(parseHarmonyChord(note.chord), parseHarmonyChord(expected))) note.omitOnFinalPass = true;
+    }
   }
   if (passage) {
     const outside = [...sliceNotes(notes, 0, passage.startBeat), ...sliceNotes(notes, passage.endBeat, Infinity)];
@@ -16663,6 +16669,7 @@ function validateWorkspaceProject({ score, partId, settings, practice, partState
 // src/score-tonality.mjs
 var majors = ["Cb", "Gb", "Db", "Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#"];
 var minors = ["Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#"];
+var compositionKeys = Object.freeze(["Cb", "C", "C#", "Db", "D", "Eb", "E", "F", "F#", "Gb", "G", "Ab", "A", "Bb", "B"]);
 var signatureForPitch = (keys2) => Object.fromEntries(keys2.map((name, index) => [parseSpelledPitch(name).pitchClass, index - 7]));
 var majorFifths = signatureForPitch(majors);
 var minorFifths = signatureForPitch(minors);
