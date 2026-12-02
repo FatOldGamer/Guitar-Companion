@@ -1,7 +1,8 @@
 import {verifyScore,validateWorkspaceProject} from './project.mjs';
 import {createArrangementOptions,arrangeScore} from './arrangement.mjs';
 import {createInstrumentPart,instrumentDefinition,instrumentPlaybackPreset} from './instruments.mjs';
-const clone=v=>structuredClone(v),MAX_SOURCE=20*1024*1024;
+import {MAX_EMBEDDED_SOURCE_BYTES} from './pdf-limits.mjs';
+const clone=v=>structuredClone(v);
 const own=(object,key)=>Object.hasOwn(object,key);
 function freshId(parts,base='part'){
   const used=new Set(parts.map(p=>p.id));let id=String(base).replace(/[^A-Za-z0-9_-]/g,'-').slice(0,100)||'part',n=2;
@@ -99,17 +100,27 @@ export function deriveGuitarWorkspacePart(workspace,partId=workspace.partId,{nam
   const result=storeActivePart(copy);return {...check(select?result:switchWorkspacePart(result,workspace.partId)),addedPartIds:[id]};
 }
 function sourceDocument(source){
-  if(!source)return null;
+  if(!source||source.localReference===true)return null;
   let base64=source.base64;
   if(base64===undefined){
     const bytes=source.bytes instanceof Uint8Array?source.bytes:source.bytes instanceof ArrayBuffer?new Uint8Array(source.bytes):null;
-    if(!bytes?.length||bytes.length>MAX_SOURCE)throw Error('Voeg een bronbestand van maximaal 20 MB toe.');
+    if(!bytes?.length||bytes.length>MAX_EMBEDDED_SOURCE_BYTES)throw Error('Voeg een bronbestand van maximaal 20 MB toe.');
     let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));base64=btoa(binary);
   }
   return {name:String(source.name??'Bron.pdf'),mime:source.mime??'application/pdf',...(source.sha256?{sha256:source.sha256}:{}),base64};
 }
+function linkSource(part,source){
+  if(typeof source.sha256!=='string'||!/^[a-f0-9]{64}$/.test(source.sha256))throw Error('De lokale PDF-bron mist een geldige controlehash.');
+  part.origin={...(part.origin??{}),filename:String(source.name??'Bron.pdf'),format:'PDF',sourceSha256:source.sha256};
+  delete part.sourceId;
+}
 export function attachWorkspaceSource(workspace,source,{partIds=workspace.score.parts.map(p=>p.id)}={}){
-  const next=mutableWorkspace(workspace),document=sourceDocument(source);if(!document)throw Error('Geef een bronbestand op.');
+  const next=mutableWorkspace(workspace);
+  if(source?.localReference===true){
+    for(const part of next.score.parts)if(partIds.includes(part.id))linkSource(part,source);
+    return check(next);
+  }
+  const document=sourceDocument(source);if(!document)throw Error('Geef een bronbestand op.');
   const documents=next.documents??{},id=Object.entries(documents).find(([,d])=>d.base64===document.base64)?.[0]??freshId(Object.keys(documents).map(id=>({id})),document.sha256??'source');
   documents[id]=document;next.documents=documents;
   for(const part of next.score.parts)if(partIds.includes(part.id)){part.sourceId=id;if(document.sha256)part.origin={...(part.origin??{}),sourceSha256:document.sha256};}
@@ -137,6 +148,7 @@ export function appendWorkspaceScore(workspace,input,{partIds,activate:select=tr
     if(Object.keys(archive).length)part.importedEdition={sourcePartId:original.id,...archive};
     if(original.performanceOrder??incoming.score.performanceOrder)part.performanceOrder=clone(original.performanceOrder??incoming.score.performanceOrder);
     const documentId=sourceId??documentMap.get(original.sourceId);if(documentId)part.sourceId=documentId;else delete part.sourceId;
+    if(source?.localReference===true)linkSource(part,source);
     next.score.parts.push(part);const base=defaults(next.score,part),stored=incoming.partStates?.[original.id]??{},state=incoming.partId===original.id?{settings:{...stored.settings,...incoming.settings},practice:{...stored.practice,...incoming.practice}}:stored;
     next.partStates[id]={settings:{...base.settings,...clone(state.settings??{})},practice:{...base.practice,...clone(state.practice??{})}};
     if(next.partStates[id].practice.attempts)next.partStates[id].practice.attempts=next.partStates[id].practice.attempts.map(a=>a.partId===original.id?{...a,partId:id}:a);

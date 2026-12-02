@@ -6,6 +6,7 @@ import {projectBytes,parseProject,validateWorkspaceProject} from '../src/project
 import {scoreToXml,scoreToMidi} from '../src/export.mjs';
 import {parseMusicXml,parseMidi} from '../src/sources.mjs';
 import {planPractice,performedScoreTiming} from '../src/practice.mjs';
+import {rememberSource,loadSource,workspaceSource} from '../src/source-review.mjs';
 const bars=n=>Array.from({length:n},(_,i)=>({start:i*4,length:4,numerator:4,denominator:4}));
 const fixture=()=>({title:'Onafhankelijke partijen',key:'C',tempo:90,tempoMap:[{beat:0,bpm:90}],measures:bars(4),parts:[
   createInstrumentPart({id:'g1',name:'Gitaar 1',notes:[{beat:0,duration:1,midi:60,string:2,fret:1}]}),
@@ -13,6 +14,22 @@ const fixture=()=>({title:'Onafhankelijke partijen',key:'C',tempo:90,tempoMap:[{
   createInstrumentPart({id:'v',name:'Altviool',program:41,notes:[{beat:0,duration:1,midi:60},{beat:1,duration:1,midi:67}]}),
   createInstrumentPart({id:'d',name:'Drums',program:0,percussion:true,notes:[{beat:0,duration:.5,midi:36},{beat:.5,duration:.5,midi:38},{beat:1,duration:.5,midi:42}]})]});
 const reopen=w=>parseProject(projectBytes(w.score,w.partId,w.settings,w.practice,w.partStates,w.documents));
+
+test('opening, appending and saving a large PDF keeps its verified reference without embedding it',async()=>{
+  const bytes=new Uint8Array(21*1024*1024);
+  bytes.set(new TextEncoder().encode('%PDF-1.7'));
+  const remembered=await rememberSource({name:'Grote partituur.pdf',bytes});
+  const source=workspaceSource(remembered);
+  assert.equal(source.localReference,true);
+  const first=reopen(createPartsWorkspace(fixture(),{source}));
+  assert.deepEqual(first.documents,{});
+  assert.equal(first.score.parts[0].origin.sourceSha256,remembered.sha256);
+  assert.deepEqual((await loadSource(remembered.sha256)).bytes,bytes);
+  const added=appendWorkspaceScore(createPartsWorkspace(fixture()),fixture(),{partIds:['v'],source});
+  const last=reopen(added).score.parts.at(-1);
+  assert.equal(last.origin.sourceSha256,remembered.sha256);
+  assert.equal(last.independent,true);
+});
 
 test('part manager reorders and removes a chosen track without mixing their settings or source',()=>{
   const source={name:'Eigen bron.pdf',bytes:new TextEncoder().encode('%PDF-part')};

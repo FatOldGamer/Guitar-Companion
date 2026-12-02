@@ -2,6 +2,7 @@ export const MAX_PDF_MB = 96;
 export const MAX_PDF_BYTES = MAX_PDF_MB * 1024 * 1024;
 export const MAX_PDF_PAGES = 500;
 export const PDF_PREVIEW_PROBE_PAGES = 6;
+export const MAX_EMBEDDED_SOURCE_BYTES = 20 * 1024 * 1024;
 export const MAX_SOURCE_REFERENCE_BYTES = 2 * MAX_PDF_BYTES;
 
 export function pdfRecognitionBudgetMs(pages) {

@@ -26816,6 +26816,7 @@ var big_butter_and_egg_man_default = {
 // src/pdf-limits.mjs
 var MAX_PDF_MB = 96;
 var MAX_PDF_BYTES = MAX_PDF_MB * 1024 * 1024;
+var MAX_EMBEDDED_SOURCE_BYTES = 20 * 1024 * 1024;
 var MAX_SOURCE_REFERENCE_BYTES = 2 * MAX_PDF_BYTES;
 
 // src/source-review.mjs
@@ -27848,7 +27849,6 @@ function applyMeasureKeys(bars, changes) {
 
 // src/parts-workspace.mjs
 var clone = (v) => structuredClone(v);
-var MAX_SOURCE = 20 * 1024 * 1024;
 var own2 = (object2, key2) => Object.hasOwn(object2, key2);
 function freshId(parts, base = "part") {
   const used = new Set(parts.map((p) => p.id));
@@ -27909,19 +27909,29 @@ function switchWorkspacePart(workspace, partId) {
   return { ...next, partId, settings: clone(state.settings), practice: clone(state.practice) };
 }
 function sourceDocument(source) {
-  if (!source) return null;
+  if (!source || source.localReference === true) return null;
   let base64 = source.base64;
   if (base64 === void 0) {
     const bytes = source.bytes instanceof Uint8Array ? source.bytes : source.bytes instanceof ArrayBuffer ? new Uint8Array(source.bytes) : null;
-    if (!bytes?.length || bytes.length > MAX_SOURCE) throw Error("Voeg een bronbestand van maximaal 20 MB toe.");
+    if (!bytes?.length || bytes.length > MAX_EMBEDDED_SOURCE_BYTES) throw Error("Voeg een bronbestand van maximaal 20 MB toe.");
     let binary = "";
     for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
     base64 = btoa(binary);
   }
   return { name: String(source.name ?? "Bron.pdf"), mime: source.mime ?? "application/pdf", ...source.sha256 ? { sha256: source.sha256 } : {}, base64 };
 }
+function linkSource(part, source) {
+  if (typeof source.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(source.sha256)) throw Error("De lokale PDF-bron mist een geldige controlehash.");
+  part.origin = { ...part.origin ?? {}, filename: String(source.name ?? "Bron.pdf"), format: "PDF", sourceSha256: source.sha256 };
+  delete part.sourceId;
+}
 function attachWorkspaceSource(workspace, source, { partIds = workspace.score.parts.map((p) => p.id) } = {}) {
-  const next = mutableWorkspace(workspace), document2 = sourceDocument(source);
+  const next = mutableWorkspace(workspace);
+  if (source?.localReference === true) {
+    for (const part of next.score.parts) if (partIds.includes(part.id)) linkSource(part, source);
+    return check(next);
+  }
+  const document2 = sourceDocument(source);
   if (!document2) throw Error("Geef een bronbestand op.");
   const documents = next.documents ?? {}, id = Object.entries(documents).find(([, d]) => d.base64 === document2.base64)?.[0] ?? freshId(Object.keys(documents).map((id2) => ({ id: id2 })), document2.sha256 ?? "source");
   documents[id] = document2;

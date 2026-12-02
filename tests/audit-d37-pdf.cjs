@@ -80,15 +80,39 @@ async function checkExport(c,dialog,output,input,page){
   const ready=await waitFor(c,`(!${c.get('#busy-strip')} && (${c.get('.part-card:not(:disabled)')} ? 'part' : 'score'))`,
     'Partituur is bewerkbaar',45);
   if(ready==='part')await c.click('.part-card:not(:disabled)');
-  await waitFor(c,`Boolean(${c.get('#sheet [data-entry-note-id]')})`,'Gekozen partij bevat bewerkbare noten',28);
+  await waitFor(c,`!${c.get('.part-card')} && ${c.get('.workspace-title h1')}?.textContent!==${JSON.stringify(probeTitle)} && Boolean(${c.get('#sheet [data-entry-note-id]')})`,
+    'Gekozen partij wijzigt het blad en bevat bewerkbare noten',28);
+  const partCount=await c.read('document.querySelectorAll("#part-tabs [role=tab]").length');
+  assert.equal(partCount,14);
+  const title=await c.read(`${c.get('.workspace-title h1')}.textContent`);
   await c.screenshot('late-pagina-bewerkbaar');
+  const saved=path.join(output,'late-pagina.guitarist');
+  dialog.showSaveDialog=async()=>({canceled:false,filePath:saved});
+  await c.click(c.actions('save-project'));
+  await waitFor(c,`${c.get('#project-state')}?.textContent.trim()==='Opgeslagen'`,'Project met lokale PDF-verwijzing opgeslagen',25);
+  const savedFile=await fs.readFile(saved);
+  const project=JSON.parse(savedFile);
+  assert.equal(project.score.measures.length,7);
+  assert.equal(project.score.parts.length,14);
+  assert.match(project.score.parts[0].origin.sourceSha256,/^[a-f0-9]{64}$/u);
+  assert.deepEqual(Object.keys(project.documents??{}),[]);
+  dialog.showOpenDialog=async()=>({canceled:false,filePaths:[saved]});
+  await openFile(c);
+  await c.until(`${c.get('.workspace-title h1')}?.textContent===${JSON.stringify(title)} && Boolean(${c.get('#sheet [data-entry-note-id]')})`,
+    'Bewerkbare partij opent uit het opgeslagen project');
+  await c.click(c.actions('station:sources'));
+  await waitFor(c,`Boolean(${c.get('[data-d5-original-rendered]')}) && ${c.get('[data-d5-source-page]')}?.textContent?.includes(${JSON.stringify(`Pagina ${page} van `)})`,
+    'Bronvenster heropent de grote PDF op dezelfde pagina',30);
+  await c.screenshot('origineel-na-heropenen');
+  await c.click(c.actions('station:write'));
   const target=path.join(output,'gekozen-pagina.pdf');
   dialog.showSaveDialog=async()=>({canceled:false,filePath:target});
   const exported=await c.read('guitarist.printPdf({title:"Proef van grote PDF"})');
   assert.equal(exported.canceled,false);
   const pdf=await fs.readFile(target);
   assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
-  return {file:path.basename(input),fileBytes:(await fs.stat(input)).size,page,seconds:completed.elapsedMs/1000,pdfBytes:pdf.length};
+  return {file:path.basename(input),fileBytes:(await fs.stat(input)).size,page,title,parts:partCount,measures:project.score.measures.length,
+    seconds:completed.elapsedMs/1000,pdfBytes:pdf.length,savedProjectBytes:savedFile.length,originalReopened:true};
 }
 
 async function runAuditD37({app,win,dialog,output}){

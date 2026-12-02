@@ -295,7 +295,7 @@ async function recognize({ name, bytes: value, pages }) {
       }catch(error){throw job.controller.signal.reason??error;}
       job.controller.signal.throwIfAborted();
     }
-    job.progress.update('recognize','Audiveris herkent de gekozen bronpagina’s. Dit gebeurt lokaal.', {pageCount:workload});
+    job.progress.update('recognize','Audiveris herkent de gekozen bronpagina’s. Dit gebeurt lokaal.', {pageCount:sourcePageCount??1});
     await runAudiveris(source,selection,output);
     job.controller.signal.throwIfAborted();
     const recognizedFiles = [],recognizedBooks=[];

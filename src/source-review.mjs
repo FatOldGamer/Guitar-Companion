@@ -1,6 +1,6 @@
 import babyBrown from './transcriptions/baby-brown.json' with {type:'json'};
 import bigButter from './transcriptions/big-butter-and-egg-man.json' with {type:'json'};
-import {MAX_PDF_BYTES,MAX_PDF_MB,MAX_PDF_PAGES,MAX_SOURCE_REFERENCE_BYTES} from './pdf-limits.mjs';
+import {MAX_EMBEDDED_SOURCE_BYTES,MAX_PDF_BYTES,MAX_PDF_MB,MAX_PDF_PAGES,MAX_SOURCE_REFERENCE_BYTES} from './pdf-limits.mjs';
 const reviewedPages=new Map([babyBrown,bigButter].map(edition=>[edition.sha256,new Map(edition.measures.map(bar=>[String(bar.number),bar.page]))]));
 const memory=new Map();
 const shaPattern=/^[a-f0-9]{64}$/;
@@ -87,6 +87,11 @@ export async function rememberSource(document){
   }catch{/* The current source remains available even when local cache storage is full. */}
   finally{db?.close();}
   return {...row,bytes:row.bytes.slice()};
+}
+export function workspaceSource(source){
+  if(!source||source.bytes?.byteLength<=MAX_EMBEDDED_SOURCE_BYTES||source.base64!==undefined)return source;
+  if(!shaPattern.test(source.sha256??''))throw Error('De inhoud van deze PDF moet eerst worden gecontroleerd.');
+  return {name:source.name,sha256:source.sha256,localReference:true};
 }
 export async function loadSource(sha256){
   if(!shaPattern.test(sha256??''))return null;

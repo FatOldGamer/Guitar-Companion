@@ -282,7 +282,9 @@ function pageKind(vector,musicGlyphs,vectorStaves,hasText) {
 
 function scoreNotation(staves,raster,bands,ambiguous) {
   if (staves.length) return 'likely';
-  if (ambiguous || bands.length>=3 || raster?.inkFraction>.35) return 'unknown';
+  const rasterLines = raster?.bands.length ?? 0;
+  // Dense horizontal marks can survive even when no regularly spaced staff does.
+  if (ambiguous || bands.length>=3 || rasterLines>=9 || raster?.inkFraction>.35) return 'unknown';
   return raster || bands.length<2 ? 'none' : 'unknown';
 }
 

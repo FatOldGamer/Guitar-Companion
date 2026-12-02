@@ -49,3 +49,19 @@ test('a PDF title without drawn staves and an unanalysed image page stay distinc
   const unknown = await scoreLayout.inspectScorePage(image,ops);
   assert.deepEqual([title.kind,title.notation,unknown.kind,unknown.notation],['vector','none','raster','unknown']);
 });
+
+test('a raster with many long lines stays uncertain when regular staves could not be separated',async()=>{
+  const original = page([ops.transform,ops.paintImageXObject],[[100,0,0,300,0,0],['scan',400,600]]);
+  const width = 400, height = 600;
+  const data = new Uint8ClampedArray(width*height*4).fill(255);
+  for (const y of [42,68,95,126,160,197,237,281,332,390,453,524]) {
+    for (let x=54;x<353;x++) {
+      const i = (y*width+x)*4;
+      data.fill(0,i,i+3);
+    }
+  }
+  const info = await scoreLayout.inspectScorePage(original,ops,{rasterize:async()=>({data,width,height})});
+  assert.equal(info.notation,'unknown');
+  assert.equal(info.staffCount,0);
+  assert.ok(info.features.pixelBands>=9);
+});

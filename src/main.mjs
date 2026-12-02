@@ -32,7 +32,7 @@ import { projectBytes, verifyScore } from './project.mjs';
 import { chordGripPreview,neckPositionPicker,validateGripFingers } from './chord-inspector.mjs';
 import { startInputCheck } from './input-check.mjs';
 import {createEditHistory} from './edit-history.mjs';
-import {rememberSource,sourceReviewIssues} from './source-review.mjs';
+import {rememberSource,sourceReviewIssues,workspaceSource} from './source-review.mjs';
 import {openSourceComparison} from './source-comparison.mjs';
 import {reviewFragment} from './score-fragment.mjs';
 import {captureWorkspaceFocus,restoreWorkspaceFocus} from './workspace-focus.mjs';
@@ -420,8 +420,15 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   if (!playablePart(part)) throw new Error('Kies een partij met speelbare noten of akkoorden.');
   if (!scanImportConfirmed(scanApproval)&&!(builderCommit&&state.builder?.score===score&&state.builder.valid)&&!await allowNew()) return false;
   const settings = { ...defaults(score, id), ...(saved?.settings || {}), ...sheetSizeSettings(saved?.settings),...initialSettings };
-  const edited = arrangeScore(score, id, settings);
-  const sourceDocument=getSourceDocument(score);if(sourceDocument)await rememberSource(sourceDocument);
+  const initialEdited=arrangeScore(score,id,settings);
+  const sourceDocument=getSourceDocument(score)??(state.importScore===score?state.importSource:undefined);
+  const source=sourceDocument?workspaceSource(await rememberSource(sourceDocument)):undefined;
+  const practice={...defaultPractice,bpm:score.tempo,lastMeasure:initialEdited.score.measures.length,
+    mode:score.rhythmUnknown?'metronome':'score',...(saved?.practice||{})};
+  const workspace=prepareEditorWorkspace({score,partId:id,settings,
+    practice:{...practice,instrumentProgram:saved?.practice?.instrumentProgram??instrumentDefinition(part,settings).program},
+    partStates:saved?.partStates||{},documents:saved?.documents||{}},{source});
+  const edited=arrangeScore(workspace.score,workspace.partId,workspace.settings);
   await acceptOpenFile(sourceFile);
   sourceDesk.resetProject();
   stopPractice();
@@ -434,9 +441,8 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   sheetDrafts.clear();
   practiceDraft = {};
   practiceAnchor = null;
-  Object.assign(state, { score, partId:id, settings, edited, pending:null, selection:[], anchor:null, undo:[], measure:0, page:1, view:'edit', sheetTab:'layout', sheetItem:null, measureSpan:null, markupAnchor:null, walkdownSearch:null, walkdownAnchor:null, walkdownPick:false, walkdownDraft:null, activeSelection:null,inspector:'guitar',panelOpen:true,loopLocked:false,builder:null,projectFileId,projectName:saved?score.title:'',practice:{ ...defaultPractice, bpm:score.tempo, lastMeasure:edited.score.measures.length, mode:score.rhythmUnknown ? 'metronome' : 'score', ...(saved?.practice || {}) } });
-  Object.assign(state,prepareEditorWorkspace({score,partId:id,settings,practice:{...state.practice,instrumentProgram:saved?.practice?.instrumentProgram??instrumentDefinition(part,settings).program},partStates:saved?.partStates||{},documents:saved?.documents||{}},{source:sourceDocument||(state.importScore===score?state.importSource:undefined)}));
-  state.edited=arrangeScore(state.score,state.partId,state.settings);state.importMode=null;noteEntry.reset();
+  Object.assign(state, { ...workspace, edited, pending:null, selection:[], anchor:null, undo:[], measure:0, page:1, view:'edit', sheetTab:'layout', sheetItem:null, measureSpan:null, markupAnchor:null, walkdownSearch:null, walkdownAnchor:null, walkdownPick:false, walkdownDraft:null, activeSelection:null,inspector:'guitar',panelOpen:true,loopLocked:false,builder:null,projectFileId,projectName:saved?score.title:'' });
+  state.importMode=null;noteEntry.reset();
   lastGrade = null;
   state.noteSelection=[];state.selectionMode=part.chords.length?'chords':'auto';state.ribbonTab=part.chords.length?'chords':'compose';state.inspector=part.chords.length?'guitar':'measure';state.guitarScope='global';state.gripFeedback='';
   if(saved&&!Object.hasOwn(saved.practice??{},'followTempo'))state.practice.followTempo=Math.abs(state.practice.bpm-settings.tempo)<.00001;
@@ -467,7 +473,9 @@ function setPending(score, scanApproval) {
 async function chooseImported(score, scanApproval, {mode=state.importMode}={}) {
   verifyScore(score);
   if(mode==='append'){
-    adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),score,{source:state.importScore===score?state.importSource:getSourceDocument(score)}),{label:'Muziekpartijen toevoegen'});
+    const document=state.importScore===score?state.importSource:getSourceDocument(score);
+    const source=document?workspaceSource(await rememberSource(document)):undefined;
+    adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),score,{source}),{label:'Muziekpartijen toevoegen'});
     return true;
   }
   const parts=score.parts.filter(playablePart);
@@ -594,7 +602,7 @@ function reviewMusicFragment(index){
 async function compareSource(){
   const partId=state.partId;
   await openSourceComparison({score:state.score,partId,measure:state.measure,initialSource:getWorkspacePartSource(workspaceDocument(),partId),chooseFile:()=>filePicker(),
-    onAttach:async source=>{if(state.partId!==partId)throw Error('De actieve partij is veranderd.');const present=state.documents[state.score.parts.find(p=>p.id===partId)?.sourceId];if(present?.sha256!==source.sha256)adoptPartsWorkspace(attachWorkspaceSource(workspaceDocument(),source,{partIds:[partId]}),{label:'PDF-bron aan partij koppelen'});await acceptOpenFile(source);},
+    onAttach:async source=>{if(state.partId!==partId)throw Error('De actieve partij is veranderd.');const part=state.score.parts.find(p=>p.id===partId),present=state.documents[part?.sourceId]?.sha256??part?.origin?.sourceSha256;if(present!==source.sha256)adoptPartsWorkspace(attachWorkspaceSource(workspaceDocument(),workspaceSource(source),{partIds:[partId]}),{label:'PDF-bron aan partij koppelen'});await acceptOpenFile(source);},
     renderMusic(target,index){const fragment=reviewMusicFragment(index);renderSheet(target,fragment.score,fragment.settings);return fragment.selectedIndex;},
     onSelect(index){useSelection({kind:'measure',first:index,last:index,anchor:index});}
   });
@@ -2296,7 +2304,8 @@ function useSelection(selection,options={}) {
 function activeSourceScore(){
   const part=state.score.parts.find(p=>p.id===state.partId),document=state.documents?.[part?.sourceId];
   const source=part?.independent?{...state.score,title:part.title??state.score.title,origin:part.origin||{},recognition:part.recognition,performanceOrder:part.performanceOrder,warnings:part.warnings||[],reviewInformation:part.reviewInformation||[],compositionEdits:part.compositionEdits}:state.score;
-  return document?{...source,origin:{...source.origin,filename:document.name,...(document.sha256?{sourceSha256:document.sha256}:{})}}:source;
+  if(document)return {...source,origin:{...source.origin,filename:document.name,...(document.sha256?{sourceSha256:document.sha256}:{})}};
+  return part?.origin?.sourceSha256?{...source,origin:{...source.origin,...part.origin}}:source;
 }
 function activeSourceLabel(){
   const source=activeSourceScore(),part=state.score.parts.find(p=>p.id===state.partId);
