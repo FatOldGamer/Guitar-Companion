@@ -16100,10 +16100,11 @@ function arrangeInstrumentPart(score, source, options) {
     chords,
     ...source.measures ? { measures } : {}
   };
-  const arranged = { ...score, key: options.targetKey, tempo, tempoMap: [...points.values()].sort((a, b) => a.beat - b.beat), measures, parts: [part], warnings };
+  const arranged = { ...score, key: options.targetKey, openingKeyUnknown: unknownSourceKey(score, source, options), tempo, tempoMap: [...points.values()].sort((a, b) => a.beat - b.beat), measures, parts: [part], warnings };
   if ((options.measureOverrides ?? []).some((p) => Object.keys(p).some((k) => ["repeatStart", "repeatEnd", "volta", "coda", "toCoda"].includes(k)))) delete arranged.performanceOrder;
   return { score: arranged, part, options, warnings, walkdowns: [], transposition: shift };
 }
+var unknownSourceKey = (score, part, options) => !(part.key ?? score.key) && options.targetKey === "C";
 function arrangeScore(score, partId, settings = {}) {
   const source = score?.parts?.find((part2) => part2.id === partId);
   if (!source) throw new Error("Kies een bestaande bronpartij.");
@@ -16241,7 +16242,7 @@ function arrangeScore(score, partId, settings = {}) {
     tempoByBeat.set(bar.start, { beat: bar.start, bpm: change.bpm, ...change.transition ? { transition: change.transition } : {}, ...change.beforeBpm === void 0 ? {} : { beforeBpm: change.beforeBpm } });
   }
   const tempoMap = [...tempoByBeat.values()].sort((a, b) => a.beat - b.beat);
-  const arranged = { ...score, key: options.targetKey, mode: sourceMode, tempo: tempoMap[0]?.beat === 0 ? tempoMap[0].bpm : tempo, tempoMap, measures, parts: [part], warnings };
+  const arranged = { ...score, key: options.targetKey, openingKeyUnknown: unknownSourceKey(score, source, options), mode: sourceMode, tempo: tempoMap[0]?.beat === 0 ? tempoMap[0].bpm : tempo, tempoMap, measures, parts: [part], warnings };
   if (reviewedRouteChanged) delete arranged.performanceOrder;
   return { score: arranged, part, options, warnings, walkdowns, transposition: shift, [walkdownScan]: context };
 }
@@ -16656,6 +16657,13 @@ function validateWorkspaceProject({ score, partId, settings, practice, partState
   }));
   return readProjectRecord(normalized, projectValidation);
 }
+
+// src/score-tonality.mjs
+var majors = ["Cb", "Gb", "Db", "Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#"];
+var minors = ["Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#"];
+var signatureForPitch = (keys2) => Object.fromEntries(keys2.map((name, index) => [parseSpelledPitch(name).pitchClass, index - 7]));
+var majorFifths = signatureForPitch(majors);
+var minorFifths = signatureForPitch(minors);
 
 // src/composition-operations.mjs
 var natural = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
