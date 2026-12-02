@@ -8,7 +8,8 @@ import { joinRecognizedMeasures } from './recognized-measures.mjs';
 import { verifiedPdfTranscription } from './verified-pdf.mjs';
 import { parseNavigationWords, validatePerformanceOrder } from './navigation.mjs';
 import {validateBeamMetadata} from './beam-metadata.mjs';
-import {validatePhraseData} from './phrase-data.mjs';
+import { validSlurMark, validatePhraseData } from './phrase-data.mjs';
+import { MAX_PDF_BYTES, MAX_PDF_MB, MAX_PDF_PAGES } from './pdf-limits.mjs';
 import {hasEnding,validEndingText} from './ending-data.mjs';
 import {validateNoteExpression,noteExpressionBendTarget,NOTE_DYNAMICS,NOTE_ARTICULATIONS,NOTE_TECHNIQUES,NOTE_ORNAMENTS} from './note-expression.mjs';
 import {scoreTempoPoints} from './tempo-model.mjs';
@@ -503,6 +504,17 @@ function collectRecognitionNoteIssues(issues, data, pitch, note) {
     issues.add('Geschreven nootwaarde en ingelezen duur spreken elkaar tegen. Vergelijk het ritme met het origineel.');
 }
 
+function readNoteSlurs(notations, recognitionIssues) {
+  const marks = (notations ?? []).filter(row => row.slur && attrs(row).type !== 'continue')
+    .map(row => ({ number: Number(attrs(row).number ?? 1), type: attrs(row).type }));
+  if (!recognitionIssues) return marks;
+  const distinct = new Map(marks.filter(validSlurMark).map(mark => [`${mark.number}:${mark.type}`, mark]));
+  if (distinct.size !== marks.length) {
+    recognitionIssues.add('De herkenner gaf een dubbele of ongeldige fraseboog. De noten zijn behouden. Vergelijk de boog met het origineel.');
+  }
+  return [...distinct.values()];
+}
+
 function markRecognitionMeasures(part, score, timeline, { aligned, singlePart }) {
   const grid = part.measures ?? score.measures;
   const missing = aligned && timeline.filter(Boolean).length < grid.length;
@@ -782,7 +794,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
           catch{warnings.add('Een standaardexpressieteken valt buiten het ondersteunde bereik; de bronnoot is behouden.');}
         }
         expressionState.set(note,{present:expressionRows.length>0,valid:validExpressionMetadata});
-        const slurs=(notations??[]).filter(row=>row.slur&&attrs(row).type!=='continue').map(row=>({number:Number(attrs(row).number??1),type:attrs(row).type}));
+        const slurs = readNoteSlurs(notations, noteIssues);
         if(slurs.length)note.slurs=slurs;
         const phraseRows=(notations??[]).filter(row=>row['other-notation']&&value(row['other-notation']).startsWith('guitarist-companion-phrase:'));
         if(phraseRows.length){
@@ -1202,29 +1214,32 @@ const audioExtensions = new Set(['mp3', 'wav', 'flac', 'm4a', 'ogg', 'opus', 'ai
 
 async function inputBytes(file, signal) {
   aborted(signal);
-  if (!file?.name || file.size > MAX_BYTES) throw new Error('Kies een muziekbestand van maximaal 20 MB.');
+  const isPdf = extension(file?.name) === 'pdf';
+  const maximum = isPdf ? MAX_PDF_BYTES : MAX_BYTES;
+  const label = isPdf ? `PDF van maximaal ${MAX_PDF_MB} MB` : 'muziekbestand van maximaal 20 MB';
+  if (!file?.name || file.size > maximum) throw new Error(`Kies een ${label}.`);
   const bytes = await fileByteArray(file);
   aborted(signal);
-  if (!bytes?.length || bytes.byteLength > MAX_BYTES) throw new Error('Kies een muziekbestand met inhoud van maximaal 20 MB.');
+  if (!bytes?.length || bytes.byteLength > maximum) throw new Error(`Kies een leesbaar ${label}.`);
   return bytes;
 }
 
 function recognitionPages(pages) {
   if (pages === undefined || pages === '') return [];
   if (Array.isArray(pages)) {
-    if (pages.length > 80 || pages.some(page => !Number.isInteger(page) || page < 1 || page > 500)) throw new Error('Kies maximaal 80 paginanummers tussen 1 en 500.');
+    if (pages.length > MAX_PDF_PAGES || pages.some(page => !Number.isInteger(page) || page < 1 || page > MAX_PDF_PAGES)) throw new Error(`Kies paginanummers tussen 1 en ${MAX_PDF_PAGES}.`);
     return [...new Set(pages)].sort((a, b) => a - b);
   }
-  const numbers = [];
-  for (const segment of String(pages).split(',')) {
+  const numbers = new Set(), text=String(pages);
+  if(text.length>MAX_PDF_PAGES*8)throw Error('Gebruik paginabereiken om deze selectie aan te geven.');
+  for (const segment of text.split(',')) {
     const range = /^\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?\s*$/.exec(segment);
     if (!range) throw new Error('Gebruik paginanummers zoals 1, 3-5.');
     const start = Number(range[1]), end = Number(range[2] || range[1]);
-    if (start > end || end - start >= 80) throw new Error('Gebruik een geldig paginabereik van maximaal 80 pagina’s.');
-    for (let n = start; n <= end; n++) numbers.push(n);
-    if (numbers.length > 80) throw new Error('Kies maximaal 80 pagina’s.');
+    if (start < 1 || start > end || end > MAX_PDF_PAGES) throw new Error(`Gebruik een geldig paginabereik van 1 tot ${MAX_PDF_PAGES}.`);
+    for (let n = start; n <= end; n++) numbers.add(n);
   }
-  return recognitionPages(numbers);
+  return recognitionPages([...numbers]);
 }
 
 async function fileHash(bytes) {
@@ -1292,7 +1307,7 @@ export async function importMusic(file, { recognize, pages, signal, onStatus } =
     aborted(signal);
     if (!output || output.canceled) return null;
     if (!['xml', 'musicxml', 'mxl'].includes(extension(output.name))) throw new Error('De notenherkenner leverde geen MusicXML.');
-    const pageList=value=>Array.isArray(value)&&value.length<=500&&value.every(page=>Number.isInteger(page)&&page>=1&&page<=500)&&new Set(value).size===value.length;
+    const pageList=value=>Array.isArray(value)&&value.length<=MAX_PDF_PAGES&&value.every(page=>Number.isInteger(page)&&page>=1&&page<=MAX_PDF_PAGES)&&new Set(value).size===value.length;
     const recovered=output.recognition?.recovered===true,rasterized=output.recognition?.rasterized===true,rasterizedPages=output.recognition?.rasterizedPages??[];
     const sourcePages=output.recognition?.sourcePages??pageSelection,skippedPages=output.recognition?.skippedPages??[];
     if(!pageList(sourcePages)||!pageList(skippedPages)||!pageList(rasterizedPages)||sourcePages.some(page=>skippedPages.includes(page))||recovered&&(!sourcePages.length||!skippedPages.length)||rasterized&&(!rasterizedPages.length||rasterizedPages.some(page=>!sourcePages.includes(page))))throw new Error('De herkenner leverde ongeldige bronpaginagegevens. Je huidige partij blijft behouden.');

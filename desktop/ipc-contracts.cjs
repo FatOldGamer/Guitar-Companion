@@ -1,6 +1,8 @@
 // @ts-check
 'use strict';
 
+const { MAX_PDF_PAGES } = require('../src/pdf-limits.mjs');
+
 const outputKinds = /** @type {const} */ (['pdf', 'xml', 'midi']);
 const saveKinds = /** @type {const} */ (['project', 'wav', ...outputKinds]);
 const toolKeys = Object.freeze(/** @type {const} */ (['chords', 'tempo', 'layout']));
@@ -90,8 +92,13 @@ function printPdf(value) {
 
 /** @param {unknown} value */
 function inspectPdf(value) {
-  const { name, bytes: data } = record(value, 'Kies een geldige PDF.');
-  return { name: optionalText(name, 'Kies een geldige PDF-naam.'), bytes: bytes(data, fileBytesError) };
+  const error = 'Kies een geldige PDF.';
+  const { name, bytes: data, layout } = record(value, error);
+  return {
+    name: optionalText(name, 'Kies een geldige PDF-naam.'),
+    bytes: bytes(data, fileBytesError),
+    ...(layout === undefined ? {} : { layout: boolean(layout, error) }),
+  };
 }
 
 /** @param {unknown} value */
@@ -99,12 +106,12 @@ function recognize(value) {
   const error = 'Kies een geldige PDF, PNG, JPG of TIFF.';
   const { name, bytes: data, pages = [] } = record(value, error);
   const validPages = array(pages, 'Kies geldige paginanummers.');
-  if (validPages.length > 80) throw Error('Kies geldige paginanummers.');
+  if (validPages.length > MAX_PDF_PAGES) throw Error('Kies geldige paginanummers.');
   return {
     name: text(name, error),
     bytes: bytes(data, fileBytesError),
     pages: Array.from(validPages, (page) => {
-      if (typeof page !== 'number' || !Number.isInteger(page) || page < 1 || page > 500) {
+      if (typeof page !== 'number' || !Number.isInteger(page) || page < 1 || page > MAX_PDF_PAGES) {
         throw Error('Kies geldige paginanummers.');
       }
       return page;
@@ -167,6 +174,7 @@ const mainRequests = {
   'cancel-request': cancelRequest,
   'open-music-search': musicSearch,
   'inspect-pdf': inspectPdf,
+  'cancel-pdf-layout': none,
   recognize,
   'cancel-recognition': none,
   'set-dirty': (value) => boolean(value, 'Geef aan of het muziekstuk onbewaarde wijzigingen heeft.'),

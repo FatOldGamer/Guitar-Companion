@@ -1,11 +1,11 @@
 import babyBrown from './transcriptions/baby-brown.json' with {type:'json'};
 import bigButter from './transcriptions/big-butter-and-egg-man.json' with {type:'json'};
+import {MAX_PDF_BYTES,MAX_PDF_MB,MAX_PDF_PAGES,MAX_SOURCE_REFERENCE_BYTES} from './pdf-limits.mjs';
 const reviewedPages=new Map([babyBrown,bigButter].map(edition=>[edition.sha256,new Map(edition.measures.map(bar=>[String(bar.number),bar.page]))]));
-const MAX_BYTES=20*1024*1024;
 const memory=new Map();
 const shaPattern=/^[a-f0-9]{64}$/;
 export async function sourceDigest(bytes){
-  if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>MAX_BYTES)throw Error('Kies een bronbestand van maximaal 20 MB.');
+  if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>MAX_PDF_BYTES)throw Error(`Kies een bronbestand van maximaal ${MAX_PDF_MB} MB.`);
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 export function sourceReviewIssues(score,partId){
@@ -32,7 +32,7 @@ export function sourcePageForMeasure(score,index,pageCount=1,partId){
   // Unknown page coordinates are never invented from the layout of the result.
   return Number.isInteger(page)&&page>=1&&page<=pageCount?page:null;
 }
-export function validSourceRectangle(rect,pageCount=500){
+export function validSourceRectangle(rect,pageCount=MAX_PDF_PAGES){
   if(!rect||typeof rect!=='object')return false;
   const {page,left,top,right,bottom}=rect;
   return Number.isInteger(page)&&page>=1&&page<=pageCount&&
@@ -48,18 +48,42 @@ async function database(){
   if(!globalThis.indexedDB)return null;
   return new Promise((resolve,reject)=>{const request=indexedDB.open('guitarist-source-references',1);request.onupgradeneeded=()=>request.result.createObjectStore('documents',{keyPath:'sha256'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
 }
+function overflowReferences(items){
+  let bytes=0;
+  return items.filter((row,index)=>{bytes+=row.size;return index>=6||bytes>MAX_SOURCE_REFERENCE_BYTES;});
+}
+function saveReference(db,row){
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction('documents','readwrite'), store=transaction.objectStore('documents');
+    store.put(row);
+    const entries=[], request=store.openCursor();
+    request.onsuccess=()=>{
+      const cursor=request.result;
+      if(cursor){
+        const {sha256,used,bytes}=cursor.value;
+        entries.push({sha256,used,size:bytes?.byteLength??0});
+        cursor.continue();
+        return;
+      }
+      for(const old of overflowReferences(entries.sort((a,b)=>b.used-a.used)))store.delete(old.sha256);
+    };
+    transaction.oncomplete=resolve;
+    transaction.onerror=transaction.onabort=()=>reject(transaction.error);
+  });
+}
 export async function rememberSource(document){
   const input=document.bytes instanceof Uint8Array?document.bytes:new Uint8Array(document.bytes);
-  if(!input.length||input.length>MAX_BYTES)throw Error('Kies een bronbestand van maximaal 20 MB.');
+  if(!input.length||input.length>MAX_PDF_BYTES)throw Error(`Kies een bronbestand van maximaal ${MAX_PDF_MB} MB.`);
   const bytes=input.slice();
   const sha256=await sourceDigest(bytes);
-  const row={sha256,name:String(document.name).slice(0,400),bytes,used:Date.now()};
+  const row={sha256,name:String(document.name).slice(0,400),bytes,used:Date.now(),size:bytes.length};
+  memory.delete(sha256);
   memory.set(sha256,row);
-  while(memory.size>6)memory.delete(memory.keys().next().value);
+  for(const old of overflowReferences([...memory.values()].reverse()))memory.delete(old.sha256);
   let db;
   try{
     db=await database();
-    if(db)await new Promise((resolve,reject)=>{const transaction=db.transaction('documents','readwrite'),store=transaction.objectStore('documents');store.put(row);const request=store.getAll();request.onsuccess=()=>{for(const old of request.result.sort((a,b)=>b.used-a.used).slice(6))store.delete(old.sha256);};transaction.oncomplete=resolve;transaction.onerror=()=>reject(transaction.error);transaction.onabort=()=>reject(transaction.error);});
+    if(db)await saveReference(db,row);
   }catch{/* The current source remains available even when local cache storage is full. */}
   finally{db?.close();}
   return {...row,bytes:row.bytes.slice()};
@@ -74,10 +98,10 @@ export async function loadSource(sha256){
   }
   if(!row||row.sha256!==sha256||typeof row.name!=='string'||row.name.length>400||
     !(row.bytes instanceof Uint8Array||row.bytes instanceof ArrayBuffer))return null;
-  if(!row.bytes.byteLength||row.bytes.byteLength>MAX_BYTES)return null;
+  if(!row.bytes.byteLength||row.bytes.byteLength>MAX_PDF_BYTES)return null;
   try{
     const bytes=row.bytes instanceof Uint8Array?row.bytes.slice():new Uint8Array(row.bytes.slice(0));
-    if(!bytes.length||bytes.length>MAX_BYTES||await sourceDigest(bytes)!==sha256)return null;
+    if(await sourceDigest(bytes)!==sha256)return null;
     return {...row,bytes};
   }catch{return null;}
 }

@@ -1,13 +1,14 @@
 'use strict';
 const {createRequire}=require('node:module');
 const path=require('node:path');
+const {MAX_PDF_BYTES,MAX_PDF_PAGES}=require('../src/pdf-limits.mjs');
 function selectedOmrSheets(bytes,{requestedPages=[],runtimeHome}={}){
- if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>20*1024*1024)throw Error('Het herkenningsboek is te groot of leeg.');
+ if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>MAX_PDF_BYTES)throw Error('Het herkenningsboek is te groot of leeg.');
  const load=runtimeHome?createRequire(path.join(runtimeHome,'package.json')):require;
  const {unzipSync}=load('fflate'),{XMLParser,XMLValidator}=load('fast-xml-parser');
  let entries=0,matches=0;
  const files=unzipSync(bytes,{filter(entry){
-  if(++entries>2048)throw Error('Het herkenningsboek bevat te veel bestanden.');
+  if(++entries>128+16*MAX_PDF_PAGES)throw Error('Het herkenningsboek bevat te veel bestanden.');
   if(entry.name!=='book.xml')return false;
   if(++matches>1||entry.originalSize>1024*1024)throw Error('Het herkenningsboek heeft ongeldige metadata.');
   return true;
@@ -17,11 +18,11 @@ function selectedOmrSheets(bytes,{requestedPages=[],runtimeHome}={}){
  if(/<!DOCTYPE|<!ENTITY/i.test(xml)||XMLValidator.validate(xml)!==true)throw Error('Het herkenningsboek heeft ongeldige XML-metadata.');
  const value=new XMLParser({ignoreAttributes:false,parseTagValue:false,processEntities:false}).parse(xml);
  const list=value.book?.sheet,rows=Array.isArray(list)?list:list?[list]:[];
- if(!rows.length||rows.length>500)return null;
+ if(!rows.length||rows.length>MAX_PDF_PAGES)return null;
  const sheets=new Map();
  for(const row of rows){
   const number=Number(row['@_number']),sourcePage=Number(row.input?.number??number);
-  if(!Number.isInteger(number)||number<1||number>500||sheets.has(number)||!Number.isInteger(sourcePage)||sourcePage<1||sourcePage>500)return null;
+  if(!Number.isInteger(number)||number<1||number>MAX_PDF_PAGES||sheets.has(number)||!Number.isInteger(sourcePage)||sourcePage<1||sourcePage>MAX_PDF_PAGES)return null;
   const invalid=row['@_invalid'];
   if(invalid!==undefined&&!['true','false','1','0'].includes(String(invalid)))return null;
   sheets.set(number,{number,sourcePage,invalid:invalid==='true'||invalid==='1',complete:String(row.steps??'').split(/\s+/).includes('PAGE')&&Boolean(row.page)});

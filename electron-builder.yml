@@ -12,6 +12,7 @@ files:
   - assets/mark.png
   - src/icons-data.json
   - src/ui-icons.mjs
+  - src/pdf-limits.mjs
   - tests/desktop.cjs
   - tests/audit-c-files.cjs
   - tests/audit-c-workspace.cjs
@@ -36,6 +37,7 @@ files:
   - tests/audit-d34-chord-labels.cjs
   - tests/audit-d34-palette.cjs
   - tests/audit-d35-pdf.cjs
+  - tests/audit-d37-pdf.cjs
   - tests/d36-painted-contrast.cjs
   - tests/audit-d36-cascade.cjs
   - tests/audit-d36-reachability.cjs
@@ -113,5 +115,5 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.14-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.15-Portable.${ext}
   unpackDirName: true

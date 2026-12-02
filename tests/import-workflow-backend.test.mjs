@@ -7,6 +7,7 @@ import {createRequire} from 'node:module';
 import {randomUUID} from 'node:crypto';
 import {zipSync} from 'fflate';
 import {previewMusicPart,resolveMusicPart,searchMusic,inspectEdition,importMusic} from '../src/sources.mjs';
+import {MAX_PDF_BYTES,pdfRecognitionBudgetMs} from '../src/pdf-limits.mjs';
 const require=createRequire(import.meta.url);
 const {createRecognitionProgress}=require('../desktop/recognition-progress.cjs');
 const {createPdfInspector}=require('../desktop/pdf-info.cjs');
@@ -14,6 +15,18 @@ const {createPublicRequests,musicSearchUrl}=require('../desktop/public-requests.
 const bytes=text=>new TextEncoder().encode(text);
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('long PDF ranges get proportionate recognition time and remain cancelable',async()=>{
+  assert.equal(pdfRecognitionBudgetMs(1),360_000);
+  assert.equal(pdfRecognitionBudgetMs(220)-pdfRecognitionBudgetMs(120),100*75_000);
+  assert.throws(()=>pdfRecognitionBudgetMs(501),/aantal gekozen/);
+  let selected;
+  const score=await importMusic({name:'lang.pdf',bytes:bytes('%PDF-test')},{
+    pages:'2-220, 100-150',recognize:async({pages})=>{selected=pages;return {canceled:true};},
+  });
+  assert.deepEqual(selected,Array.from({length:219},(_,index)=>index+2));
+  assert.equal(score,null);
+});
 
 test('recognition events reflect real log steps and pages, sanitize detail, and stop heartbeat after cancellation/completion',()=>{
  const events=[];let clock=1000,pulse,clears=0;
@@ -53,7 +66,7 @@ test('PDF metadata inspection is byte-bounded, content-cached, sanitized, dispos
  assert.equal(info.pageCount,3);assert.equal(info.title,'Titel');assert.equal(info.author,'Auteur naam');assert.equal(info.firstPage.rotation,90);
  info.firstPage.width=1;const same=await inspect({name:'renamed.pdf',bytes:original});assert.equal(same.name,'renamed.pdf');assert.equal(same.firstPage.width,842);
  assert.equal(loaded,1);assert.equal(destroyed,1);assert.equal(original[0],37);
- await assert.rejects(()=>inspect({bytes:new Uint8Array(20*1024*1024+1)}),/20 MB/);
+ await assert.rejects(()=>inspect({bytes:new Uint8Array(MAX_PDF_BYTES+1)}),/96 MB/);
  await assert.rejects(()=>inspect({bytes:bytes('not pdf')}),/geldige PDF/);assert.equal(loaded,1);
  const bad=createPdfInspector({loadDocument:async()=>({numPages:501,async destroy(){destroyed++;}})});
  await assert.rejects(()=>bad({name:'big.pdf',bytes:original}),/500 pagina/);assert.equal(destroyed,2);
@@ -202,8 +215,10 @@ test('actual main recognition handlers emit prepare/recognize/recover/done only 
  assert.equal(children.length,3,'An incomplete music page is never silently skipped.');
  mode='recover';resumed=false;const budgets=timerBudgets.length;
  const recovered=await recognize(event,{name:'piece.pdf',bytes:bytes('%PDF-valid')});
- assert.equal(children.length,5);assert.equal(timerBudgets.length-budgets,1,'Original and resumed export share one six-minute job budget.');
- assert.equal(timerBudgets.at(-1),360000);assert.equal(children[3].signal,children[4].signal);
+ assert.equal(children.length,5);
+ assert.deepEqual(timerBudgets.slice(budgets),[pdfRecognitionBudgetMs(500),pdfRecognitionBudgetMs(2)],
+  'The budget is refined once from the PDF page count and shared by recognition and recovery.');
+ assert.equal(children[3].signal,children[4].signal);
  assert.equal(children[4].args.at(-1).endsWith('.omr'),true);assert.equal(children[4].args[children[4].args.indexOf('-sheets')+1],'2');
  assert.deepEqual(Array.from(recovered.recognition.sourcePages),[2]);assert.deepEqual(Array.from(recovered.recognition.skippedPages),[1]);
  assert.equal(recovered.recognition.partial,true);assert.deepEqual(Array.from(chordPages.at(-1)),[2]);
@@ -217,7 +232,8 @@ test('actual main recognition handlers emit prepare/recognize/recover/done only 
  const writtenTitle=await importMusic({name:'chosen-original.PDF',bytes:bytes('%PDF-valid')},{recognize:async()=>rasterResult});assert.equal(writtenTitle.title,'Actual OCR work title','An actual encoded work/OCR title keeps precedence over the filename.');
  assert.equal(children.length-beforeRaster,3,'One native retry and one export of the same completed book.');
  assert.equal(rasterCalls.length,1);assert.deepEqual(Array.from(rasterCalls[0].pages),[2]);assert.equal(Buffer.from(rasterCalls[0].bytes).toString(),'%PDF-valid');
- assert.equal(timerBudgets.length-beforeTimer,1);assert.ok(children.slice(beforeRaster).every(child=>child.signal===rasterCalls[0].signal));
+ assert.deepEqual(timerBudgets.slice(beforeTimer),[pdfRecognitionBudgetMs(500),pdfRecognitionBudgetMs(2)]);
+ assert.ok(children.slice(beforeRaster).every(child=>child.signal===rasterCalls[0].signal));
  assert.deepEqual(Array.from(rasterResult.recognition.sourcePages),[2]);assert.deepEqual(Array.from(rasterResult.recognition.skippedPages),[1]);assert.deepEqual(Array.from(rasterResult.recognition.rasterizedPages),[2]);
  assert.equal(rasterResult.recognition.partial,true);assert.match(rasterResult.warnings.join(' '),/verliesloze lokale scan/);
  mode='raster-fail';resumed=false;rastered=false;const beforeFailure=children.length;

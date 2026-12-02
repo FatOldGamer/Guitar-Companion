@@ -1,4 +1,5 @@
 import { readPdf, scanCanvasBounds } from '../scan-preview.mjs';
+import { MAX_PDF_BYTES } from '../pdf-limits.mjs';
 import { loadSource, measureSourcePosition, sourceDigest, sourcePageForMeasure } from '../source-review.mjs';
 import { createOriginalMarkers } from './d5-source-markers.mjs';
 
@@ -33,7 +34,7 @@ async function originalBytes({ hash, readSource }) {
   const original = attached ?? (hash ? await loadSource(hash) : null);
   if (!original) return null;
   const bytes = original.bytes;
-  if (!(bytes instanceof Uint8Array) || !bytes.length || bytes.length > 20 * 1024 * 1024) {
+  if (!(bytes instanceof Uint8Array) || !bytes.length || bytes.length > MAX_PDF_BYTES) {
     throw Error('Het bronbestand kan niet worden geopend.');
   }
   if (attached && hash && (await sourceDigest(bytes)) !== hash) {

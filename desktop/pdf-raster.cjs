@@ -4,10 +4,11 @@ const {spawn}=require('node:child_process');
 const fs=require('node:fs/promises');
 const os=require('node:os');
 const path=require('node:path');
-const MAX_BYTES=20*1024*1024,MAX_PGM_BYTES=16_000_000+4096;
+const {MAX_PDF_BYTES,MAX_PDF_MB,MAX_PDF_PAGES}=require('../src/pdf-limits.mjs');
+const MAX_PGM_BYTES=16_000_000+4096;
 const abortError=()=>Object.assign(new Error('Het herstellen van de PDF is geannuleerd.'),{name:'AbortError',code:'ABORT_ERR'});
 const error=(message,code)=>Object.assign(new Error(message),{code});
-const sourcePagesValid=pages=>Array.isArray(pages)&&pages.length>0&&pages.length<=500&&pages.every((page,index)=>page===index+1);
+const sourcePagesValid=pages=>Array.isArray(pages)&&pages.length>0&&pages.length<=MAX_PDF_PAGES&&pages.every((page,index)=>page===index+1);
 async function removeJob(folder){
   if(!folder)return;
   const target=path.resolve(folder),prefix=path.join(path.resolve(os.tmpdir()),'gc-pdf-raster-');
@@ -28,8 +29,8 @@ function createPdfRasterizer({workerPath=path.join(__dirname,'pdf-raster-worker.
   let active=false;
   if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>120000)throw Error('Ongeldige PDF-hersteltijd.');
   return async function rasterizePdf({bytes,pages,runtimeHome,popplerHome,signal}={}){
-    if(!(bytes instanceof Uint8Array)||bytes.length<5||bytes.length>MAX_BYTES||Buffer.from(bytes.subarray(0,5)).toString()!=='%PDF-')throw error('Kies een geldige PDF van maximaal 20 MB.','PDF_RASTER_INPUT');
-    if(!Array.isArray(pages)||!pages.length||pages.length>8||pages.some(page=>!Number.isInteger(page)||page<1||page>500)||new Set(pages).size!==pages.length)throw error('Kies één tot acht verschillende bestaande bronpagina’s voor PDF-herstel.','PDF_RASTER_PAGES');
+    if(!(bytes instanceof Uint8Array)||bytes.length<5||bytes.length>MAX_PDF_BYTES||Buffer.from(bytes.subarray(0,5)).toString()!=='%PDF-')throw error(`Kies een geldige PDF van maximaal ${MAX_PDF_MB} MB.`,'PDF_RASTER_INPUT');
+    if(!Array.isArray(pages)||!pages.length||pages.length>8||pages.some(page=>!Number.isInteger(page)||page<1||page>MAX_PDF_PAGES)||new Set(pages).size!==pages.length)throw error('Kies één tot acht verschillende bestaande bronpagina’s voor PDF-herstel.','PDF_RASTER_PAGES');
     if(signal?.aborted)throw abortError();
     if(active)throw error('Er wordt al een PDF-pagina hersteld. Wacht tot die bewerking klaar is.','PDF_RASTER_BUSY');
     const root=path.resolve(popplerHome||path.join(__dirname,'../.local/poppler')),executable=path.join(root,'Library','bin','pdftoppm.exe');
@@ -75,7 +76,7 @@ function createPdfRasterizer({workerPath=path.join(__dirname,'pdf-raster-worker.
               void(async()=>{const rasters=[];for(const page of requested)rasters.push(await renderPage(page));if(!settled)worker.postMessage({rasters},rasters.map(row=>row.bytes.buffer));})().catch(failure=>finish(failure));return;
             }
             const result=message?.result,output=result?.bytes;
-            if(!planned||!(output instanceof Uint8Array)||output.length<5||output.length>MAX_BYTES||Buffer.from(output.subarray(0,5)).toString()!=='%PDF-'||!sourcePagesValid(result.sourcePages)||JSON.stringify(result.sourcePages)!==JSON.stringify(expectedSourcePages)||JSON.stringify(result.rasterizedPages)!==JSON.stringify(requested)||requested.at(-1)>result.sourcePages.length){finish(error('De herstelde PDF mist betrouwbare bronpaginagegevens.','PDF_RASTER_RESULT'));return;}
+            if(!planned||!(output instanceof Uint8Array)||output.length<5||output.length>MAX_PDF_BYTES||Buffer.from(output.subarray(0,5)).toString()!=='%PDF-'||!sourcePagesValid(result.sourcePages)||JSON.stringify(result.sourcePages)!==JSON.stringify(expectedSourcePages)||JSON.stringify(result.rasterizedPages)!==JSON.stringify(requested)||requested.at(-1)>result.sourcePages.length){finish(error('De herstelde PDF mist betrouwbare bronpaginagegevens.','PDF_RASTER_RESULT'));return;}
             finish(null,{bytes:output,sourcePages:result.sourcePages,rasterizedPages:[...requested]});
           });
         }catch(failure){finish(failure);}

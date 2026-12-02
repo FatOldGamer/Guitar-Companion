@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('guitarist', {
   cancelRequest: data => invoke('cancel-request', data),
   openMusicSearch: data => invoke('open-music-search', data),
   inspectPdf: data => invoke('inspect-pdf', data),
+  cancelPdfLayout: () => invoke('cancel-pdf-layout'),
   recognize: data => invoke('recognize', data),
   onRecognitionProgress: listener => {
     if(typeof listener!=='function')throw new TypeError('Kies een geldige voortgangsontvanger.');

@@ -41,7 +41,11 @@ async function chooseScan(services, file, initialPages = '') {
   const info = await api?.info();
   if (!info?.omr) throw new Error('Lokale notenherkenning is in deze uitvoering niet beschikbaar.');
   if (pdf && typeof file === 'object') {
-    const result = await previewScan(file, { inspectPdf: (data) => api.inspectPdf(data), initialPages });
+    const result = await previewScan(file, {
+      inspectPdf: (data) => api.inspectPdf(data),
+      cancelPdfLayout: () => api.cancelPdfLayout?.(),
+      initialPages,
+    });
     return result ? { recognize: (data) => api.recognize(data), pages: result.pages } : null;
   }
   const decision = await dialog({

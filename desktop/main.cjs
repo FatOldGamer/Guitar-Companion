@@ -24,6 +24,7 @@ const {publicUrl,createPublicRequests,musicSearchUrl}=require('./public-requests
 const publicRequests=createPublicRequests();
 const requestPublic=publicRequests.request;
 const {omrRecoveryPlan,omrIncompletePages,omrCompletedPages}=require('./omr-book.cjs');
+const {MAX_PDF_BYTES,MAX_PDF_PAGES,pdfRecognitionBudgetMs}=require('../src/pdf-limits.mjs');
 
 const entry = path.resolve(__dirname, '../dist/index.html');
 const entryUrl = pathToFileURL(entry).href;
@@ -49,6 +50,7 @@ if (testMode) {
   }
 }
 let win, dirty = false, closeConfirmed = false, closeSaveRequested = false, recognition;
+let pdfLayout;
 const toolWindows=createToolWindows({BrowserWindow,ipcMain,screen,getMainWindow:()=>win,entry,preload:path.join(__dirname,'preload.cjs'),testMode:testMode&&!visibleToolTest});
 const savedOutputs = createSavedOutputs(shell);
 const outputFolders=new Map();
@@ -82,16 +84,17 @@ function fileBytes(value,maximum=limit) {
   return Buffer.from(value);
 }
 
-async function readBounded(filename) {
+async function readBounded(filename,{signal,maximum=/\.(guitarist|json)$/i.test(filename)?projectLimit:/\.pdf$/i.test(filename)?MAX_PDF_BYTES:limit}={}) {
+  signal?.throwIfAborted();
   const handle = await fs.open(filename, 'r');
   try {
     const stat = await handle.stat();
-    const maximum=/\.(guitarist|json)$/i.test(filename)?projectLimit:limit;
     if (!stat.isFile() || stat.size < 1 || stat.size > maximum) throw new Error(`Kies een bestand van maximaal ${maximum/1024/1024} MB.`);
     const bytes = Buffer.alloc(stat.size + 1);
     let offset = 0;
     while (offset < bytes.length) {
-      const { bytesRead } = await handle.read(bytes, offset, bytes.length - offset, offset);
+      signal?.throwIfAborted();
+      const { bytesRead } = await handle.read(bytes, offset, Math.min(1024*1024,bytes.length-offset), offset);
       if (!bytesRead) break;
       offset += bytesRead;
     }
@@ -232,7 +235,8 @@ function omrHome() {
 
 async function recognize({ name, bytes: value, pages }) {
   if (recognition) throw new Error('Er loopt al een herkenning.');
-  const bytes = fileBytes(value), extension = path.extname(name).toLowerCase();
+  const extension = path.extname(name).toLowerCase(), isPdf=extension==='.pdf';
+  const bytes = fileBytes(value,isPdf?MAX_PDF_BYTES:limit);
   const valid = { '.pdf': () => bytes.subarray(0, 5).toString() === '%PDF-', '.png': () => bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])), '.jpg': () => bytes[0] === 255 && bytes[1] === 216, '.jpeg': () => bytes[0] === 255 && bytes[1] === 216, '.tif': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')), '.tiff': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')) };
   if (!owns(valid, extension) || !valid[extension]()) throw new Error('Kies een geldige PDF, PNG, JPG of TIFF.');
   const home = omrHome(), executable = path.join(home, 'Audiveris.exe');
@@ -243,22 +247,28 @@ async function recognize({ name, bytes: value, pages }) {
   }});
   job.progress.update('prepare','Bronbestand en lokale herkenner voorbereiden.');
   const temp = path.resolve(os.tmpdir());
-  let directory,outcome='failed',timeout;
-  timeout = setTimeout(() => job.controller.abort(new Error('Notenherkenning duurde langer dan zes minuten.')), 360000);
+  let directory,outcome='failed';
+  const timeForPages=count=>setTimeout(() => job.controller.abort(new Error(
+    `De herkenner heeft ${count===1?'de gekozen pagina':`de ${count} gekozen pagina’s`} niet binnen de beschikbare tijd afgerond. Probeer een kleiner paginabereik.`
+  )),pdfRecognitionBudgetMs(count));
+  const selection=[...new Set(pages)].sort((a,b)=>a-b);
+  let timeout=timeForPages(isPdf?(selection.length||MAX_PDF_PAGES):1);
   try {
     await fs.access(executable).catch(() => { throw new Error('De lokale Audiveris-bundel ontbreekt.'); });
     job.controller.signal.throwIfAborted();
     let sourcePageCount;
-    if(extension==='.pdf')try{
+    if(isPdf)try{
       const info=await inspectPdf({name,bytes,signal:job.controller.signal,runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined});
       sourcePageCount=info.pageCount;
       job.progress.update('prepare','PDF gecontroleerd. Lokale herkenning wordt gestart.',{pageCount:info.pageCount});
     }catch{job.controller.signal.throwIfAborted();}
     if(sourcePageCount&&pages.some(page=>page>sourcePageCount))throw new Error(`Deze PDF heeft ${sourcePageCount} pagina’s. Kies alleen bestaande bronpagina’s.`);
+    const workload=isPdf?(selection.length||sourcePageCount||MAX_PDF_PAGES):1;
+    clearTimeout(timeout);timeout=timeForPages(workload);
     directory = await fs.mkdtemp(path.join(temp, 'gc-omr-'));
     const output = path.join(directory, 'result'), profile = path.join(directory, 'profile');
     const source = path.join(directory, `score${extension}`);
-    await Promise.all([fs.mkdir(output), fs.mkdir(profile), fs.writeFile(source, bytes)]);
+    await Promise.all([fs.mkdir(output), fs.mkdir(profile), fs.writeFile(source, bytes,{signal:job.controller.signal})]);
     job.controller.signal.throwIfAborted();
     let tail = '', partial = false,rasterRetryNeeded=false;
     async function runAudiveris(input,selected,target){
@@ -266,7 +276,8 @@ async function recognize({ name, bytes: value, pages }) {
       const args=['-batch','-export',...(selected.length?['-sheets',...selected.map(String)]:[]),'-output',target,'--',input];
       try{
       await new Promise((resolve, reject) => {
-        const env = { ...process.env, APPDATA: profile, LOCALAPPDATA: profile, TESSDATA_PREFIX: path.join(home, 'tessdata'), OMP_THREAD_LIMIT: '2', _JAVA_OPTIONS: `-XX:ActiveProcessorCount=2 -Xmx1536m -Duser.home="${profile}"` };
+        const heap=workload<=12?1536:Math.min(3072,1536+64*Math.ceil((workload-12)/8));
+        const env = { ...process.env, APPDATA: profile, LOCALAPPDATA: profile, TESSDATA_PREFIX: path.join(home, 'tessdata'), OMP_THREAD_LIMIT: '2', _JAVA_OPTIONS: `-XX:ActiveProcessorCount=2 -Xmx${heap}m -Duser.home="${profile}"` };
         job.child = spawn(executable, args, { cwd: directory, env, windowsHide: true, signal: job.controller.signal });
         const capture = chunk => {
           const message = tail + chunk.toString();
@@ -284,8 +295,8 @@ async function recognize({ name, bytes: value, pages }) {
       }catch(error){throw job.controller.signal.reason??error;}
       job.controller.signal.throwIfAborted();
     }
-    job.progress.update('recognize','Audiveris herkent de gekozen bronpagina’s. Dit gebeurt lokaal.');
-    await runAudiveris(source,[...new Set(pages)].sort((a,b)=>a-b),output);
+    job.progress.update('recognize','Audiveris herkent de gekozen bronpagina’s. Dit gebeurt lokaal.', {pageCount:workload});
+    await runAudiveris(source,selection,output);
     job.controller.signal.throwIfAborted();
     const recognizedFiles = [],recognizedBooks=[];
     async function collectMusic(folder) {
@@ -302,7 +313,7 @@ async function recognize({ name, bytes: value, pages }) {
       await collectMusic(folder);
       if(recognizedFiles.length||recognizedBooks.length!==1)return;
       const runtimeHome=app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined;
-      const bookBytes=await readBounded(recognizedBooks[0]);
+      const bookBytes=await readBounded(recognizedBooks[0],{signal:job.controller.signal,maximum:MAX_PDF_BYTES});
       recoveryPlan=omrRecoveryPlan(bookBytes,{requestedPages:pages,runtimeHome});
       if(!recoveryPlan)incompletePages=omrIncompletePages(bookBytes,{requestedPages:pages,runtimeHome});
       if(recoveryPlan){
@@ -325,7 +336,7 @@ async function recognize({ name, bytes: value, pages }) {
         popplerHome:app.isPackaged?path.join(process.resourcesPath,'poppler'):path.resolve(__dirname,'../.local/poppler'),signal:job.controller.signal});
       job.controller.signal.throwIfAborted();
       const hybrid=path.join(directory,'retry.pdf'),retryOutput=path.join(directory,'retry-result');
-      await Promise.all([fs.writeFile(hybrid,fileBytes(raster.bytes)),fs.mkdir(retryOutput)]);
+      await Promise.all([fs.writeFile(hybrid,fileBytes(raster.bytes,MAX_PDF_BYTES),{signal:job.controller.signal}),fs.mkdir(retryOutput)]);
       rasterizedPages=[...raster.rasterizedPages];
       rasterSourcePages=[...raster.sourcePages];
       job.progress.update('recognize',`Dezelfde bron wordt opnieuw herkend; alleen bronpagina’s ${rasterizedPages.join(', ')} zijn als verliesloze scan voorbereid.`);
@@ -344,7 +355,7 @@ async function recognize({ name, bytes: value, pages }) {
     if (extension === '.pdf') {
       if(!recoveryPlan&&!rasterizedPages.length&&recognizedFiles.length===1&&recognizedBooks.length===1){
         try {
-          sourcePages=omrCompletedPages(await readBounded(recognizedBooks[0]),{requestedPages:pages,
+          sourcePages=omrCompletedPages(await readBounded(recognizedBooks[0],{signal:job.controller.signal,maximum:MAX_PDF_BYTES}),{requestedPages:pages,
             runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined});
         } catch { job.controller.signal.throwIfAborted(); }
       }
@@ -367,7 +378,8 @@ async function recognize({ name, bytes: value, pages }) {
       }
     }
     job.controller.signal.throwIfAborted();
-    const resultBytes=await readBounded(result);
+    const resultBytes=await readBounded(result,{signal:job.controller.signal});
+    job.controller.signal.throwIfAborted();
     outcome='completed';
     return { name: path.parse(name).name+path.extname(result), bytes: resultBytes, recognition:{ partial:partial||Boolean(recoveryPlan)||Boolean(rasterizedPages.length),jobId:job.progress.jobId,
       ...(sourcePages?.length?{sourcePages}:{}),
@@ -475,7 +487,18 @@ handle('open-music-search',async request=>{
   await shell.openExternal(url);
   return {opened:true,provider:request.provider};
 });
-handle('inspect-pdf',({name,bytes:value})=>inspectPdf({name,bytes:fileBytes(value),runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined}));
+handle('inspect-pdf',async({name,bytes:value,layout})=>{
+  const options={name,bytes:fileBytes(value,MAX_PDF_BYTES),layout,runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined};
+  if(!layout)return inspectPdf(options);
+  pdfLayout?.abort();
+  const controller=new AbortController();pdfLayout=controller;
+  try{return await inspectPdf({...options,signal:controller.signal});}
+  finally{if(pdfLayout===controller)pdfLayout=undefined;}
+});
+handle('cancel-pdf-layout',()=>{
+  if(!pdfLayout)return false;
+  pdfLayout.abort();return true;
+});
 handle('recognize', recognize);
 handle('cancel-recognition', () => {
   if (!recognition || recognition.controller.signal.aborted) return false;

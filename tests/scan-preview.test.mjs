@@ -21,5 +21,7 @@ test('PDF canvas is bounded after actual integer rounding for normal, huge and n
 test('page selection keeps blank-all semantics while rejecting nonexistent or overlong ranges',()=>{
   assert.equal(scanPageRange('',4),'');assert.equal(scanPageRange(' 1-3, 4 ',4),'1-3, 4');
   for(const value of ['0','5','3-2','1-5','1,,2','1.5','1;2'])assert.throws(()=>scanPageRange(value,4));
-  assert.throws(()=>scanPageRange('1-81',100));assert.equal(scanPageRange('1-80',100),'1-80');
+  assert.equal(scanPageRange('2-220, 100-125',220),'2-220, 100-125');
+  assert.equal(scanPageRange('1-500',500),'1-500');
+  assert.throws(()=>scanPageRange('1-501',500));
 });

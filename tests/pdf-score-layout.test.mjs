@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import scoreLayout from '../desktop/pdf-score-layout.cjs';
+
+const ops = {save:10,restore:11,transform:12,stroke:20,fill:22,constructPath:91,paintImageXObject:85};
+const identity = [1,0,0,1,0,0];
+const getRows = (start,count,space) => Array.from({length:count},(_,index)=>start+index*space);
+const paths = (rows) => rows.map(y=>[ops.stroke,[Float32Array.from([0,5,y,1,89,y])]]);
+function page(fnArray,argsArray,items = []) {
+  return {pageNumber:1,getViewport:()=>({width:100,height:300,transform:identity}),
+    getOperatorList:async()=>({fnArray,argsArray}),getTextContent:async()=>({items})};
+}
+
+test('score geometry combines transforms and distinguishes a paired six-line vector staff',async()=>{
+  const drawing = paths([...getRows(5,5,4),...getRows(28,6,4),...getRows(83,5,4)]);
+  const original = page([ops.save,ops.transform,...drawing.map(()=>ops.constructPath),ops.restore],
+    [null,[1,0,0,1,6,34],...drawing,null],
+    [{str:'\uE0A4\uE0A4\uE0A4\uE0A4',transform:[1,0,0,1,23,44]},
+      {str:'B♭7',transform:[1,0,0,1,27,36]}]);
+  const info = await scoreLayout.inspectScorePage(original,ops);
+  assert.deepEqual([info.kind,info.notation,info.staffCount,info.tablatureCount,info.staffSpace,info.musicFont,info.chordSymbols],
+    ['vector','likely',2,1,4,true,1]);
+  assert.deepEqual(info.staves.map(row=>[row.x,row.y,row.lines]),[[.11,.13,5],[.11,.2067,6],[.11,.39,5]]);
+});
+
+test('staff preflight recognizes a raster score with a mild angle and conservatively treats a six-line candidate',async()=>{
+  const original = page([ops.transform,ops.paintImageXObject],[[100,0,0,300,0,0],['scan',400,600]]);
+  const width = 400, height = 600;
+  const data = new Uint8ClampedArray(width*height*4).fill(255);
+  for (const y of [...getRows(135,5,8),...getRows(211,6,8)]) {
+    for (let x=54;x<353;x++) {
+      const i = ((y+Math.round(.018*(x-width/2)))*width+x)*4;
+      data.fill(0,i,i+3);
+    }
+  }
+  const rasterize = async()=>({data,width,height});
+  const info = await scoreLayout.inspectScorePage(original,ops,{rasterize});
+  assert.deepEqual([info.kind,info.notation,info.staffCount,info.tablatureCount,info.tabCandidates,info.otherStaves],
+    ['raster','likely',1,0,1,1]);
+  assert.equal(info.features.skew,.018);
+  assert.equal(info.features.pixelStaves,2);
+  assert.deepEqual(await scoreLayout.inspectScorePage(original,ops,{rasterize,profile:{}}),info);
+});
+
+test('a PDF title without drawn staves and an unanalysed image page stay distinct',async()=>{
+  const text = page([],[],[{str:'SONATE',transform:[1,0,0,1,20,20]}]);
+  const image = page([ops.transform,ops.paintImageXObject],[[100,0,0,300,0,0],['scan',400,600]]);
+  const title = await scoreLayout.inspectScorePage(text,ops);
+  const unknown = await scoreLayout.inspectScorePage(image,ops);
+  assert.deepEqual([title.kind,title.notation,unknown.kind,unknown.notation],['vector','none','raster','unknown']);
+});

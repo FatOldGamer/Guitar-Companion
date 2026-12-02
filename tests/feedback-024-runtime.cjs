@@ -6405,10 +6405,14 @@ function validateBeamMetadata(beams) {
 }
 
 // src/phrase-data.mjs
+var MAX_SLUR_NUMBER = 16;
+function validSlurMark(mark2) {
+  return Boolean(mark2) && Number.isInteger(mark2.number) && mark2.number >= 1 && mark2.number <= MAX_SLUR_NUMBER && (mark2.type === "start" || mark2.type === "stop");
+}
 function validatePhraseData(note, measureCount = 1500) {
   if (Object.hasOwn(note, "playbackMuted") && typeof note.playbackMuted !== "boolean") throw new Error("De bron bevat een ongeldige speelstatus voor een referentienoot.");
   if (Object.hasOwn(note, "omitOnFinalPass") && typeof note.omitOnFinalPass !== "boolean") throw new Error("De bron bevat een ongeldige speelstatus voor de laatste herhaling.");
-  if (Object.hasOwn(note, "slurs") && (!Array.isArray(note.slurs) || note.slurs.length > 12 || note.slurs.some((mark2) => !mark2 || !Number.isInteger(mark2.number) || mark2.number < 1 || mark2.number > 6 || !["start", "stop"].includes(mark2.type)) || new Set(note.slurs.map((mark2) => `${mark2.number}:${mark2.type}`)).size !== note.slurs.length)) throw new Error("De bron bevat een ongeldige fraseringsboog.");
+  if (Object.hasOwn(note, "slurs") && (!Array.isArray(note.slurs) || note.slurs.length > 2 * MAX_SLUR_NUMBER || note.slurs.some((mark2) => !validSlurMark(mark2)) || new Set(note.slurs.map((mark2) => `${mark2.number}:${mark2.type}`)).size !== note.slurs.length)) throw new Error("De bron bevat een ongeldige fraseringsboog.");
   if (Object.hasOwn(note, "openTieStart") && typeof note.openTieStart !== "boolean") throw new Error("De bron bevat een ongeldige open bindboog.");
   if (Object.hasOwn(note, "repeatTieTo") && (!Number.isInteger(note.repeatTieTo) || note.repeatTieTo < 1 || note.repeatTieTo > measureCount)) throw new Error("Het herhalingsdoel van een bindboog moet een bestaande bronmaat zijn.");
   return note;
@@ -26809,9 +26813,13 @@ var big_butter_and_egg_man_default = {
   ]
 };
 
+// src/pdf-limits.mjs
+var MAX_PDF_MB = 96;
+var MAX_PDF_BYTES = MAX_PDF_MB * 1024 * 1024;
+var MAX_SOURCE_REFERENCE_BYTES = 2 * MAX_PDF_BYTES;
+
 // src/source-review.mjs
 var reviewedPages = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, new Map(edition.measures.map((bar) => [String(bar.number), bar.page]))]));
-var MAX_BYTES = 20 * 1024 * 1024;
 
 // src/verified-pdf.mjs
 var editions = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, edition]));
@@ -26821,7 +26829,7 @@ var reviewedCopies = /* @__PURE__ */ new Map([
 ]);
 
 // src/sources.mjs
-var MAX_BYTES2 = 20 * 1024 * 1024;
+var MAX_BYTES = 20 * 1024 * 1024;
 var MAX_BARS2 = 1500;
 var MAX_NOTES = 5e4;
 var MAX_PARTS = 128;
@@ -27028,7 +27036,7 @@ function reconcileWrittenDirections(part, directions, grid, metadataState, warni
   }
 }
 async function xmlTree(input) {
-  if (input.length > MAX_BYTES2) throw new Error("Kies een kleiner MusicXML-bestand.");
+  if (input.length > MAX_BYTES) throw new Error("Kies een kleiner MusicXML-bestand.");
   const text4 = input.replace(/<!DOCTYPE\s+[\w:-]+(?:\s+(?:PUBLIC|SYSTEM)\s+(?:"[^"<>]*"|'[^'<>]*')(?:\s+(?:"[^"<>]*"|'[^'<>]*'))?)?\s*>/gi, "");
   if (/<!DOCTYPE|<!ENTITY/i.test(text4)) throw new Error("Een MusicXML-bestand mag geen eigen documenttype of entiteiten defini\xEBren.");
   const { XMLParser: XMLParser2, XMLValidator: XMLValidator2 } = await Promise.resolve().then(() => (init_fxp(), fxp_exports));
@@ -27225,6 +27233,15 @@ function collectRecognitionNoteIssues(issues, data, pitch2, note) {
     issues.add("Voorteken en ingelezen toonhoogte spreken elkaar tegen. Vergelijk de noot met het origineel.");
   if (note.writtenDuration && !has(data, "time-modification") && Math.abs(note.writtenDuration - note.duration) > 1e-7)
     issues.add("Geschreven nootwaarde en ingelezen duur spreken elkaar tegen. Vergelijk het ritme met het origineel.");
+}
+function readNoteSlurs(notations, recognitionIssues) {
+  const marks = (notations ?? []).filter((row) => row.slur && attrs(row).type !== "continue").map((row) => ({ number: Number(attrs(row).number ?? 1), type: attrs(row).type }));
+  if (!recognitionIssues) return marks;
+  const distinct = new Map(marks.filter(validSlurMark).map((mark2) => [`${mark2.number}:${mark2.type}`, mark2]));
+  if (distinct.size !== marks.length) {
+    recognitionIssues.add("De herkenner gaf een dubbele of ongeldige fraseboog. De noten zijn behouden. Vergelijk de boog met het origineel.");
+  }
+  return [...distinct.values()];
 }
 function markRecognitionMeasures(part, score, timeline, { aligned, singlePart }) {
   const grid = part.measures ?? score.measures;
@@ -27536,7 +27553,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
           }
         }
         expressionState.set(note, { present: expressionRows.length > 0, valid: validExpressionMetadata });
-        const slurs = (notations ?? []).filter((row) => row.slur && attrs(row).type !== "continue").map((row) => ({ number: Number(attrs(row).number ?? 1), type: attrs(row).type }));
+        const slurs = readNoteSlurs(notations, noteIssues);
         if (slurs.length) note.slurs = slurs;
         const phraseRows = (notations ?? []).filter((row) => row["other-notation"] && value(row["other-notation"]).startsWith("guitarist-companion-phrase:"));
         if (phraseRows.length) {

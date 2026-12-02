@@ -131,8 +131,8 @@ test('Dans source header AA B AA, Interlude, CC, CC swingend and Coda performs a
 
 test('source slurs/open curves remain visual and a repeat tie only joins its actual matching return attack',async()=>{
   const source=score();source.performanceOrder=[1,2,3,2,3,4,5];
-  source.parts[0].notes[0].slurs=[{number:1,type:'start'}];
-  source.parts[0].notes[1].slurs=[{number:1,type:'stop'}];
+  source.parts[0].notes[0].slurs=[{number:16,type:'start'}];
+  source.parts[0].notes[1].slurs=[{number:16,type:'stop'}];
   source.parts[0].notes[2]={beat:8,duration:4,midi:61,openTieStart:true,repeatTieTo:2};
   const expected=[[0,4,60],[4,4,61],[8,8,61],[16,4,61],[20,4,63],[24,4,64]];
   assert.deepEqual(sound(performedScoreTiming(source).notes),expected);
@@ -143,7 +143,7 @@ test('source slurs/open curves remain visual and a repeat tie only joins its act
   const different=structuredClone(source);different.parts[0].notes[1].midi=62;
   assert.equal(performedScoreTiming(different).notes.length,7);
   const xml=decode(scoreToXml(source));
-  assert.match(xml,/<slur number="1" type="start"\/>/);
+  assert.match(xml,/<slur number="16" type="start"\/>/);
   assert.match(xml,/<other-notation type="single" print-object="no">guitarist-companion-phrase:/);
   assert.doesNotMatch(xml,/<tie type="start"\/>/);
   const imported=await parseMusicXml(xml);
@@ -156,9 +156,23 @@ test('source slurs/open curves remain visual and a repeat tie only joins its act
 });
 
 test('phrase metadata validates source targets without guessing a missing curve duration',()=>{
-  for(const extra of [{slurs:[{number:7,type:'start'}]},{slurs:[{number:1,type:'continue'}]},{openTieStart:'yes'},{repeatTieTo:0},{repeatTieTo:6}]){
+  for(const extra of [{slurs:[{number:17,type:'start'}]},{slurs:[{number:1,type:'continue'}]},{openTieStart:'yes'},{repeatTieTo:0},{repeatTieTo:6}]){
     const source=score();Object.assign(source.parts[0].notes[0],extra);
     assert.throws(()=>verifyScore(source),/boog|bindboog|herhalingsdoel/i);
     assert.throws(()=>scoreToXml(source),/boog|bindboog|herhalingsdoel/i);
   }
+});
+
+test('scan import preserves notes and valid slurs when Audiveris repeats a closing slur',async()=>{
+  const source=score();
+  source.parts[0].notes[0].slurs=[{number:7,type:'start'}];
+  source.parts[0].notes[1].slurs=[{number:7,type:'stop'}];
+  const stop='<slur number="7" type="stop"/>';
+  const xml=decode(scoreToXml(source)).replace(stop,stop.repeat(2));
+  const imported=await parseMusicXml(xml,{recognizedPdf:true,sourcePages:[2]});
+  assert.deepEqual(imported.parts[0].notes.map(({midi,beat,duration,slurs})=>({midi,beat,duration,slurs})),
+    source.parts[0].notes.map(({midi,beat,duration,slurs})=>({midi,beat,duration,slurs})));
+  assert.equal(imported.measures[1].sourcePage,2);
+  assert.match(imported.measures[1].reviewReason,/dubbele of ongeldige fraseboog/u);
+  await assert.rejects(parseMusicXml(xml),/ongeldige fraseringsboog/u);
 });

@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd36-ui')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd36-ui', 'd37-pdf')]
     [string[]] $Case,
     [string] $ColourPlan,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
@@ -145,6 +145,7 @@ $routes = @{
     'd33-leesbaarheid' = @{ arguments = @('--accept-audit-d33-reading'); reports = @('d33-leesbaarheid.json') }
     'd34-kleurmeting' = @{ arguments = @('--accept-audit-d34-palette'); reports = @('d34-kleurmeting.json') }
     'd36-ui' = @{ arguments = @('--accept-audit-d34-palette','--d36-painted-contrast','--d36-require-readable'); reports = @('d34-kleurmeting.json','d36-werkelijk-contrast.json','d36-bereikbaarheid.json') }
+    'd37-pdf' = @{ arguments = @('--accept-audit-d37-pdf'); reports = @('audit-d37-pdf.json') }
 }
 
 if ($ColourPlan) {
@@ -165,17 +166,19 @@ $versions = @{
     'Guitarist-Companion-0.6d.12-Portable.exe' = @('0.6d.12','0.6.0-d.12')
     'Guitarist-Companion-0.6d.13-Portable.exe' = @('0.6d.13','0.6.0-d.13')
     'Guitarist-Companion-0.6d.14-Portable.exe' = @('0.6d.14','0.6.0-d.14')
+    'Guitarist-Companion-0.6d.15-Portable.exe' = @('0.6d.15','0.6.0-d.15')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
     $Case = @('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel')
     if ($versions[0] -ne '0.6d.11-stap-0') { $Case += @('genre', 'bouwstenen', 'repertoire') }
-    if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14') { $Case += @('d31-layout','d32-chords') }
-    if ($versions[0] -in '0.6d.13','0.6d.14') { $Case += @('d33-leesbaarheid','d34-kleurmeting') }
-    if ($versions[0] -eq '0.6d.14' -and $env:GC_D36_PREVIOUS_COLOUR -and $env:GC_D36_REACHABILITY_INPUT) { $Case += 'd36-ui' }
+    if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15') { $Case += @('d31-layout','d32-chords') }
+    if ($versions[0] -in '0.6d.13','0.6d.14','0.6d.15') { $Case += @('d33-leesbaarheid','d34-kleurmeting') }
+    if ($versions[0] -in '0.6d.14','0.6d.15' -and $env:GC_D36_PREVIOUS_COLOUR -and $env:GC_D36_REACHABILITY_INPUT) { $Case += 'd36-ui' }
+    if ($versions[0] -eq '0.6d.15' -and $env:GC_D37_PDF_LARGE -and $env:GC_D37_PDF_EXPORT -and $env:GC_D37_PDF_EXPORT_PAGE) { $Case += 'd37-pdf' }
 }
-if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14') { $routes.style.arguments += '--d31-fixed-viewport' }
-if ($versions[0] -eq '0.6d.14') { $routes.'d32-chords'.arguments += '--d36-locks' }
+if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15') { $routes.style.arguments += '--d31-fixed-viewport' }
+if ($versions[0] -in '0.6d.14','0.6d.15') { $routes.'d32-chords'.arguments += '--d36-locks' }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'
