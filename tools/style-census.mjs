@@ -41,7 +41,9 @@ export function census(styles) {
         const color = normalizeColor(value);
         colors.add(color);
         if (color.startsWith('#')) hex.add(color);
-        if (file !== 'styles/tokens.css') literalLocations.push({ file, line: decl.source.start.line, value });
+        const centralVariable = file === 'styles/tokens.css' ||
+          (file === 'styles/colour-roles.css' && decl.prop.startsWith('--ui-colour-'));
+        if (!centralVariable) literalLocations.push({ file, line: decl.source.start.line, value });
       }
       for (const [, ref] of decl.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
         variables.add(ref);

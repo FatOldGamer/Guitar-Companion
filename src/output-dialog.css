@@ -5,9 +5,9 @@
     max-height: calc(100dvh - 38px);
     margin: auto;
     padding: 0;
-    border: 1px solid var(--palette-a9bfd3);
+    border: 1px solid var(--ui-colour-border-131);
     background: var(--sheet-white);
-    color: var(--palette-203c5a);
+    color: var(--ui-colour-text-123);
     overflow: hidden;
   }
   .score-export form { display: grid; grid-template-rows: auto minmax(0,1fr) auto; max-height: inherit; }
@@ -20,24 +20,24 @@
     padding: var(--space-8) var(--space-16);
     background: var(--sheet-white);
   }
-  .score-export .score-export-head { border-bottom: 1px solid var(--palette-d6e2eb); }
+  .score-export .score-export-head { border-bottom: 1px solid var(--ui-colour-border-231); }
   .score-export .score-export-head h2 { margin: 0; }
   .score-export [data-output-close] { min-width: 32px; min-height: 32px; padding: var(--space-4); }
   .score-export .score-export-body { display: grid; grid-template-columns: minmax(245px,.88fr) minmax(0,1.12fr); min-height: 0; overflow: auto; }
   .score-export .score-export-body:has(>[data-output-preview][hidden]) { grid-template-columns: 1fr; }
   .score-export-options { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-12) var(--space-16); }
   .score-export-options > label { font-weight: 700; margin-top: var(--space-4); }
-  .score-export-options > p { margin: 0 0 var(--space-4); color: var(--palette-294f72); font-size: var(--type-13); }
-  .score-export-options :is(select,input[type="text"]) { width: 100%; border-color: var(--palette-a9bfd3); background: var(--sheet-white); }
-  .score-export-options fieldset { margin: var(--space-4) 0; padding: var(--space-4) var(--space-8); border-color: var(--palette-b9d1e6); border-radius: var(--radius-4); }
+  .score-export-options > p { margin: 0 0 var(--space-4); color: var(--ui-colour-text-223); font-size: var(--type-13); }
+  .score-export-options :is(select,input[type="text"]) { width: 100%; border-color: var(--ui-colour-control-border); background: var(--sheet-white); }
+  .score-export-options fieldset { margin: var(--space-4) 0; padding: var(--space-4) var(--space-8); border-color: var(--ui-colour-border-131); border-radius: var(--radius-4); }
   .score-export-options fieldset legend { font-weight: 700; }
   .score-export-options fieldset label { display: block; margin: var(--space-4) 0; }
   .score-export-options input[type="radio"] { width: auto; min-height: unset; margin: 0; }
   .score-export-range input { display: block; margin-top: var(--space-4); }
   .score-export-layout { display: grid; gap: var(--space-4); padding-block: var(--space-4); font-size: var(--type-13); }
-  .score-export-layout button { justify-self: start; min-height: 32px; padding: 2px var(--space-8); color: var(--palette-194d7a); }
-  .score-export output { padding: var(--space-8); border: 1px solid var(--palette-d6e2eb); border-radius: var(--radius-4); background: var(--palette-e9f3fb); font-size: var(--type-13); overflow-wrap: anywhere; }
-  .score-export .score-export-preview { display: flex; min-width: 0; flex-direction: column; padding: var(--space-8); background: var(--palette-e9f3fb); border-left: 1px solid var(--palette-d6e2eb); }
+  .score-export-layout button { justify-self: start; min-height: 32px; padding: 2px var(--space-8); color: var(--ui-colour-text-323); }
+  .score-export output { padding: var(--space-8); border: 1px solid var(--ui-colour-border-231); border-radius: var(--radius-4); background: var(--ui-colour-elevated); font-size: var(--type-13); overflow-wrap: anywhere; }
+  .score-export .score-export-preview { display: flex; min-width: 0; flex-direction: column; padding: var(--space-8); background: var(--ui-colour-elevated); border-left: 1px solid var(--ui-colour-border-231); }
   .score-export .score-export-page-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
   .score-export-page-nav .button { min-width: 30px; min-height: 32px; padding: 0 var(--space-4); }
   .score-export-page {
@@ -48,21 +48,21 @@
     font-size: var(--type-12);
     overflow: hidden;
   }
-  .score-export-page canvas { max-width: 100%; max-height: min(440px,55vh); aspect-ratio: auto; object-fit: contain; box-shadow: 0 3px 8px var(--palette-16283824); }
+  .score-export-page canvas { max-width: 100%; max-height: min(440px,55vh); aspect-ratio: auto; object-fit: contain; box-shadow: 0 1px 5px var(--ui-colour-shadow-1); }
   .score-export-page > .paper { zoom: .42; }
-  .score-export .score-export-footer { border-top: 1px solid var(--palette-b9d1e6); }
+  .score-export .score-export-footer { border-top: 1px solid var(--ui-colour-border-131); }
   .score-export-footer p { flex: 1 1 160px; margin: 0; font-size: var(--type-13); }
-  .score-export-footer p[role="alert"] { color: var(--palette-8c3227); }
+  .score-export-footer p[role="alert"] { color: var(--ui-colour-text-222); }
   .score-export-footer > div { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .score-export .score-export-footer .primary { background: var(--palette-22578f); color: var(--sheet-white); border-color: var(--palette-22578f); }
-  .score-export :focus-visible { outline: 2px solid var(--palette-22578f); outline-offset: 2px; }
+  .score-export .score-export-footer .primary { background: var(--ui-colour-elevated); color: var(--sheet-white); border-color: var(--ui-colour-border-321); }
+  .score-export :focus-visible { outline: 2px solid var(--ui-colour-focus); outline-offset: 2px; }
   .companion-shell > #import-failure { flex: 0 0 auto; max-height: none; margin-block: var(--space-4); }
   .import-error { overflow: visible; }
   #import-failure > div:first-child { flex: 1 1 26rem; min-width: 0; }
-  #import-failure [data-import-cause] { color: var(--palette-66351e); overflow-wrap: anywhere; }
+  #import-failure [data-import-cause] { color: var(--ui-colour-text-122); overflow-wrap: anywhere; }
   @media(width <= 560px){
     .score-export .score-export-body { grid-template-columns: 1fr; }
-    .score-export .score-export-preview { border-left: 0; border-top: 1px solid var(--palette-d6e2eb); }
+    .score-export .score-export-preview { border-left: 0; border-top: 1px solid var(--ui-colour-border-231); }
   }
 }
 @media print {

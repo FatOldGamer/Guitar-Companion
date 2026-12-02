@@ -32,6 +32,9 @@ files:
   - tests/audit-d29-tools.cjs
   - tests/audit-d31-layout.cjs
   - tests/audit-d32-chords.cjs
+  - tests/audit-d33-reading.cjs
+  - tests/audit-d34-chord-labels.cjs
+  - tests/audit-d34-palette.cjs
   - tests/audit-d30-genre.cjs
   - tests/audit-op14-style.cjs
   - tests/audit-op7-op8.cjs
@@ -105,5 +108,5 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.12-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.13-Portable.${ext}
   unpackDirName: true

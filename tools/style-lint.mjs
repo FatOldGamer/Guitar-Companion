@@ -9,7 +9,7 @@ const migrationBudget = Object.freeze({ ...styleGoals, hex: 296 });
 export function styleProblems(measurements, strict = false) {
   const limits = strict ? styleGoals : migrationBudget;
   const problems = measurements.literalLocations.map(({ file, line, value }) =>
-    `${file}:${line} — ${value} hoort in styles/tokens.css.`);
+    `${file}:${line} — ${value} hoort in de gedeelde stijltokens.`);
   for (const { file, line } of measurements.importantLocations) {
     if (file !== 'styles/utilities.css') problems.push(`${file}:${line} — !important hoort in styles/utilities.css.`);
   }

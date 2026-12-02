@@ -1,4 +1,5 @@
-import { chordChangesOnlyEnabled, chordChangesOnlyLabel } from '../chord-display.mjs';
+import { chordChangesOnlyEnabled, chordReminderLabels } from '../chord-display.mjs';
+import { chordDisplayOptions } from './chord-display-options.mjs';
 import {
   dimensionMark,
   gripDisplayExample,
@@ -110,7 +111,7 @@ function renderStyle(settings, { check, field, select }, styles) {
       ],
       gripDisplayExample,
     )}
-    ${check(chordChangesOnlyLabel, 'chordsOnChangeOnly', chordChangesOnlyEnabled(settings))}
+    ${chordDisplayOptions(settings, check)}
     ${visual(
       'Greep bij akkoord',
       'chordGripPlacement',
@@ -133,7 +134,7 @@ function renderStyle(settings, { check, field, select }, styles) {
   </form>`;
 }
 
-export function sheetStyleChanges(settings, read, changesOnly) {
+export function sheetStyleChanges(settings, read, changesOnly, reminders = {}) {
   const names = [
     'sheetStyle',
     'orientation',
@@ -154,6 +155,10 @@ export function sheetStyleChanges(settings, read, changesOnly) {
     chordGripPlacement: settings.chordGripPlacement ?? 'below',
   };
   if (changesOnly !== chordChangesOnlyEnabled(settings)) values.chordsOnChangeOnly = changesOnly;
+  for (const [name] of chordReminderLabels) {
+    if (typeof reminders[name] === 'boolean' && reminders[name] !== (settings[name] === true))
+      values[name] = reminders[name];
+  }
   return Object.keys(values).some((name) => values[name] !== current[name]) ? values : null;
 }
 
@@ -169,10 +174,17 @@ export function createSheetAppearance({ readSettings, readPreview, refresh, setO
   }
 
   function applySheetStyle(form) {
+    const reminders = Object.fromEntries(
+      chordReminderLabels.flatMap(([name]) => {
+        const field = form.elements[name];
+        return field && !field.disabled ? [[name, field.checked]] : [];
+      }),
+    );
     const values = sheetStyleChanges(
       readSettings(),
       (name) => widgets.get(form, name),
       form.elements.chordsOnChangeOnly.checked,
+      reminders,
     );
     if (!values) return;
     const focus = activeLayoutControl();

@@ -516,6 +516,14 @@ test('line planning reserves room for the clef and key once per row, including a
   assert.throws(()=>planLines(bars,{...settings,availableWidth:45}),/Maat 1 past niet/);
 });
 
+test('page planning charges the larger opening row only at a physical page start', () => {
+  const lines=Array.from({length:5},(_,first)=>({first}));
+  const settings={availableHeight:8,rowHeights:[2,2,2,2,2],gap:1};
+  assert.deepEqual(planPages(lines,settings).pages.map(({firstRow,count,used})=>[firstRow,count,used]),[[0,3,8],[3,2,5]]);
+  assert.deepEqual(planPages(lines,{...settings,openingRowHeights:[2,4,4,6,4]}).pages.map(({firstRow,count,used})=>[firstRow,count,used]),
+    [[0,3,8],[3,1,6],[4,1,4]]);
+});
+
 test('a manual line break preserves the bar order and only an explicit count can exceed the usual width', () => {
   const bars = Array.from({length:12}, (_, index) => measure(index));
   const settings = {

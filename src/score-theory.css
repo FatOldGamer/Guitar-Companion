@@ -11,19 +11,19 @@
   }
   .score-theory-key,.score-theory-degree {
     padding: 1px var(--space-4);
-    border: 1px solid var(--palette-a9bfd3);
+    border: 1px solid var(--ui-colour-theory-key-border,var(--palette-a9bfd3));
     border-radius: var(--radius-4);
-    color: var(--palette-203449);
-    background: var(--palette-e9f3fb);
+    color: var(--ui-colour-theory-key,var(--palette-203449));
+    background: var(--ui-colour-theory-key-surface,var(--palette-e9f3fb));
     white-space: nowrap;
     font: inherit;
   }
   button.score-theory-degree { cursor: pointer; min-height: 18px; }
-  button.score-theory-degree:hover { border-color: var(--palette-2d5e89); }
-  button.score-theory-degree:focus-visible { outline: 2px solid var(--palette-286f9f); outline-offset: 1px; }
-  .score-theory-key { border-color: var(--palette-ac9fca); color: var(--palette-4a2d68); background: var(--palette-e9f3fb); }
-  .score-theory-degree[data-secondary] { border-color: var(--palette-a88a47); color: var(--palette-604414); background: var(--palette-f8e9ce); }
-  .score-theory-degree[data-cadence] { border-color: var(--palette-81a78b); color: var(--palette-244e35); background: var(--palette-e4eee7); }
+  button.score-theory-degree:hover { border-color: var(--ui-colour-border-321,var(--palette-2d5e89)); }
+  button.score-theory-degree:focus-visible { outline: 2px solid var(--ui-colour-focus,var(--palette-286f9f)); outline-offset: 1px; }
+  .score-theory-key { border-color: var(--ui-colour-theory-key-border,var(--palette-ac9fca)); color: var(--ui-colour-theory-key,var(--palette-4a2d68)); background: var(--ui-colour-theory-key-surface,var(--palette-e9f3fb)); }
+  .score-theory-degree[data-secondary] { border-color: var(--ui-colour-theory-secondary-border,var(--palette-a88a47)); color: var(--ui-colour-theory-secondary,var(--palette-604414)); background: var(--ui-colour-theory-secondary-surface,var(--palette-f8e9ce)); }
+  .score-theory-degree[data-cadence] { border-color: var(--ui-colour-theory-cadence-border,var(--palette-81a78b)); color: var(--ui-colour-theory-cadence,var(--palette-244e35)); background: var(--ui-colour-theory-cadence-surface,var(--palette-e4eee7)); }
 
   .score-theory-dialog.modal {
     width: min(34rem,calc(100vw - 32px));
@@ -54,10 +54,10 @@
     min-width: 24px;
     padding: var(--space-4) var(--space-4);
     text-align: center;
-    border: 1px solid var(--palette-a9bfd3);
+    border: 1px solid var(--ui-colour-border-131,var(--palette-a9bfd3));
     border-radius: var(--radius-4);
   }
-  .score-theory-tones span[data-current] { color: var(--palette-203449); background: var(--palette-e9f3fb); border-color: var(--palette-6490a9); }
+  .score-theory-tones span[data-current] { color: var(--ui-colour-theory-ink,var(--palette-203449)); background: var(--ui-colour-theory-surface,var(--palette-e9f3fb)); border-color: var(--ui-colour-border-331,var(--palette-6490a9)); }
   .score-theory-tones small { font-size: var(--type-12); }
   .score-theory-glossary dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4) var(--space-12); }
   .score-theory-glossary dt { font-weight: 700; }
@@ -65,9 +65,9 @@
   .score-theory-dialog > footer { justify-content: flex-end; margin-top: var(--space-12); }
   .harmony-dialog-header > .tool-actions { max-width: 100%; }
   .harmony-learning-level { display: grid; min-width: 0; gap: 2px; font-size: var(--type-12); }
-  .harmony-learning-level select { border: 1px solid var(--palette-8bb1d4); border-radius: var(--radius-4); background: var(--app-surface,var(--sheet-white)); color: inherit; }
+  .harmony-learning-level select { border: 1px solid var(--ui-colour-control-border,var(--palette-8bb1d4)); border-radius: var(--radius-4); background: var(--app-surface,var(--sheet-white)); color: inherit; }
   .harmony-selection-reason { margin: var(--space-4) 0; font-size: var(--type-13); }
-  .harmony-dialog [aria-disabled=true] { border-color: var(--palette-bcc7d0); color: var(--palette-526b7d); background: var(--palette-e9f3fb); cursor: help; }
+  .harmony-dialog [aria-disabled=true] { border-color: var(--ui-colour-border-131,var(--palette-bcc7d0)); color: var(--ui-colour-text-223,var(--palette-526b7d)); background: var(--ui-colour-panel,var(--palette-e9f3fb)); cursor: help; }
 }
 
 @media screen {

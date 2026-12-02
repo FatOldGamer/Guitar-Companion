@@ -232,4 +232,4 @@ async function runAuditD29Tools({ win, app, dialog, output }) {
   }
 }
 
-module.exports = { runAuditD29Tools };
+module.exports = { runAuditD29Tools, configuration, openTool, prepare, tools };

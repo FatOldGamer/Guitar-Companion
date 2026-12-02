@@ -1,7 +1,7 @@
 @media screen {
  .companion-shell .ribbon-tabs {display:grid;grid-template-columns:repeat(var(--tab-count,6),minmax(0,1fr));gap:0;width:100%;box-sizing:border-box;align-items:stretch;}
  .companion-shell .ribbon-tabs .ribbon-tab {margin:0;display:flex;align-items:center;justify-content:center;min-width:0;padding:var(--space-8) var(--space-4);border-radius:0;border-bottom:3px solid transparent;}
- .companion-shell .ribbon-tabs .ribbon-tab[aria-selected=true] {border-bottom-color:var(--palette-306dac);}
+ .companion-shell .ribbon-tabs .ribbon-tab[aria-selected=true] {border-bottom-color:var(--ui-colour-selection-outline);}
  .companion-shell .ribbon-action-groups {gap:var(--space-4);}
  .companion-shell .ribbon-tool-group {min-width:100px;position:relative;}
  .palette-search {width:100%;margin:0 0 var(--space-12);}
@@ -13,23 +13,23 @@
  .tool-pane-actions {display:flex;gap:var(--space-4);align-items:center;}
  .companion-shell #tool-panel>.inspector-heading {justify-content:space-between;}
  .tool-window-list {display:grid;gap:var(--space-8);}
- .tool-window-row {display:flex;align-items:center;gap:var(--space-4);padding:var(--space-8);border:1px solid var(--palette-d6e2eb);border-radius:var(--radius-8);}
+ .tool-window-row {display:flex;align-items:center;gap:var(--space-4);padding:var(--space-8);border:1px solid var(--ui-colour-border-231);border-radius:var(--radius-8);}
  .tool-window-row>strong {flex:1;}
- .tool-window-state {font-size:var(--type-11);color:var(--palette-607a91);}
+ .tool-window-state {font-size:var(--type-11);color:var(--ui-colour-text-223);}
  .dock-place-choices {display:flex;gap:var(--space-4);}
- .dock-drop-zone {position:fixed;z-index:10000;border:3px dashed var(--palette-2f7cb4);background:var(--palette-e3effbdc);display:flex;align-items:center;justify-content:center;color:var(--palette-22578f);font-weight:700;pointer-events:all;border-radius:var(--radius-8);}
- .detached-ribbon-notice {display:flex;align-items:center;gap:var(--space-8);font-size:var(--type-12);color:var(--palette-527696);padding:var(--space-4) var(--space-8);}
+ .dock-drop-zone {position:fixed;z-index:10000;border:3px dashed var(--ui-colour-border-311);background:var(--ui-colour-elevated);display:flex;align-items:center;justify-content:center;color:var(--ui-colour-text-323);font-weight:700;pointer-events:all;border-radius:var(--radius-8);}
+ .detached-ribbon-notice {display:flex;align-items:center;gap:var(--space-8);font-size:var(--type-12);color:var(--ui-colour-text-223);padding:var(--space-4) var(--space-8);}
  .native-tool-window {height:100vh;overflow:hidden;background:var(--sheet-white);font-family:'DM Sans Variable',Arial,sans-serif;}
  .native-tool-window .tool-window-shell {flex-direction:column;height:100vh;}
- .tool-window-header {display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);background:var(--palette-e9f3fb);border-bottom:1px solid var(--palette-d6e2eb);flex:none;}
+ .tool-window-header {display:flex;align-items:center;gap:var(--space-8);padding:var(--space-8) var(--space-12);background:var(--ui-colour-panel);border-bottom:1px solid var(--ui-colour-border-231);flex:none;}
  #tool-title {flex:1;}
  #tool-drag {font-size:var(--type-24);cursor:grab;line-height:1;}
- .tool-window-header button {background:white;border:1px solid var(--palette-d6e2eb);border-radius:var(--radius-4);padding:var(--space-4) var(--space-8);color:var(--palette-2d5e89);cursor:pointer;}
- #tool-status {font-size:var(--type-12);color:var(--palette-527696);padding:var(--space-4) var(--space-12);margin:0;min-height:16px;flex:none;}
+ .tool-window-header button {background:var(--ui-colour-panel);border:1px solid var(--ui-colour-control-border);border-radius:var(--radius-4);padding:var(--space-4) var(--space-8);color:var(--ui-colour-text-323);cursor:pointer;}
+ #tool-status {font-size:var(--type-12);color:var(--ui-colour-text-223);padding:var(--space-4) var(--space-12);margin:0;min-height:16px;flex:none;}
  #tool-content {min-height:0;flex:1;overflow:auto;padding:var(--space-8);}
  #tool-content[aria-busy=true] {opacity:.8;}
  #tool-content[inert] {opacity:.5;}
- .native-tool-window .tool-ribbon {padding:var(--space-4);border-bottom:1px solid var(--palette-d6e2eb);}
+ .native-tool-window .tool-ribbon {padding:var(--space-4);border-bottom:1px solid var(--ui-colour-border-231);}
  .native-tool-window .ribbon-action-groups {display:grid;grid-template-columns:minmax(0,1fr);gap:0;}
  .native-tool-window .tool-properties .inspector-heading {display:none;}
  .native-tool-window .inspector-body {padding:var(--space-16) var(--space-4);}
@@ -39,7 +39,7 @@
  @media(width <= 970px){.companion-shell .ribbon-tab>span{font-size:var(--type-11);}.companion-shell .ribbon-tab .ui-icon{width:15px;height:15px;}.companion-shell .ribbon-action-groups{gap:2px;}.companion-shell .ribbon-tool-group{min-width:85px;}}
  .companion-shell:not([data-station]) .workspace-body>.workspace-tools {min-width:0;}
  .companion-shell:not([data-station]) .workspace-body>#music-sheet {min-width:0;}
- #workspace .ribbon-properties {border:0;border-top:1px solid var(--palette-d6e2eb);border-radius:0;min-width:0;overflow:hidden;background:var(--sheet-white);}
+ #workspace .ribbon-properties {border:0;border-top:1px solid var(--ui-colour-border-231);border-radius:0;min-width:0;overflow:hidden;background:var(--sheet-white);}
  #workspace .ribbon-properties>.inspector-heading {display:none;}
  #workspace .ribbon-properties>.inspector-body {padding:var(--space-8) var(--space-12);max-height:175px;overflow:auto;scrollbar-gutter:stable;}
  #workspace .workspace-body[data-ribbon-expanded] .ribbon-properties>.inspector-body {max-height:min(370px,45vh);}
@@ -53,7 +53,7 @@
  #workspace .ribbon-properties .inspector-section h3 {font-size:var(--type-12);margin:0 0 var(--space-8);}
  #workspace .ribbon-properties .practice-instrument-selector {display:flex;flex-direction:column;gap:var(--space-4);min-width:260px;max-width:320px;flex:none;}
  #workspace .practice-instrument-selector .field {min-width:240px;max-width:320px;}
- #workspace .practice-instrument-selector .hint {font-size:var(--type-11);margin:0;color:var(--palette-607a91);}
+ #workspace .practice-instrument-selector .hint {font-size:var(--type-11);margin:0;color:var(--ui-colour-text-muted);}
  #workspace .ribbon-properties #practice-form>.tool-actions {display:flex;align-items:center;gap:var(--space-4);}
  #workspace .ribbon-properties .tool-window-list {display:flex;flex-wrap:wrap;gap:var(--space-8);}
  #workspace .ribbon-properties .tool-window-row {min-width:240px;}

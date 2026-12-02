@@ -6,7 +6,7 @@
     min-width: 0;
     margin: 0 0 var(--space-12);
     padding: var(--space-8) var(--space-12) var(--space-12);
-    border: 1px solid var(--palette-b9d1e6);
+    border: 1px solid var(--ui-colour-border-131);
     border-radius: var(--radius-8);
   }
   :is(.gc-part-fields, .gc-new-score-fields) legend { font-weight: 720; padding-inline: var(--space-4); }
@@ -29,8 +29,8 @@
   .gc-example-tools .field { margin: 0; }
   .gc-first-note {
     background: var(--interface-panel, var(--sheet-white));
-    color: var(--interface-text, var(--palette-203449));
-    border: 1px solid var(--interface-border, var(--palette-a9bfd3));
+    color: var(--interface-text, var(--ui-colour-text-123));
+    border: 1px solid var(--interface-border, var(--ui-colour-border-131));
     border-radius: var(--radius-8);
     padding: var(--space-8) var(--space-12);
     margin: var(--space-8) auto 0;
@@ -48,7 +48,7 @@
   .composer-editor .custom-meter input { width: 100%; min-width: 0; }
   .composer-editor .builder-event-function { display: block; text-align: center; min-height: 1.3em; font-weight: 680; font-size: var(--type-12); }
   .composer-score-shell .music-entry { padding-block-start: var(--space-16); }
-  .companion-shell.composer-score-shell .builder-bottom { background: var(--interface-panel, var(--sheet-white)); color: var(--interface-text, inherit); border: 1px solid var(--interface-border, var(--palette-bcc7d0)); border-radius: var(--radius-8); padding: var(--space-4) var(--space-8); }
+  .companion-shell.composer-score-shell .builder-bottom { background: var(--interface-panel, var(--sheet-white)); color: var(--interface-text, inherit); border: 1px solid var(--interface-border, var(--ui-colour-border-131)); border-radius: var(--radius-8); padding: var(--space-4) var(--space-8); }
   @media (width <= 760px) {
     .gc-new-score-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

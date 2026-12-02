@@ -14,7 +14,7 @@ import {instrumentDefinition} from './instruments.mjs';
 import {defaultNoteEntryPitch,percussionEntryDisplay} from './note-entry.mjs';
 import {scoreInWrittenPitch,writtenInterval} from './written-part.mjs';
 import {sheetSizeRatio} from './sheet-sizes.mjs';
-import {chordChangesOnlyEnabled} from './chord-display.mjs';
+import {chordChangesOnlyEnabled,chordReminderScope,indexChordDisplay} from './chord-display.mjs';
 import {defaultStaffClef,legacyMeasureClef,staffClefAnnotation,staffClefType,staffCount,staffMiddlePitch,showStaffClef,withStaffClefEdits} from './staff-clefs.mjs';
 
 const EPS = 1e-6;
@@ -956,31 +956,37 @@ function sizeMarkRow(row, chords, scale, gripBand = 0) {
   row.style.cssText = `position:relative;height:${(chords ? 24 : 16) * scale + gripBand}px;min-height:0;padding:0`;
 }
 
+function markChordSymbol(marker, mark, selectable) {
+  marker.dataset.chordSymbol = mark.symbol;
+  if (mark.reminder) marker.dataset.chordReminder = mark.carried ? 'held' : 'onset';
+  if (selectable) {
+    marker.type = 'button';
+    marker.dataset.chordBeat = mark.beat;
+    if (mark.editId) marker.dataset.chordId = mark.editId;
+  } else {
+    marker.dataset.renderChordBeat = mark.beat;
+    if (mark.editId) marker.dataset.renderChordId = mark.editId;
+    marker.style.pointerEvents = 'none';
+  }
+  marker.setAttribute('aria-label',`Akkoord ${mark.symbol}`);
+}
+
 function positionMarks(row, marks, anchors, width, chords, scale, theme, gripLayout, editable = false) {
   const { band = 0, placement, width:gripWidth } = gripLayout ?? {};
   let occupied = 2, reserved = spacingWidth(marks) - 5;
   sizeMarkRow(row,chords,scale,band);
   if (band) row.dataset.gripPlacement = placement;
   for (const mark of marks) {
-    const marker = element(chords && editable===true ? 'button' : 'span',chords ? 'chord-symbol' : 'technique-mark',mark.label);
+    const selectable = chords && editable===true && !mark.carried;
+    const marker = element(selectable ? 'button' : 'span',chords ? 'chord-symbol' : 'technique-mark',mark.label);
     const anchor = anchorAt(mark.beat, anchors);
     const left = Math.max(occupied, Math.min(width - 2 - reserved, Math.round(anchor) - 3));
     const top = placement === 'above' ? band : 0;
     marker.style.cssText = `position:absolute;left:${left}px;width:${mark.width}px;top:${top}px;white-space:nowrap;text-align:${mark.grip ? 'center' : 'left'};font:${chords ? chordFont(scale,theme) : techFont(scale,theme)};min-height:0`;
     marker.dataset.size = chords ? 'chordSize' : 'techniqueSize';
     marker.dataset.onsetX = anchor.toFixed(2);
-    if (chords) {
-      marker.dataset.chordSymbol = mark.symbol;
-      if(editable===true){
-        marker.type = 'button';marker.dataset.chordBeat = mark.beat;
-        if (mark.editId) marker.dataset.chordId = mark.editId;
-      }else{
-        marker.dataset.renderChordBeat=mark.beat;
-        if(mark.editId)marker.dataset.renderChordId=mark.editId;
-        marker.style.pointerEvents='none';
-      }
-      marker.setAttribute('aria-label',`Akkoord ${mark.symbol}`);
-    } else marker.dataset.techniqueBeat = mark.beat;
+    if (chords) markChordSymbol(marker,mark,selectable);
+    else marker.dataset.techniqueBeat = mark.beat;
     row.append(marker);
     if (mark.grip && band) {
       const diagram = chordGrip(mark.label,mark.grip.frets,gripWidth,mark.grip.suggested,'gripSize',mark.grip.fingers);
@@ -1185,13 +1191,16 @@ function fitLegend(probe, items, columns, capacity, continuation, capo, height, 
   return { section:count ? section : null,count };
 }
 
-function placeOnPages(pages, count) {
+function placeOnPages(pages, count, { rowHeights, openingRowHeights, availableHeight, gap }) {
   pages = [...pages];
   while (pages.length < count) {
     const index = pages.reduce((largest,page,i) => page.count > pages[largest].count ? i : largest,0);
     const page = pages[index];
     if (!page || page.count < 2) break;
-    const firstCount = Math.ceil(page.count / 2);
+    let firstCount = Math.ceil(page.count / 2);
+    const end = page.firstRow + page.count;
+    const tailHeight = first => openingRowHeights[first] + rowHeights.slice(first + 1,end).reduce((sum,height)=>sum + gap + height,0);
+    while (firstCount < page.count - 1 && tailHeight(page.firstRow + firstCount) > availableHeight) firstCount++;
     pages.splice(index,1,{ firstRow:page.firstRow,count:firstCount },{ firstRow:page.firstRow+firstCount,count:page.count-firstCount });
   }
   return pages;
@@ -1309,7 +1318,11 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const chordEvents = showChords ? [...(part.chords || [])].sort((a,b) => a.beat - b.beat) : [];
   const changesOnly=chordChangesOnlyEnabled(settings);
   const chordsToPrint=changesOnly?chordChanges(chordEvents):chordEvents;
-  const chordsWithDiagrams=showChordLegend?chordEvents:chordsToPrint;
+  const reminderScope = chordReminderScope(settings);
+  const chordBuckets = indexChordDisplay(score.measures,chordEvents,chordsToPrint);
+  const chordsWithDiagrams = showChordLegend ? chordEvents : [...new Set([
+    ...chordsToPrint,...(reminderScope.page ? chordBuckets.flatMap(({reminder})=>reminder ? [reminder.source] : []) : []),
+  ])];
   const noteBuckets=chordOnly?null:indexNotesByMeasure(part.notes||[],score.measures);
   const grips = showInlineGrips || showChordLegend ? observedChordGrips(part,chordEvents) : new Map();
   if ((showInlineGrips || showChordLegend) && settings.chordGripDisplay) suggestedChordGrips(part,chordsWithDiagrams,grips,settings);
@@ -1320,34 +1333,36 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   Object.assign(legendSizes,fonts);
   const rampsByMeasure=score.measures.map(()=>[]);
   for(const mark of writtenTempoRamps(score))rampsByMeasure[mark.measure].push(mark);
-  let chordIndex = 0;
   const octaveShift = instrument.octaveShift;
   const canvas = document.createElement('canvas').getContext('2d');
+  const chordMark = chord => {
+    const label = genrePitchText(formatChordLabel(chord.symbol,style),genre);
+    const grip = showInlineGrips ? grips.get(chord) : null;
+    const width = Math.max(18,textWidth(canvas,label,chordFont(textSizes.chordSize,theme)) + 10,grip ? gripWidth : 0);
+    return { ...chord,label,grip,width };
+  };
   const staffFrames=chordOnly?[]:planStaffClefs(part,score.measures,score.measures,instrument,settings);
   let activeKey = { key:part.key??score.key, mode:part.mode??score.mode };
   const plans = score.measures.map((measure,index) => {
     const previous = score.measures[index - 1];
     const time = !previous || previous.numerator !== measure.numerator || previous.denominator !== measure.denominator;
     const { segments, approximate } = chordOnly ? { segments:[], approximate:false } : measureSegments(noteBuckets[index],measure);
-    const chords = [];
-    while (chordIndex < chordsToPrint.length && chordsToPrint[chordIndex].beat < measure.start + measure.length - EPS) {
-      const chord = chordsToPrint[chordIndex++];
-      if (chord.beat + EPS < measure.start) continue;
-      const label = genrePitchText(formatChordLabel(chord.symbol,style),genre);
-      const grip = showInlineGrips ? grips.get(chord) : null;
-      chords.push({ ...chord, editId:chord.editId, label, grip,
-        width:Math.max(18,textWidth(canvas,label,chordFont(textSizes.chordSize,theme)) + 10,grip ? gripWidth : 0) });
-    }
+    const { chords: printed, reminder } = chordBuckets[index];
+    const chords = printed.map(chordMark);
+    const openingChords = reminderScope.page && reminder
+      ? [{ ...chordMark(reminder.source), beat:reminder.beat, reminder:true, carried:reminder.carried,
+          editId:reminder.carried ? undefined : reminder.source.editId }, ...chords]
+      : chords;
     const marks = techniqueMarks(segments,{staff}).map(mark => ({ ...mark, width:textWidth(canvas,mark.label,techFont(textSizes.techniqueSize,theme)) + 7 }));
     const previousSignature = genreSignature(activeKey,genre);
     if (measure.key || measure.mode) activeKey = { key:measure.key??activeKey.key, mode:measure.mode??activeKey.mode };
     const signature = instrument.percussion?'C':genreSignature(activeKey,genre);
     const cancelSignature = index > 0 && previousSignature !== signature ? previousSignature : undefined;
     const rockKey=instrument.percussion?'':rockExplicitKey(activeKey,genre);
-    const base={segments,approximate,chords,marks,time,signature,cancelSignature,rockKey,clef:instrument.clef,percussion:instrument.percussion,stringCount:instrument.stringCount,beams:planBeams(segments,measure)};
+    const base={segments,approximate,chords:reminderScope.measure?openingChords:chords,marks,time,signature,cancelSignature,rockKey,clef:instrument.clef,percussion:instrument.percussion,stringCount:instrument.stringCount,beams:planBeams(segments,measure)};
     const plan=chordOnly?base:engravingPlan(base,staffFrames[index],noteBuckets[index],measure);
-    const labelWidth = Math.max(chordOnly ? 67 * textScale : 92 * noteScale,spacingWidth(chords),spacingWidth(marks));
-    const widthFor = width => Math.ceil(Math.max(labelWidth,width * engravingScale));
+    const labelWidth = Math.max(chordOnly ? 67 * textScale : 92 * noteScale,spacingWidth(marks));
+    const widthFor = (width,harmony) => Math.ceil(Math.max(labelWidth,spacingWidth(harmony),width * engravingScale));
     let widths = [0,0];
     if (!chordOnly) {
       const stamp = nextCache ? JSON.stringify([measure,plan]) : null;
@@ -1356,8 +1371,9 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
       nextCache?.widths.set(index,{stamp,widths});
     }
     const [inside,start] = widths;
-    plan.minimumWidth = widthFor(inside);
-    plan.startMinimumWidth = widthFor(start);
+    plan.minimumWidth = widthFor(inside,base.chords);
+    plan.startMinimumWidth = widthFor(start,openingChords);
+    if (openingChords !== base.chords) plan.openingChords = openingChords;
     return plan;
   });
   const widthPlan = plans.map(plan => plan.minimumWidth);
@@ -1456,11 +1472,12 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const footerProbe = makeFooter(0,999);
   probe.append(footerProbe);
   container.append(probe);
-  const makeRows = (lines, logicalWidth, maximumWidth, engrave) => lines.map(line => {
+  const makeRows = (lines, logicalWidth, maximumWidth, engrave, pageStarts) => lines.map(line => {
       // Keep unchanged VexFlow rows in the editor. The layout and the print
       // renderer still use the complete current measure plan.
       const saveRow = engrave && nextCache;
-      const rowStamp = saveRow ? JSON.stringify([line,logicalWidth,maximumWidth,
+      const showOpeningChord = (reminderScope.system || pageStarts?.has(line.first)) && plans[line.first].openingChords;
+      const rowStamp = saveRow ? JSON.stringify([line,logicalWidth,maximumWidth,Boolean(showOpeningChord),
         ...line.indices.map(index=>[score.measures[index],plans[index],rampsByMeasure[index],analysisBands?.[index],
           (score.tempoMap||[]).find(mark=>Math.abs(mark.beat-score.measures[index].start)<EPS)]),
         score.measures[line.first-1],score.measures[line.first+line.count],
@@ -1474,6 +1491,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
       const row = element('section', 'music-line');
       row.dataset.rowStart = line.first;
       const linePlans = line.indices.map(index => plans[index]);
+      if (showOpeningChord) linePlans[0] = { ...linePlans[0], chords:showOpeningChord };
       const hasHarmony=showChords&&(!changesOnly||chordOnly||linePlans.some(plan=>plan.chords.length));
       const widths = linePlans.map((plan,index) => index === 0 ? plan.startMinimumWidth : plan.minimumWidth);
       const rowWidth = Math.max(logicalWidth,line.width);
@@ -1506,7 +1524,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
         grip ? Math.max(height,Math.ceil(gripSize(grip.frets,grip.fingers).height*gripWidth/76)+4) : height,band),0);
       const preludes = [];
       for (const [position, measureIndex] of line.indices.entries()) {
-        const measure = score.measures[measureIndex], plan = plans[measureIndex], width = units[position];
+        const measure = score.measures[measureIndex], plan = linePlans[position], width = units[position];
         const barlines = measureBarlines(measure,score.measures[line.indices[position-1]],score.measures[line.indices[position+1]]);
         const bar = element('div', 'music-bar');
         bar.dataset.measureIndex = measureIndex;
@@ -1687,15 +1705,21 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     const measuringRows = makeBlock('music-lines',width,scale);
     const measuringLegend = makeBlock('legend-layout',width,scale);
     const rows = makeRows(horizontal.lines,width,maximumWidth,false);
-    measuringRows.append(...rows.map(({ row }) => row));
+    const pageOnly = reminderScope.page && !reminderScope.system;
+    const openingLines = pageOnly ? horizontal.lines.filter(line=>plans[line.first].openingChords) : [];
+    const openingRows = makeRows(openingLines,width,maximumWidth,false,new Set(openingLines.map(line=>line.first)));
+    measuringRows.append(...[...rows,...openingRows].map(({ row }) => row));
     probe.append(measuringRows,measuringLegend);
     const legendPages = [];
     let legend;
     const legendHeight = node => Math.ceil(height(node) * scale);
     try {
       const preludeSizes = rows.map(({ preludes }) => Math.max(...preludes.map(prelude => prelude.offsetHeight)));
-      const rowHeights = rows.map(({ row,rowScale }) => Math.ceil(row.offsetHeight * rowScale * scale + 1));
-      if (rowHeights.some(height => height > runningHeight)) return { scale,count:Infinity };
+      const heightOf = ({ row,rowScale }) => Math.ceil(row.offsetHeight * rowScale * scale + 1);
+      const rowHeights = rows.map(heightOf);
+      const pageVariants = new Map(openingLines.map(({first},index)=>[first,heightOf(openingRows[index])]));
+      const openingRowHeights = horizontal.lines.map(({first},index)=>pageVariants.get(first)??rowHeights[index]);
+      if ([rowHeights,openingRowHeights].some(heights=>heights.some(height=>height>runningHeight))) return { scale,count:Infinity };
       if (legendItems.length) {
         const columns = Math.max(1,Math.floor((width - 8)/Math.max(90,76*legendSizes.gripSize+14)));
         const first = fitLegend(measuringLegend,legendItems,columns,firstCapacity - 1,false,part.capo,legendHeight,legendSizes);
@@ -1710,8 +1734,8 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
       }
       const firstHeight = firstCapacity - legendHeight(legend);
       const pagination = target ? { rowsPerPage:'auto',pageOverrides:[] } : settings;
-      const vertical = planPages(horizontal.lines,{ ...pagination,availableHeight:runningHeight,firstPageHeight:firstHeight,rowHeights,gap });
-      return { scale,width,maximumWidth,horizontal,vertical,legend,legendPages,preludeSizes, count:vertical.pages.length+legendPages.length };
+      const vertical = planPages(horizontal.lines,{ ...pagination,availableHeight:runningHeight,firstPageHeight:firstHeight,rowHeights,openingRowHeights,gap });
+      return { scale,width,maximumWidth,horizontal,vertical,legend,legendPages,preludeSizes,rowHeights,openingRowHeights,count:vertical.pages.length+legendPages.length };
     } finally {
       measuringRows.remove();
       measuringLegend.remove();
@@ -1749,7 +1773,11 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   if (!Number.isFinite(layout.count)) throw new Error('Een muziekregel past niet op het papier. Kies een grotere bladruimte of verklein de noten.');
 
   const { scale,width,maximumWidth,horizontal,vertical,legend,legendPages,preludeSizes } = layout;
-  const rows = makeRows(horizontal.lines,width,maximumWidth,true).map(({ row,preludes },index) => {
+  const musicPages = target && layout.count < target
+    ? placeOnPages(vertical.pages,target-legendPages.length,{...layout,availableHeight:runningHeight,gap})
+    : vertical.pages;
+  const pageStarts = reminderScope.page ? new Set(musicPages.map(page=>horizontal.lines[page.firstRow]?.first)) : undefined;
+  const rows = makeRows(horizontal.lines,width,maximumWidth,true,pageStarts).map(({ row,preludes },index) => {
     for (const prelude of preludes) prelude.style.minHeight = `${preludeSizes[index]}px`;
     return row;
   });
@@ -1761,7 +1789,6 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   else for (const line of horizontal.lines.filter(line => line.explicit && line.count < line.requested)) {
     warnings.add(`Regel vanaf maat ${score.measures[line.first].label ?? line.first+1}: ${line.count} van ${line.requested} maten passen.`);
   }
-  const musicPages = target && layout.count < target ? placeOnPages(vertical.pages,target-legendPages.length) : vertical.pages;
   const pages = [];
   const pageCount = musicPages.length + legendPages.length;
   if (target && pageCount !== target) warnings.add(pageCount > target
@@ -1834,10 +1861,18 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
   const notes=chordOnly?null:indexNotesByMeasure(part.notes??[],reference);
   const chordEvents=showChords?[...(part.chords??[])].sort((a,b)=>a.beat-b.beat):[];
   const chords=chordChangesOnlyEnabled(settings)?chordChanges(chordEvents):chordEvents;
-  const chordBuckets=reference.map(()=>[]),textScale=.84;
+  const reminderScope=chordReminderScope(settings),textScale=.84;
+  const chordMark=chord=>({...chord,label:genrePitchText(formatChordLabel(chord.symbol,style),genre)});
+  const chordBuckets=indexChordDisplay(reference,chordEvents,chords).map(({chords:events,reminder})=>{
+    const printed=events.map(chordMark);
+    const opening=reminderScope.system&&reminder
+      ? [{ ...chordMark(reminder.source), beat:reminder.beat, reminder:true, carried:reminder.carried }, ...printed]
+      : printed;
+    return { printed:reminderScope.measure?opening:printed, opening };
+  });
   const native=part.measures??written.measures;
   const staffFrames=chordOnly?[]:planStaffClefs(part,native,reference,instrument,settings);
-  let nativeIndex=-1,chordIndex=0,activeKey={key:part.key??written.key,mode:part.mode??written.mode},lastSignature=genreSignature(activeKey,genre);
+  let nativeIndex=-1,activeKey={key:part.key??written.key,mode:part.mode??written.mode},lastSignature=genreSignature(activeKey,genre);
   const measures=[],frames=[];
   for(const [index,bar] of reference.entries()){
     while(native[nativeIndex+1]?.start<=bar.start+EPS){
@@ -1853,21 +1888,18 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
     frames.push({signature,cancelSignature:index&&signature!==lastSignature?lastSignature:undefined,rockKey,clef:instrument.clef,time,
       percussion:instrument.percussion,stringCount:instrument.stringCount});
     lastSignature=signature;
-    while(chords[chordIndex]?.beat<bar.start+bar.length-EPS){
-      const chord=chords[chordIndex++];
-      if(chord.beat>=bar.start-EPS)chordBuckets[index].push({...chord,label:genrePitchText(formatChordLabel(chord.symbol,style),genre)});
-    }
   }
   const cached=[];
-  const planAt=index=>{
+  const planAt=(index,opening=false)=>{
     if(index<0||index>=measures.length)return null;
     if(!cached[index]){
       const measure=measures[index],framesAt=frames[index];
       const {segments}=chordOnly?{segments:[]}:measureSegments(notes[index],measure);
-      const base={...framesAt,segments,chords:chordBuckets[index],marks:techniqueMarks(segments,{staff:instrument.staff}),beams:planBeams(segments,measure)};
+      const base={...framesAt,segments,chords:chordBuckets[index].printed,marks:techniqueMarks(segments,{staff:instrument.staff}),beams:planBeams(segments,measure)};
       cached[index]=chordOnly?base:engravingPlan(base,staffFrames[index],notes[index],measure);
     }
-    return cached[index];
+    const plan=cached[index],openingChords=chordBuckets[index].opening;
+    return opening&&openingChords!==plan.chords?{...plan,chords:openingChords}:plan;
   };
   return {instrument,sizes,theme,measures,planAt,textScale};
 }
@@ -1885,7 +1917,7 @@ export function createEnsembleEngraver(tracks, reference, {compact=false}={}) {
     draw(indices, minimumWidth, holders) {
       const nominal=1000;
       const rows=prepared.map(track=>{
-        const plans=indices.map(index=>track.planAt(index));
+        const plans=indices.map((index,column)=>track.planAt(index,column===0));
         for(const plan of plans)markRows(track,plan);
         const {staff,tab,octaveShift}=track.instrument;
         return {...track,plans,geometry:inkGeometry(plans,octaveShift,staff,tab,track.sizes),

@@ -7,6 +7,7 @@ const { createRequire } = require('node:module');
 const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
 const { controls, fixture } = require('./audit-d9.cjs');
+const { auditChordReminders } = require('./audit-d34-chord-labels.cjs');
 
 const title = 'Proef · Twaalf akkoorden en één herhaling';
 const chordNames = ['C7', 'Am', 'F', 'G7', 'Dm', 'Em', 'A7', 'D7', 'E7', 'F7', 'Bb', 'Gm'];
@@ -24,9 +25,10 @@ function probeMusic() {
   return music;
 }
 
-async function openProject(c) {
+async function openProject(c, projectTitle = title) {
+  await c.read('document.activeElement?.blur()');
   await c.key('o', 'KeyO', 2);
-  const header = `document.querySelector('.workspace-title h1')?.textContent === ${JSON.stringify(title)}`;
+  const header = `document.querySelector('.workspace-title h1')?.textContent === ${JSON.stringify(projectTitle)}`;
   const confirm = '[value="open"]';
   await c.until(`(${header}) || Boolean(${c.get('dialog[open] ' + confirm)})`, 'Testproject kan worden geopend');
   if (await c.read(`Boolean(${c.get('dialog[open] ' + confirm)})`)) await c.click('dialog[open] ' + confirm);
@@ -109,12 +111,17 @@ async function exportPdf(c, app, dialog, output, slug, expected) {
   const task = getDocument({ data:new Uint8Array(bytes), disableFontFace:true, useSystemFonts:false, verbosity:0 });
   try {
     const pdf = await task.promise;
-    const page = await pdf.getPage(1);
-    const [content, operators] = await Promise.all([page.getTextContent(), page.getOperatorList()]);
-    const repetitions = content.items.filter(({ str }) => str?.replace(/\s/g, '') === 'C7').length;
-    assert.equal(repetitions, expected, 'Het opgeslagen PDF bevat het verwachte aantal C7-symbolen op pagina 1.');
+    const printed = [], shapeCounts = [];
+    for (let index = 1; index <= pdf.numPages; index++) {
+      const page = await pdf.getPage(index);
+      const [content, operators] = await Promise.all([page.getTextContent(),page.getOperatorList()]);
+      printed.push(content.items.flatMap(({str})=>str?.trim().split(/\s+/).filter(symbol=>/^[CFG]7$/u.test(symbol))??[]));
+      shapeCounts.push(operators.fnArray.filter(operation=>operation===OPS.constructPath).length);
+    }
+    const repetitions = printed[0].filter(symbol=>symbol==='C7').length;
+    if (expected !== undefined) assert.equal(repetitions, expected, 'De eerste PDF-pagina bevat het verwachte aantal C7-symbolen.');
     return { file:path.basename(filename), pages:pdf.numPages, repetitions,
-      drawingPaths:operators.fnArray.filter(operation => operation === OPS.constructPath).length };
+      drawingPaths:shapeCounts[0],printed,shapeCounts };
   } finally { await task.destroy(); }
 }
 
@@ -161,6 +168,8 @@ async function checkPreference(c, app, dialog, output, filename) {
 async function runAuditD32Chords({ win, app, dialog, output }) {
   const c = controls(win, output);
   const originalOpen = dialog.showOpenDialog, originalSave = dialog.showSaveDialog;
+  win.setContentSize(1424,921);
+  if (process.argv.includes('--visible-tool-windows')) win.show();
   const report = { version:app.getVersion(), packaged:app.isPackaged, visible:win.isVisible(), status:'running' };
   try {
     c.wc.debugger.attach('1.3');
@@ -172,6 +181,7 @@ async function runAuditD32Chords({ win, app, dialog, output }) {
     await openProject(c);
     report.e1 = await checkGallery(c);
     report.e2 = await checkPreference(c, app, dialog, output, filename);
+    report.d34 = await auditChordReminders({c,dialog,output,openProject,exportPdf:(slug)=>exportPdf(c,app,dialog,output,slug)});
     report.status = 'passed';
   } catch (error) {
     report.status = 'failed';

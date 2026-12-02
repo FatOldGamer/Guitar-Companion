@@ -55,6 +55,7 @@ function settingsAreValid(settings, measureCount){
     entryDrumPitch:value=>integer(value,0,127),
     notation:choice('both','staff','tab','chords'), orientation:choice('portrait','landscape'), paperSize:choice('a4','letter'), printTheory:flag,
     chordPosition:choice('above','above-tab'), chordLegend:flag, legendOrder:choice('appearance','alphabetical'), showChords:flag, chordsOnChangeOnly:flag,
+    chordsOnEveryMeasure:flag, chordsOnEverySystem:flag, chordsOnEveryPage:flag,
     chordGripDisplay:choice('none','inline','overview','both'), chordGripPlacement:choice('above','below'),
     fitPages:value=>integer(value,0,40), ...sheetSizeFields,
     sheetStyle:text, title:text, subtitle:text,

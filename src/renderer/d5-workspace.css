@@ -8,8 +8,8 @@
     --d5-muted: var(--text-muted);
     --d5-accent: var(--focus);
     --d5-tint: var(--accent-tint);
-    --d5-rail: var(--palette-1b1d21);
-    --d5-rail-active: var(--palette-41474d);
+    --d5-rail: var(--ui-colour-panel);
+    --d5-rail-active: var(--ui-colour-panel-hover);
     color: var(--d5-ink);
     background: var(--d5-bg);
     display: grid;
@@ -208,9 +208,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: var(--space-8);
+    padding: var(--space-8) var(--space-4);
     background: var(--d5-rail);
-    color: var(--sheet-white);
+    color: var(--text);
     border: 0;
     overflow-y: auto;
   }
@@ -230,10 +230,10 @@
     padding: var(--space-4) 1px;
     border: 0;
     border-radius: var(--radius-8);
-    color: var(--sheet-white);
+    color: var(--text);
     background: transparent;
     font-weight: 580;
-    font-size: calc(var(--type-11) * var(--interface-scale, 1));
+    font-size: var(--type-11);
     cursor: pointer;
   }
 
@@ -450,7 +450,7 @@
     padding: var(--space-4);
     border-radius: var(--radius-8);
     gap: var(--space-4);
-    background: var(--palette-1b1d21);
+    background: var(--ui-colour-elevated);
     box-shadow: var(--shadow-3);
   }
 
@@ -467,7 +467,7 @@
   }
 
   #workspace[data-station] #d5-note-tools .button:hover {
-    background: var(--palette-41474d);
+    background: var(--ui-colour-panel-hover);
   }
 
   #workspace[data-station] .transport-bar {
@@ -519,10 +519,6 @@
       grid-template-columns: 66px minmax(0, 1fr);
     }
 
-    #workspace[data-station] .d5-station {
-      font-size: var(--type-11);
-    }
-
     #workspace[data-station] #tool-panel {
       padding: var(--space-12);
     }
@@ -541,7 +537,7 @@
     grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
   }
   dialog .c-global-command-results button[data-d5-unavailable] {
-    color: var(--interface-text,var(--palette-526b7d));
+    color: var(--interface-text,var(--ui-colour-text-223));
   }
   @media (width <= 1100px) {
     #workspace[data-station] .d5-score-region.d5-source-split {

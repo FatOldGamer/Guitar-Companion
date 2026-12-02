@@ -1,0 +1,55 @@
+.chord-display-options {
+  min-inline-size: 0;
+  padding-block: var(--space-8);
+}
+.chord-display-options :is(.check, .check > span, legend, .chord-display-help) {
+  color: var(--text);
+  opacity: 1;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.chord-display-options fieldset {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  margin: var(--space-8) 0 0;
+  padding: 0 0 0 var(--space-16);
+  border: 0;
+}
+.chord-display-options legend {
+  margin-block-end: var(--space-4);
+  padding: 0;
+  font-weight: 650;
+}
+.chord-display-options .check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin: 0;
+  cursor: pointer;
+}
+.chord-display-options .check:has(input:disabled) { cursor: default; }
+.chord-display-options input[type='checkbox'] {
+  appearance: none;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: .15em 0 0;
+  padding: 0;
+  color: var(--text);
+  opacity: 1;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-4);
+  background: transparent;
+}
+.chord-display-options input:checked::before {
+  content: '';
+  inline-size: .5em;
+  block-size: .28em;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-.1em) rotate(-45deg);
+}
+.chord-display-options .chord-display-help { margin: var(--space-4) 0 0 var(--space-16); }

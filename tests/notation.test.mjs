@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chordChanges, chordOverview, formatChordLabel, measureSegments, signatureFor, writtenPitch,notationInstrument,notationPitchDescription,percussionWrittenPitch,noteEntrySlots } from '../src/notation.mjs';
+import { chordReminderScope, indexChordDisplay } from '../src/chord-display.mjs';
 import { parseChord } from '../src/arrangement.mjs';
 
 test('engraving represents dots and short notes without changing the measure clock', () => {
@@ -67,6 +68,29 @@ test('chord changes keep the first appearance, slash bass, quality and return af
   const chords=symbols.map((symbol,index)=>({symbol,beat:index*2,authoredGrip:{frets:[index,null,7,null,null,null]}}));
   assert.deepEqual(chordChanges(chords).map(chord=>chord.beat),[0,6,10,14,18,20,22]);
   assert.deepEqual(chords.map(chord=>chord.symbol),symbols);
+});
+
+test('chord reminders reuse active harmony at a bar start without inventing chord onsets', () => {
+  const grid = Array.from({length:8},(_,index) => ({ start:index * 4,length:4 }));
+  const first = { beat:2,symbol:'C7',editId:'first' };
+  const repeated = { beat:8,symbol:'C7',editId:'repeated' };
+  const second = { beat:13,symbol:'F7',duration:5 };
+  const silence = { beat:24,symbol:'N.C.' };
+  const chords = [first,repeated,second,silence];
+  const before = structuredClone(chords);
+  const shown = chordChanges(chords);
+  const bars = indexChordDisplay(grid,chords,shown);
+  assert.deepEqual(bars.map(bar=>bar.chords),[[first],[],[],[second],[],[],[silence],[]]);
+  assert.deepEqual(bars.map(bar=>bar.reminder),[
+    null,{source:first,beat:4,carried:true},{source:repeated,beat:8,carried:false},
+    {source:repeated,beat:12,carried:true},{source:second,beat:16,carried:true},null,null,null,
+  ]);
+  assert.deepEqual(chords,before);
+  assert.deepEqual(chordReminderScope({}),{measure:false,system:false,page:false});
+  assert.deepEqual(chordReminderScope({chordsOnEveryPage:true}),{measure:false,system:false,page:true});
+  assert.deepEqual(chordReminderScope({chordsOnEverySystem:true}),{measure:false,system:true,page:true});
+  assert.deepEqual(chordReminderScope({chordsOnEveryMeasure:true}),{measure:true,system:true,page:true});
+  assert.deepEqual(chordReminderScope({chordsOnEveryMeasure:true,chordsOnChangeOnly:false}),{measure:false,system:false,page:false});
 });
 
 test('chord overview shows a single actual full grip and leaves isolated walkdown notes label-only', () => {

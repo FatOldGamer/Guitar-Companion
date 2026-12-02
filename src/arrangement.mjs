@@ -1037,23 +1037,24 @@ export function planLines(measures,{
 }
 
 /** Page overrides are one-based and never change order, meter or duration. */
-export function planPages(lines,{rowsPerPage='auto',pageOverrides=[],availableHeight=Infinity,rowHeights=[],firstPageHeight=availableHeight,gap=0}={}){
+export function planPages(lines,{rowsPerPage='auto',pageOverrides=[],availableHeight=Infinity,rowHeights=[],openingRowHeights=[],firstPageHeight=availableHeight,gap=0}={}){
   if(rowsPerPage!=='auto')expectInteger(rowsPerPage,1,32,'Regels per pagina');
   if(!(availableHeight>0)||!(firstPageHeight>0)||!Number.isFinite(gap)||gap<0)throw new Error('De paginahoogte en regelafstand zijn ongeldig.');
   const overrides=countedOverrides(pageOverrides,'page',1,2000,'Pagina'), pages=[], warnings=[];
   const heights=lines.map((_,index)=>rowHeights[index]??1);
-  if(heights.some(height=>!Number.isFinite(height)||height<=0))throw new Error('De regelhoogte moet positief zijn.');
+  const openingHeights=heights.map((height,index)=>openingRowHeights[index]??height);
+  if([heights,openingHeights].some(list=>list.some(height=>!Number.isFinite(height)||height<=0)))throw new Error('De regelhoogte moet positief zijn.');
   for(let row=0;row<lines.length;){
     const number=pages.length+1,start=row,available=number===1?firstPageHeight:availableHeight;
     const requested=overrides.get(number)??(rowsPerPage==='auto'?Infinity:rowsPerPage);
     let used=0;
     while(row<lines.length&&row-start<requested){
-      const combined=used+heights[row]+(row>start?gap:0);
+      const combined=used+(row===start?openingHeights[row]:heights[row]+gap);
       if(combined>available+EPS)break;
       used=combined;row++;
     }
     if(row===start){
-      if(number===1&&heights[row]<=availableHeight){
+      if(number===1&&openingHeights[row]<=availableHeight){
         pages.push({number,firstRow:start,lines:[],count:0,used:0,requested:Number.isFinite(requested)?requested:null});
         continue;
       }

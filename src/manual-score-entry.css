@@ -9,7 +9,7 @@
   width: 100%;
   min-height: 12rem;
   padding: .65rem;
-  border: 1px solid var(--line, var(--palette-bcc7d0));
+  border: 1px solid var(--line, var(--ui-colour-control-border,var(--palette-bcc7d0)));
   border-radius: .45rem;
   font: .9rem/1.5 ui-monospace, Consolas, monospace;
   resize: vertical;
@@ -17,6 +17,6 @@
 
 .manual-entry-dialog details { margin-block: .6rem; }
 .manual-entry-feedback { white-space: pre-line; font-weight: 600; }
-.manual-entry-feedback[data-error] { color: var(--palette-a32028); }
+.manual-entry-feedback[data-error] { color: var(--ui-colour-text-222,var(--palette-a32028)); }
 .manual-entry-preview { max-height: 380px; overflow: auto; }
 .manual-entry-preview[hidden] { display: none; }

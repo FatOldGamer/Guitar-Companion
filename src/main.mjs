@@ -4,6 +4,7 @@ import { createD5Practice } from './renderer/d5-practice.mjs';
 import { createD5Output } from './renderer/d5-output.mjs';
 import { createChordWorkspace } from './renderer/d5-chord-workspace.mjs';
 import { chordChangesOnlyEnabled, chordChangesOnlyLabel } from './chord-display.mjs';
+import { chordDisplayOptions } from './renderer/chord-display-options.mjs';
 import { chordSystemZoomLimit,createChordScoreFocus } from './renderer/d5-chord-score-focus.mjs';
 import { ZOOM_PRESETS, attachWheelZoom, ensembleScale, paperScale, wheelScale, zoomAtPoint } from './renderer/score-zoom.mjs';
 import { bindWorkspaceKeyboard } from './renderer/workspace-keyboard.mjs';
@@ -504,7 +505,7 @@ function setOptions(values, { restore = false, layoutOnly = false, validate, foc
   if(!restore){
     const names={noteOverrides:'Toonhoogte wijzigen',chordSymbolOverrides:'Akkoord wijzigen',harmonyOverrides:'Lokale greep wijzigen',fingeringOverrides:'Vingerzetting wijzigen',neckPosition:'Halspositie wijzigen',capo:'Capo wijzigen',family:'Greepvorm wijzigen',measureOverrides:'Maatmarkering wijzigen',lineOverrides:'Muziekregel indelen',pageOverrides:'Pagina indelen',lineBreaks:'Regelafbreking wijzigen',walkdownChoices:'Walkdown kiezen',title:'Titel wijzigen'};
     const changed=Object.keys(values).filter(key=>JSON.stringify(values[key])!==JSON.stringify(state.settings[key]));
-    const label=names[changed[0]]||(['fitPages','notation','showChords','chordsOnChangeOnly','sheetStyle','margin','systemGap','measuresPerLine','rowsPerPage'].some(key=>changed.includes(key))?'Bladopmaak wijzigen':changed[0]?.endsWith('Size')?'Grootte wijzigen':'Gitaarinstelling wijzigen');
+    const label=names[changed[0]]||(changed.some(key=>key.startsWith('chordsOn')||['fitPages','notation','showChords','sheetStyle','margin','systemGap','measuresPerLine','rowsPerPage'].includes(key))?'Bladopmaak wijzigen':changed[0]?.endsWith('Size')?'Grootte wijzigen':'Gitaarinstelling wijzigen');
     editHistory??=createWorkspaceHistory();
     editHistory.commit(workspaceSnapshot({settings:next}),{label,coalesceKey:sizeGesture??(coalesceUndo?'continuous-size':undefined)});
   }
@@ -2060,7 +2061,7 @@ function d5NoteTheory(note){
 
 function d5Inspector(station,desk){
   if(station==='sources')return desk?.panel??'';
-  if(station==='chords')return chordDesk.panel({canDetach:docking.supported});
+  if(station==='chords')return chordDisplayOptions(state.settings,check)+chordDesk.panel({canDetach:docking.supported});
   if(station==='practice')return d5Practice.panel();
   if(station==='output')return d5Output.panel();
   const notes=selectedNotes(), single=notes.length===1?notes[0]:null;
@@ -4368,6 +4369,14 @@ document.addEventListener('focusin', event => {
 });
 document.addEventListener('change', event => {
   if (!inWorkspace(event.target)) return;
+  const chordDisplayControl = event.target.closest('#tool-panel .chord-display-options input[type="checkbox"]');
+  if (chordDisplayControl) {
+    if (state.busy || chordDisplayControl.disabled) return;
+    const { name, checked } = chordDisplayControl;
+    setOptions({ [name]: checked }, { layoutOnly: true });
+    $(`#tool-panel .chord-display-options [name="${name}"]`)?.focus({ preventScroll: true });
+    return;
+  }
   if(event.target.matches('[data-mix-field]')){mixSliderChanged(event.target,true);return;}
   if(event.target.name==='entryDrumPitch'){const midi=Number(event.target.value);if(Number.isInteger(midi)&&midi>=0&&midi<=127)setOptions({entryDrumPitch:midi},{layoutOnly:true});return;}
   if(event.target.form?.dataset.form==='chord-builder'){

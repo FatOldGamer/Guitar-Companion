@@ -1,6 +1,7 @@
 /* Standaardbouwstenen delen één laag. Afdruk- en schermhulpen behouden voorrang. */
 @layer app, utilities;
 @import './tokens.css' layer(app);
+@import './colour-roles.css' layer(app);
 @import '../studio.css' layer(app);
 @import '../workspace.css' layer(app);
 @import '../layout-audit.css' layer(app);
@@ -32,6 +33,8 @@
 @import '../renderer/d5-chord-workspace.css' layer(app);
 @import '../ui-icons.css' layer(app);
 @import './surfaces.css' layer(app);
+@import './harmony-reading.css' layer(app);
+@import '../renderer/chord-display-options.css' layer(app);
 @import '../ui/step-bar.css' layer(app);
 @import '../ui/button.css' layer(app);
 @import '../ui/panel.css' layer(app);

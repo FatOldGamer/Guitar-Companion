@@ -16,7 +16,7 @@
     font-size: var(--type-12);
     color: var(--text);
   }
-  #music-sheet .sheet-tools select:not([disabled]) { background-color: var(--sheet-white); border-color: var(--palette-91a8bc); }
+  #music-sheet .sheet-tools select:not([disabled]) { background-color: var(--sheet-white); border-color: var(--ui-colour-control-border); }
   .interface-appearance {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(110px,1fr));

@@ -113,7 +113,7 @@
     color: var(--text);
   }
   #sheet-dialog .editor-preview-side > details > summary {
-    color: var(--palette-615848);
+    color: var(--text);
   }
 
   .d5-source-pipeline { color: var(--text); }

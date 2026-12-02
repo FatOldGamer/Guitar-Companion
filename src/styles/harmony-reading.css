@@ -1,0 +1,72 @@
+@media screen {
+  .harmony-dialog[data-harmony-tool='explain'] .harmony-dialog-header .harmony-scope,
+  .harmony-dialog[data-harmony-tool='explain'] .harmony-controls > small,
+  .harmony-dialog[data-harmony-tool='explain'] button.harmony-result > small,
+  .harmony-dialog .harmony-facts > dt {
+    color: var(--text-muted);
+  }
+
+  .harmony-dialog :is(.harmony-facts, .harmony-choice-area, .harmony-degree-row, .harmony-explanation) {
+    background: var(--elevated);
+    color: var(--text);
+  }
+
+  .harmony-dialog :is(.harmony-facts > dd, .harmony-step-title, .harmony-degree-row > strong, .harmony-degree-row > span, .harmony-explanation summary) {
+    color: var(--text);
+  }
+
+  .harmony-dialog .harmony-subtools .button.icon-button:not([aria-pressed='true']) {
+    background: var(--elevated);
+    color: var(--text);
+    border-color: var(--control-border);
+  }
+
+  .harmony-dialog .harmony-subtools .button.icon-button:is(:disabled, [aria-disabled='true']) {
+    color: var(--text-muted);
+  }
+
+  .harmony-dialog :is(.builder-mode-switch, .scope-switch) > button,
+  .harmony-dialog .harmony-degree-row .button.icon-button {
+    background: var(--elevated);
+    color: var(--text);
+  }
+
+  .harmony-dialog :is(.builder-mode-switch, .scope-switch) > button[aria-pressed='true'] {
+    background: var(--accent-tint);
+  }
+
+  .harmony-dialog .harmony-tone-token.is-root,
+  .harmony-dialog button.harmony-result[aria-pressed='true']::after {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .harmony-dialog .harmony-tone-token.is-root small {
+    color: var(--on-accent);
+  }
+
+  .harmony-dialog[data-harmony-tool='explain'] button.harmony-result {
+    background: var(--panel);
+    color: var(--text);
+  }
+
+  .harmony-dialog[data-harmony-tool='explain'] button.harmony-result:is(:hover, [aria-pressed='true']) {
+    background: var(--accent-tint);
+  }
+
+  .harmony-dialog .harmony-visual-stage > .chord-grip-preview > h3,
+  .harmony-dialog .harmony-comparison-card .chord-grip-preview > h3,
+  .harmony-dialog .harmony-grip-choice[aria-pressed='true'] .chord-grip-preview > h3,
+  .harmony-dialog[data-harmony-tool='explain'] .chord-grip-preview :is(.grip-tone-details > summary, .voicing-notes, .voicing-notes p, svg) {
+    color: var(--text);
+  }
+
+  .harmony-dialog[data-harmony-tool='explain'] .chord-grip-preview svg [data-fret-string] {
+    > circle { fill: var(--accent); stroke: var(--text); }
+    > text { fill: var(--on-accent); }
+  }
+
+  .harmony-dialog[data-harmony-tool='explain'] .chord-grip-preview svg > text {
+    fill: currentColor;
+  }
+}
