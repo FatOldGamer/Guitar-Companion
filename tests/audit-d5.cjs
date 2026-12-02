@@ -146,6 +146,7 @@ async function runAuditD5({win,app,dialog,output}){
         const count=await evalJs('document.querySelectorAll("#d5-workspace-content .d5-chord-grip").length');
         assert.ok(count>=1&&count<=6,count);
         await click('#d5-workspace-content .d5-chord-grip[data-action]');
+        await click(panel('d5-chord:compare-grip'));
         await click(panel('d5-chord:apply-grip'));
         await screenshot('akkoorden-grepen');
         return {grips:count};

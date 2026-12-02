@@ -1,8 +1,15 @@
 import { parseHarmonyChord } from '../harmony-theory.mjs';
 import { getIconGenre, uiIcon } from '../ui-icons.mjs';
+import { stepBarMarkup } from '../ui/step-bar.mjs';
 import { genrePitchText } from '../project-genre.mjs';
 import { tonalityLabel } from '../score-tonality.mjs';
-import { CHORD_TASK_STEPS, createChordTaskState } from './d5-chord-task-state.mjs';
+import { createChordTaskState } from './d5-chord-task-state.mjs';
+import {
+  chooseChordGrip,
+  chordTaskCommands,
+  currentChordTask,
+  hearChordContinuation,
+} from './d5-chord-task-controller.mjs';
 import { shortcutForAction } from './keyboard-shortcuts.mjs';
 import {
   chordAnalysis,
@@ -30,11 +37,10 @@ function chordButton(id, label, icon, { text = false, primary = false, attribute
   const shortcut = shortcutForAction(id);
   const title = [label, shortcut?.label, shortcut?.note].filter(Boolean).join(' · ');
   const classes = text ? 'd5-chord-wide' : 'd5-chord-icon';
-  return `<button type="button" class="${classes}${primary ? ' d5-chord-primary' : ''}" data-action="${id}" aria-label="${escape(label)}" title="${escape(title)}"${shortcut?.aria ? ` aria-keyshortcuts="${escape(shortcut.aria)}"` : ''}${attributes ? ' ' + attributes : ''}>${uiIcon(icon)}${text ? `<span>${escape(label)}</span>` : ''}</button>`;
+  return `<button type="button" class="${classes}${primary ? ' d5-chord-primary btn btn-primary btn-lg' : ''}" data-action="${id}" aria-label="${escape(label)}" title="${escape(title)}"${shortcut?.aria ? ` aria-keyshortcuts="${escape(shortcut.aria)}"` : ''}${attributes ? ' ' + attributes : ''}>${uiIcon(icon)}${text ? `<span>${escape(label)}</span>` : ''}</button>`;
 }
 const iconButton = (id, label, icon) => chordButton(id, label, icon);
 const message = (text) => `<p class="d5-chord-hint">${escape(text)}</p>`;
-const toneTitle = ({ key, mode }) => (key ? `${key} ${mode === 'minor' ? 'klein' : 'groot'}` : '');
 const roleText = (analysis) => (analysis.role ? `${analysis.label} · ${analysis.role}` : analysis.label);
 
 function chordCell(row, index, active) {
@@ -145,24 +151,19 @@ function grips(symbol, options, chosen, tuning, capo) {
     <div class="d5-chord-grip-grid">${cards}</div></section>`;
 }
 
-function suggestionCard(option, index, target, primary) {
+function suggestionCard(option, index, target) {
   const action = `${target.verb} maat ${target.measure}`;
   return `<li class="d5-chord-next" data-harmony-role="${option.role}">
     <div><strong>${escape(option.symbol)}</strong><small>${escape(roleText(option))}</small></div>
     ${iconButton('d5-chord:hear-next:' + index, 'Hoor ' + option.symbol, 'play')}
-    ${chordButton('d5-chord:place:' + index, option.symbol + ' · ' + action, 'plus', { primary })}
+    ${iconButton('d5-chord:place:' + index, option.symbol + ' · ' + action, 'plus')}
   </li>`;
 }
 
 function gripButtons(snapshot, matching) {
-  const { model, options, selected, symbol } = snapshot;
+  const { model, options, symbol } = snapshot;
   const sameSymbol = model.chords.filter(({ chord }) => chord.symbol === model.active?.chord.symbol).length;
   const hasGripControls = model.guitarCapable && model.active && parseHarmonyChord(symbol).status === 'known';
-  const gripLabel = options.replaceNotes
-    ? 'Vervang noten met greep'
-    : symbol === model.active?.chord.symbol
-      ? 'Plaats greep op het blad'
-      : 'Plaats akkoord en greep';
   if (!hasGripControls) return '';
   return `<div class="d5-chord-place">${
     sameSymbol > 1
@@ -171,20 +172,34 @@ function gripButtons(snapshot, matching) {
         })
       : ''
   }
-        ${selected ? chordButton('d5-chord:apply-grip', gripLabel, 'check', { text: true, primary: true }) : ''}
         ${options.replaceNotes ? message('Deze greep vervangt de bestaande noten binnen het akkoord.') : ''}</div>`;
 }
 
 function taskBar(task) {
-  return `<ol class="d5-chord-taskbar" aria-label="Stappen voor akkoorden">${CHORD_TASK_STEPS.map(([id, label]) => `<li${task.phase === id ? ' aria-current="step"' : ''}>${label}</li>`).join('')}</ol>`;
+  return stepBarMarkup({
+    label: 'Stappen voor akkoorden',
+    classes: 'd5-chord-taskbar',
+    metadataPrefix: 'chord-step',
+    steps: task.steps.map((step) => ({
+      ...step,
+      action: step.state === 'done' ? `d5-chord:review-step:${step.id}` : undefined,
+    })),
+  });
 }
 
-function chordTaskControls(task, showGripSwitch) {
+function chordTaskControls(preferences) {
   return `<div class="d5-chord-settings">
-    ${showGripSwitch ? iconButton(task.showGrips ? 'd5-chord:phase:suggest' : 'd5-chord:phase:grips', task.showGrips ? 'Voorstellen' : 'Grepen tonen', task.showGrips ? 'next-chord' : 'harmony-grip') : ''}
-    ${chordButton('d5-chord:calm', 'Rustig', 'calm', { attributes: `aria-pressed="${task.calm}"` })}
-    ${chordButton('d5-chord:more', 'Meer gereedschap', 'more', { attributes: `aria-expanded="${task.more}" aria-controls="d5-chord-more"` })}
+    ${chordButton('d5-chord:calm', 'Rustig', 'calm', { attributes: `aria-pressed="${preferences.calm}"` })}
+    ${chordButton('d5-chord:more', 'Meer gereedschap', 'more', { attributes: `aria-expanded="${preferences.more}" aria-controls="d5-chord-more"` })}
   </div>`;
+}
+
+function taskPrimary({ primary }) {
+  return chordButton(primary.action, primary.label, primary.icon, {
+    text: true,
+    primary: true,
+    attributes: `data-chord-primary-step="${primary.step}"${primary.disabled ? ' disabled' : ''}`,
+  });
 }
 
 function cardTools(canDetach) {
@@ -204,29 +219,29 @@ function advancedPanel(snapshot, ui, canDetach, advancedTools) {
 }
 
 function inspector(snapshot, ui, canDetach, advancedTools) {
-  const { model } = snapshot;
-  const { task } = ui;
+  const { model, task } = snapshot;
+  const { calm } = ui.task;
   const heading = model.active?.chord.symbol ?? 'Akkoord toevoegen';
   return `<div class="d5-chord-panel">
     <section class="d5-chord-task">
-      <div class="d5-chord-toolbar"><h2>${escape(heading)}</h2>${chordTaskControls(task, task.calm && Boolean(model.guitarCapable && model.active && snapshot.options.candidates.length))}</div>
+      <div class="d5-chord-toolbar"><h2>${escape(heading)}</h2>${chordTaskControls(ui.task)}</div>
       ${taskBar(task)}
+      ${taskPrimary(task)}
       ${task.showGrips ? gripButtons(snapshot, Boolean(ui.draft.matching)) : ''}
     </section>
-    ${task.showSuggestions ? nextChoices(snapshot, task) : ''}
-    ${model.guitarCapable && !task.calm ? cardTools(canDetach) : ''}
-    ${model.active && !task.calm ? researchPanel(model) : ''}
+    ${task.showSuggestions ? nextChoices(snapshot) : ''}
+    ${model.guitarCapable && !calm ? cardTools(canDetach) : ''}
+    ${model.active && !calm ? researchPanel(model) : ''}
     ${advancedPanel(snapshot, ui, canDetach, advancedTools)}
   </div>`;
 }
 
-function nextChoices(snapshot, task) {
-  const { model, target, suggestions, selected } = snapshot;
+function nextChoices(snapshot) {
+  const { model, target, suggestions } = snapshot;
   if (!target || !suggestions.length) return '';
-  const firstIsPrimary = !task.showGrips || !selected;
   return `<section class="d5-chord-task-body"><h2>${model.active ? 'Wat kan erna?' : 'Begin je schema'}</h2>
     ${message(`${target.verb} maat ${target.measure}${target.chord ? ' · ' + target.chord.symbol : ''}`)}
-    <ul class="d5-chord-next-list">${suggestions.map((option, index) => suggestionCard(option, index, target, index === 0 && firstIsPrimary)).join('')}</ul></section>`;
+    <ul class="d5-chord-next-list">${suggestions.map((option, index) => suggestionCard(option, index, target)).join('')}</ul></section>`;
 }
 
 function researchPanel(model) {
@@ -252,7 +267,6 @@ function readSnapshot(read, ui) {
   const model = chordWorkspaceModel(data);
   if (!model) return null;
   const key = model.active ? `${data.partId}:${model.active.chord.beat}:${model.active.chord.symbol}` : data.partId;
-  ui.task.sync(key, Boolean(model.active));
   if (ui.draft.key !== key || ui.draft.edited !== data.edited) {
     ui.draft = { key, edited: data.edited };
     ui.offset = Math.max(0, Math.floor(model.current / windowSize) * windowSize);
@@ -269,7 +283,8 @@ function readSnapshot(read, ui) {
     options.candidates[0];
   const target = continuationTarget(model, data.measure);
   const suggestions = continuationOptions(model.active, model.tonality);
-  return { data, model, symbol, options, selected, target, suggestions };
+  const current = { data, model, symbol, options, selected, target, suggestions };
+  return { ...current, task: currentChordTask(current, ui) };
 }
 
 async function hear(audition, snapshot, symbols) {
@@ -290,14 +305,14 @@ function saveModel(services, snapshot, target, symbol, label) {
   services.commit({ ...result, settings, label });
 }
 
-function chordWrites(ui, services) {
+function chordWrites(ui, services, focus) {
   const { commit, setOptions } = services;
   return [
     [
       'apply-grip',
       (snapshot) => {
         const { data, model, symbol, selected } = snapshot;
-        if (!selected) return;
+        if (!selected || snapshot.task.current !== 'apply' || snapshot.task.primary.disabled) return;
         const result = gripEdit(
           data,
           model,
@@ -306,9 +321,13 @@ function chordWrites(ui, services) {
           ui.draft.matching,
           Boolean(snapshot.options.replaceNotes),
         );
-        if (result.patch || result.changed) ui.task.move('apply');
-        if (result.patch) setOptions(result.patch);
-        else if (result.changed) commit(result);
+        if (result.patch) {
+          if (setOptions(result.patch) === false) {
+            ui.draft.revising = false;
+            services.render();
+          }
+        } else if (result.changed) commit(result);
+        focus('[data-chord-step="apply"]');
       },
     ],
     [
@@ -330,41 +349,23 @@ function chordWrites(ui, services) {
   ];
 }
 
-function taskCommands(ui, render) {
-  return [
-    [
-      'calm',
-      () => {
-        ui.task.toggleCalm();
-        render();
-      },
-    ],
-    [
-      'more',
-      () => {
-        ui.task.toggleMore();
-        render();
-      },
-    ],
-    [
-      'phase',
-      (_snapshot, argument) => {
-        ui.task.move(argument);
-        render();
-      },
-    ],
-  ];
-}
-
 function chordCommands(ui, services) {
-  const { selectBeat, render, audition } = services;
+  const {
+    selectBeat,
+    render,
+    audition,
+    focus = (selector) => globalThis.document?.querySelector(selector)?.focus(),
+  } = services;
   return new Map([
-    ...taskCommands(ui, render),
+    ...chordTaskCommands(ui, { render, focus, audition, auditionOptions }),
     [
       'select',
       ({ model }, argument, event) => {
         const row = model.chords[Number(argument)];
-        if (row) selectBeat(row.chord.beat, Boolean(event?.shiftKey));
+        if (row) {
+          ui.draft.choosing = false;
+          selectBeat(row.chord.beat, Boolean(event?.shiftKey));
+        }
       },
     ],
     [
@@ -384,6 +385,9 @@ function chordCommands(ui, services) {
         if (!qualityChoices.includes(quality)) return;
         ui.draft.quality = quality;
         ui.draft.grip = undefined;
+        ui.draft.proposal = undefined;
+        ui.draft.comparedGrip = undefined;
+        ui.draft.revising = true;
         render();
       },
     ],
@@ -391,29 +395,19 @@ function chordCommands(ui, services) {
       'scope',
       () => {
         ui.draft.matching = !ui.draft.matching;
+        ui.draft.revising = true;
         render();
       },
     ],
     [
       'grip',
-      async (snapshot, argument) => {
-        const candidate = snapshot.options.candidates[Number(argument)];
-        if (!candidate) return;
-        ui.draft.grip = candidate.id;
-        ui.task.move('grips');
-        render();
-        await audition(
-          candidate.notes.map((note) => ({ ...note, beat: 0, duration: 2 })),
-          auditionOptions(snapshot, snapshot.symbol),
-        );
-      },
+      (snapshot, argument) =>
+        chooseChordGrip(ui, snapshot, Number(argument), { audition, auditionOptions, render, focus }),
     ],
     [
       'hear-current',
       async (snapshot) => {
         const { model } = snapshot;
-        ui.task.move('compare');
-        render();
         const symbols = model.chords
           .slice(Math.max(0, model.current - 1), model.current + 2)
           .map(({ chord }) => chord.symbol);
@@ -422,16 +416,17 @@ function chordCommands(ui, services) {
     ],
     [
       'hear-next',
-      async (snapshot, argument) => {
-        const option = snapshot.suggestions[Number(argument)];
-        if (option) {
-          ui.task.move('compare', 'suggest');
-          render();
-          await hear(audition, snapshot, [snapshot.model.active?.chord.symbol, option.symbol].filter(Boolean));
-        }
-      },
+      (snapshot, argument) =>
+        hearChordContinuation(
+          ui,
+          snapshot,
+          argument,
+          (current, symbols) => hear(audition, current, symbols),
+          render,
+          focus,
+        ),
     ],
-    ...chordWrites(ui, services),
+    ...chordWrites(ui, services, focus),
   ]);
 }
 
@@ -440,7 +435,7 @@ function stageView(current, ui) {
   const { model, symbol, options, selected } = current;
   const header = schema(model, ui.offset);
   const measure = model.active?.index ?? current.data.measure;
-  if (!ui.task.showGrips || !model.guitarCapable || !model.active || parseHarmonyChord(symbol).status !== 'known')
+  if (!current.task.showGrips || !model.guitarCapable || !model.active || parseHarmonyChord(symbol).status !== 'known')
     return `<div class="d5-chord-stage" data-score-measure="${measure}">${header}</div>`;
   const capo = model.part.capo ?? current.data.settings.capo ?? 0;
   const maxFret = Math.min(24, (current.data.settings.maxFret ?? 24) + capo);
@@ -478,6 +473,7 @@ export function createChordWorkspace({ read, advancedTools, storage, ...services
 
   return {
     stage: () => stageView(snapshot(), ui),
+    task: () => snapshot()?.task,
     reference: () => referenceView(snapshot()),
     panel({ canDetach = false } = {}) {
       const current = snapshot();

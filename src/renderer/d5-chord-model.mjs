@@ -245,13 +245,8 @@ export function gripEdit(data, model, symbol, grip, matching, replaceNotes = fal
     ...(replaceNotes ? { replaceNotes: true } : {}),
   }));
   const request = { kind: 'voicings', mode: 'combined', rows };
-  if (symbol !== selected.chord.symbol) {
-    return materializeHarmonyEdit({
-      ...data,
-      request: { ...request, kind: 'reharmonize', changes: rows.map(({ beat }) => ({ beat, symbol })) },
-    });
-  }
-  if (!replaceNotes && ['combined', 'accompaniment'].includes(data.settings.mode)) {
+  const changesSymbol = symbol !== selected.chord.symbol;
+  if (!changesSymbol && !replaceNotes && ['combined', 'accompaniment'].includes(data.settings.mode)) {
     const context = harmonyContext({
       edited: data.edited,
       settings: data.settings,
@@ -259,7 +254,24 @@ export function gripEdit(data, model, symbol, grip, matching, replaceNotes = fal
     });
     return { patch: harmonySettingsPatch(context, { ...request, mode: data.settings.mode }) };
   }
-  return materializeHarmonyEdit({ ...data, request });
+  const result = materializeHarmonyEdit({
+    ...data,
+    request: changesSymbol
+      ? { ...request, kind: 'reharmonize', changes: rows.map(({ beat }) => ({ beat, symbol })) }
+      : request,
+  });
+  if (result.changed) recordAppliedGrip(result.score, data.partId, rows, model.tuning, data.settings.capo);
+  return result;
+}
+
+function recordAppliedGrip(score, partId, rows, tuning, capo) {
+  const part = score.parts.find(({ id }) => id === partId);
+  const fretsByBeat = new Map(rows.map(({ beat, frets }) => [beat, frets]));
+  for (const chord of part.chords) {
+    const frets = fretsByBeat.get(chord.beat);
+    if (frets)
+      chord.authoredGrip = { symbol: chord.symbol, frets, tuning: part.tuning ?? tuning, capo: part.capo ?? capo ?? 0 };
+  }
 }
 
 export function chordNotes(symbols) {

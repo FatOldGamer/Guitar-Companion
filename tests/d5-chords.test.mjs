@@ -209,6 +209,8 @@ test('workspace targets update from the real selection, preview plays, and expli
   assert.equal(preview.options.title, 'F');
   assert.ok(preview.notes.every(({ beat, duration }) => beat === 0 && duration === 2));
   assert.equal(edit, undefined);
+  await controller.handle('d5-chord:compare-grip');
+  assert.ok(preview.notes.some(({ beat }) => beat === 2));
   await controller.handle('d5-chord:apply-grip');
   assert.equal(edit.voicingOverrides[0].beat, 4);
   await controller.handle('d5-chord:hear-next:0');
@@ -234,7 +236,8 @@ test('the first chord view gives the current task priority without losing the co
     render() {},
   });
   const panel = controller.panel();
-  assert.match(panel, /aria-current="step">Voorstellen/);
+  assert.equal(controller.task().current, 'suggest');
+  assert.match(panel, /data-chord-primary-step="suggest"/);
   assert.match(panel, /<details class="d5-chord-research"><summary>Onderzoek/);
   assert.match(panel, /aria-keyshortcuts="Control\+G"/);
   assert.doesNotMatch(panel, /data-action="d5-chord:quality:/);
@@ -244,7 +247,8 @@ test('the first chord view gives the current task priority without losing the co
       .replace(/<svg\b[\s\S]*?<\/svg>/g, '')
       .matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g),
   ];
-  const accented = controls.filter(
+  const taskControls = controls.filter(([, attributes]) => !/data-chord-step=/.test(attributes));
+  const accented = taskControls.filter(
     ([, attributes, body]) =>
       /d5-chord-primary|aria-pressed="true"/.test(attributes) || body.replace(/<[^>]+>/g, '').trim(),
   );
@@ -278,20 +282,20 @@ test('Rustig persists by user, only keeps the active task, and leaves actions us
   };
   const controller = createChordWorkspace(services);
   await controller.handle('d5-chord:calm');
-  assert.match(controller.panel(), /data-action="d5-chord:phase:grips"/);
+  assert.match(controller.panel(), /data-action="d5-chord:prepare-proposal"/);
   assert.match(controller.panel(), /d5-chord:place:0/);
   assert.doesNotMatch(controller.panel(), /progression:cards|Onderzoek|d5-chord:apply-grip/);
   assert.doesNotMatch(controller.stage(), /class="d5-neck"/);
   await controller.handle('d5-chord:hear-next:0');
   assert.ok(auditioned.length);
-  assert.match(controller.panel(), /aria-current="step">Vergelijken/);
-  await controller.handle('d5-chord:phase:grips');
-  assert.match(controller.panel(), /aria-current="step">Grepen/);
-  assert.match(controller.panel(), /d5-chord:apply-grip/);
+  assert.equal(controller.task().current, 'suggest');
+  await controller.handle('d5-chord:prepare-proposal');
+  assert.equal(controller.task().current, 'grips');
+  assert.match(controller.panel(), /d5-chord:grip-focus/);
   assert.doesNotMatch(controller.panel(), /d5-chord:place:0/);
   assert.match(controller.stage(), /class="d5-neck"/);
   const reopened = createChordWorkspace(services);
-  assert.match(reopened.panel(), /data-action="d5-chord:phase:grips"/);
+  assert.match(reopened.panel(), /data-action="d5-chord:prepare-proposal"/);
   assert.equal(createChordTaskState(storage).calm, true);
   await reopened.handle('d5-chord:more');
   assert.match(reopened.panel(), /progression:cards/);
