@@ -1,7 +1,8 @@
 import {GUITAR_TUNINGS} from './arrangement.mjs';
 import {INSTRUMENTS,INSTRUMENT_FAMILIES} from './instruments.mjs';
 import {scaleFamily} from './harmony-theory.mjs';
-import {uiIcon} from './ui-icons.mjs';
+import {getIconGenre,uiIcon} from './ui-icons.mjs';
+import {genreKeyChoices,genrePitchText} from './project-genre.mjs';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notes=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B','Cb'];
@@ -13,11 +14,13 @@ const displayNote=key=>key.replaceAll('b','♭').replaceAll('#','♯');
 const tuningLabels={standard:'Standaard · E A D G B E','drop-d':'Drop D · D A D G B E',dadgad:'DADGAD · D A D G A D','open-g':'Open G · D G D G B D'};
 
 export function scoreKeyOptions(current){
-  const labels=[['Majeur',notes],['Mineur',minorNotes]];
+  const genre=getIconGenre();
+  current=genrePitchText(current,genre,{syntax:true});
+  const labels=[['Majeur',genreKeyChoices(notes,genre)],['Mineur',genreKeyChoices(minorNotes,genre)]];
   const options=labels.map(([label,roots],index)=>`<optgroup label="${label}">${roots.map(root=>{
-    const key=root+(index?'m':'');return `<option value="${key}" ${key===current?'selected':''}>${displayNote(root)} ${label.toLowerCase()}</option>`;
+    const key=root+(index?'m':'');return `<option value="${key}" ${key===current?'selected':''}>${genrePitchText(displayNote(root),genre)} ${label.toLowerCase()}</option>`;
   }).join('')}</optgroup>`).join('');
-  const known=notes.includes(current)||minorNotes.some(root=>root+'m'===current);
+  const known=labels[0][1].includes(current)||labels[1][1].some(root=>root+'m'===current);
   return (current&&!known?`<option value="${escape(current)}" selected>${escape(current)}</option>`:'')+options;
 }
 

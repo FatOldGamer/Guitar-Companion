@@ -36,7 +36,9 @@ import {captureWorkspaceFocus,restoreWorkspaceFocus} from './workspace-focus.mjs
 import { bindRibbonDisclosureScroll } from './ribbon-disclosure-scroll.mjs';
 
 import {uiIcon,hasUiIcon,ICON_GENRES,ICON_GENRE_LABELS,refreshUiIcons,setIconGenre} from './ui-icons.mjs';
-import {genrePitchText,harmonyProjectGenre,projectGenre} from './project-genre.mjs';
+import {genreKeyChoices,genrePitchText,harmonyProjectGenre,projectGenre} from './project-genre.mjs';
+import {measureTonalities,tonalityLabel} from './score-tonality.mjs';
+import {createGenreTextView} from './renderer/genre-text-view.mjs';
 import {notationIconFor} from './notation-icons.mjs';
 import { CHORD_DURATIONS, validateChordBuilder, builderFromText, builderToText, updateBuilderMetadata, updateBuilderChord, insertBuilderBar, moveBuilderBar, removeBuilderBar, moveBuilderChord, chordDurationText, chordDurationBeats } from './chord-builder-model.mjs';
 import {tempoLine} from './tempo-line.mjs';
@@ -166,6 +168,11 @@ const input = (label, name, value, min, max, step = 1) => field(label, name, val
 const select = (label, name, value, list) => `<label class="field"><span>${escape(label)}</span><select name="${name}">${options(list).map(([id,text]) => `<option value="${escape(id)}" ${String(value) === String(id) ? 'selected' : ''}>${escape(text)}</option>`).join('')}</select></label>`;
 const check = (label, name, checked, disabled=false) => `<label class="check"><input name="${name}" type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${escape(label)}</span></label>`;
 const get = (form, name) => String(new FormData(form).get(name) ?? '').trim();
+function keySelect(label,name,value,list){
+  const genre=projectGenre(state.score);
+  const choices=genreKeyChoices(list,genre);
+  return select(label,name,genrePitchText(value,genre,{syntax:true}),value?choices:[['','—'],...choices]);
+}
 const number = (form, name) => Number(get(form, name));
 const bar = () => state.edited?.score.measures[state.measure];
 const hasPart = () => Boolean(state.score && state.partId && state.edited);
@@ -173,7 +180,8 @@ const partReady = () => hasPart() && !state.pending;
 const playablePart = part => part && Boolean(part.composed===true || part.notes.length || part.chords.some(chord => parseChord(chord.symbol)));
 const pitchNames = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const displayMusicText=value=>genrePitchText(value,projectGenre(state.score));
-const pitchLabel = midi => displayMusicText(`${pitchNames[midi%12]}${Math.floor(midi/12)-1}`);
+const pitchLabel = midi => genrePitchText(`${pitchNames[midi%12]}${Math.floor(midi/12)-1}`,projectGenre(state.score),{octave:true});
+const genreTextView=createGenreTextView(document);
 const sheetDrafts = new Map();
 const sheetDraftForms = new Set(['sheet','layout','note-pitch','chord-symbol','measure-markup','edit-settings']);
 const autoLayoutForms = new Set(['layout','layout-line','layout-page']);
@@ -685,7 +693,8 @@ function groupedResults(rows=[]) {
 }
 
 function chordBuilderView() {
-  const b=state.builder;b.canonicalText=b.fromWorkspace?compositionToText(b.model):builderToText(b.model);
+  const b=state.builder,text=b.fromWorkspace?compositionToText(b.model):builderToText(b.model);
+  b.canonicalText=genrePitchText(text,projectGenre(state.score),{syntax:true});
   return composerView(b,{guitarCapable:!b.fromWorkspace||instrumentDefinition(state.edited.part,state.settings).guitarCapable});
 }
 
@@ -981,7 +990,7 @@ async function openManualNotes(){
   const definition=instrumentDefinition(part,state.settings);
   const config={title:'Noten invoeren',body:`<p class="hint">${escape(part.name)} · Schrijf één regel per maat. De toonhoogten zijn zoals op papier.</p>
     <div class="fields">${field('Titel','manualTitle',state.score.title==='Naamloos'?'':state.score.title,'text','required maxlength="100"')}${field('Componist','manualComposer',state.score.composer??'','text','maxlength="100"')}</div>
-    <div class="fields">${select('Geschreven toonsoort','manualKey','C',['Cb','Gb','Db','Ab','Eb','Bb','F','C','G','D','A','E','B','F#','C#'])}${select('Modus','manualMode','major',[['major','Majeur'],['minor','Mineur']])}${input('Oefentempo','manualTempo',state.practice.bpm??90,15,1000,.01)}${select('Geschreven voor','manualTransposition','concert',definition.tabCapable?[['concert','Gitaar in geschreven octaaf']]:[['concert','C-instrument'],['b-flat','Bes-instrument'],['e-flat','Es-instrument']])}</div>
+    <div class="fields">${keySelect('Geschreven toonsoort','manualKey','C',['Cb','Gb','Db','Ab','Eb','Bb','F','C','G','D','A','E','B','F#','C#'])}${select('Modus','manualMode','major',[['major','Majeur'],['minor','Mineur']])}${input('Oefentempo','manualTempo',state.practice.bpm??90,15,1000,.01)}${select('Geschreven voor','manualTransposition','concert',definition.tabCapable?[['concert','Gitaar in geschreven octaaf']]:[['concert','C-instrument'],['b-flat','Bes-instrument'],['e-flat','Es-instrument']])}</div>
     <label class="field"><span>Maten · noten · akkoorden · tekens</span><textarea name="manualNotes" rows="9" spellcheck="false" required maxlength="260000" placeholder="1 | 0:C4/1 1:E4/0.5 | 0:C | sectionName=Intro"></textarea></label>
     <details><summary>Vorm, bronnotitie en afspeelvolgorde</summary><div class="fields">${field('Vorm op het blad','manualForm','','text','maxlength="240"')}${field('Bron- of bewerkingsnotitie','manualRemark','','text','maxlength="360"')}</div>${field('Maatvolgorde om te spelen','manualRoute','','text','maxlength="16000" placeholder="1-4, 5-12, 5-8"')}</details>
     <details><summary>Voorbeeld en schrijfwijze</summary><pre>1 | 0:C4/1 1:E4/1 2:G4/2 | 0:C | sectionName=Intro
@@ -1421,7 +1430,7 @@ function inspectScoreTheory(control){
     const {part,score}=arranged,definition=instrumentDefinition(part,settings);
     if(index===undefined){const grid=part.measures??score.measures;index=grid.findLastIndex(bar=>bar.start<=beat+1e-7);}
     stopPractice();
-    openScoreTheory({score,index,beat,noteIds,octaveShift:definition.writtenOctaveShift,percussion:definition.percussion,
+    openScoreTheory({score,index,beat,noteIds,genre:projectGenre(state.score),octaveShift:definition.writtenOctaveShift,percussion:definition.percussion,
       stop:()=>player.stop(),play:async (notes,{part:instrument,polyphonic})=>{
         const preview=harmonyAuditionScore(notes,{tempo:84});
         await player.start(planPractice(preview),{click:false,backing:true,instrumentProgram:polyphonic?0:mixerPreset(instrument).id});
@@ -2036,7 +2045,8 @@ function d5NoteTheory(note){
     d5TheoryData=scoreTheory(d5TheoryScore);
   }
   const theory=describeTheorySelection(d5TheoryData,{index:measureAt(note.beat),beat:note.beat,
-    noteIds:note.pitchEditIds??[note.editId],octaveShift:state.settings.octaveShift,percussion:instrumentDefinition(state.edited.part,state.settings).percussion});
+    genre:projectGenre(state.score),noteIds:note.pitchEditIds??[note.editId],octaveShift:state.settings.octaveShift,
+    percussion:instrumentDefinition(state.edited.part,state.settings).percussion});
   return theory?.advanced||theory?.beginner||'';
 }
 
@@ -3575,6 +3585,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
   const anchor=!fresh?paperAnchor():null;
   const previousScroll=fresh?0:$('#paper-view')?.scrollTop||0;
   const panelScroll=$('#tool-panel')?.scrollTop||0;
+  genreTextView.setGenre(genre);
   const station=activeD5Station();
   if(fresh)sourceDesk.resetSelection();
   const panelDisclosure=$('#tool-panel')?.dataset.context===station?inspectorDisclosures($('#tool-panel')):new Map();

@@ -1384,7 +1384,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
       title.style.fontFamily = theme.titleFamily;
       title.style.fontWeight = theme.titleWeight;
     }
-    const credit = element('p','paper-credit',[score.artist || score.composer,...details].filter(Boolean).join(' · '));
+    const credit = element('p','paper-credit',genrePitchText([score.artist || score.composer,...details].filter(Boolean).join(' · '),genre));
     credit.dataset.size = 'creditSize';
     header.append(title,credit);
     if(first&&hasPrintedFingers) {

@@ -1,10 +1,11 @@
 import {intervalBetween,mod12,parseHarmonyChord,pitchClassName,romanNumeral,scaleFamily} from './harmony-theory.mjs';
 import {sourceSpelling} from './pitch-spelling.mjs';
 import {scoreInWrittenPitch} from './written-part.mjs';
+import {genrePitchText} from './project-genre.mjs';
+import {measureTonalities,openingTonality} from './score-tonality.mjs';
 
 const EPS=1e-7;
 const theoryCache=new WeakMap();
-const showPitch=value=>String(value).replaceAll('#','♯').replaceAll('b','♭');
 export const THEORY_LEVELS=Object.freeze([['beginner','Beginner'],['advanced','Gevorderd'],['expert','Expert']]);
 
 export function scoreTheory(score){
@@ -15,14 +16,12 @@ export function scoreTheory(score){
   const harmonyByMeasure=grid.map(()=>[]);
   const chordEvents=(part.chords??[]).map((chord,index)=>({...chord,soundingSymbol:soundingPart.chords[index].symbol})).sort((a,b)=>a.beat-b.beat);
   const scales=new Map();
-  let key=part.key??written.key,mode=part.mode??written.mode;
-  const centers=grid.map((measure,index)=>{
-    const previousKey=key,previousMode=mode;
-    if(measure.key){key=measure.key;mode=measure.mode;}
-    const minor=mode==='minor'||key?.endsWith('m');
-    const root=key?.replace(/m$/,'')||'C',quality=minor?'minor':'major',id=root+':'+quality;
+  const keys=measureTonalities(written,part);
+  const centers=keys.map(({key,mode},index)=>{
+    const root=key||'C',quality=mode,id=root+':'+quality;
     if(!scales.has(id))scales.set(id,scaleFamily(root,quality).notes);
-    return {key:root,mode:quality,scale:scales.get(id),changed:index>0&&(key!==previousKey||mode!==previousMode)};
+    const previous=keys[index-1];
+    return {key:root,mode:quality,scale:scales.get(id),changed:Boolean(previous&&(key!==previous.key||mode!==previous.mode))};
   });
   let measureIndex=0,previous=null;
   const attacks=[],changes=[];
@@ -57,7 +56,7 @@ export function scoreTheory(score){
     if(tonic&&(authentic||plagal))row.cadence=authentic?'V–I':'IV–I';
     else if(authentic&&row.roman.degree===6)row.cadence='V–vi';
   }
-  const result={grid,part,soundingPart,centers,attacks,harmonyByMeasure,changes};
+  const result={grid,part,soundingPart,openingKey:openingTonality(score,soundingPart),centers,attacks,harmonyByMeasure,changes};
   theoryCache.set(score,result);
   return result;
 }
@@ -79,7 +78,8 @@ const intervalLabel=interval=>{
 };
 
 /** Separate written names/context from sounding events for auditioning a transposing part. */
-export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveShift=0,percussion=false}={}){
+export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveShift=0,percussion=false,genre}={}){
+  const showPitch=(value,octave=false)=>genrePitchText(String(value).replaceAll('#','♯').replaceAll('b','♭'),genre,{octave});
   const measure=theory.grid[index],center=theory.centers[index];
   if(!measure||!center)return null;
   const ids=new Set(noteIds);
@@ -100,7 +100,7 @@ export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveSh
   else if(priorIndex>=0)interval=intervalBetween(pitchText(theory.part.notes[priorIndex],center,octaveShift),noteText);
   const ongoing=row?.definition?.status==='known'?row:null;
   const notes=pairs.map(item=>item.sounding);
-  const title=notes.length===1?showPitch(noteText):notes.length>1?`${notes.length} noten`:ongoing?showPitch(attackInMeasure?.chord.symbol??ongoing.symbol):`Maat ${measure.label??index+1}`;
+  const title=notes.length===1?showPitch(noteText,true):notes.length>1?`${notes.length} noten`:ongoing?showPitch(attackInMeasure?.chord.symbol??ongoing.symbol):`Maat ${measure.label??index+1}`;
   const tick=Number((1+(selectedBeat-measure.start)*measure.denominator/4).toFixed(3));
   let beginner=percussion?'De maatsoort verdeelt deze maat in tellen. Toonfuncties gelden voor partijen met een bepaalde toonhoogte.':`Deze maat staat in ${showPitch(center.key)} ${center.mode==='minor'?'mineur':'majeur'}.`;
   let advanced='',expert='';
@@ -117,13 +117,14 @@ export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveSh
   }
   if(noteText){
     const fret=pairs[0].sounding.fret,string=pairs[0].sounding.string;
-    beginner=`${showPitch(noteText)} klinkt op tel ${tick}${Number.isInteger(fret)&&Number.isInteger(string)?` · snaar ${string}, fret ${fret}`:''}.`;
+    beginner=`${showPitch(noteText,true)} klinkt op tel ${tick}${Number.isInteger(fret)&&Number.isInteger(string)?` · snaar ${string}, fret ${fret}`:''}.`;
     advanced=`${scaleDegree?`Trap ${scaleDegree} in ${showPitch(center.key)}`:'Buiten deze toonladder'}${interval?` · ${intervalLabel(interval)}`:''}.`;
     const soundingName=pitchText(pairs[0].sounding,{key:theory.soundingPart.key??center.key,mode:center.mode},0);
-    expert=`${noteText!==soundingName?`Geschreven ${showPitch(noteText)} · klinkend ${showPitch(soundingName)}. `:''}${ongoing?`De toon ${ongoing.definition.pitchClasses.includes(mod12(pairs[0].written.midi))?'hoort bij':'ligt buiten'} ${showPitch(ongoing.symbol)}.`:scaleDegree===7&&mod12(pairs[0].written.midi+1)===scale[0]?.pitchClass?'Deze leidtoon ligt een halve toon onder de grondtoon.':'De volgende tonen bepalen de melodische functie.'}`;
+    expert=`${noteText!==soundingName?`Geschreven ${showPitch(noteText,true)} · klinkend ${showPitch(soundingName,true)}. `:''}${ongoing?`De toon ${ongoing.definition.pitchClasses.includes(mod12(pairs[0].written.midi))?'hoort bij':'ligt buiten'} ${showPitch(ongoing.symbol)}.`:scaleDegree===7&&mod12(pairs[0].written.midi+1)===scale[0]?.pitchClass?'Deze leidtoon ligt een halve toon onder de grondtoon.':'De volgende tonen bepalen de melodische functie.'}`;
   }
   if(ongoing?.cadence&&!notes.length)expert+=` ${ongoing.cadence} is een mogelijke slotbeweging. De frase bepaalt of dit als slot klinkt.`;
-  return {title,measure:measure.label??index+1,tick,center,scaleTones,scaleDegree,interval,notes,row:ongoing,beginner,advanced,expert};
+  return {title,measure:measure.label??index+1,tick,center,scaleTones,scaleDegree,interval,notes,row:ongoing,
+    beginner:genrePitchText(beginner,genre),advanced:genrePitchText(advanced,genre),expert:genrePitchText(expert,genre)};
 }
 
 export const theoryGlossary=Object.freeze([

@@ -21,4 +21,7 @@
     color: #982b31;
     border-color: #c28285;
   }
+  :root[data-genre="rock"] button[data-action="composition-tool:cycle-spelling"] {
+    display: none;
+  }
 }

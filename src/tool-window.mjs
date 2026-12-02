@@ -4,6 +4,7 @@ import {bindRibbonDisclosureScroll, revealRibbonElement} from './ribbon-disclosu
 import {filterRibbonCommands, findRibbonCommand, updateRibbonLegend} from './audit-c-workspace.mjs';
 import {ICON_GENRES,setIconGenre,uiIcon} from './ui-icons.mjs';
 import {resolveShortcut} from './renderer/keyboard-shortcuts.mjs';
+import {createGenreTextView} from './renderer/genre-text-view.mjs';
 
 bindInterfaceAppearance();
 bindRibbonDisclosureScroll(document);
@@ -12,6 +13,7 @@ const disclosures=new Map();
 let commandQuery="";
 let focusedCommandRequest=0;
 let tool,revision=-1,pending=null,working=false,dockArea='ribbon',relayQueue=Promise.resolve(),queuedCount=0,lastSucceeded=true;
+const genreTextView=createGenreTextView(document);
 const controls=()=>[...content.querySelectorAll('input:not([data-c-filter]),select,textarea')];
 const disclosureKey=details=>details.dataset.ribbonTask??details.querySelector(':scope>summary')?.textContent.trim();
 function snapshot(panel){
@@ -26,6 +28,7 @@ function snapshot(panel){
   const commandFocused=inside&&active.matches('button[data-action]')?active.dataset.action:null;
   content.innerHTML=panel.html;revision=panel.revision;pending=null;content.scrollTop=scroll;
   const genre=content.querySelector('svg.ui-icon[data-genre]')?.dataset.genre;
+  if(ICON_GENRES.includes(genre))genreTextView.setGenre(genre);
   if(ICON_GENRES.includes(genre)&&document.documentElement.dataset.genre!==genre){
     document.documentElement.dataset.genre=genre;
     setIconGenre(genre);
