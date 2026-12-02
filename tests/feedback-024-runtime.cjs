@@ -16450,6 +16450,8 @@ var sizeByName = new Map(sheetSizes.map((size) => [size.name, size]));
 
 // src/project-genre.mjs
 var projectGenres = Object.freeze(["standaard", "akoestisch", "klassiek", "blues", "jazz", "rock"]);
+var flatDegree = new RegExp("(?<!\\p{L})(?:bb|\u266D\u266D|\u{1D12B}|b|\u266D)(?=\\d|[IViv]+\\b)", "gu");
+var spelledWord = new RegExp("\\b(Trompet\\s+in\\s+Bes)\\b|(?<![\\p{L}\\p{N}])(As|Bes|Ces|Des|Es|Fes|Ges)(?!\\p{L})", "giu");
 
 // src/project.mjs
 var finite2 = (value2, min, max) => Number.isFinite(value2) && value2 >= min && value2 <= max;
@@ -16664,6 +16666,12 @@ var minors = ["Ab", "Eb", "Bb", "F", "C", "G", "D", "A", "E", "B", "F#", "C#", "
 var signatureForPitch = (keys2) => Object.fromEntries(keys2.map((name, index) => [parseSpelledPitch(name).pitchClass, index - 7]));
 var majorFifths = signatureForPitch(majors);
 var minorFifths = signatureForPitch(minors);
+var extendedRockKeys = ["G#", "D#", "A#"];
+var rockScales = new Map(extendedRockKeys.map((key2) => [key2, scaleFamily(key2).notes]));
+var rockAlterations = new Map([...rockScales].map(([key2, notes]) => [
+  key2,
+  Object.fromEntries(notes.map((tone) => [tone.letter, tone.pitchAlter]))
+]));
 
 // src/composition-operations.mjs
 var natural = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };

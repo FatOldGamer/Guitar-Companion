@@ -68,6 +68,8 @@ function isolate(app) {
 }
 
 async function run({ win, app, dialog }) {
+  if(process.argv.includes('--accept-audit-d29-tools'))return require('./audit-d29-tools.cjs').runAuditD29Tools({win,app,dialog,output});
+  if(process.argv.includes('--accept-audit-d29-harmony'))return require('./audit-d29-harmony.cjs').runAuditD29Harmony({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-d10-chord-flow'))return require('./audit-d10-chord-flow.cjs').runAuditD10ChordFlow({win,app,output});
   if(process.argv.includes('--accept-audit-d10-style'))return require('./audit-d10-style.cjs').runAuditD10Style({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-d10-proof'))return require('./audit-d10-proof.cjs').runAuditD10Proof({win,app,dialog,output});

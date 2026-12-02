@@ -9,10 +9,11 @@ const [data, renderer] = await Promise.all([
 ]);
 const generated = '// Gegenereerd door scripts/generate-ui-icons.mjs uit de gegevens van iconenset 3.\n';
 const declarations = ['ICON_GENRES', 'ICON_GENRE_LABELS', 'ICON_GENRE_THEMES', 'ICON_GENRE_NOTES',
-  'BASE', 'ALIAS', 'GENRE', 'MIN_SIZE', 'RECIPE', 'FIT', 'SCREEN_FIT', 'ENDS'];
+  'BASE', 'ALIAS', 'GENRE', 'MIN_SIZE', 'RECIPE', 'FIT', 'ENDS'];
+const fit = Object.fromEntries(data.ICON_GENRES.map(genre => [genre, { ...data.FIT[genre], ...data.small[genre] }]));
 const javascript = declarations.map((key) => key.startsWith('ICON_GENRE')
   ? `export const ${key} = Object.freeze(${JSON.stringify(data[key])});`
-  : `const ${key} = ${JSON.stringify(data[key])};`).join('\n');
+  : `const ${key} = ${JSON.stringify(key === 'FIT' ? fit : data[key])};`).join('\n');
 const css = data.ICON_GENRES.map((genre) =>
   `.ui-icon[data-genre='${genre}'] { --genre-k: ${data.RECIPE[genre].k}; }`).join('\n');
 const files = [

@@ -90,7 +90,7 @@ async function fileBytes(file){
 export async function previewScan(file,{inspectPdf,pdfLoader=readPdf,initialPages=''}={}){
   const modal=document.createElement('dialog');modal.className='modal scan-preview';modal.setAttribute('aria-labelledby','scan-preview-title');
   modal.innerHTML=`<form method="dialog">
-    <header class="scan-preview-header"><div><h2 id="scan-preview-title">PDF bekijken</h2><p data-scan-filename></p></div><button type="button" class="button text-button" data-scan-close aria-label="PDF-voorbeeld sluiten">×</button></header>
+    <header class="scan-preview-header"><div><h2 id="scan-preview-title">PDF bekijken</h2><p data-scan-filename data-file-name></p></div><button type="button" class="button text-button" data-scan-close aria-label="PDF-voorbeeld sluiten">×</button></header>
     <div class="scan-preview-content">
       <section class="scan-document" aria-label="Originele PDF">
         <nav class="scan-page-navigation" aria-label="PDF-pagina kiezen"><button type="button" class="button" data-scan-previous disabled aria-label="Vorige PDF-pagina">‹</button><label>Pagina <input type="number" min="1" value="1" data-scan-page aria-label="PDF-pagina" disabled></label><span data-scan-page-count>van …</span><button type="button" class="button" data-scan-next disabled aria-label="Volgende PDF-pagina">›</button></nav>

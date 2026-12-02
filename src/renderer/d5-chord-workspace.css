@@ -51,15 +51,15 @@
 }
 .d5-chord-stage [data-harmony-role='T'],
 .d5-chord-panel [data-harmony-role='T'] {
-  --d5-harmonic-role: var(--d5-tonic, var(--palette-286f9f));
+  --d5-harmonic-role: var(--theory-tonic);
 }
 .d5-chord-stage [data-harmony-role='S'],
 .d5-chord-panel [data-harmony-role='S'] {
-  --d5-harmonic-role: var(--d5-subdominant, var(--palette-6a4fa3));
+  --d5-harmonic-role: var(--theory-subdominant);
 }
 .d5-chord-stage [data-harmony-role='D'],
 .d5-chord-panel [data-harmony-role='D'] {
-  --d5-harmonic-role: var(--d5-dominant, var(--palette-a64b0f));
+  --d5-harmonic-role: var(--theory-dominant);
 }
 .d5-chord-legend [data-harmony-role]::before,
 .d5-chord-legend [data-tone-degree]::before {
@@ -422,16 +422,6 @@
 }
 .d5-chord-reference-grip[data-voiced] {
   border: 2px solid var(--d5-accent, var(--palette-a64b0f));
-}
-[data-interface-theme='dark'] :is(.d5-chord-stage, .d5-chord-panel) {
-  --d5-tonic: var(--palette-91c9f8);
-  --d5-subdominant: var(--palette-cfb3f4);
-  --d5-dominant: var(--palette-f3a974);
-}
-[data-interface-theme='contrast'] :is(.d5-chord-stage, .d5-chord-panel) {
-  --d5-tonic: var(--palette-91c9f8);
-  --d5-subdominant: var(--palette-cfb3f4);
-  --d5-dominant: var(--palette-ffc98f);
 }
 [data-interface-theme='dark'] .d5-detached-cards {
   --d5-ink: var(--palette-e4eee7);

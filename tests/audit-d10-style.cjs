@@ -5,6 +5,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const { controls, fixture, probeTitle } = require('./audit-d9.cjs');
+const { observeColors, checkColors } = require('./audit-d29-colors.cjs');
 
 const themes = ['light', 'dark', 'contrast'];
 const themeField = 'dialog[open] [name="interfaceTheme"]';
@@ -248,6 +249,9 @@ function compareColors(before, after) {
 async function runAuditD10Style({ win, app, dialog, output }) {
   const before = process.argv.includes('--style-before');
   const c = controls(win, output);
+  const auditColors = process.argv.includes('--d29-colors');
+  const colors = { status: 'running', version: app.getVersion(), before, packaged: app.isPackaged, views: {}, findings: [] };
+  const saveColors = () => fs.writeFile(path.join(output, 'd29-themas.json'), JSON.stringify(colors, null, 2) + '\n');
   const project = fixture();
   project.score.origin = { filename: 'Themavoorbeeld.pdf', format: 'PDF' };
   project.score.recognition = { engine: 'Themavoorbeeld', sourceVerified: false };
@@ -271,7 +275,15 @@ async function runAuditD10Style({ win, app, dialog, output }) {
     const captured = await c.read(`(${measureStyle.toString()})(${JSON.stringify(primary)},${Boolean(modal)})`);
     report.views[theme][name] = captured;
     if (!before) checkView(captured, theme, name, flow, report.failures);
-    await c.screenshot(theme + '-' + name);
+    if (auditColors) {
+      await c.frame();
+      const image = await c.wc.capturePage();
+      const result = await observeColors(c, image, { measureWhites: theme !== 'light', measureChips: name === 'schrijven' });
+      colors.views[theme + '/' + name] = result;
+      colors.findings.push(...checkColors(theme, name, result));
+      await fs.writeFile(path.join(output, theme + '-' + name + '.png'), image.toPNG());
+      await saveColors();
+    } else await c.screenshot(theme + '-' + name);
     await save();
   };
   const registerIcons = async (selector, surface, state) => {
@@ -344,6 +356,11 @@ async function runAuditD10Style({ win, app, dialog, output }) {
     report.failures.push(error.message);
     throw error;
   } finally {
+    if (auditColors) {
+      colors.status = colors.findings.length || report.failures.length ? 'failed' : 'passed';
+      await saveColors();
+      if (!before) report.failures.push(...colors.findings);
+    }
     report.status = report.failures.length ? 'failed' : 'passed';
     await save();
     dialog.showOpenDialog = originalOpen;

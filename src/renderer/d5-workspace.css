@@ -1,6 +1,6 @@
 @media screen {
   #workspace[data-station] {
-    --d5-bg: var(--surface);
+    --d5-bg: var(--backdrop);
     --d5-surface: var(--panel);
     --d5-card: var(--elevated);
     --d5-line: var(--border);
@@ -91,6 +91,40 @@
   #workspace[data-station] .workspace-part-tabs [role="tab"] {
     max-inline-size: 210px;
     scroll-margin-inline: 2px;
+  }
+
+  #workspace[data-station] .workspace-part-tabs :is(.c-monitored-part, [role='tab']) {
+    background: var(--part-chip);
+    color: var(--on-part-chip);
+    border-color: var(--part-chip-border);
+  }
+
+  #workspace[data-station] .workspace-part-tabs .c-monitored-part [role='tab'] {
+    border-color: transparent;
+  }
+
+  #workspace[data-station] .workspace-part-tabs .c-monitored-part[data-quiet] > [role='tab'] {
+    background: var(--part-chip);
+    color: var(--on-part-chip-quiet);
+  }
+
+  #workspace[data-station] .workspace-part-tabs :is([role='tab'][aria-selected='true'], .c-monitored-part > [role='tab'][aria-selected='true']) {
+    background: var(--part-chip-selected);
+    border-color: var(--part-chip-selected-border);
+    box-shadow: inset 0 -2px var(--part-chip-selected-border);
+  }
+
+  #workspace[data-station] .workspace-part-tabs .c-monitored-part > button:not([role='tab']) {
+    background: var(--part-chip-action);
+    color: var(--on-part-chip-action);
+  }
+
+  #workspace[data-station] .workspace-part-tabs .c-monitored-part > button:not([role='tab']):is(:hover, [aria-pressed='true']) {
+    background: var(--part-chip-action-highlight);
+  }
+
+  #workspace[data-station] .workspace-part-tabs [role='tab'] .part-symbol {
+    color: inherit;
   }
 
   #workspace[data-station] .workspace-part-tabs [role="tab"] > span:last-child {
@@ -214,7 +248,7 @@
   }
 
   #workspace[data-station] .d5-station[aria-current="page"] {
-    box-shadow: inset 3px 0 var(--palette-e89556);
+    box-shadow: inset 3px 0 var(--nav-active);
   }
 
   #workspace[data-station] .workspace-tools {
@@ -417,7 +451,7 @@
     border-radius: 10px;
     gap: 3px;
     background: var(--palette-1b1d21);
-    box-shadow: 0 4px 13px var(--palette-00000055);
+    box-shadow: var(--shadow-3);
   }
 
   #workspace[data-station] #d5-note-tools[hidden] {
@@ -444,8 +478,8 @@
 
   #workspace[data-station] .transport-bar #transport-play {
     color: var(--sheet-white);
-    background: var(--palette-a64b0f);
-    border-color: var(--palette-a64b0f);
+    background: var(--transport);
+    border-color: var(--transport);
   }
 
   #workspace[data-station="practice"][data-d5-practice-focus] .workspace-body {

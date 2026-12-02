@@ -2,7 +2,7 @@ import { Renderer, Stave, StaveConnector, TabStave, StaveNote, TabNote, GhostNot
 import { GUITAR_TUNINGS, parseChord, pitchClass, planLines, planPages, voiceChord } from './arrangement.mjs';
 import { sourceAccidental, sourceSpelling } from './pitch-spelling.mjs';
 import { genrePitchText, sharpWrittenScore } from './project-genre.mjs';
-import { openingTonality, tonalityLabel } from './score-tonality.mjs';
+import { openingTonality, rockAccidentalsExplanation, rockExplicitKey, rockWrittenPitch, tonalityLabel } from './score-tonality.mjs';
 import { fineLabel, isNavigationLabel, navigationLabel, toCodaLabel } from './navigation.mjs';
 import {endingDisplay,endingKey,endingNumbers,hasEnding,validateEndingText} from './ending-data.mjs';
 import { validateBeamMetadata } from './beam-metadata.mjs';
@@ -354,7 +354,8 @@ export function signatureFor(score) {
 }
 function genreSignature(key,genre){
   if(genre!=='rock')return signatureFor(key);
-  const signature=signatureFor({...key,key:genrePitchText(key.key,genre)});
+  if(rockExplicitKey(key,genre))return 'C';
+  const signature=signatureFor({...key,key:genrePitchText(key.key,genre,{syntax:true})});
   return (fifths[signature]??0)<0?'C':signature;
 }
 
@@ -372,6 +373,13 @@ export function writtenPitch(midi, signature, octaveShift = 0, spelling) {
 }
 
 const vexAccidentals = { 'flat-flat':'bb',flat:'b',natural:'n',sharp:'#','double-sharp':'##' };
+const sharpMark = key => /#{1,2}$/.exec(key.split('/')[0])?.[0];
+
+function staffPitch(note, signature, octaveShift, plan) {
+  if (plan.percussion) return percussionWrittenPitch(note);
+  const spelling = rockWrittenPitch(note.midi, plan.rockKey) ?? note.spelling;
+  return writtenPitch(note.midi, signature, octaveShift, spelling);
+}
 
 function planStaffClefs(part,native,grid,instrument,settings){
   const count=staffCount(part,native),events=Array.from({length:count},()=>[]);
@@ -415,10 +423,10 @@ function planStaffClefs(part,native,grid,instrument,settings){
 
 function engravingPlan(base,frame,notes,measure){
   if(frame.staffCount===1&&!frame.staffFrames[0]?.clefChanges.length)return {...base,...frame.staffFrames[0]};
-  const {signature,cancelSignature,time,percussion,stringCount}=base;
+  const {signature,cancelSignature,time,percussion,stringCount,rockKey}=base;
   const staffPlans=frame.staffFrames.map(staff=>{
     const {segments,approximate}=measureSegments(notes.filter(note=>Number(note.staff??1)===staff.staffNumber),measure,staff.clefChanges.map(change=>change.beat));
-    return {signature,cancelSignature,time,percussion,stringCount,...staff,segments,approximate,beams:planBeams(segments,measure)};
+    return {signature,cancelSignature,time,percussion,stringCount,rockKey,...staff,segments,approximate,beams:planBeams(segments,measure)};
   });
   const tabPlan={signature,cancelSignature,time,percussion,stringCount,staffNumber:frame.tabStaff,
     segments:frame.sourceTab?measureSegments(notes.filter(note=>Number(note.staff??1)===frame.tabStaff),measure).segments:base.segments};
@@ -453,7 +461,7 @@ function makeVoice(stave, measure, tab, signature, octaveShift, segments, tabRes
       const techniques = note.expression?.techniques ?? [];
       const head = techniques.some(mark=>['dead-note','muted'].includes(mark)) ? '/X' :
         techniques.some(mark=>mark.includes('harmonic')) ? '/D' : '';
-      return plan.percussion?percussionWrittenPitch(note):writtenPitch(note.midi, signature, octaveShift, note.spelling) + head;
+      return staffPitch(note, signature, octaveShift, plan) + (plan.percussion?'':head);
     });
     const positions = notes.map(note => ({ str: note.string, fret: note.expression?.techniques?.some(mark=>['dead-note','muted'].includes(mark)) ? 'x' : note.fret }));
     const explicitStem=notes.find(note=>['up','down','none'].includes(note.stem))?.stem;
@@ -500,7 +508,10 @@ function makeVoice(stave, measure, tab, signature, octaveShift, segments, tabRes
     if(notes.length&&!(symbol instanceof GhostNote))notes.forEach((note,index)=>{
       const grace=note.expression?.grace;if(!grace||Math.abs(note.beat-segment.beat)>EPS)return;
       const fret=note.fret+grace.midi-note.midi;
-      const small=tab&&Number.isInteger(note.string)&&Number.isInteger(fret)&&fret>=0&&fret<=36?new GraceTabNote({duration:'8',positions:[{str:note.string,fret}]}):!tab?new GraceNote({duration:'8',clef:currentClef,keys:[plan.percussion?percussionWrittenPitch({midi:grace.midi}):writtenPitch(grace.midi,signature,octaveShift)],slash:grace.slash===true}):null;
+      const pitch=tab?'':staffPitch({midi:grace.midi},signature,octaveShift,plan);
+      const small=tab&&Number.isInteger(note.string)&&Number.isInteger(fret)&&fret>=0&&fret<=36?new GraceTabNote({duration:'8',positions:[{str:note.string,fret}]}):!tab?new GraceNote({duration:'8',clef:currentClef,keys:[pitch],slash:grace.slash===true}):null;
+      const sharp=plan.rockKey&&!tab&&sharpMark(pitch);
+      if(sharp)small.addModifier(new Accidental(sharp),0);
       if(small){const group=new GraceNoteGroup([small],true);if(tab){group.preFormat();group.setWidth(group.getWidth()+8);}symbol.addModifier(group,index);}
     });
     return { symbol, notes, ...segment,clef:currentClef,changes };
@@ -517,7 +528,7 @@ function makeVoice(stave, measure, tab, signature, octaveShift, segments, tabRes
   if (!tab && !plan.percussion) {
     Accidental.applyAccidentals([voice], signature);
     for (const { symbol,notes,beat } of list) for (const [index,note] of notes.entries()) {
-      const accidental = vexAccidentals[sourceAccidental(note)];
+      const accidental = plan.rockKey ? sharpMark(symbol.getKeys()[index]) : vexAccidentals[sourceAccidental(note)];
       if (accidental && Math.abs(note.beat-beat) < EPS && !symbol.getModifiersByType(Accidental.CATEGORY).some(modifier => modifier.getIndex() === index)) {
         symbol.addModifier(new Accidental(accidental),index);
       }
@@ -820,7 +831,7 @@ function laneInkGeometry(plans, octaveShift, staff, tab, sizes) {
   const staffOverhang = Math.max(0,.5*(sizes.noteFactor ?? 1)-staffSpacing);
   let high = 5, low = 1;
   if (staff) for (const plan of plans) for (const segment of plan.segments) for (const note of segment.pitches) {
-    const [spelling,octave] = (plan.percussion?percussionWrittenPitch(note):writtenPitch(note.midi,plan.signature,octaveShift,note.spelling)).split('/');
+    const [spelling,octave] = staffPitch(note,plan.signature,octaveShift,plan).split('/');
     const clef=plan.clefChanges?.findLast(change=>change.beat<=segment.beat+EPS)?.clef??plan.clef;
     const [middle,octaveAtMiddle]=staffMiddlePitch(clef),bottom=octaveAtMiddle*7+'CDEFGAB'.indexOf(middle)-4;
     const line = 1 + (Number(octave)*7+'cdefgab'.indexOf(spelling[0])-bottom)/2;
@@ -1253,7 +1264,7 @@ const cachedSheetEngraving = new WeakMap();
 
 export function renderSheet(container, score, settings = {}, {reuseEngraving=false,analysisBands=null,analysisBand} = {}) {
   const soundingScore=score?.parts?.[0]?.measures?{...score,measures:score.parts[0].measures}:score;
-  const genre=settings.projectGenre;
+  const genre=settings.projectGenre??score?.projectGenre;
   score=sharpWrittenScore(scoreInWrittenPitch(soundingScore),genre);
   const part = score?.parts?.[0];
   if (!part || !score.measures?.length) throw new Error('De partij bevat geen maten.');
@@ -1327,10 +1338,11 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     }
     const marks = techniqueMarks(segments,{staff}).map(mark => ({ ...mark, width:textWidth(canvas,mark.label,techFont(textSizes.techniqueSize,theme)) + 7 }));
     const previousSignature = genreSignature(activeKey,genre);
-    if (measure.key) activeKey = { key:measure.key, mode:measure.mode };
+    if (measure.key || measure.mode) activeKey = { key:measure.key??activeKey.key, mode:measure.mode??activeKey.mode };
     const signature = instrument.percussion?'C':genreSignature(activeKey,genre);
     const cancelSignature = index > 0 && previousSignature !== signature ? previousSignature : undefined;
-    const base={segments,approximate,chords,marks,time,signature,cancelSignature,clef:instrument.clef,percussion:instrument.percussion,stringCount:instrument.stringCount,beams:planBeams(segments,measure)};
+    const rockKey=instrument.percussion?'':rockExplicitKey(activeKey,genre);
+    const base={segments,approximate,chords,marks,time,signature,cancelSignature,rockKey,clef:instrument.clef,percussion:instrument.percussion,stringCount:instrument.stringCount,beams:planBeams(segments,measure)};
     const plan=chordOnly?base:engravingPlan(base,staffFrames[index],noteBuckets[index],measure);
     const labelWidth = Math.max(chordOnly ? 67 * textScale : 92 * noteScale,spacingWidth(chords),spacingWidth(marks));
     const widthFor = width => Math.ceil(Math.max(labelWidth,width * engravingScale));
@@ -1391,6 +1403,12 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     const credit = element('p','paper-credit',genrePitchText([score.artist || score.composer,...details].filter(Boolean).join(' · '),genre));
     credit.dataset.size = 'creditSize';
     header.append(title,credit);
+    if(first&&staff&&plans.some(({rockKey})=>rockKey)){
+      const explanation=element('p','paper-credit',rockAccidentalsExplanation);
+      explanation.dataset.size='creditSize';
+      explanation.dataset.rockAccidentalsHint='';
+      header.append(explanation);
+    }
     if(first&&hasPrintedFingers) {
       const explanation=element('p','paper-grip-fingers-key','Akkoordgrepen: het cijfer links is de fret. Cijfers onder de snaren zijn vingers: 1 wijsvinger, 2 middelvinger, 3 ringvinger, 4 pink.');
       explanation.dataset.size='creditSize';header.append(explanation);
@@ -1424,6 +1442,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const makeFooter = (index, count) => {
     const footer = element('footer','paper-foot');
     const source = element('span','paper-source',score.origin?.filename || score.origin?.title || '');
+    if(score.origin?.filename)source.dataset.fileName='';
     const number = element('span','paper-page-number',`${index + 1} / ${count}`);
     source.dataset.size = 'sourceTextSize';
     number.dataset.size = 'pageNumberSize';
@@ -1803,7 +1822,7 @@ function compactEnsembleStaves(holders) {
 }
 
 function prepareEnsembleTrack({score,settings={}}, reference) {
-  const genre=settings.projectGenre;
+  const genre=settings.projectGenre??score.projectGenre;
   const written=sharpWrittenScore(scoreInWrittenPitch(score),genre),part=written.parts[0];
   const instrument=notationInstrument(part,settings),chordOnly=settings.notation==='chords';
   const style=Object.hasOwn(styles,settings.sheetStyle)?settings.sheetStyle:'standard';
@@ -1821,14 +1840,15 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
   for(const [index,bar] of reference.entries()){
     while(native[nativeIndex+1]?.start<=bar.start+EPS){
       const current=native[++nativeIndex];
-      if(current.key)activeKey={key:current.key,mode:current.mode};
+      if(current.key||current.mode)activeKey={key:current.key??activeKey.key,mode:current.mode??activeKey.mode};
     }
     const source=native[nativeIndex],aligned=source&&nearBeat(source.start,bar.start)&&nearBeat(source.length,bar.length);
     const measure=aligned?{...source,numerator:bar.numerator,denominator:bar.denominator}:{start:bar.start,length:bar.length,numerator:bar.numerator,denominator:bar.denominator};
     measures.push(measure);
     const signature=instrument.percussion?'C':genreSignature(activeKey,genre);
     const previous=reference[index-1],time=!previous||previous.numerator!==bar.numerator||previous.denominator!==bar.denominator;
-    frames.push({signature,cancelSignature:index&&signature!==lastSignature?lastSignature:undefined,clef:instrument.clef,time,
+    const rockKey=instrument.percussion?'':rockExplicitKey(activeKey,genre);
+    frames.push({signature,cancelSignature:index&&signature!==lastSignature?lastSignature:undefined,rockKey,clef:instrument.clef,time,
       percussion:instrument.percussion,stringCount:instrument.stringCount});
     lastSignature=signature;
     while(chords[chordIndex]?.beat<bar.start+bar.length-EPS){

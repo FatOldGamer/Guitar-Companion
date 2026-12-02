@@ -24,6 +24,9 @@ files:
   - tests/audit-d10-chord-flow.cjs
   - tests/audit-d10-proof.cjs
   - tests/audit-d10-style.cjs
+  - tests/audit-d29-colors.cjs
+  - tests/audit-d29-harmony.cjs
+  - tests/audit-d29-tools.cjs
   - tests/audit-op7-op8.cjs
   - tests/navigation-overhaul.cjs
   - tests/project-file-route.cjs
@@ -95,5 +98,5 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.10-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.11-stap-0-Portable.${ext}
   unpackDirName: true

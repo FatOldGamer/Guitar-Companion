@@ -120,7 +120,7 @@
   width: 100%;
   margin-inline: auto;
   background: var(--sheet-white);
-  box-shadow: 0 1px 5px var(--palette-00000022);
+  box-shadow: var(--shadow-1);
 }
 
 .d5-source-match {

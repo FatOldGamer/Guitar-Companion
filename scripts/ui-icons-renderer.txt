@@ -31,8 +31,7 @@ function compose(name, g, e) {
   if (r.balls && ENDS[name]) s += ENDS[name].map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.balls}" fill="currentColor" stroke="none"/>`).join('');
   if (r.halo) s = `<g class="gi-h" opacity="${r.haloop ?? .3}">${s}</g><g>${s}</g>`;
   if (r.skew) { const cx = w / 2; s = `<g transform="translate(${cx} 12) skewX(${r.skew}) scale(${r.scale}) translate(${-cx} -12)">${s}</g>`; }
-  // Gebruik de extra marge waar Chromium op de kleinste maat inkt afsnijdt.
-  const f = SCREEN_FIT[g]?.[name] ?? FIT[g]?.[name];
+  const f = FIT[g]?.[name];
   if (f && f < 1) { const cx = w / 2; s = `<g transform="translate(${cx} 12) scale(${f}) translate(${-cx} -12)">${s}</g>`; }
   return s;
 }

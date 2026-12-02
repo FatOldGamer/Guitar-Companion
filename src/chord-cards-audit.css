@@ -65,7 +65,7 @@
     background: var(--sheet-white);
   }
   .companion-shell .composer-editor .builder-event:focus-within { border-color: var(--palette-2f7cb4); background: var(--palette-e9f3fb); }
-  .companion-shell .composer-editor .builder-event:has([aria-invalid="true"]) { border-color: var(--palette-b84555); background: var(--palette-ffeff1); }
+  .companion-shell .composer-editor .builder-event:has([aria-invalid="true"]) { border-color: var(--palette-b84555); background: var(--danger-tint); }
   .companion-shell .composer-editor .builder-event-top { margin: 0 0 2px; }
   .companion-shell .composer-editor .builder-event-top > :is(.drag-handle, .button.icon-button) {
     min-width: 20px;

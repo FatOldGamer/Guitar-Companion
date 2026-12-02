@@ -28,9 +28,12 @@ test('common workflow marks the current step, its alternatives and unavailable a
       { id: 'apply', label: 'Toepassen', state: 'disabled', reason: 'Kies eerst een greep.' },
     ],
   });
-  assert.match(markup, /data-step-id="choice"[^>]+aria-current="step"[^>]+aria-disabled="true"/);
+  assert.match(markup, /data-step-id="choice"[^>]+aria-current="step"/);
+  assert.doesNotMatch(markup, /data-step-id="choice"[^>]+aria-disabled/);
   assert.match(markup, /data-step-id="selection"[^>]+data-p-action="step:range"/);
   assert.match(markup, /data-step-id="apply"[^>]+title="Toepassen · Kies eerst een greep."/);
+  const description = markup.match(/data-step-id="apply"[^>]+aria-describedby="([^"]+)"/)[1];
+  assert.ok(markup.includes(`id="${description}" hidden>Kies eerst een greep.</span>`));
   assert.match(markup, /Kies &lt;greep&gt;/);
   const gallery = chordWorkflowMarkup({ active: 'preferences', available: id => id !== 'apply' });
   assert.match(gallery, /data-step-id="preferences"[^>]+aria-current="step"/);
@@ -43,6 +46,7 @@ test('the steps can be reached with arrows, Home and End inside the steps only',
   let focus;
   const items = ['first', 'second', 'third'].map(id => ({
     focus: () => { focus = id; }, closest: () => ({ querySelectorAll: () => items }),
+    getAttribute: name => name === 'aria-current' && id === 'second' ? 'step' : null,
   }));
   function press(key) {
     const event = new Event('keydown', { cancelable: true });
@@ -60,5 +64,5 @@ test('the steps can be reached with arrows, Home and End inside the steps only',
   assert.equal(focus, 'first');
   assert.equal(press('End'), true);
   assert.equal(focus, 'third');
-  assert.equal(press('Enter'), false);
+  assert.equal(press('Enter'), true);
 });

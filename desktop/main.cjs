@@ -101,7 +101,8 @@ async function readBounded(filename) {
 }
 
 function safeTitle(value) {
-  const title = String(value ?? 'gitaarpartij').replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-').slice(0, 100).replace(/^[. ]+|[. ]+$/g, '');
+  const title = String(value ?? 'gitaarpartij').replaceAll('♯','#').replaceAll('♭','b').replaceAll('𝄫','bb').replaceAll('𝄪','##')
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-').slice(0, 100).replace(/^[. ]+|[. ]+$/g, '');
   return /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(title) ? `_${title}` : title || 'gitaarpartij';
 }
 

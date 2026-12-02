@@ -38,6 +38,16 @@ test('globaal zoeken vindt typefouten, dedupliceert acties en houdt een exacte n
   assert.deepEqual(searchRibbonCommands(index,'  '),[]);
 });
 
+test('Ctrl+K vindt zichtbare en toegankelijke toonlabels met beide voortekenschrijfwijzen',()=>{
+  const index=ribbonCommandIndex(ribbon(
+    button('transpose-sharp',{label:'Transponeer naar F♯ groot',caption:'Transponeren'}),
+    button('compose-flat',{label:'Gebruik Bb groot'}),
+    button('reset-key',{label:'Naar F groot'}),
+  ),'compose','Noten');
+  for (const spelling of ['F#','F♯']) assert.deepEqual(searchRibbonCommands(index,`naar ${spelling} groot`).map(row=>row.action),['transpose-sharp']);
+  for (const spelling of ['Bb','B♭']) assert.deepEqual(searchRibbonCommands(index,`${spelling} groot`).map(row=>row.action),['compose-flat']);
+});
+
 test('een zoekresultaat maakt ook de opdracht onder Meer en een ingeklapte groep bereikbaar',()=>{
   const target=button('composition-tool:crescendo',{label:'Crescendo'});
   const root=ribbon(target);

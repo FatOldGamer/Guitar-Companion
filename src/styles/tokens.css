@@ -18,6 +18,27 @@
   --panel-hover: #edf4fa;
   --link: #2b609b;
   --sheet-white: #ffffff;
+  --transport: var(--palette-a64b0f);
+  --heading: var(--text);
+  --icon-muted: var(--text-muted);
+  --danger-tint: var(--palette-ffeff1);
+  --theory-tonic: var(--palette-286f9f);
+  --theory-subdominant: var(--palette-6a4fa3);
+  --theory-dominant: var(--palette-a64b0f);
+  --backdrop: var(--surface);
+  --scrim: var(--palette-17181794);
+  --shadow-1: 0 1px 5px var(--palette-00000022);
+  --shadow-2: 0 2px 4px var(--palette-2735260c), 0 8px 24px var(--palette-27352612);
+  --shadow-3: 0 4px 13px var(--palette-00000055);
+  --part-chip: var(--elevated);
+  --on-part-chip: var(--text);
+  --part-chip-border: var(--border);
+  --part-chip-selected: var(--accent-tint);
+  --part-chip-selected-border: var(--accent-outline);
+  --on-part-chip-quiet: var(--icon-muted);
+  --part-chip-action: var(--panel);
+  --part-chip-action-highlight: var(--panel-hover);
+  --on-part-chip-action: var(--text);
   --interface-background: var(--surface);
   --interface-panel: var(--panel);
   --interface-elevated: var(--elevated);
@@ -44,6 +65,9 @@
   --control-border: #7897b5;
   --panel-hover: #344c65;
   --link: #b6dcff;
+  --theory-tonic: var(--palette-91c9f8);
+  --theory-subdominant: var(--palette-cfb3f4);
+  --theory-dominant: var(--palette-f3a974);
 }
 :root[data-interface-theme='contrast'] {
   color-scheme: dark;
@@ -62,6 +86,9 @@
   --control-border: #b8c5d5;
   --panel-hover: #2b4157;
   --link: #a9eaff;
+  --theory-tonic: var(--palette-91c9f8);
+  --theory-subdominant: var(--palette-cfb3f4);
+  --theory-dominant: var(--palette-ffc98f);
 }
 
 /* Genre-accenten uit accent-tokens.json. Bladopmaak kan per partij verschillen. */
@@ -143,7 +170,7 @@
   --palette-a9bfd3: #a9bfd3;
   --palette-d5dfcc: #d5dfcc;
   --palette-e9f3fb: #e9f3fb;
-  --palette-1565b7: #1565b7;
+  --playhead: #1565b7;
   --palette-221f1a: #221f1a;
   --palette-22578f: #22578f;
   --palette-244963: #244963;
@@ -319,7 +346,7 @@
   --palette-bd8655: #bd8655;
   --palette-bdac93: #bdac93;
   --palette-bfd2c3: #bfd2c3;
-  --palette-c59031: #c59031;
+  --warning: #c59031;
   --palette-c99c4d5c: #c99c4d5c;
   --palette-ceba83: #ceba83;
   --palette-cebea4: #cebea4;
@@ -338,13 +365,13 @@
   --palette-e3effbdc: #e3effbdc;
   --palette-e4f0f98f: #e4f0f98f;
   --palette-e778883b: #e778883b;
-  --palette-e89556: #e89556;
+  --nav-active: #e89556;
   --palette-e8d6a6: #e8d6a6;
   --palette-e8f0dc: #e8f0dc;
   --palette-eeded1: #eeded1;
   --palette-efb06457: #efb06457;
   --palette-f1cc92: #f1cc92;
-  --palette-f2b85f: #f2b85f;
+  --amber: #f2b85f;
   --palette-f2cbd355: #f2cbd355;
   --palette-f3a974: #f3a974;
   --palette-f3ced066: #f3ced066;

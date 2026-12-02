@@ -29,10 +29,6 @@ test('all 2.274 icon/genre entries are bounded XML units drawn without fonts or 
   assert.equal(UI_ICON_NAMES.length, 379);
   assert.equal(Object.keys(data.ALIAS).length,62);
   assert.equal(Object.values(data.FIT).flatMap(Object.keys).length,56);
-  for(const [genre, fits] of Object.entries(data.SCREEN_FIT)) for(const [name, fit] of Object.entries(fits)) {
-    assert.ok(ICON_GENRES.includes(genre) && UI_ICON_NAMES.includes(name));
-    assert.ok(fit > .8 && fit < (data.FIT[genre][name] ?? 1));
-  }
   const actualMin = UI_ICON_NAMES.map(iconMinSize);
   assert.deepEqual([16,20,24].map(size=>actualMin.filter(value=>value===size).length),[182,92,105]);
   for (const genre of ICON_GENRES) {
@@ -48,6 +44,17 @@ test('all 2.274 icon/genre entries are bounded XML units drawn without fonts or 
       assert.doesNotMatch(svg, /<text\b|(?:font-family|on\w+)\s*=|#[0-9a-f]{3,8}\b|\b(?:href|src)\s*=/i);
       for (const match of svg.matchAll(/\b(?:fill|stroke)="([^"]+)"/g)) assert.match(match[1], /^(?:none|currentColor)$/);
     }
+  }
+});
+
+test('all 21 small-icon factors are read from the set and each produces one fitting transform', () => {
+  assert.equal(Object.values(data.small).flatMap(Object.keys).length,21);
+  for (const [genre,fits] of Object.entries(data.small)) for (const [name,fit] of Object.entries(fits)) {
+    assert.ok(ICON_GENRES.includes(genre) && UI_ICON_NAMES.includes(name));
+    assert.ok(fit > .8 && fit < (data.FIT[genre][name] ?? 1));
+    const shape = iconSet(genre)[name].inner;
+    assert.deepEqual([...shape.matchAll(/translate\((\d+) 12\) scale\(([\d.]+)\) translate\(-\1 -12\)/g)]
+      .map(match=>Number(match[2])),[fit],`${genre}/${name}`);
   }
 });
 

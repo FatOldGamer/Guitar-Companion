@@ -7,6 +7,7 @@
 export const mod12=n=>((n%12)+12)%12;
 const LETTERS='CDEFGAB';
 const NATURAL=[0,2,4,5,7,9,11];
+const CHROMATIC_DEGREES=[1,2,2,3,3,4,4,5,6,6,7,7];
 const FLATS=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const SHARPS=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const unique=values=>[...new Set(values)];
@@ -346,16 +347,29 @@ export function analyseHarmonyNotes(values,{symbol='',key='',keyMode='major',ext
     explanation:!notes.length?'Geen bepaalde tonen in de selectie.':candidates.length?'De namen zijn mogelijke lezingen van deze tonen.':'De voicing blijft bruikbaar zonder eenduidige akkoordnaam.'};
 }
 
+function degreeByPitchClass(interval, scale, reference) {
+  // An exact scale tone takes precedence. Ties use conventional chromatic
+  // degrees (such as bII and #IV), independent of the written chord root.
+  const preferred = CHROMATIC_DEGREES[interval];
+  let nearest = { degree: preferred, alter: Infinity };
+  for (const [index, natural] of NATURAL.entries()) {
+    const degree = index + 1;
+    const expected = reference === 'major' ? natural : scale.notes.find((note) => note.degree === degree)?.semitones ?? natural;
+    const alter = mod12(interval - expected + 6) - 6;
+    const [distance, closest] = [Math.abs(alter), Math.abs(nearest.alter)];
+    if (distance < closest || (distance === closest && degree === preferred)) nearest = { degree, alter };
+  }
+  return nearest;
+}
+
 export function romanNumeral(symbol,{key='C',mode='major',reference='scale'}={}){
   const chord=parseHarmonyChord(symbol);if(chord.status!=='known')return {label:'?',explanation:'Akkoordbouw onbekend.'};
-  const center=parseSpelledPitch(key),scale=scaleFamily(key,mode),root=parseSpelledPitch(chord.rootName);
-  const degree=((LETTERS.indexOf(root.letter)-LETTERS.indexOf(center.letter)+7)%7),tone=scale.notes.find(n=>n.degree===degree+1);
-  const expected=reference==='major'?NATURAL[degree]:tone?mod12(tone.pitchClass-center.pitchClass):NATURAL[degree];
-  let alteration=mod12(chord.root-center.pitchClass)-expected;if(alteration>6)alteration-=12;if(alteration< -6)alteration+=12;
+  const scale=scaleFamily(key,mode);
+  const {degree,alter}=degreeByPitchClass(mod12(chord.root-scale.root),scale,reference);
   const minor=chord.degrees.some(d=>d.degree===3&&d.alter===-1),dim=chord.degrees.some(d=>d.degree===5&&d.alter===-1),aug=chord.degrees.some(d=>d.degree===5&&d.alter===1);
-  const roman=['I','II','III','IV','V','VI','VII'][degree],seventh=chord.degrees.find(d=>d.degree===7);
-  const label=acc(alteration)+(minor?roman.toLowerCase():roman)+(dim?(seventh&&seventh.alter===-1?'ø':'°'):aug?'+':'')+(seventh?'7':'');
-  return {label,degree:degree+1,alter:alteration,reference,key:scale.rootName,mode,functionCandidate:degree===0?'tonica':degree===4||degree===6?'dominantgebied':degree===1||degree===3?'predominantgebied':'contextafhankelijk',explanation:'Traprelatie met '+key+'; de harmonische functie vraagt frase, bas en vervolg.'};
+  const roman=['I','II','III','IV','V','VI','VII'][degree-1],seventh=chord.degrees.find(d=>d.degree===7);
+  const label=acc(alter)+(minor?roman.toLowerCase():roman)+(dim?(seventh&&seventh.alter===-1?'ø':'°'):aug?'+':'')+(seventh?'7':'');
+  return {label,degree,alter,reference,key:scale.rootName,mode,functionCandidate:degree===1?'tonica':degree===5||degree===7?'dominantgebied':degree===2||degree===4?'predominantgebied':'contextafhankelijk',explanation:'Traprelatie met '+key+'; de harmonische functie vraagt frase, bas en vervolg.'};
 }
 
 export function harmonyAlternatives(symbol,{key='C',keyMode='major',nextSymbol='',melody=[],limit=16}={}){

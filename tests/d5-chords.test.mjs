@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { arrangeScore, createArrangementOptions } from '../src/arrangement.mjs';
 import { applyCompositionEdit } from '../src/composition-model.mjs';
+import { diatonicChords, pitchClassName } from '../src/harmony-theory.mjs';
+import { genrePitchText, projectGenres } from '../src/project-genre.mjs';
 import { parseChordText } from '../src/sources.mjs';
 import { blankWorkspaceScore } from '../src/workspace-shell.mjs';
 import { workspaceTasks } from '../src/neutral-navigation.mjs';
@@ -31,6 +33,48 @@ function workspace(source, selection = [], measure = 0, overrides = {}) {
 }
 
 const song = () => parseChordText('{title: Werkplek akkoordproef}\n{key: C}\n| Am | F | C | F |');
+
+const flatTonics = ['C', 'Db', 'Ebb', 'Eb', 'Fb', 'F', 'Gb', 'Abb', 'Ab', 'Bbb', 'Bb', 'Cb'];
+const sharpTonics = ['B#', 'C#', 'D', 'D#', 'E', 'E#', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const guide = [
+  ['I', 1, 'T'], ['ii', 2, 'S'], ['iii', 3, ''], ['IV', 4, 'S'], ['V', 5, 'D'],
+  ['vi', 6, 'T'], ['vii°', 7, 'D'], ['V7', 5, 'D'], ['II7', 2, 'S'],
+];
+
+function degreeLabels(symbols, key) {
+  return symbols.map((symbol) => {
+    const { label, degree, role } = chordAnalysis(symbol, { key, mode: 'major' });
+    return [label, degree, role];
+  });
+}
+
+function majorChords(key) {
+  const chords = diatonicChords(key);
+  return [...chords.map(({ symbol }) => symbol), `${chords[4].rootName}7`, `${chords[1].rootName}7`];
+}
+
+test('all twelve major keys and six genres preserve diatonic functions, V7 and II7 through enharmonic spelling', () => {
+  for (const [pitch, flat] of flatTonics.entries()) {
+    const standard = pitchClassName(pitch);
+    const sharp = sharpTonics[pitch];
+    const baseline = degreeLabels(majorChords(standard), standard);
+    assert.deepEqual(baseline, guide, `Standaard · ${standard}`);
+    for (const genre of projectGenres) {
+      for (const [tonic, chords] of [[flat, majorChords(sharp)], [sharp, majorChords(flat)]]) {
+        const key = genrePitchText(tonic, genre, { syntax: true });
+        const symbols = chords.map((symbol) => genrePitchText(symbol, genre, { syntax: true }));
+        assert.deepEqual(degreeLabels(symbols, key), baseline, `${genre} · ${key}: ${symbols.join(', ')}`);
+      }
+    }
+  }
+});
+
+test('chromatic degree ties are stable across spelling, and a minor scale tone still wins on an exact match', () => {
+  assert.deepEqual(degreeLabels(['C#', 'F#', 'Gb', 'Db'], 'C'), [
+    ['bII', 2, ''], ['#IV', 4, ''], ['#IV', 4, ''], ['bII', 2, ''],
+  ]);
+  assert.equal(chordAnalysis('B#', { key: 'A', mode: 'minor' }).label, 'III');
+});
 
 test('the chord workspace reveals the current full system while leaving manual scrolling alone', () => {
   const viewport = { innerHeight: 819, innerWidth: 1456 };

@@ -273,6 +273,18 @@ function archive(items, { failures = [], size, download = file => bytes(scoreXml
 const requested = { title: 'Dezelfde titel', artist: 'Artiest A', composer: 'Componist C', terms: 'Live 1997' };
 const edition = (artist, version, files, type = {}) => ({ metadata: { title: requested.title, artist, version, composer: requested.composer, ...type }, files: files.map(name => ({ name, source: 'original', size: 2000 })) });
 
+test('cataloguszoeken herkent ASCII en typografische voortekens zonder de grondtoon te verwisselen', async () => {
+  const items = Object.fromEntries(['F♯','F','B♭','B'].map((pitch,index)=>[
+    `item${index}`,edition(requested.artist,requested.terms,[`part${index}.musicxml`],{title:`Prélude in ${pitch}`}),
+  ]));
+  const service = archive(items);
+  for (const [pitch,id] of [['F#','item0'],['F♯','item0'],['Bb','item2'],['B♭','item2']]) {
+    const result = await searchMusic({...requested,title:`Prelude in ${pitch}`},service);
+    assert.equal(result.status,'found');
+    assert.deepEqual(result.rows.map(row=>row.id),[id]);
+  }
+});
+
 test('exact-version items with shared recording identity contribute separate choices', async () => {
   const execution = { 'musicbrainz-recording-id': '67eee2f0-f01c-4b1a-9211-09da22e41c15' };
   const service = archive({

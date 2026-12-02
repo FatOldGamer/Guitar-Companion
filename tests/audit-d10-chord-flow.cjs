@@ -44,6 +44,30 @@ async function keyboardReview(c) {
   await c.click(primary);
 }
 
+async function currentStepKeyboard(c) {
+  await c.read(`${c.get(step('choose'))}.focus()`);
+  for (const type of ['rawKeyDown', 'keyUp']) {
+    await c.wc.debugger.sendCommand('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+  }
+  await c.frame();
+  const current = await c.read(`(() => {
+    const node = document.activeElement;
+    return { id:node.dataset.chordStep, current:node.getAttribute('aria-current'),
+      disabled:node.disabled || node.getAttribute('aria-disabled') === 'true',
+      description:node.getAttribute('aria-describedby'), notice:document.querySelector('#notice')?.textContent };
+  })()`);
+  assert.deepEqual({ ...current, notice: undefined }, {
+    id: 'suggest', current: 'step', disabled: false, description: null, notice: undefined,
+  });
+  const before = await c.read(`document.querySelector('${primary}').dataset.action`);
+  await enter(c);
+  assert.equal(await c.read(`document.querySelector('${primary}').dataset.action`), before);
+  assert.equal(await c.read('document.activeElement?.dataset.chordStep'), current.id);
+  assert.equal(await c.read("document.querySelector('#notice')?.textContent"), current.notice);
+  await c.screenshot('stap-0-4-huidige-stap-met-toetsenbord');
+  return { ...current, tab: true, enterStayed: true, screenshot: 'stap-0-4-huidige-stap-met-toetsenbord.png' };
+}
+
 async function runAuditD10ChordFlow({ win, app, output }) {
   const c = controls(win, output);
   const report = { version: app.getVersion(), visible: win.isVisible(), states: [], errors: [], status: 'running' };
@@ -59,11 +83,18 @@ async function runAuditD10ChordFlow({ win, app, output }) {
     if (process.argv.includes('--visible-tool-windows')) assert.equal(report.visible = win.isVisible(), true);
     await c.click(c.actions('station:chords'));
     report.states.push(await observe(c, ['choose', 'Kies akkoord C', 'akkoorden-stap-1-kiezen']));
-    const blocked = await c.read(`(() => {const button=${c.get(step('apply'))};return {disabled:button.getAttribute('aria-disabled'),title:button.title};})()`);
+    const blocked = await c.read(`(() => {
+      const button=${c.get(step('apply'))};
+      return {disabled:button.getAttribute('aria-disabled'),title:button.title,
+        why:document.getElementById(button.getAttribute('aria-describedby'))?.textContent};
+    })()`);
     assert.equal(blocked.disabled, 'true');
     assert.match(blocked.title, /Vergelijk eerst het voorstel/);
+    assert.match(blocked.why, /Vergelijk eerst het voorstel/);
     await c.click(primary);
     report.states.push(await observe(c, ['suggest', 'Akkoorden voorstellen', 'akkoorden-stap-2-voorstellen']));
+    report.currentStepKeyboard = await currentStepKeyboard(c);
+    report.unavailableStep = blocked;
     await c.click(primary);
     report.states.push(await observe(c, ['grips', 'Greep kiezen', 'akkoorden-stap-3-grepen']));
     await keyboardReview(c);

@@ -2,7 +2,7 @@ import {GUITAR_TUNINGS} from './arrangement.mjs';
 import {INSTRUMENTS,INSTRUMENT_FAMILIES} from './instruments.mjs';
 import {scaleFamily} from './harmony-theory.mjs';
 import {getIconGenre,uiIcon} from './ui-icons.mjs';
-import {genreKeyChoices,genrePitchText} from './project-genre.mjs';
+import {asciiPitchText,genreKeyChoices,genrePitchText} from './project-genre.mjs';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notes=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B','Cb'];
@@ -10,7 +10,6 @@ const minorNotes=['C','C#','D','D#','Eb','E','F','F#','G','G#','Ab','A','A#','Bb
 const familyLabels=['Drums en ongestemd slagwerk',...INSTRUMENT_FAMILIES];
 const instruments=[{program:-1,name:'Drumstel / ongestemd slagwerk',family:familyLabels[0]},...INSTRUMENTS];
 const favoritesKey='gc.instrument-favorites.v1';
-const displayNote=key=>key.replaceAll('b','♭').replaceAll('#','♯');
 const tuningLabels={standard:'Standaard · E A D G B E','drop-d':'Drop D · D A D G B E',dadgad:'DADGAD · D A D G A D','open-g':'Open G · D G D G B D'};
 
 export function scoreKeyOptions(current){
@@ -18,15 +17,15 @@ export function scoreKeyOptions(current){
   current=genrePitchText(current,genre,{syntax:true});
   const labels=[['Majeur',genreKeyChoices(notes,genre)],['Mineur',genreKeyChoices(minorNotes,genre)]];
   const options=labels.map(([label,roots],index)=>`<optgroup label="${label}">${roots.map(root=>{
-    const key=root+(index?'m':'');return `<option value="${key}" ${key===current?'selected':''}>${genrePitchText(displayNote(root),genre)} ${label.toLowerCase()}</option>`;
+    const key=root+(index?'m':'');return `<option value="${key}" ${key===current?'selected':''}>${genrePitchText(root,genre)} ${label.toLowerCase()}</option>`;
   }).join('')}</optgroup>`).join('');
   const known=labels[0][1].includes(current)||labels[1][1].some(root=>root+'m'===current);
-  return (current&&!known?`<option value="${escape(current)}" selected>${escape(current)}</option>`:'')+options;
+  return (current&&!known?`<option value="${escape(current)}" selected>${escape(genrePitchText(current,genre))}</option>`:'')+options;
 }
 
 export function matchingInstruments({query='',family='',favorites=[]}={}){
-  const normalized=query.trim().toLocaleLowerCase('nl');
-  return instruments.filter(row=>(family==='favorites'?favorites.includes(row.program):!family||row.family===family)&&row.name.toLocaleLowerCase('nl').includes(normalized));
+  const normalized=asciiPitchText(query).trim().toLocaleLowerCase('nl');
+  return instruments.filter(row=>(family==='favorites'?favorites.includes(row.program):!family||row.family===family)&&asciiPitchText(row.name).toLocaleLowerCase('nl').includes(normalized));
 }
 
 export function instrumentPickerFields(program){

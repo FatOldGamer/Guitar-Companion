@@ -1,6 +1,6 @@
-import { genrePitchText } from '../project-genre.mjs';
+import { asciiPitchText, genrePitchText } from '../project-genre.mjs';
 
-const labelAttributes = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
+const labelAttributes = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder', 'label'];
 const ignored = 'input,textarea,script,style,[contenteditable="true"]';
 
 function setPresentation(source, present, store, node, key, read, write) {
@@ -21,24 +21,38 @@ function setPresentation(source, present, store, node, key, read, write) {
  */
 export function createGenreTextView(document) {
   const original = new WeakMap();
-  let genre = 'standaard';
-  const present = (text) => genrePitchText(text, genre);
+  let genre;
+  const present = (node, text) =>
+    node.closest('[data-file-name]')
+      ? asciiPitchText(text)
+      : genrePitchText(text, genre, {
+          preserveSharps: Boolean(node.closest('[data-tone-spelling]')),
+        });
 
   function updateAttribute(node, name) {
     if (node.matches(ignored) && name !== 'placeholder' && node.isContentEditable) return;
     const read = () => node.getAttribute(name);
+    const format = name === 'placeholder' ? asciiPitchText : (text) => present(node, text);
     if (node.hasAttribute(name))
-      setPresentation(read(), present, original, node, name, read, (text) => node.setAttribute(name, text));
+      setPresentation(read(), format, original, node, name, read, (text) => node.setAttribute(name, text));
   }
 
   function updateText(node) {
     const parent = node.parentElement;
     if (!parent || parent.closest(ignored)) return;
     const read = () => node.nodeValue;
-    setPresentation(read(), present, original, node, 'text', read, (text) => {
-      if (parent.matches('option:not([value])')) parent.setAttribute('value', parent.value);
-      node.nodeValue = text;
-    });
+    setPresentation(
+      read(),
+      (text) => present(parent, text),
+      original,
+      node,
+      'text',
+      read,
+      (text) => {
+        if (parent.matches('option:not([value])')) parent.setAttribute('value', parent.value);
+        node.nodeValue = text;
+      },
+    );
   }
 
   function updateBranch(root) {
@@ -63,18 +77,16 @@ export function createGenreTextView(document) {
   return {
     setGenre(next) {
       if (next === genre) return;
-      const restore = genre === 'rock';
       observer.disconnect();
       genre = next;
-      if (restore || genre === 'rock') updateBranch(document.body);
-      if (genre === 'rock')
-        observer.observe(document.body, {
-          childList: true,
-          subtree: true,
-          characterData: true,
-          attributes: true,
-          attributeFilter: labelAttributes,
-        });
+      updateBranch(document.body);
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: labelAttributes,
+      });
     },
   };
 }

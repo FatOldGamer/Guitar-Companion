@@ -17,6 +17,7 @@ import {retainSourceNotation,sourceWrittenPreset} from './source-notation.mjs';
 import {MAX_STAVES,staffCount,validStaffClef} from './staff-clefs.mjs';
 import {instrumentProgramFromName} from './instruments.mjs';
 import { validSourceRectangle } from './source-review.mjs';
+import { asciiPitchText } from './project-genre.mjs';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_BARS = 1500;
@@ -1333,7 +1334,7 @@ const partChoices = new WeakMap();
 const previewDocuments=new Map();
 let previewBytes=0;
 const asStrings = value => (Array.isArray(value) ? value : [value]).filter(item => typeof item === 'string').map(item => clean(item)).filter(Boolean);
-const normalize = value => clean(value).normalize('NFKD').toLowerCase().replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+const normalize = value => asciiPitchText(clean(value)).normalize('NFKD').toLowerCase().replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}#]+/gu, ' ').trim();
 function catalogTitleIdentity(title, requested) {
   const exact = normalize(title) === requested;
   if (exact) return { exact, matches: true };

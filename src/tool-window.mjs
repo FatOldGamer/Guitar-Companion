@@ -5,6 +5,7 @@ import {filterRibbonCommands, findRibbonCommand, updateRibbonLegend} from './aud
 import {ICON_GENRES,setIconGenre,uiIcon} from './ui-icons.mjs';
 import {resolveShortcut} from './renderer/keyboard-shortcuts.mjs';
 import {createGenreTextView} from './renderer/genre-text-view.mjs';
+import {asciiPitchText} from './project-genre.mjs';
 
 bindInterfaceAppearance();
 bindRibbonDisclosureScroll(document);
@@ -82,7 +83,7 @@ function commit(control){
   if(pending){const next=pending;pending=null;snapshot({...next,stale:true});}
 }
 content.addEventListener('change',event=>commit(event.target));
-content.addEventListener('input',event=>{if(event.target.matches('[data-c-filter]')){commandQuery=event.target.value;filterRibbonCommands(content,commandQuery);return;}if(event.target.name==='instrumentSearch'){const query=event.target.value.trim().toLocaleLowerCase('nl'),select=event.target.form?.elements.instrumentPreset;if(select)for(const option of select.options)option.hidden=!option.selected&&!option.textContent.toLocaleLowerCase('nl').includes(query);}});
+content.addEventListener('input',event=>{if(event.target.matches('[data-c-filter]')){commandQuery=event.target.value;filterRibbonCommands(content,commandQuery);return;}if(event.target.name==='instrumentSearch'){const query=asciiPitchText(event.target.value).trim().toLocaleLowerCase('nl'),select=event.target.form?.elements.instrumentPreset;if(select)for(const option of select.options)option.hidden=!option.selected&&!asciiPitchText(option.textContent).toLocaleLowerCase('nl').includes(query);}});
 content.addEventListener('keydown',event=>{if(event.key==='Enter'&&event.target.matches('input,select')){event.preventDefault();commit(event.target);}});
 for(const eventType of ['focusin','pointerover'])content.addEventListener(eventType,event=>{
   const button=event.target.closest('[data-c-command]');

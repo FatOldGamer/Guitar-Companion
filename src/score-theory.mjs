@@ -2,7 +2,7 @@ import {intervalBetween,mod12,parseHarmonyChord,pitchClassName,romanNumeral,scal
 import {sourceSpelling} from './pitch-spelling.mjs';
 import {scoreInWrittenPitch} from './written-part.mjs';
 import {genrePitchText} from './project-genre.mjs';
-import {measureTonalities,openingTonality} from './score-tonality.mjs';
+import {measureTonalities,openingTonality,rockAccidentalsExplanation,rockExplicitKey,rockKeyScale,rockWrittenPitch} from './score-tonality.mjs';
 
 const EPS=1e-7;
 const theoryCache=new WeakMap();
@@ -61,8 +61,8 @@ export function scoreTheory(score){
   return result;
 }
 
-function pitchText(note,center,octaveShift){
-  const spelling=sourceSpelling(note,octaveShift);
+function pitchText(note,center,octaveShift,rockKey){
+  const spelling=sourceSpelling({midi:note.midi,spelling:rockWrittenPitch(note.midi,rockKey)??note.spelling},octaveShift);
   if(spelling)return spelling.step+(spelling.alter<0?'b'.repeat(-spelling.alter):'#'.repeat(spelling.alter)) + spelling.octave;
   const ladder=scaleFamily(center.key,center.mode);
   const name=ladder.notes.find(tone=>tone.pitchClass===mod12(note.midi))?.name??pitchClassName(note.midi,{preferFlats:!/^(G|D|A|E|B|F#|C#)$/.test(center.key)});
@@ -79,25 +79,26 @@ const intervalLabel=interval=>{
 
 /** Separate written names/context from sounding events for auditioning a transposing part. */
 export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveShift=0,percussion=false,genre}={}){
-  const showPitch=(value,octave=false)=>genrePitchText(String(value).replaceAll('#','♯').replaceAll('b','♭'),genre,{octave});
   const measure=theory.grid[index],center=theory.centers[index];
   if(!measure||!center)return null;
+  const rockKey=percussion?'':rockExplicitKey(center,genre),pitchOptions={preserveSharps:Boolean(rockKey)};
+  const showPitch=(value,octave=false)=>genrePitchText(String(value).replaceAll('#','♯').replaceAll('b','♭'),genre,{...pitchOptions,octave});
   const ids=new Set(noteIds);
   const pairs=percussion?[]:theory.soundingPart.notes.flatMap((note,i)=>ids.has(note.editId)||(note.pitchEditIds||[]).some(id=>ids.has(id))?[{sounding:note,written:theory.part.notes[i]}]:[]).sort((a,b)=>a.sounding.beat-b.sounding.beat||a.sounding.midi-b.sounding.midi);
   const selectedBeat=beat??pairs[0]?.sounding.beat??theory.attacks.find(item=>item.measureIndex===index)?.chord.beat??measure.start;
   const attack=theory.attacks.findLast(item=>item.chord.beat<=selectedBeat+EPS);
   const attackInMeasure=attack?.measureIndex===index?attack:null;
   const row=attackInMeasure?.row??(attack?.row.key===center.key&&attack?.row.mode===center.mode?attack.row:null);
-  const scale=percussion||!center.keyKnown?[]:center.scale;
+  const scale=percussion||!center.keyKnown?[]:rockKeyScale(rockKey)??center.scale;
   const scaleTones=scale.map(tone=>showPitch(tone.name));
-  const noteText=pairs.length?pitchText(pairs[0].written,center,octaveShift):'';
+  const noteText=pairs.length?pitchText(pairs[0].written,center,octaveShift,rockKey):'';
   const scaleDegree=pairs.length?scale.find(tone=>tone.pitchClass===mod12(pairs[0].written.midi))?.degree:null;
   const firstInPart=pairs.length?theory.soundingPart.notes.indexOf(pairs[0].sounding):-1;
   const priorIndex=firstInPart>0?theory.soundingPart.notes.findLastIndex((note,i)=>i<firstInPart&&note.beat<pairs[0].sounding.beat-EPS):-1;
   let interval=null;
   const second=pairs[1]?.written;
-  if(second)interval=intervalBetween(noteText,pitchText(second,center,octaveShift));
-  else if(priorIndex>=0)interval=intervalBetween(pitchText(theory.part.notes[priorIndex],center,octaveShift),noteText);
+  if(second)interval=intervalBetween(noteText,pitchText(second,center,octaveShift,rockKey));
+  else if(priorIndex>=0)interval=intervalBetween(pitchText(theory.part.notes[priorIndex],center,octaveShift,rockKey),noteText);
   const ongoing=row?.definition?.status==='known'?row:null;
   const notes=pairs.map(item=>item.sounding);
   const title=notes.length===1?showPitch(noteText,true):notes.length>1?`${notes.length} noten`:ongoing?showPitch(attackInMeasure?.chord.symbol??ongoing.symbol):`Maat ${measure.label??index+1}`;
@@ -129,7 +130,8 @@ export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveSh
     if(!notes.length)expert='';
   }
   return {title,measure:measure.label??index+1,tick,center,scaleTones,scaleDegree,interval,notes,row:ongoing,
-    beginner:genrePitchText(beginner,genre),advanced:genrePitchText(advanced,genre),expert:genrePitchText(expert,genre)};
+    rockAccidentalsHint:rockKey?rockAccidentalsExplanation:'',
+    beginner:genrePitchText(beginner,genre,pitchOptions),advanced:genrePitchText(advanced,genre,pitchOptions),expert:genrePitchText(expert,genre,pitchOptions)};
 }
 
 export const theoryGlossary=Object.freeze([

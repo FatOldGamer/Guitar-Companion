@@ -1,5 +1,5 @@
 @media screen {
-  #workspace .practice-console { border-top:1px solid var(--palette-d6e2eb);background:var(--sheet-white); }
+  #workspace .practice-console { border-top:1px solid var(--border);background:var(--panel); }
   #workspace .transport-bar { min-height:44px; }
   #workspace .transport-actions .button { display:inline-flex;align-items:center;gap:5px; }
   #workspace .c-transport-summary { color:var(--palette-405b74);font-size:12px;font-weight:650;white-space:nowrap; }

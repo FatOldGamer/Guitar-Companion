@@ -1,4 +1,5 @@
 import {uiIcon} from './ui-icons.mjs';
+import {asciiPitchText} from './project-genre.mjs';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const startRoutes=[
@@ -72,7 +73,7 @@ const commandAliases={
   'sheet-dialog:style':'titel lettertype stijl font akkoorddiagram',
 };
 
-const words=value=>String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('nl').match(/[\p{L}\p{N}]+/gu)??[];
+const words=value=>asciiPitchText(value).normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('nl').match(/[\p{L}\p{N}]+(?:#{1,2}[\p{L}\p{N}]*)?/gu)??[];
 
 function oneTypo(term,word){
   if(term.length<4||Math.abs(term.length-word.length)>1)return false;

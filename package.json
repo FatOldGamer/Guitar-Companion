@@ -1,8 +1,8 @@
 {
   "name": "guitarist-companion",
   "productName": "Guitarist Companion",
-  "version": "0.6.0-d.10",
-  "displayVersion": "0.6d.10",
+  "version": "0.6.0-d.11-step.0",
+  "displayVersion": "0.6d.11-stap-0",
   "private": true,
   "description": "Gitaarpartijen vinden, bewerken, spelen en afdrukken",
   "author": "Guitarist Companion",

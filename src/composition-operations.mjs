@@ -7,7 +7,9 @@ import {transposeExpressionPitches} from './note-expression.mjs';
 import {instrumentDefinition} from './instruments.mjs';
 import {percussionEntryDisplay} from './note-entry-pitches.mjs';
 import {editStaffClef} from './staff-clefs.mjs';
-import {keySignatureFifths} from './score-tonality.mjs';
+import {keySignatureFifths,rockExplicitKey} from './score-tonality.mjs';
+import {stepNoteEntryPitch} from './note-entry.mjs';
+import {writtenKeyName} from './written-part.mjs';
 
 const EPS=1e-7,clone=value=>structuredClone(value);
 const natural={C:0,D:2,E:4,F:5,G:7,A:9,B:11},letters=Object.keys(natural);
@@ -202,11 +204,17 @@ function diatonic(note,steps,key,mode){
 function diatonicSelection(chosen,operation,ctx,score,{preview=false}={}){
   let key=operation.key??ctx.part.key??score.key??'C',mode=operation.mode??ctx.part.mode??score.mode??'major';
   let index=operation.key===undefined?0:ctx.grid.length;
+  const {notationTransposition}=ctx.part;
   for(const {note} of chosen){
     while(index<ctx.grid.length&&ctx.grid[index].start<=note.beat+EPS){
       const bar=ctx.grid[index++];key=bar.key??key;mode=bar.mode??mode;
     }
-    diatonic(preview?{...note}:note,operation.steps,key,mode);
+    const target=preview?{...note}:note;
+    const rockKey=score.projectGenre==='rock'?rockExplicitKey({key:writtenKeyName(key,notationTransposition),mode},'rock'):'';
+    if(rockKey){
+      const {midi,spelling}=stepNoteEntryPitch(target,operation.steps,{key,mode,rockKey,notationTransposition});
+      pitch(target,midi);target.spelling=spelling;delete target.accidental;
+    }else diatonic(target,operation.steps,key,mode);
   }
 }
 function enharmonic(note,preference){

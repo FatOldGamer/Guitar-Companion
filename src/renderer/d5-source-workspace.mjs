@@ -90,7 +90,7 @@ function originalPanel(model) {
       : '';
   return `<section class="d5-source-original" data-d5-source-original aria-labelledby="d5-original-title">
     <header>
-      <div><h2 id="d5-original-title">Origineel</h2><p title="${escape(model.filename)}">${escape(model.filename)}</p></div>
+      <div><h2 id="d5-original-title">Origineel</h2><p data-file-name title="${escape(model.filename)}">${escape(model.filename)}</p></div>
       <span data-d5-source-page role="status"></span>${navigation}
     </header>
     ${

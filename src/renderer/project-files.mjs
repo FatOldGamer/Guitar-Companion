@@ -4,6 +4,7 @@ import { fileByteArray } from '../file-bytes.mjs';
 import { openOutputDialog } from '../output-dialog.mjs';
 import { appendWorkspaceScore, switchWorkspacePart } from '../parts-workspace.mjs';
 import { parseProject, projectBytes } from '../project.mjs';
+import { asciiPitchText } from '../project-genre.mjs';
 import { previewScan } from '../scan-preview.mjs';
 import { getSourceDocument, importMusic } from '../sources.mjs';
 import { partDisplayNames } from '../workspace-shell.mjs';
@@ -209,7 +210,7 @@ async function runSave(services, kind, { saveAs = false } = {}) {
       const url = URL.createObjectURL(new Blob([bytes]));
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${title}.${{ project: 'guitarist', xml: 'musicxml', midi: 'mid' }[kind]}`;
+      a.download = `${asciiPitchText(title)}.${{ project: 'guitarist', xml: 'musicxml', midi: 'mid' }[kind]}`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1200);
       if (kind === 'project') {

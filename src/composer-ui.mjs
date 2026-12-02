@@ -3,6 +3,7 @@ import {uiIcon} from './ui-icons.mjs';
 import {strumSummary} from './strumming.mjs';
 import {romanNumeral} from './harmony-theory.mjs';
 import {scoreKeyOptions} from './new-score-ui.mjs';
+import {asciiPitchText} from './project-genre.mjs';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const preset=value=>CHORD_DURATIONS.find(d=>chordDurationText(d.duration)===chordDurationText(value));
@@ -54,7 +55,7 @@ export function composerView(b,{guitarCapable=true}={}){
     const duration=chordDurationText(event.duration),label=preset(event.duration)?.label||duration+' kwarttellen',degree=composerChordDegree(event.symbol,m.bars[bi].key);
     const pattern=strumSummary(event.strumming);
     const strumming=guitarCapable?`<button type="button" class="button strumming-card-button" data-action="builder-strumming:${bi}:${ci}" aria-pressed="${Boolean(pattern)}" title="Aanslag per tel aanpassen" aria-label="Aanslag aanpassen · ${esc(event.symbol)}">${uiIcon('brush-down')}<span>${esc(pattern||'Aanslag')}</span></button>`:'';
-    return `<div class="builder-event" data-builder-event="${ci}" style="--card-beats:${chordDurationBeats(event.duration)}"><div class="builder-event-top"><button type="button" class="drag-handle" draggable="true" data-builder-chord-handle="${ci}" aria-label="Akkoord ${ci+1} in maat ${bi+1} verslepen" title="Akkoord verslepen">${uiIcon('drag')}</button>${iconButton(`builder-chord-remove:${bi}:${ci}`,'Akkoord verwijderen','close')}</div><input name="chord" data-builder-chord="${ci}" value="${esc(event.symbol)}" aria-label="Akkoord ${ci+1} in maat ${bi+1}" aria-describedby="builder-degree-${bi}-${ci}" list="chord-ideas" maxlength="80" autocomplete="off">
+    return `<div class="builder-event" data-builder-event="${ci}" style="--card-beats:${chordDurationBeats(event.duration)}"><div class="builder-event-top"><button type="button" class="drag-handle" draggable="true" data-builder-chord-handle="${ci}" aria-label="Akkoord ${ci+1} in maat ${bi+1} verslepen" title="Akkoord verslepen">${uiIcon('drag')}</button>${iconButton(`builder-chord-remove:${bi}:${ci}`,'Akkoord verwijderen','close')}</div><input name="chord" data-builder-chord="${ci}" value="${esc(asciiPitchText(event.symbol))}" aria-label="Akkoord ${ci+1} in maat ${bi+1}" aria-describedby="builder-degree-${bi}-${ci}" list="chord-ideas" maxlength="80" autocomplete="off">
     <span class="builder-event-function" id="builder-degree-${bi}-${ci}" data-builder-degree="${ci}" title="Akkoordtrap in ${esc(m.bars[bi].key)}">${esc(degree)}</span><button type="button" class="event-duration" data-action="builder-duration:${bi}:${ci}" data-builder-duration="${ci}" data-duration-value="${duration}" aria-label="Nootwaarde: ${esc(label)}" title="${esc(label)} · wijzigen">${durationGlyph(event.duration,{large:true})}</button>${strumming}</div>`;
   };
   const drop=(bi,ci)=>`<span class="chord-drop" data-builder-chord-drop="${ci}" data-builder-drop-bar="${bi}" aria-hidden="true"></span>`;

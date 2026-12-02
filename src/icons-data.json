@@ -8019,7 +8019,7 @@
     "genre-jazz": "Genres en partijen",
     "genre-rock": "Genres en partijen"
   },
-  "SCREEN_FIT": {
+  "small": {
     "standaard": {
       "nt-text-edit": 0.9613,
       "nt-arrange-chords": 0.9613

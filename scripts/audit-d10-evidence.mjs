@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unzipSync } from 'fflate';
 import artwork from '../src/icons-data.json' with { type: 'json' };
 import accents from '../src/accent-tokens.json' with { type: 'json' };
-import { hasUiIcon, ICON_GENRES, UI_ICON_NAMES, uiIcon } from '../src/ui-icons.mjs';
+import { hasUiIcon, ICON_GENRES, UI_ICON_NAMES, iconMinSize, uiIcon } from '../src/ui-icons.mjs';
+import { attribute as attr, confirmIconReferenceHtml, inner, referenceWithSmallFit } from './icon-reference-fit.mjs';
 import { getCompositionTool } from '../src/composition-tools.mjs';
 import { harmonyTool } from '../src/harmony-tools.mjs';
 import { notationIconFor } from '../src/notation-icons.mjs';
@@ -18,19 +21,24 @@ const referencePath = args('reference');
 if (!referencePath) throw Error('Geef het aangeleverde ZIP-bestand op met --reference=<bestand>.');
 const names = ['brush-down','brush-up','chords','harmony-grip','harmony-cadence','harmony-style',
   'nt-suggest-progression','part-guitar','genre'];
-const required = new Set(ICON_GENRES.flatMap(genre => [...names,'flat','nt-flat','enharmonic','nt-spelling-swap']
-  .map(name => `svg/${genre}/${name}.svg`)));
+const fitPaths = Object.entries(artwork.small).flatMap(([genre, factors]) =>
+  Object.keys(factors).map(name => `svg/${genre}/${name}.svg`));
+const required = new Set(['icons-data.json', ...fitPaths, ...ICON_GENRES.flatMap(genre =>
+  [...names,'flat','nt-flat','enharmonic','nt-spelling-swap'].map(name => `svg/${genre}/${name}.svg`))]);
+const referenceName = name => name.replace(/^[^/]+\/(?=svg\/|icons-data\.json$)/, '');
 const files = unzipSync(await readFile(referencePath), { filter: entry =>
-  entry.originalSize < 120000 && required.has(entry.name.replace(/^([^/]+)\/(?=svg\/)/, '')),
+  entry.originalSize < 250000 && required.has(referenceName(entry.name)),
 });
 const reference = new Map(Object.entries(files).map(([name, bytes]) =>
-  [name.replace(/^([^/]+)\/(?=svg\/)/, ''), new TextDecoder().decode(bytes).trim()]));
+  [referenceName(name), new TextDecoder().decode(bytes).trim()]));
 assert.equal(reference.size, required.size, 'De volledige referentie voor de iconen ontbreekt.');
+const referenceData = JSON.parse(reference.get('icons-data.json'));
+assert.deepEqual(referenceData.fit, artwork.FIT, 'De 56 setfactoren moeten identiek zijn aan het archief.');
+const htmlPath = args('reference-html');
+const verifiedHtmlFields = htmlPath ? confirmIconReferenceHtml(await readFile(htmlPath,'utf8'),artwork) : [];
 await mkdir(output,{ recursive:true });
 
 const json = (name, value) => writeFile(path.join(output,name),JSON.stringify(value,null,2)+'\n');
-const inner = (svg) => svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>')).trim();
-const attr = (svg,key) => new RegExp(`\\b${key}="([^"]+)"`).exec(svg.slice(0,svg.indexOf('>')))?.[1];
 const glyphs = (markup) => [...markup.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map((match) =>
   (match[1].match(/[a-z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/gi) ?? []).join(' '));
 const unicodeFlat = /♭|&(?:flat|#9837|#x266d);/i;
@@ -81,28 +89,85 @@ function standaloneHalo(svg, thickness) {
   throw Error('Onvolledige SVG-halo.');
 }
 
+function fittedReference(genre,name) {
+  const svg=reference.get(`svg/${genre}/${name}.svg`);
+  return referenceWithSmallFit(svg,referenceData.fit[genre][name]??1,artwork.small[genre]?.[name]);
+}
+
 function artworkDiff() {
   const normalized = (name,genre) => canonical(uiIcon(name,genre),1.75*artwork.RECIPE[genre].k);
   const rows = ICON_GENRES.flatMap(genre=>names.map(name=>{
     const file=`svg/${genre}/${name}.svg`;
-    const before=canonical(reference.get(file)),after=normalized(name,genre);
+    const before=canonical(fittedReference(genre,name)),after=normalized(name,genre);
     const halo=standaloneHalo(after,1.75*artwork.RECIPE[genre].k*1.9);
     return {file,before,after,changed:before!==after,haloMatch:before===halo&&before!==after};
   }));
   const changes = rows.filter(row=>row.changed);
   const halos = changes.filter(row=>row.haloMatch);
+  const other = changes.filter(row=>!row.haloMatch).map(row=>row.file);
+  assert.deepEqual(other,['svg/standaard/harmony-style.svg','svg/standaard/genre.svg'],'Alleen het nieuwe plectrum wijkt af buiten de CSS-halo.');
+  assert.equal(halos.length,9,'Blues gebruikt bij alle negen tekeningen een CSS-halo.');
+  assert.equal(rows.find(row=>row.file==='svg/rock/harmony-cadence.svg').changed,false);
   const report = [
     'Negen genretekeningen × zes genres. Vergelijking van 54 SVG-uitvoeren.',
-    `Referentie ${path.basename(referencePath)}.`,
+    `Referentie ${path.basename(referencePath)} met de 21 schermfactoren (veld small uit de actuele set).`,
+    'De aangepaste referentie is rechtstreeks uit de aangeleverde SVG’s geëxporteerd. Uitsluitend hun buitenste inpasgroep is vervangen.',
     'De vergelijking bewaart tekendata, alle transformaties en lijnstijl. De applijndikte volgt het recept bij 24 px en is afgerond op de drie decimalen van de SVG-referentie.',
     'Transportattributen (zoals class, data-*, breedte en namespace) vallen buiten de vergelijking.',
     `${rows.length-changes.length} gelijk in SVG, ${changes.length} afwijkend in de tekstdiff.`,
     `${halos.length} afwijkingen zijn dezelfde halo van 3,325 px bij 24 px, opgegeven via CSS in de app.`,
+    'Twee afwijkingen zijn het nieuwe plectrum voor Standaard (genre en harmony-style). Rock harmony-cadence gebruikt in beide SVG’s één inpasgroep met 0,988.',
     '',
     ...rows.flatMap(row=>row.changed?[...(row.haloMatch?['# Halo op 24 px gelijk, SVG gebruikt een CSS-klasse.']:[]),
       `--- Aangeleverd/${row.file}`,`+++ App/${row.file}`,`@@ -1 +1 @@`,`-${row.before}`,`+${row.after}`]:[`= ${row.file}`]),
   ];
   return { changes:changes.map(row=>row.file), text:report.join('\n')+'\n' };
+}
+
+async function publishedDrawings(previous) {
+  if (!previous) return null;
+  const source = execFileSync('git',['show','--end-of-options',`${previous}:src/ui-icons.mjs`],{cwd:root});
+  const old = await import('data:text/javascript;base64,'+source.toString('base64'));
+  const hashes = [createHash('sha256'),createHash('sha256')];
+  for (const genre of ICON_GENRES) for (const name of UI_ICON_NAMES) {
+    const before=old.uiIcon(name,genre),after=uiIcon(name,genre);
+    assert.equal(after,before,`De apptekening is veranderd: ${genre}/${name}.`);
+    hashes[0].update(before+'\n'); hashes[1].update(after+'\n');
+  }
+  const [beforeSha256, afterSha256] = hashes.map(hash=>hash.digest('hex'));
+  return { version:previous, number:ICON_GENRES.length*UI_ICON_NAMES.length, beforeSha256, afterSha256 };
+}
+
+function screenFitRows() {
+  return Object.entries(artwork.small).flatMap(([genre,factors])=>Object.entries(factors).map(([name,small])=>{
+    const file=`svg/${genre}/${name}.svg`, ink=1.75*artwork.RECIPE[genre].k;
+    const before=reference.get(file), exported=fittedReference(genre,name), current=uiIcon(name,genre);
+    const standalone=standaloneHalo(canonical(current,ink),ink*1.9);
+    assert.equal(standalone,canonical(exported),`${file}: gelijke maatvoering op de referentie en in de app.`);
+    return { genre,name,minimumPx:iconMinSize(name),setFit:artwork.FIT[genre][name]??1,small,before,exported,current };
+  }));
+}
+
+function screenFitPage(rows, after) {
+  const stage = after ? 'Na · dezelfde setfactor' : 'Voor · oorspronkelijke set';
+  const preview = (svg, px, genre) => {
+    const ink=(px===24?1.75:1.5)*artwork.RECIPE[genre].k;
+    const pen = standaloneHalo(canonical(svg,ink),ink*1.9);
+    const standalone = pen.replace(/(<g stroke-width="[\d.]+)/,`<g stroke-width="${(ink*1.9).toFixed(3)}`);
+    return standalone.replace('<svg ',`<svg width="${px}" height="${px}" `);
+  };
+  const body = rows.map(row=>{
+    const source=after?row.exported:row.before, factor=after?row.small:row.setFit;
+    return `<tr><th scope="row">${row.name}</th><td>${row.genre}</td><td>${row.minimumPx} px</td>
+      <td>${factor}</td><td>${preview(source,row.minimumPx,row.genre)}</td><td>${row.small}</td><td>${preview(row.current,row.minimumPx,row.genre)}</td></tr>`;
+  }).join('');
+  return `<!DOCTYPE html><html lang="nl"><meta charset="utf-8"><title>${stage}</title><style>
+    body{margin:0;padding:24px;color:#172335;background:#f2f4f6;font:15px system-ui}h1{margin:0 0 5px}p{margin:0 0 15px}
+    table{width:100%;border-collapse:collapse;background:white}td,th{padding:5px 9px;border:1px solid #d5dce3;text-align:left}
+    thead{background:#e2ebf5}svg{display:block;color:#193e62}svg :is(path,circle,ellipse,rect,line,polyline,polygon){vector-effect:non-scaling-stroke}
+    </style><main><h1>${stage}</h1><p>21 pictogrammen op hun kleinste weergave.</p><table>
+    <thead><tr><th>Pictogram</th><th>Genre</th><th>Maat</th><th>Setfactor</th><th>Set</th><th>Appfactor</th><th>App</th></tr></thead>
+    <tbody>${body}</tbody></table></main></html>`;
 }
 
 const surfaces = {
@@ -202,10 +267,21 @@ function chordAudit(liveRows) {
 const desktopPath = args('desktop-proof');
 const liveRows = desktopPath ? JSON.parse(await readFile(desktopPath,'utf8')).chordControls ?? [] : [];
 const artDiff = artworkDiff();
+const fitRows = screenFitRows();
+assert.equal(fitRows.length,21);
+const published = await publishedDrawings(args('previous-renderer-tag'));
 await Promise.all([
   json('rock-mol.json',rockAudit()),
   writeFile(path.join(output,'negen-genre-iconen.diff'),artDiff.text),
   writeFile(path.join(output,'accentcontrast.md'),await contrastProof()),
   json('akkoordacties-93.json',chordAudit(liveRows)),
+  json('iconen-screen-fit.json',{
+    setField:'small', zip:path.basename(referencePath), html:htmlPath?path.basename(htmlPath):null,
+    verifiedHtmlFields, normalFactors:56, smallFactors:fitRows.length, appSvgComparison:published,
+    comparison:{same:54-artDiff.changes.length, different:artDiff.changes},
+    records:fitRows.map(({genre,name,minimumPx,setFit,small})=>({genre,name,minimumPx,setFit,small,referenceMatches:true})),
+  }),
+  writeFile(path.join(output,'iconen-screen-fit-voor.html'),screenFitPage(fitRows,false)),
+  writeFile(path.join(output,'iconen-screen-fit-na.html'),screenFitPage(fitRows,true)),
 ]);
 console.log(`Bewijsmap ${output}. ${54-artDiff.changes.length}/54 SVG-tekeningen gelijk aan ${path.basename(referencePath)}.`);

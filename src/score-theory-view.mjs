@@ -6,8 +6,8 @@ import {getIconGenre,uiIcon} from './ui-icons.mjs';
 import {genrePitchText} from './project-genre.mjs';
 import {tonalityLabel} from './score-tonality.mjs';
 
-const shown=value=>genrePitchText(value,getIconGenre());
-const esc=value=>shown(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const shown=(value,options)=>genrePitchText(value,getIconGenre(),options);
+const esc=(value,options)=>shown(value,options).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const preference='guitarist:theory-level';
 const indexOf=level=>Math.max(0,THEORY_LEVELS.findIndex(row=>row[0]===level));
 export function theoryLevel(){
@@ -82,7 +82,9 @@ export function openScoreTheory({score,index,beat,noteIds,octaveShift,percussion
   modal.className='modal score-theory-dialog';
   modal.setAttribute('aria-labelledby','score-theory-title');
   const trigger=document.activeElement;
-  const {center,title,tick,measure,scaleTones,row}=description;
+  const {center,title,tick,measure,scaleTones,row,rockAccidentalsHint}=description;
+  const toneSpelling=rockAccidentalsHint?' data-tone-spelling':'';
+  const showTone=value=>esc(value,{preserveSharps:Boolean(rockAccidentalsHint)});
   const openingKey=tonalityLabel(theory.openingKey,genre);
   const currentKey=tonalityLabel(center.keyKnown?center:theory.openingKey,genre);
   const context=percussion?'Slagwerk':currentKey===openingKey?openingKey:`${openingKey} · hier ${currentKey}`;
@@ -90,11 +92,11 @@ export function openScoreTheory({score,index,beat,noteIds,octaveShift,percussion
   const level=theoryLevel();
   modal.innerHTML=`<header><div><h2 id="score-theory-title">Wat is dit?</h2><p>${esc(theory.part.name)} · maat ${esc(measure)} · tel ${tick}</p></div><button class="button icon-button" type="button" data-theory-close aria-label="Uitleg sluiten">${uiIcon('close')}</button></header>
     <div class="score-theory-dialog-entry">
-      <div><strong>${esc(title)}</strong><small data-project-key="${esc(openingKey)}">${esc(context)}</small></div>
+      <div><strong${toneSpelling}>${showTone(title)}</strong><small data-project-key="${esc(openingKey)}">${esc(context)}</small>${rockAccidentalsHint?`<small data-rock-accidentals-hint>${esc(rockAccidentalsHint)}</small>`:''}</div>
       <label class="field"><span>Niveau</span><select data-theory-level>${theoryLevelOptions(level)}</select></label>
     </div>
-    <div data-theory-explanation aria-live="polite"></div>
-    ${scaleTones.length?`<div class="score-theory-tones" aria-label="Toonladder">${scaleTones.map((tone,i)=>`<span ${description.scaleDegree===i+1?'data-current':''}><small>${i+1}</small>${esc(tone)}</span>`).join('')}</div>`:''}
+    <div data-theory-explanation aria-live="polite"${toneSpelling}></div>
+    ${scaleTones.length?`<div class="score-theory-tones" aria-label="Toonladder"${toneSpelling}>${scaleTones.map((tone,i)=>`<span ${description.scaleDegree===i+1?'data-current':''}><small>${i+1}</small>${showTone(tone)}</span>`).join('')}</div>`:''}
     ${!percussion?`<div class="score-theory-listen">${description.notes.length||row?`<button type="button" class="button" data-theory-listen="selection">${uiIcon('play')} ${isChordTransition?'Akkoordovergang horen':'Selectie horen'}</button>`:''}${scaleTones.length?`<button type="button" class="button" data-theory-listen="scale">${uiIcon('play')} Toonladder horen</button>`:''}<button type="button" class="button icon-button" data-theory-stop aria-label="Voorbeeld stoppen">${uiIcon('stop')}</button><span data-theory-audio-status role="status"></span></div>`:''}
     <details class="score-theory-glossary"><summary>Woordenlijst</summary><dl data-theory-glossary></dl></details>
     <footer><button class="button primary" type="button" data-theory-close>Gereed</button></footer>`;
@@ -102,7 +104,7 @@ export function openScoreTheory({score,index,beat,noteIds,octaveShift,percussion
     const depth=indexOf(value),texts=[description.beginner,description.advanced,description.expert].filter(Boolean);
     const current=texts.slice(0,depth+1);
     const extra=texts.slice(depth+1);
-    modal.querySelector('[data-theory-explanation]').innerHTML=`${current.map(text=>`<p>${esc(text)}</p>`).join('')}${extra.length?`<details><summary>Meer uitleg</summary>${extra.map(text=>`<p>${esc(text)}</p>`).join('')}</details>`:''}`;
+    modal.querySelector('[data-theory-explanation]').innerHTML=`${current.map(text=>`<p>${showTone(text)}</p>`).join('')}${extra.length?`<details><summary>Meer uitleg</summary>${extra.map(text=>`<p>${showTone(text)}</p>`).join('')}</details>`:''}`;
     modal.querySelector('[data-theory-glossary]').innerHTML=theoryGlossary.map(([term,...definitions])=>`<dt>${esc(term)}</dt><dd>${esc(definitions[depth])}</dd>`).join('');
   };
   modal.querySelector('[data-theory-level]').addEventListener('change',event=>{

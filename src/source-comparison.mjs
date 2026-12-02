@@ -26,8 +26,9 @@ export async function openSourceComparison({score,partId,measure=0,renderMusic,c
   const initial=sourceComparisonIndex(Number(measure)+1,grid.length)??0;
   const modal=document.createElement('dialog');modal.className='source-comparison modal';modal.setAttribute('aria-labelledby','source-review-title');
   const issues=sourceReviewIssues(score,partId);
+  const filename=initialSource?.name??part?.origin?.filename??score.origin?.filename;
   const navigation=(kind,label,input)=>`<nav class="source-review-navigation" aria-label="${label} kiezen"><button type="button" class="button" data-review-step="${kind}:-1" aria-label="${kind==='page'?'Vorige bronpagina':'Vorige maat'}" disabled>‹</button><label>${label} ${input}</label><button type="button" class="button" data-review-step="${kind}:1" aria-label="${kind==='page'?'Volgende bronpagina':'Volgende maat'}" disabled>›</button></nav>`;
-  modal.innerHTML=`<header><div><h2 id="source-review-title">Bron en partij vergelijken</h2><p>${escape(initialSource?.name??part?.origin?.filename??score.origin?.filename??score.title)}</p></div><button type="button" data-review-close class="button primary">Gereed</button></header>
+  modal.innerHTML=`<header><div><h2 id="source-review-title">Bron en partij vergelijken</h2><p ${filename==null?'':'data-file-name'}>${escape(filename??score.title)}</p></div><button type="button" data-review-close class="button primary">Gereed</button></header>
     <div class="source-review-tools"><button type="button" data-review-link class="button">Originele PDF koppelen</button><p role="status" data-review-status></p></div>
     ${issues.length?`<details class="source-review-issues"><summary>Controlepunten · ${issues.length}</summary><div>${issues.map(row=>`<button type="button" class="button compact" data-review-issue="${row.measure}">Maat ${escape(grid[row.measure]?.label??row.measure+1)} · ${escape(row.reason)}</button>`).join('')}</div></details>`:''}
     <div class="source-review-columns">

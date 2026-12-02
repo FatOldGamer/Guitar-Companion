@@ -7,6 +7,7 @@ const { XMLValidator } = require('fast-xml-parser');
 const output = path.resolve(process.argv.find(arg=>arg.startsWith('--output='))?.slice(9) ?? '.local/iconen-verificatie');
 const measureOnly = process.argv.includes('--measure-only');
 const emblemProof = process.argv.includes('--emblems');
+const fitProof = process.argv.includes('--fit-proof');
 app.setPath('userData',path.join(output,'chromium-profiel'));
 
 async function captureCatalog(web) {
@@ -28,23 +29,26 @@ async function captureCatalog(web) {
   return nativeImage.createFromBitmap(pixels,{width:bitmapWidth,height:bitmapHeight});
 }
 
-async function checkExport(web) {
-  const file=path.join(output,'verificatie-export.svg');
+async function checkExport(web,name='flat',{small}={}) {
+  const file=path.join(output,small?'rock-'+name+'.svg':'verificatie-export.svg');
   const saved=new Promise((resolve,reject) => web.session.once('will-download', (_event,item) => {
     item.setSavePath(file);
     item.once('done', (_done,state) => state==='completed' ? resolve(item.getFilename()) : reject(Error(state)));
   }));
   await web.executeJavaScript(`document.getElementById('genre').value='rock';
     document.getElementById('genre').dispatchEvent(new Event('change'));
-    document.querySelector('[data-export="flat"]').click();`);
-  const name=await saved;
+    document.querySelector(${JSON.stringify(`[data-export="${name}"]`)}).click();`);
+  const filename=await saved;
   const svg=await fs.readFile(file,'utf8');
-  assert.equal(name,'rock-flat.svg');
+  assert.equal(filename,`rock-${name}.svg`);
   assert.equal(XMLValidator.validate(svg),true);
   assert.match(svg,/data-genre="rock"[^>]+viewBox="0 0 24 24"/);
   assert.match(svg,/stroke="currentColor"/);
-  await fs.unlink(file);
-  return name;
+  if (small) {
+    const groups = [...svg.matchAll(/translate\(12 12\) scale\(([\d.]+)\) translate\(-12 -12\)/g)];
+    assert.deepEqual(groups.map(match=>Number(match[1])),[small]);
+  } else await fs.unlink(file);
+  return filename;
 }
 
 async function captureEmblems(web) {
@@ -71,8 +75,22 @@ async function captureEmblems(web) {
   return files;
 }
 
+async function captureScreenFit(browser) {
+  const files = [];
+  browser.setContentSize(930,1024);
+  for (const stage of ['voor','na']) {
+    const basename = `iconen-screen-fit-${stage}`;
+    await browser.loadFile(path.join(output,basename+'.html'));
+    const image = await captureCatalog(browser.webContents);
+    const file = basename+'.png';
+    await fs.writeFile(path.join(output,file),image.toPNG());
+    files.push({file,...image.getSize()});
+  }
+  return files;
+}
+
 async function verify() {
-  const [{ writeIconCatalog }, { ICON_GENRES }, { RECIPE }] = await Promise.all([
+  const [{ writeIconCatalog }, { ICON_GENRES }, { RECIPE, small }] = await Promise.all([
     import('./build-icon-catalog.mjs'),
     import('../src/ui-icons.mjs'),
     fs.readFile(path.join(__dirname,'../src/icons-data.json'),'utf8').then(JSON.parse),
@@ -89,6 +107,7 @@ async function verify() {
   assert.equal(report.minimumDisplay,24,'Een genre-icoon blijft minimaal 24 px in een klein menu.');
   report.screenshots=[];
   if (!measureOnly) report.exportedVector=await checkExport(web);
+  if (fitProof) report.fitExportedVector=await checkExport(web,'harmony-cadence',{small:small.rock['harmony-cadence']});
   if (!measureOnly) {
     for(const theme of ['light','dark','contrast']) for(const genre of ICON_GENRES) {
       await web.executeJavaScript(`(()=>{for(const [id,value] of Object.entries(${JSON.stringify({genre,theme})})){
@@ -101,6 +120,7 @@ async function verify() {
     }
   }
   if (emblemProof) report.emblems = await captureEmblems(web);
+  if (fitProof) report.fitScreenshots = await captureScreenFit(browser);
   await fs.writeFile(path.join(output,'iconen-controle.json'),JSON.stringify(report,null,2)+'\n');
   assert.equal(report.icons,2274);
   assert.equal(report.rasterizedSizes,7284);

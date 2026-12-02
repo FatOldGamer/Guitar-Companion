@@ -1,0 +1,178 @@
+#Requires -Version 7.0
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)] [string] $Portable,
+    [Parameter(Mandatory)] [string] $Output,
+    [string] $Checksums,
+    [ValidateNotNullOrEmpty()]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel')]
+    [string[]] $Case = @('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel'),
+    [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
+    [string] $ToolsReport = 'd29-gereedschappen.json',
+    [ValidateRange(10, 1800)] [int] $TimeoutSeconds = 240,
+    [switch] $Batch
+)
+
+$ErrorActionPreference = 'Stop'
+
+function Get-UtcStamp { [DateTimeOffset]::UtcNow.ToString('o') }
+
+function Get-ExpectedHash([string] $Path, [string] $Filename) {
+    $namePattern = [regex]::Escape($Filename)
+    $lines = @(Select-String -LiteralPath $Path -Pattern "^([a-f0-9]{64})[ `t]+\*?$namePattern[ `t]*$")
+    if ($lines.Count -ne 1) { throw "Verwacht precies één SHA-256 voor $Filename in $Path." }
+    $lines[0].Matches[0].Groups[1].Value.ToLowerInvariant()
+}
+
+function Save-Evidence {
+    $pending = $evidencePath + '.tmp'
+    $evidence | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $pending -Encoding utf8
+    [System.IO.File]::Move($pending, $evidencePath, $true)
+}
+
+function Read-CaseReports($Record, $ReportNames) {
+    foreach ($filename in $ReportNames) {
+        $relative = Join-Path $Record.id $filename
+        $reportPath = Join-Path $runDirectory $relative
+        if (!(Test-Path -LiteralPath $reportPath -PathType Leaf)) {
+            [ordered]@{ file = $relative; status = 'missing'; visible = $null }
+            continue
+        }
+        try {
+            $report = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json -AsHashtable
+            [ordered]@{
+                file = $relative; status = $report.status; visible = $report.visible
+                version = $report.version; packaged = $report.packaged
+            }
+        } catch {
+            [ordered]@{ file = $relative; status = 'unreadable'; visible = $null; error = $_.Exception.Message }
+        }
+    }
+}
+
+function Start-PortableCase([string] $Id, $Route) {
+    $resultPath = Join-Path $runDirectory $Id
+    $commandArguments = @('--self-test', '--visible-tool-windows') + $Route.arguments + @("--smoke-out=$resultPath")
+    $record = [ordered]@{
+        id = $Id; sha256 = $sha256; arguments = $commandArguments; output = $Id
+        startedUtc = Get-UtcStamp; status = 'running'; visible = $null; exitCode = $null
+        stdout = "$Id.stdout.log"; stderr = "$Id.stderr.log"; reports = @()
+    }
+    $evidence.cases += $record
+    try {
+        if (Test-Path -LiteralPath $resultPath) { throw "Kies een nieuwe testmap voor $Id." }
+        $quoted = $commandArguments | ForEach-Object { '"' + $_ + '"' }
+        $testProcess = Start-Process -FilePath $portablePath -ArgumentList ($quoted -join ' ') `
+            -WorkingDirectory $portableDirectory -WindowStyle Hidden -PassThru `
+            -RedirectStandardOutput (Join-Path $runDirectory $record.stdout) `
+            -RedirectStandardError (Join-Path $runDirectory $record.stderr)
+        $record.pid = $testProcess.Id
+        [pscustomobject]@{
+            process = $testProcess; record = $record; reportNames = $Route.reports
+            deadline = [DateTimeOffset]::UtcNow.AddSeconds($TimeoutSeconds)
+        }
+    } catch {
+        $record.status = 'failed'
+        $record.error = $_.Exception.Message
+        $record.finishedUtc = Get-UtcStamp
+    } finally { Save-Evidence }
+}
+
+function Complete-PortableCase($Running) {
+    $record = $Running.record
+    $testProcess = $Running.process
+    try {
+        while (!$testProcess.WaitForExit(250) -and [DateTimeOffset]::UtcNow -lt $Running.deadline) { }
+        if (!$testProcess.HasExited) { throw "Tijdslimiet van $TimeoutSeconds seconden verstreken." }
+        $record.exitCode = $testProcess.ExitCode
+
+        $reportDeadline = [DateTimeOffset]::UtcNow.AddSeconds(3)
+        do {
+            $record.reports = @(Read-CaseReports $record $Running.reportNames)
+            $unfinished = @($record.reports | Where-Object { !$_.status -or $_.status -in 'missing','unreadable','running' })
+            if ($unfinished.Count) { Start-Sleep -Milliseconds 150 }
+        } while ($unfinished.Count -and [DateTimeOffset]::UtcNow -lt $reportDeadline)
+
+        $record.visible = $record.reports[0].visible
+        if ($record.exitCode -ne 0) { throw "Portable gestopt met afsluitcode $($record.exitCode)." }
+        if ($record.visible -isnot [bool] -or !$record.visible) { throw 'Het vereiste zichtbare venster is niet bewezen.' }
+        foreach ($report in $record.reports) {
+            if ($report.status -ne 'passed') { throw "$($report.file) · resultaat $($report.status)." }
+            if ($report.version -notin $versions) { throw "Verkeerde of ontbrekende versie in $($report.file)." }
+            if ($null -ne $report.packaged -and $report.packaged -ne $true) { throw "Geen portable in $($report.file)." }
+        }
+        $record.status = 'passed'
+    } catch {
+        $record.status = 'failed'
+        $record.error = $_.Exception.Message
+        if (!$testProcess.HasExited) {
+            try { $testProcess.Kill($true); [void] $testProcess.WaitForExit(2000) }
+            catch { $record.cleanupError = $_.Exception.Message }
+        }
+        if (!$record.reports.Count) { $record.reports = @(Read-CaseReports $record $Running.reportNames) }
+        $record.visible = $record.reports[0].visible
+    } finally {
+        $testProcess.Dispose()
+        $record.finishedUtc = Get-UtcStamp
+        Save-Evidence
+        Write-Host "$($record.id) · $($record.status)"
+    }
+}
+
+$routes = @{
+    harmony = @{ arguments = @('--accept-audit-d29-harmony'); reports = @('rock-akkoorden.json') }
+    'chord-flow' = @{ arguments = @('--accept-audit-d10-chord-flow'); reports = @('opdracht-9-akkoordworkflow.json') }
+    tonality = @{ arguments = @('--accept-audit-op7-op8'); reports = @('opdracht-7-8-desktop.json') }
+    style = @{ arguments = @('--accept-audit-d10-style', '--d29-colors'); reports = @('stijl-proef.json', 'd29-themas.json') }
+    tools = @{ arguments = @('--accept-audit-d29-tools'); reports = @($ToolsReport) }
+    wheel = @{ arguments = @('--accept-audit-d10-proof'); reports = @('opdracht-11-desktop.json') }
+}
+
+$portablePath = (Resolve-Path -LiteralPath $Portable).ProviderPath
+$portableName = Split-Path -Leaf $portablePath
+$portableDirectory = Split-Path -Parent $portablePath
+$versions = @{
+    'Guitarist-Companion-0.6d.11-stap-0-Portable.exe' = @('0.6d.11-stap-0', '0.6.0-d.11-step.0')
+    'Guitarist-Companion-0.6d.11-Portable.exe' = @('0.6d.11', '0.6.0-d.11')
+}[$portableName]
+if (!$versions) { throw 'Kies de Portable van 0.6d.11-stap-0 of 0.6d.11.' }
+if (!$Checksums) { $Checksums = Join-Path $portableDirectory 'SHA256SUMS.txt' }
+$checksumsPath = (Resolve-Path -LiteralPath $Checksums).ProviderPath
+$expected = Get-ExpectedHash $checksumsPath $portableName
+$runDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output)
+if (Test-Path -LiteralPath $runDirectory) { throw 'Kies een nieuwe testmap voor deze uitvoering.' }
+
+# Houd het gecontroleerde programma als leesbestand open totdat alle processen klaar zijn.
+$binary = [System.IO.File]::Open($portablePath, 'Open', 'Read', 'Read')
+$evidencePath = $null
+try {
+    $sha256 = (Get-FileHash -InputStream $binary -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($sha256 -ne $expected) { throw 'De portable wijkt af van SHA256SUMS.txt. Er is geen proef gestart.' }
+    [void] [System.IO.Directory]::CreateDirectory($runDirectory)
+    $evidencePath = Join-Path $runDirectory 'step0-portable-manifest.json'
+    $evidence = [ordered]@{
+        status = 'running'; startedUtc = Get-UtcStamp; version = $versions[0]; executable = $portablePath
+        checksums = $checksumsPath; sha256Before = $sha256; expectedSha256 = $expected; cases = @()
+    }
+    Save-Evidence
+    $runningCases = @()
+    foreach ($id in ($Case.ToLowerInvariant() | Select-Object -Unique)) {
+        $running = Start-PortableCase $id $routes[$id]
+        if (!$running) { continue }
+        if ($Batch) { $runningCases += $running; Start-Sleep -Seconds 1 }
+        else { Complete-PortableCase $running }
+    }
+    foreach ($running in $runningCases) { Complete-PortableCase $running }
+    $binary.Position = 0
+    $evidence.sha256After = (Get-FileHash -InputStream $binary -Algorithm SHA256).Hash.ToLowerInvariant()
+    $valid = $evidence.sha256After -eq $expected -and (Get-ExpectedHash $checksumsPath $portableName) -eq $expected
+    $evidence.status = if ($valid -and !($evidence.cases | Where-Object status -ne 'passed')) { 'passed' } else { 'failed' }
+} catch {
+    if ($evidencePath) { $evidence.status = 'failed'; $evidence.error = $_.Exception.Message }
+    throw
+} finally {
+    $binary.Dispose()
+    if ($evidencePath) { $evidence.finishedUtc = Get-UtcStamp; Save-Evidence }
+}
+if ($evidence.status -ne 'passed') { throw "Een of meer controles mislukten. Zie $evidencePath." }
+Write-Host $evidencePath

@@ -1,5 +1,5 @@
 import {uiIcon,ICON_GENRE_LABELS} from './ui-icons.mjs';
-import {genrePitchText} from './project-genre.mjs';
+import {asciiPitchText,genrePitchText} from './project-genre.mjs';
 import {CHORD_DURATIONS,chordDurationBeats,chordDurationText} from './chord-builder-model.mjs';
 import {durationGlyph,durationTrack} from './composer-ui.mjs';
 import {createProgressionSession,PROGRESSION_CATEGORIES,validateProgressionModel,editProgressionModel,proposeProgressions,progressionChanged,arrangementGripApplicationGroups,arrangementGripReview,arrangementGripSuggestions,validateArrangementCustomGrip,contextWithMaterializedProgression} from './progression-model.mjs';
@@ -128,7 +128,7 @@ export function openProgressionWorkbench(context,actions={}){
     const pattern=strumSummary(card.strumming);
     return `<div class="progression-chord-card" data-chord-card="${key}" data-p-drop-chord="${key}" style="--card-beats:${chordDurationBeats(card.duration)}">
       <div class="progression-chord-top"><span class="progression-card-grip" draggable="true" tabindex="0" role="button" data-p-drag-chord="${key}" aria-label="${esc(card.symbol)} verplaatsen" title="Versleep akkoord · Alt + pijl">${uiIcon('drag')}</span>${iconButton('remove:'+key,'Akkoord verwijderen en duur aan buur geven','close')}</div>
-      <input class="progression-symbol" aria-label="Akkoord · maat ${esc(session.labels[barIndex])} · ${index+1}" data-p-field="symbol:${key}" value="${esc(state.draftValues.get('symbol:'+key)??card.symbol)}" maxlength="180" autocomplete="off" spellcheck="false">
+      <input class="progression-symbol" aria-label="Akkoord · maat ${esc(session.labels[barIndex])} · ${index+1}" data-p-field="symbol:${key}" value="${esc(state.draftValues.get('symbol:'+key)??asciiPitchText(card.symbol))}" maxlength="180" autocomplete="off" spellcheck="false">
       <div class="progression-duration-row"><label class="progression-duration-pick" title="Nootwaarde wijzigen">${durationGlyph(card.duration)}<select data-p-field="duration:${key}" aria-label="Nootwaarde · ${esc(card.symbol)}">${cardDurationOptions.map(([id,text])=>`<option value="${id}" ${id===value?'selected':''}>${text}</option>`).join('')}</select></label>${iconButton('split:'+key,'Akkoord in twee gelijke duren splitsen','rhythm-half')}</div>
       ${value==='custom'||state.customCard===key?`<label class="progression-custom-duration"><span>Duur in kwarttellen</span><input data-p-field="custom:${key}" value="${esc(state.draftValues.get('custom:'+key)??card.duration.join('/'))}" inputmode="decimal" aria-label="Duur in kwarttellen, bijvoorbeeld 3/2"></label>`:''}
       ${gripControl(card,key)}

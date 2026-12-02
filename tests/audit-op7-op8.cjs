@@ -12,9 +12,9 @@ const keyField = `${keyForm} select[name="key"]`;
 const theory = '.score-theory-dialog[open]';
 const rockKeys = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
-async function openKey(c) {
+async function openKey(c, measure = 0) {
   await c.click(c.actions('station:write'));
-  await c.click('#sheet [data-select-measure="0"]');
+  await c.click(`#sheet [data-select-measure="${measure}"]`);
   const command = c.actions('composition-tool:key');
   if (await c.read(`Boolean(${c.get(command)}?.getClientRects().length)`)) await c.click(command);
   else {
@@ -24,12 +24,12 @@ async function openKey(c) {
     await c.read(`(${search}.value='toonsoort',${search}.dispatchEvent(new Event('input',{bubbles:true})))`);
     await c.click('[data-command-action="composition-tool:key"]');
   }
-  await c.until(`Boolean(${c.get(keyField)})`, 'Toonsoort vanaf maat 1');
+  await c.until(`Boolean(${c.get(keyField)})`, `Toonsoort vanaf maat ${measure + 1}`);
   return c.read(`${c.get(keyField)}.value`);
 }
 
-async function applyKey(c, key, label) {
-  const current = await openKey(c);
+async function applyKey(c, key, label, measure = 0) {
+  const current = await openKey(c, measure);
   const fields = await c.read(`Array.from(${c.get(keyField)}.options, option => ({key:option.value,label:option.text}))`);
   const field = c.get(keyField);
   await c.read(`(${field}.value=${JSON.stringify(key)},${field}.dispatchEvent(new Event('change',{bubbles:true})))`);
@@ -38,13 +38,43 @@ async function applyKey(c, key, label) {
   return { current, fields, message };
 }
 
+async function laterModulation(c) {
+  const measure = 4;
+  const change = await applyKey(c, 'G', 'Vanaf maat 5 G groot.', measure);
+  assert.equal(change.current, 'F');
+  const selectedNote = `#sheet [data-measure-index="${measure}"] [data-entry-kind="staff"][data-entry-note-id]`;
+  await c.click(selectedNote);
+  const paper = await c.read(`({
+    opening:document.querySelector('#sheet .paper-head')?.dataset.projectKey,
+    notation:document.querySelector('#sheet [data-measure-index="4"]')?.innerText,
+    summary:document.querySelector('.d5-theory-summary')?.innerText
+  })`);
+  assert.equal(paper.opening, 'A♯ groot');
+  await c.screenshot('modulatie-maat-5-blad');
+  await c.click('#c-score-tools [data-action="score-theory"]');
+  const key = c.get(theory + ' [data-project-key]');
+  const detail = await c.until(`${key}?.textContent?.trim()`, 'Toonsoort in maat 5 in Theorie');
+  assert.equal(await c.read(`${key}.dataset.projectKey`), paper.opening);
+  assert.match(detail, /A♯ groot.*hier G groot/);
+  await c.screenshot('modulatie-maat-5-theorie');
+  await c.click(`${theory} footer [data-theory-close]`);
+  await c.click(c.actions('station:chords'));
+  const schema = await c.read(`({
+    opening:document.querySelector('.d5-key-chip')?.dataset.projectKey,
+    chip:document.querySelector('.d5-key-chip')?.innerText
+  })`);
+  assert.deepEqual(schema, { opening: paper.opening, chip: paper.opening });
+  await c.screenshot('modulatie-maat-5-akkoorden');
+  return { measure: measure + 1, applied: 'G groot', change, paper, detail, schema };
+}
+
 async function assertSurfaces(c, label, name, rock = false) {
   await c.click(c.actions('station:write'));
   await c.click(note);
   const paper = await c.read(`({key:document.querySelector('#sheet .paper-head')?.dataset.projectKey,credit:document.querySelector('#sheet .paper-credit')?.textContent,beginner:document.querySelector('.d5-theory-summary')?.innerText})`);
   assert.equal(paper.key, label);
   assert.match(paper.credit, new RegExp(label));
-  if (rock && label === 'A# groot') assert.match(paper.beginner, /Trap 7 in A#\./);
+  if (rock && label === 'A♯ groot') assert.match(paper.beginner, /Trap 7 in A♯\./);
   if (label === '—') assert.match(paper.beginner, /De toonsoort is niet ingesteld\./);
   await c.screenshot(`${name}-blad`);
   await c.click('#c-score-tools [data-action="score-theory"]');
@@ -148,18 +178,20 @@ async function runAuditOp7Op8({ win, app, dialog, output }) {
       assert.equal(report.visible = win.isVisible(), true);
     }
     await load(c, title);
-    report.steps.standard = await applyKey(c, 'Bb', 'Toonsoort is nu Bb groot.');
+    report.steps.standard = await applyKey(c, 'Bb', 'Toonsoort is nu B♭ groot.');
     assert.equal(report.steps.standard.current, 'C');
-    report.steps.standard.surfaces = await assertSurfaces(c, 'Bb groot', 'standaard');
+    report.steps.standard.surfaces = await assertSurfaces(c, 'B♭ groot', 'standaard');
     await c.click(c.actions('undo'));
     report.steps.undo = await assertSurfaces(c, 'C groot', 'ongedaan');
     await c.click(c.actions('redo'));
-    report.steps.redo = await assertSurfaces(c, 'Bb groot', 'opnieuw');
+    report.steps.redo = await assertSurfaces(c, 'B♭ groot', 'opnieuw');
     await c.click(c.actions('undo'));
     report.rockSettings = await setRock(c);
-    report.steps.rock = await applyKey(c, 'A#', 'Toonsoort is nu A# groot.');
-    assert.deepEqual(report.steps.rock.fields, rockKeys.map(key => ({ key, label: key })));
-    report.steps.rock.surfaces = await assertSurfaces(c, 'A# groot', 'rock', true);
+    report.steps.rock = await applyKey(c, 'A#', 'Toonsoort is nu A♯ groot.');
+    assert.deepEqual(report.steps.rock.fields, rockKeys.map(key => ({ key, label: key.replace('#', '♯') })));
+    report.steps.rock.surfaces = await assertSurfaces(c, 'A♯ groot', 'rock', true);
+    report.rockInstrument = await c.read(`Array.from(document.querySelectorAll('.workspace-part-tabs button'), button => button.textContent.trim()).find(name => name === 'Trompet in Bes')`);
+    assert.equal(report.rockInstrument, 'Trompet in Bes');
     report.rockText = await rockScan(c);
     report.rockSpellingCommand = await spellingCommand(c);
     await c.click('.workspace-top-actions [data-action="save-project"]');
@@ -172,7 +204,9 @@ async function runAuditOp7Op8({ win, app, dialog, output }) {
     await fs.writeFile(openFile, JSON.stringify(saved));
     dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [openFile] });
     await load(c, saved.score.title);
-    report.steps.reopened = await assertSurfaces(c, 'A# groot', 'heropend', true);
+    report.steps.reopened = await assertSurfaces(c, 'A♯ groot', 'heropend', true);
+    report.steps.laterModulation = await laterModulation(c);
+    await c.click(c.actions('undo'));
     delete original.score.key;
     original.score.title += ' · zonder toonsoort';
     await fs.writeFile(openFile, JSON.stringify(original));
@@ -195,4 +229,4 @@ async function runAuditOp7Op8({ win, app, dialog, output }) {
   }
 }
 
-module.exports = { runAuditOp7Op8 };
+module.exports = { applyKey, runAuditOp7Op8, setRock };

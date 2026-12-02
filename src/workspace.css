@@ -243,7 +243,7 @@
   .music-canvas > .sheet-tools { flex: none; min-height: 39px; padding: 5px 12px; gap: 8px; background: var(--palette-e4eee7); border-color: var(--palette-d5dfcc); color: var(--palette-7c8970); font-size: 10px; }
   .music-canvas > .sheet-tools > span { color: var(--palette-8b997d); font-weight: 550; }
   .music-canvas > .sheet-tools select { padding: 3px 5px; min-height: 25px; border-color: var(--palette-d5dfcc); color: var(--palette-5e7850); font-size: 10px; background: var(--sheet-white); }
-  .music-canvas .paper { box-shadow: 0 2px 4px var(--palette-2735260c), 0 8px 24px var(--palette-27352612); }
+  .music-canvas .paper { box-shadow: var(--shadow-2); }
   .music-canvas .music-bar[data-selected] { background: var(--palette-e8f0dc); }
   .music-canvas [data-playing] { outline-color: var(--palette-6e914f); background: var(--palette-e8f0dc); }
   .music-canvas > #ensemble-view { padding: 0; }
@@ -254,7 +254,7 @@
     z-index: 4;
     inset: 0 auto 0 -1px;
     width: 2px;
-    background: var(--palette-1565b7);
+    background: var(--playhead);
     box-shadow: 0 0 0 1px var(--palette-ffffff99);
     pointer-events: none;
   }
@@ -264,7 +264,7 @@
     top: 0;
     left: -3px;
     border: 4px solid transparent;
-    border-top-color: var(--palette-1565b7);
+    border-top-color: var(--playhead);
   }
   .canvas-empty { margin: auto; padding: 25px; text-align: center; color: var(--palette-707968); max-width: 42ch; line-height: 1.5; }
   .canvas-empty .button { margin-top: 16px; }

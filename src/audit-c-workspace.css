@@ -189,7 +189,7 @@
     pointer-events: auto;
   }
   #c-workspace-status > #notice.notice.show { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: flex-end; }
-  #c-workspace-status > #notice.notice.error { background: var(--palette-ffeff1); color: var(--palette-702b25); }
+  #c-workspace-status > #notice.notice.error { background: var(--danger-tint); color: var(--palette-702b25); }
   #notice .button { min-height: 23px; padding: 1px 5px; pointer-events: auto; }
   .c-history-list { display: grid; gap: 5px; padding-inline-start: 22px; }
   .c-history-list button { width: 100%; justify-content: flex-start; }

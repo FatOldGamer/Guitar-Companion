@@ -37,8 +37,8 @@ import {captureWorkspaceFocus,restoreWorkspaceFocus} from './workspace-focus.mjs
 import { bindRibbonDisclosureScroll } from './ribbon-disclosure-scroll.mjs';
 
 import {uiIcon,hasUiIcon,ICON_GENRES,ICON_GENRE_LABELS,refreshUiIcons,setIconGenre} from './ui-icons.mjs';
-import {genreKeyChoices,genrePitchText,harmonyProjectGenre,projectGenre} from './project-genre.mjs';
-import {measureTonalities,tonalityLabel} from './score-tonality.mjs';
+import {asciiPitchText,genreKeyChoices,genrePitchText,harmonyProjectGenre,projectGenre} from './project-genre.mjs';
+import {measureTonalities,rockAccidentalsExplanation,rockExplicitKey,tonalityLabel} from './score-tonality.mjs';
 import {createGenreTextView} from './renderer/genre-text-view.mjs';
 import {notationIconFor} from './notation-icons.mjs';
 import { CHORD_DURATIONS, validateChordBuilder, builderFromText, builderToText, updateBuilderMetadata, updateBuilderChord, insertBuilderBar, moveBuilderBar, removeBuilderBar, moveBuilderChord, chordDurationText, chordDurationBeats } from './chord-builder-model.mjs';
@@ -170,7 +170,7 @@ const input = (label, name, value, min, max, step = 1) => field(label, name, val
 const select = (label, name, value, list) => `<label class="field"><span>${escape(label)}</span><select name="${name}">${options(list).map(([id,text]) => `<option value="${escape(id)}" ${String(value) === String(id) ? 'selected' : ''}>${escape(text)}</option>`).join('')}</select></label>`;
 function keySelect(label,name,value,list){
   const genre=projectGenre(state.score);
-  const choices=genreKeyChoices(list,genre);
+  const choices=genreKeyChoices(list,genre).map(key=>[key,genrePitchText(key,genre)]);
   return select(label,name,genrePitchText(value,genre,{syntax:true}),value?choices:[['','—'],...choices]);
 }
 const check = (label, name, checked, disabled=false) => `<label class="check"><input name="${name}" type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${escape(label)}</span></label>`;
@@ -1602,7 +1602,7 @@ function sheetSelection() {
   const label = measureLabel(measureAt(row.beat));
   if (state.sheetItem.kind === 'chord') {
     const modified = o.chordSymbolOverrides?.some(edit => edit.id === row.editId) || o.chordRootOverrides.some(edit => edit.beat === row.beat);
-    return `<div class="sheet-edit-card"><p class="sheet-item-location">Akkoord · maat ${escape(label)}</p><form data-form="chord-symbol" data-target="${escape(row.editId)}">${field('Akkoordnaam','symbol',row.symbol,'text','maxlength="60" required aria-describedby="chord-entry-hint"')}<p id="chord-entry-hint" class="hint">Bijvoorbeeld Dm7, G7 of C/E</p><p class="sheet-edit-error" role="alert"></p><div class="tool-actions"><span class="hint">Tab of Enter verwerkt je wijziging.</span>${modified ? action('sheet-item-reset','Bron herstellen','text-button') : ''}</div></form></div>`;
+    return `<div class="sheet-edit-card"><p class="sheet-item-location">Akkoord · maat ${escape(label)}</p><form data-form="chord-symbol" data-target="${escape(row.editId)}">${field('Akkoordnaam','symbol',asciiPitchText(row.symbol),'text','maxlength="60" required aria-describedby="chord-entry-hint"')}<p id="chord-entry-hint" class="hint">Bijvoorbeeld Dm7, G7 of C/E</p><p class="sheet-edit-error" role="alert"></p><div class="tool-actions"><span class="hint">Tab of Enter verwerkt je wijziging.</span>${modified ? action('sheet-item-reset','Bron herstellen','text-button') : ''}</div></form></div>`;
   }
   const instrument=instrumentDefinition(state.edited.part,o);
   if(instrument.percussion){
@@ -2586,12 +2586,20 @@ async function compositionDialog(name){
 async function changeMeasureKey(index){
   const {key,mode}=measureTonalities(state.edited.score,state.edited.part)[index];
   const choices=['Cb','C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
-  const choice=await compositionInput({title:`Toonsoort vanaf maat ${measureLabel(index)}`,body:`<div data-composition-dialog="key">${keySelect('Toonsoort','key',key,choices)}${select('Toongeslacht','mode',mode,[['major','Majeur'],['minor','Mineur']])}</div>`,buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]},{kind:'key'});
+  const genre=projectGenre(state.score);
+  const body=`<div data-composition-dialog="key">${keySelect('Toonsoort','key',key,choices)}${select('Toongeslacht','mode',mode,[['major','Majeur'],['minor','Mineur']])}<p class="hint" role="status" data-rock-accidentals-hint hidden>${rockAccidentalsExplanation}</p></div>`;
+  const choice=await compositionInput({title:`Toonsoort vanaf maat ${measureLabel(index)}`,body,buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]},{kind:'key',setup:form=>{
+    const keyField=form.elements.namedItem('key'),modeField=form.elements.namedItem('mode');
+    const hint=form.querySelector('[data-rock-accidentals-hint]');
+    const update=()=>{hint.hidden=!rockExplicitKey({key:keyField.value,mode:modeField.value},genre);};
+    form.addEventListener('change',update);
+    update();
+  }});
   if(choice?.result!=='apply')return;
   const selected=String(choice.fields.get('key')),selectedMode=String(choice.fields.get('mode'));
   if(!selected)return;
   commitStructurePatch(index,{key:transposeChord(selected,-state.edited.transposition,selected.includes('b')),mode:selectedMode},'Toonsoort wijzigen');
-  notify(`${index===0?'Toonsoort is nu':`Vanaf maat ${measureLabel(index)}`} ${tonalityLabel({key:selected,mode:selectedMode},projectGenre(state.score))}.`);
+  notify(`${index===0?'Toonsoort is nu':`Vanaf maat ${measureLabel(index)}`} ${tonalityLabel({key:selected,mode:selectedMode},genre)}.`);
 }
 function toolPaneActions(){return '';}
 function viewPanel(){

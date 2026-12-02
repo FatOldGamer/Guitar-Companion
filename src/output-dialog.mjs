@@ -3,6 +3,7 @@ import {scoreToMidi,scoreToXml} from './export.mjs';
 import {readPdf,scanCanvasBounds} from './scan-preview.mjs';
 import {scoreTheoryBand,scoreTheoryBands} from './score-theory-view.mjs';
 import {uiIcon} from './ui-icons.mjs';
+import {asciiPitchText} from './project-genre.mjs';
 
 const formats={
   pdf:['PDF','pdf','Afdrukken en delen'],
@@ -31,15 +32,21 @@ export function outputFileTitle(title,part){
   const suffix=String(part||'Partij');
   const common=String(title||'Naamloos').trim();
   const joined=common===suffix?common:`${common.slice(0,Math.max(24,97-suffix.length))} – ${suffix}`;
-  const sanitized=joined.replace(/[<>:"/\\|?*\u0000-\u001f]/g,'-').slice(0,100).replace(/^[. ]+|[. ]+$/g,'');
+  const sanitized=asciiPitchText(joined).replace(/[<>:"/\\|?*\u0000-\u001f]/g,'-').slice(0,100).replace(/^[. ]+|[. ]+$/g,'');
   return /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(sanitized)?'_'+sanitized:sanitized||'Naamloos';
 }
 
 function makePaper({score,settings}){
   const root=document.createElement('div');
-  renderSheet(root,score,{...settings,editable:false},settings.printTheory?{
-    analysisBands:scoreTheoryBands(score),analysisBand:band=>scoreTheoryBand(band,{editable:false,printable:true}),
-  }:{});
+  // Pagination measures the DOM. Keep its temporary sheet offscreen until measured.
+  root.style.cssText='position:fixed;left:-12000px;top:0;visibility:hidden;pointer-events:none';
+  root.setAttribute('aria-hidden','true');
+  document.body.append(root);
+  try{
+    renderSheet(root,score,{...settings,editable:false},settings.printTheory?{
+      analysisBands:scoreTheoryBands(score),analysisBand:band=>scoreTheoryBand(band,{editable:false,printable:true}),
+    }:{});
+  }finally{root.remove();}
   return root;
 }
 

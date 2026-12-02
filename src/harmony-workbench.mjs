@@ -10,13 +10,14 @@ import {sourceSpelling} from './pitch-spelling.mjs';
 import {ribbonGroupMarkup} from './workspace-shell.mjs';
 import {setTheoryLevel,theoryLevelOptions} from './score-theory-view.mjs';
 import {commandMatches} from './audit-c-workspace.mjs';
+import {asciiPitchText} from './project-genre.mjs';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const roots=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
 const families=[['auto','Vrij'],['open','Open'],['barre','Barré'],['power','Power'],['shell','Shell']];
 const styles=[['any','Vrij'],['rock','Rock'],['acoustic','Acoustic'],['jazz','Jazz'],['blues','Blues'],['classical','Klassiek']];
 const intervals=[[0,0,'Zelfde hoogte'],[1,1,'Kleine secunde'],[2,1,'Grote secunde'],[3,2,'Kleine terts'],[4,2,'Grote terts'],[5,3,'Reine kwart'],[6,3,'Overmatige kwart'],[7,4,'Reine kwint'],[8,5,'Kleine sext'],[9,5,'Grote sext'],[10,6,'Kleine septiem'],[11,6,'Grote septiem'],[12,7,'Octaaf']];
-const field=(label,name,value,extra='')=>`<label class="field"><span>${esc(label)}</span><input name="${name}" value="${esc(value)}" ${extra}></label>`;
+const field=(label,name,value,extra='')=>`<label class="field"><span>${esc(label)}</span><input name="${name}" value="${esc(asciiPitchText(value))}" ${extra}></label>`;
 const choice=(label,name,value,rows)=>`<label class="field"><span>${esc(label)}</span><select name="${name}">${rows.map(row=>{const [id,text]=Array.isArray(row)?row:[row,row];return `<option value="${esc(id)}" ${String(id)===String(value)?'selected':''}>${esc(text)}</option>`;}).join('')}</select></label>`;
 const toggle=(label,name,value)=>`<label class="check"><input type="checkbox" name="${name}" ${value?'checked':''}><span>${esc(label)}</span></label>`;
 const iconButton=(id,label,icon,extra='',title=label)=>`<button type="button" class="button icon-button" data-h-action="${id}" title="${esc(title)}" aria-label="${esc(label)}" ${extra}>${uiIcon(icon)}</button>`;

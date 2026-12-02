@@ -8,7 +8,6 @@
   --edge: var(--palette-d9d5cb);
   --cream: var(--palette-f4eee1);
   --white: var(--sheet-white);
-  --amber: var(--palette-f2b85f);
   --rail: var(--palette-1b1d21);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -235,7 +234,7 @@ textarea { resize: vertical; }
 .modal { width: min(510px, calc(100% - 30px)); border: 1px solid var(--palette-bdac93); border-radius: 15px; padding: 22px; background: var(--sheet-white); color: var(--ink); }
 .modal h2 { font-size: 23px; margin-bottom: 11px; }
 .modal p { color: var(--muted); margin-bottom: 11px; line-height: 1.45; }
-.modal::backdrop { background: var(--palette-17181794); }
+.modal::backdrop { background: var(--scrim); }
 .modal-actions { justify-content: end; margin-top: 13px; }
 .editor-dialog { width: min(1100px, calc(100vw - 38px)); max-height: calc(100vh - 38px); padding: 0; border: 1px solid var(--palette-bdac93); border-radius: 14px; color: var(--ink); background: var(--sheet-white); overflow: hidden; }
 .editor-dialog[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }

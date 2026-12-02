@@ -1,9 +1,10 @@
 import {instrumentDefinition} from './instruments.mjs';
+import {transposeSpelledPitch} from './harmony-theory.mjs';
 import {sourceSpelling} from './pitch-spelling.mjs';
 import {percussionEntryDisplay} from './note-entry-pitches.mjs';
-import {writtenEntryReference} from './written-part.mjs';
+import {writtenEntryReference,writtenInterval,writtenKeyName} from './written-part.mjs';
 import {staffMiddlePitch} from './staff-clefs.mjs';
-import {keySignatureFifths} from './score-tonality.mjs';
+import {keySignatureFifths,rockExplicitKey,rockKeyAlterations,rockWrittenPitch} from './score-tonality.mjs';
 export {percussionEntryDisplay} from './note-entry-pitches.mjs';
 
 const EPS=1e-7,letters=['C','D','E','F','G','A','B'],natural={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -16,9 +17,12 @@ const gridOf=context=>context.part.measures??context.score.measures;
 export function noteEntryKey(context,beat){
   let key=context.part.key??context.score.key??'C',mode=context.part.mode??context.score.mode??'major';
   for(const bar of gridOf(context))if(bar.start<=beat+EPS){key=bar.key??key;mode=bar.mode??mode;}
-  return {key,mode};
+  const notationTransposition=context.part.notationTransposition;
+  const rockKey=rockExplicitKey({key:writtenKeyName(key,notationTransposition),mode},context.settings?.projectGenre??context.score.projectGenre);
+  return rockKey?{key,mode,rockKey,notationTransposition}:{key,mode};
 }
-function signature({key='C',mode='major'}){
+function signature({key='C',mode='major',rockKey}){
+  if(rockKey)return rockKeyAlterations(rockKey);
   const count=keySignatureFifths(key,mode);
   if(count===undefined)throw Error('Deze toonsoort heeft nog geen ondersteunde letterspelling.');
   const result=Object.fromEntries(letters.map(letter=>[letter,0]));
@@ -26,28 +30,39 @@ function signature({key='C',mode='major'}){
   return result;
 }
 function spellingFor(note,key){
-  const stored=sourceSpelling(note);if(stored)return stored;
+  const stored=rockWrittenPitch(note.midi,key.rockKey)??sourceSpelling(note);if(stored)return stored;
   const sig=signature(key),choices=[];
   for(const step of letters)for(let octave=-1;octave<=9;octave++){
     const alter=note.midi-(octave+1)*12-natural[step];if(Math.abs(alter)<=2)choices.push({step,alter,octave});
   }
   return choices.sort((a,b)=>Math.abs(a.alter-sig[a.step])-Math.abs(b.alter-sig[b.step])||Math.abs(a.alter)-Math.abs(b.alter)||letters.indexOf(a.step)-letters.indexOf(b.step))[0];
 }
+function transposeEntryPitch(note,interval,direction){
+  if(!interval)return note;
+  const midi=note.midi+direction*interval.semitones,spelling=sourceSpelling(note);
+  if(!spelling)return {midi};
+  const written=transposeSpelledPitch({...spelling,letter:spelling.step},{diatonic:direction*interval.diatonic,semitones:direction*interval.semitones});
+  return {midi,spelling:{step:written.letter,octave:written.octave,alter:written.alter}};
+}
 export function stepNoteEntryPitch(note,steps,key={}){
   if(!Number.isInteger(steps)||Math.abs(steps)>70)throw Error('Kies een geldige letterstap.');
-  const sig=signature(key),before=spellingFor(note,key);
+  const interval=key.rockKey?writtenInterval(key.notationTransposition):null;
+  const sig=signature(key),before=spellingFor(transposeEntryPitch(note,interval,-1),key);
   if(!before)throw Error('De geselecteerde toon heeft geen ondersteunde spelling.');
   const index=before.octave*7+letters.indexOf(before.step)+steps,step=letters[mod(index,7)],spelling={step,octave:Math.floor(index/7),alter:sig[step]+before.alter-sig[before.step]},midi=midiFor(spelling);
   if(Math.abs(spelling.alter)>2||midi<0||midi>127)throw Error('Deze letterstap valt buiten het ondersteunde toonbereik.');
-  return {midi,spelling};
+  const result=transposeEntryPitch({midi,spelling},interval,1);
+  if(result.midi<0||result.midi>127||Math.abs(result.spelling.alter)>2)throw Error('Deze letterstap valt buiten het ondersteunde toonbereik.');
+  return result;
 }
 export function defaultNoteEntryPitch(context,beat=0){
   const definition=instrumentDefinition(context.part,context.settings),shift=definition.writtenOctaveShift??(definition.guitarCapable?12:0);
   if(definition.percussion){const midi=context.settings?.entryDrumPitch??context.part.defaultDrumPitch??38;if(!Number.isInteger(midi)||midi<0||midi>127)throw Error('Kies een geldige GM-slagwerkklank.');return {midi,unpitched:true,...percussionEntryDisplay(midi)};}
   const [step,octave]=staffMiddlePitch(context.entryClef??definition.clef);
-  const reference=writtenEntryReference(step,octave-shift/12,context.part.notationTransposition);
-  const spelling={...reference,alter:signature(noteEntryKey(context,beat))[reference.step]};
-  return {midi:midiFor(spelling),spelling};
+  const offsetOctave=octave-shift/12,key=noteEntryKey(context,beat),interval=key.rockKey?writtenInterval(key.notationTransposition):null;
+  const reference=interval?{step,octave:offsetOctave}:writtenEntryReference(step,offsetOctave,context.part.notationTransposition);
+  const spelling={...reference,alter:signature(key)[reference.step]};
+  return transposeEntryPitch({midi:midiFor(spelling),spelling},interval,1);
 }
 function noteFor(context,cursor){
   if(cursor.noteId)return context.part.notes.find(n=>n.editId===cursor.noteId||n.id===cursor.noteId)??context.part.notes.find(n=>(n.pitchEditIds??[]).includes(cursor.noteId)&&n.beat<=cursor.beat+EPS&&n.beat+n.duration>cursor.beat+EPS);
@@ -112,7 +127,7 @@ export function planNoteEntry(context,hit,key,{buffer=null,time=0}={}){
     return {handled:true,cursor:next,buffer:null,message};
   }
   if(cursor.kind==='staff'&&key==='1'){
-    const pitch=definition.percussion?defaultNoteEntryPitch(context,cursor.beat):{midi:cursor.midi,spelling:cursor.spelling??spellingFor(cursor,noteEntryKey(context,cursor.beat))},duration=insertedDuration(context,cursor);
+    const pitch=definition.percussion?defaultNoteEntryPitch(context,cursor.beat):{midi:cursor.midi,spelling:cursor.spelling??stepNoteEntryPitch(cursor,0,noteEntryKey(context,cursor.beat)).spelling},duration=insertedDuration(context,cursor);
     if(context.part.notes.some(n=>near(n.beat,cursor.beat)&&n.midi===pitch.midi&&String(n.voice??'1')===cursor.voice&&(n.staff??1)===cursor.staff))return {handled:true,cursor,buffer:null,message:'Deze noot staat hier al.'};
     return {handled:true,cursor,buffer:null,selection:{noteIds:[],measureIndices:[]},operation:{type:'insert-note',beat:cursor.beat,duration,voice:cursor.voice,staff:cursor.staff,...pitch},label:'Noot invoegen'};
   }

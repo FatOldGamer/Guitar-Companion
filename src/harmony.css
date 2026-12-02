@@ -118,7 +118,7 @@ dl.harmony-facts {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2f
 .harmony-change-list>span:last-child {color:var(--palette-926147);background:var(--palette-f4eee1);border:1px solid var(--palette-eeded1);}
 .harmony-status {font-size:12px;color:var(--palette-426789);line-height:1.45;min-height:18px;}
 .harmony-status:empty {display:none;}
-.harmony-status[data-level=warning] {color:var(--palette-845213);border-left:3px solid var(--palette-c59031);padding-left:10px;}
+.harmony-status[data-level=warning] {color:var(--palette-845213);border-left:3px solid var(--warning);padding-left:10px;}
 .harmony-empty {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:35px 15px;color:var(--palette-607a91);text-align:center;min-height:200px;}
 .harmony-empty .ui-icon {width:46px;height:46px;opacity:.7;}
 .harmony-empty p {max-width:30ch;font-size:13px;}
