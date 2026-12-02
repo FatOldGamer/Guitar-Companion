@@ -12,18 +12,18 @@ const validChoice = (collection, value) => Object.hasOwn(collection, value);
 const activeDensity = (settings, preset) =>
   Object.entries(paddingPresets[preset]).every(([key, value]) => settings[key] === value);
 
-function tile(id, label, { icon, pressed, style = '' } = {}) {
+function tile(id, label, { icon, pressed, style = '', text = false } = {}) {
   const spacing = paddingPresets[icon]?.systemGap;
   const picture = spacing
     ? `<svg class="ui-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 ${12 - spacing / 3}h14M5 12h14M5 ${12 + spacing / 3}h14"/></svg>`
     : icon
-      ? uiIcon(icon)
+      ? uiIcon(icon) + (text ? `<span>${label}</span>` : '')
       : label;
   return `<button type="button" class="d5-work-tile${style ? ' ' + style : ''}" data-action="${id}" ${pressed === undefined ? '' : `aria-pressed="${pressed}"`} title="${label}" aria-label="${label}">${picture}</button>`;
 }
 
 function exportTile(id, label, description, icon, primary = false) {
-  return `<button class="d5-export-tile${primary ? ' d5-export-primary' : ''}" type="button" data-action="${id}">${uiIcon(icon)}<span><strong>${label}</strong><small>${description}</small></span></button>`;
+  return `<button class="d5-export-tile${primary ? ' d5-export-primary btn btn-primary' : ''}" type="button" data-action="${id}">${uiIcon(icon)}<span><strong>${label}</strong><small>${description}</small></span></button>`;
 }
 
 function pagesAround(page, count) {
@@ -78,9 +78,9 @@ function revealCurrentThumbnail(pages) {
 function layerTiles(state) {
   const { notation, showChords, printTheory } = state.settings;
   const tab = instrumentDefinition(state.edited.part).tabCapable;
-  return `<div class="d5-work-buttons">${tile('layer:notes', 'Noten', { pressed: ['staff', 'both'].includes(notation) })}
-    ${tab ? tile('layer:tab', 'TAB', { pressed: ['tab', 'both'].includes(notation) }) : ''}
-    ${tile('layer:chords', 'Akkoorden', { pressed: showChords === true })}${tile('d5-output-theory', 'Theorie', { pressed: printTheory === true })}</div>`;
+  return `<div class="d5-work-buttons">${tile('layer:notes', 'Noten', { icon: 'notes', text: true, pressed: ['staff', 'both'].includes(notation) })}
+    ${tab ? tile('layer:tab', 'TAB', { icon: 'tab', text: true, pressed: ['tab', 'both'].includes(notation) }) : ''}
+    ${tile('layer:chords', 'Akkoorden', { icon: 'chords', text: true, pressed: showChords === true })}${tile('d5-output-theory', 'Theorie', { icon: 'harmony-explain', text: true, pressed: printTheory === true })}</div>`;
 }
 
 function styleTiles(state) {
@@ -89,13 +89,13 @@ function styleTiles(state) {
   return `<div class="d5-work-buttons" aria-label="Bladstijl">
     ${tile('d5-output-style:classical', 'Klassiek', { pressed: !chords && sheetStyle === 'classical' })}
     ${tile('d5-output-style:standard', 'Modern', { pressed: !chords && sheetStyle === 'standard' })}
-    ${tile('d5-output-style:chords', 'Akkoordblad', { pressed: chords })}</div>`;
+    ${tile('d5-output-style:chords', 'Akkoordblad', { icon: 'chords', text: true, pressed: chords })}</div>`;
 }
 
 function paperTiles(settings) {
   return `<div class="d5-work-buttons">${tile('d5-output-paper:a4', 'A4', { pressed: settings.paperSize !== 'letter' })}
     ${tile('d5-output-paper:letter', 'Letter', { pressed: settings.paperSize === 'letter' })}
-    ${tile('d5-output-fit', 'Op 1 pagina', { pressed: settings.fitPages === 1 })}</div>`;
+    ${tile('d5-output-fit', 'Op 1 pagina', { icon: 'zoom-fit', text: true, pressed: settings.fitPages === 1 })}</div>`;
 }
 
 function renderOutputPanel(state, exports, audio) {
@@ -106,7 +106,7 @@ function renderOutputPanel(state, exports, audio) {
       ${['compact', 'normal', 'loose'].map((preset, index) => tile('d5-output-density:' + preset, ['Compact', 'Normaal', 'Ruim'][index], { icon: preset, pressed: activeDensity(settings, preset) })).join('')}</div></section>
     <section class="d5-work-block"><h2>Wat staat erop</h2>${layerTiles(state)}</section>
     <section class="d5-work-block"><h2>Pagina</h2>${paperTiles(settings)}<div class="d5-work-buttons d5-output-more">
-      ${tile('sheet-dialog:layout', 'Pagina-indeling')}${tile('sheet-dialog:dimensions', 'Afmetingen')}${tile('sheet-dialog:style', 'Bladstijl')}</div>
+      ${tile('sheet-dialog:layout', 'Pagina-indeling', { icon: 'layout', text: true })}${tile('sheet-dialog:dimensions', 'Afmetingen', { icon: 'zoom-fit', text: true })}${tile('sheet-dialog:style', 'Bladstijl', { icon: 'settings', text: true })}</div>
       <p class="sheet-fit-status" role="status"></p></section>
     <section class="d5-work-block d5-export-section"><h2>Bewaren als</h2><div class="d5-export-grid">
       ${exportTile('export-dialog:pdf', 'PDF', 'Afdrukken en delen', 'output', true)}

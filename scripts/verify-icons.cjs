@@ -6,6 +6,7 @@ const { XMLValidator } = require('fast-xml-parser');
 
 const output = path.resolve(process.argv.find(arg=>arg.startsWith('--output='))?.slice(9) ?? '.local/iconen-verificatie');
 const measureOnly = process.argv.includes('--measure-only');
+const emblemProof = process.argv.includes('--emblems');
 app.setPath('userData',path.join(output,'chromium-profiel'));
 
 async function captureCatalog(web) {
@@ -46,6 +47,30 @@ async function checkExport(web) {
   return name;
 }
 
+async function captureEmblems(web) {
+  const files = [];
+  for (const [theme, label] of [['light','Licht'],['dark','Donker'],['contrast','Hoog contrast']]) {
+    const clip = await web.executeJavaScript(`(() => {
+      document.documentElement.dataset.interfaceTheme = ${JSON.stringify(theme)};
+      const card = document.createElement('main');
+      card.style.cssText = 'padding:20px;width:810px;color:var(--text);background:var(--panel);';
+      card.innerHTML = '<h1>' + ${JSON.stringify(label)} + '</h1>' + [24,32,48].map(size =>
+        '<div style="display:grid;grid-template-columns:65px repeat(6,1fr);align-items:center;text-align:center;padding:11px 0">' +
+        '<strong>' + size + ' px</strong>' + ICON_GENRES.map(genre => '<div style="color:inherit;--icon-size:' +
+        size + 'px">' + uiIcon('genre-'+genre,genre) + '<br>' + ICON_GENRE_LABELS[genre] + '</div>').join('') + '</div>'
+      ).join('');
+      document.body.replaceChildren(card);
+      return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => resolve({
+        x:0,y:0,width:card.offsetWidth,height:card.offsetHeight
+      }),100))));
+    })()`);
+    const name = `emblemen-${theme}-24-32-48px.png`;
+    await fs.writeFile(path.join(output,name),(await web.capturePage(clip)).toPNG());
+    files.push(name);
+  }
+  return files;
+}
+
 async function verify() {
   const [{ writeIconCatalog }, { ICON_GENRES }, { RECIPE }] = await Promise.all([
     import('./build-icon-catalog.mjs'),
@@ -75,6 +100,7 @@ async function verify() {
       report.screenshots.push({file,...image.getSize()});
     }
   }
+  if (emblemProof) report.emblems = await captureEmblems(web);
   await fs.writeFile(path.join(output,'iconen-controle.json'),JSON.stringify(report,null,2)+'\n');
   assert.equal(report.icons,2274);
   assert.equal(report.rasterizedSizes,7284);
