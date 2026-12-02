@@ -196,4 +196,4 @@ async function runAuditD9({win,app,dialog,output}){
   }
 }
 
-module.exports={runAuditD9};
+module.exports={runAuditD9,controls,fixture,probeTitle};

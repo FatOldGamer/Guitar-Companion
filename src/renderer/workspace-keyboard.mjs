@@ -65,6 +65,15 @@ function handleEscape(document, event, services, session) {
   if (editor) return take(event, () => editor.close());
   if (session.compositionInput) return take(event, services.closeCompositionInput);
   if (session.builder?.selectedBars.length) return take(event, services.clearBuilderSelection);
+  const outline = document.querySelector('.score-outline:not([hidden])');
+  if (outline && !isShortcutField(event.target)) {
+    const restoreFocus = outline.contains(event.target);
+    return take(event, () => {
+      void Promise.resolve(services.run('toggle-outline', event)).then(() => {
+        if (restoreFocus) document.querySelector('#c-score-tools [data-action="toggle-outline"]')?.focus();
+      });
+    });
+  }
   return false;
 }
 
