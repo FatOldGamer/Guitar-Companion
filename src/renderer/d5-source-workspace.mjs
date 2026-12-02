@@ -1,4 +1,5 @@
 import { uiIcon } from '../ui-icons.mjs';
+import { stepBarMarkup } from '../ui/step-bar.mjs';
 import { originalDocumentIdentity, sourceWorkspaceSnapshot } from './d5-source-model.mjs';
 import { createOriginalPreview } from './d5-source-preview.mjs';
 
@@ -30,15 +31,26 @@ function sourceActions() {
 }
 
 function stages(model) {
-  const steps = ['Bron kiezen', 'Inlezen', 'Controleren', 'Gebruiken'];
-  return `<ol class="d5-source-steps" aria-label="Bronverwerking">${steps
-    .map((label, index) => {
-      const step = index + 1;
-      const done = step < model.stage;
-      return `<li${step === model.stage ? ' aria-current="step"' : ''}${done ? ' data-complete' : ''}>
-        <span aria-hidden="true">${done ? uiIcon('check') : step}</span>${label}</li>`;
-    })
-    .join('')}</ol>`;
+  const stages = [
+    { id: 'choose', label: 'Bron kiezen', icon: 'search', action: 'library-search' },
+    { id: 'import', label: 'Inlezen', icon: 'open', action: model.kind === 'pdf' ? 'source-compare' : 'part-import' },
+    {
+      id: 'review',
+      label: 'Controleren',
+      icon: 'score-preview',
+      action: model.recognized ? `d5-source:measure:${model.selected}` : undefined,
+    },
+    { id: 'use', label: 'Gebruiken', icon: 'check' },
+  ];
+  return stepBarMarkup({
+    label: 'Bronverwerking',
+    classes: 'd5-source-steps',
+    steps: stages.map((step, index) => ({
+      ...step,
+      state: index + 1 === model.stage ? 'current' : index + 1 < model.stage ? 'done' : 'next',
+      action: index + 1 < model.stage ? step.action : undefined,
+    })),
+  });
 }
 
 function progress(model) {
@@ -119,7 +131,7 @@ function reviewActions(model) {
   const next = index + 1 < model.grid.length ? action(`d5-source:measure:${index + 1}`, 'Volgende maat', 'next') : '';
   const confirm = checked
     ? action(`d5-source:uncheck:${index}`, 'Opnieuw bekijken', 'undo')
-    : action(`d5-source:checked:${index}`, 'Maat bekeken', 'check', 'primary');
+    : action(`d5-source:checked:${index}`, 'Markeer maat als bekeken', 'check', 'primary btn btn-primary');
   const listen = model.selectedIssue ? '' : action(`d5-source:listen:${index}`, 'Beluister maat', 'play');
   return `<div class="d5-source-review-controls"><h3>Maat ${label}</h3>
     <div class="d5-source-actions">${confirm}${listen}${previous}${next}</div></div>`;
@@ -146,6 +158,8 @@ function rightPanel(model, source) {
   const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
     <header><h2>${title}</h2>${model.issues.length ? `<span>${model.issues.length}</span>` : ''}</header>
+    ${model.stage === 1 ? action('part-import', 'Kies een bronbestand', 'open', 'primary btn btn-primary') : ''}
+    ${model.stage === 4 ? action('station:write', 'Gebruik deze partij', 'check', 'primary btn btn-primary') : ''}
     ${model.measureMismatch ? `<p class="d5-source-limit" data-d5-source-measure-count>De PDF telt ${model.measureMismatch.printed} maten. De herkenning telt ${model.measureMismatch.recognized} maten.</p>` : ''}
     ${model.issues.length ? `<p class="d5-source-limit">Gebaseerd op signalen uit de herkenning. Vergelijk ook toonhoogte en ritme met het origineel.</p><ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
     ${model.recognized && !model.verified && !model.issues.length && model.confirmed.length < model.grid.length ? '<p>De herkenning gaf geen openstaande aanwijzingen per maat. Vergelijk de overige maten met het origineel.</p>' : ''}

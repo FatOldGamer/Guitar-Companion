@@ -6,6 +6,7 @@ import { createChordWorkspace } from './renderer/d5-chord-workspace.mjs';
 import { chordSystemZoomLimit,createChordScoreFocus } from './renderer/d5-chord-score-focus.mjs';
 import { ZOOM_PRESETS, attachWheelZoom, ensembleScale, paperScale, wheelScale, zoomAtPoint } from './renderer/score-zoom.mjs';
 import { bindWorkspaceKeyboard } from './renderer/workspace-keyboard.mjs';
+import { bindStepBarKeyboard } from './ui/step-bar.mjs';
 import { resolveWheelShortcut, shortcutForAction } from './renderer/keyboard-shortcuts.mjs';
 import { adjacentNotes, copyNotePassage, measureKeyboardTarget, pastedNotes } from './renderer/note-keyboard.mjs';
 import {createWorkspacePartsPanel} from './renderer/workspace-parts.mjs';
@@ -94,6 +95,7 @@ import { layoutCommands } from './renderer/layout-commands.mjs';
 
 bindInterfaceAppearance();
 bindRibbonDisclosureScroll(document);
+bindStepBarKeyboard(document);
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
@@ -171,10 +173,10 @@ function keySelect(label,name,value,list){
   const choices=genreKeyChoices(list,genre);
   return select(label,name,genrePitchText(value,genre,{syntax:true}),value?choices:[['','—'],...choices]);
 }
-const number = (form, name) => Number(get(form, name));
-const bar = () => state.edited?.score.measures[state.measure];
 const check = (label, name, checked, disabled=false) => `<label class="check"><input name="${name}" type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${escape(label)}</span></label>`;
 const get = (form, name) => String(new FormData(form).get(name) ?? '').trim();
+const number = (form, name) => Number(get(form, name));
+const bar = () => state.edited?.score.measures[state.measure];
 const hasPart = () => Boolean(state.score && state.partId && state.edited);
 const partReady = () => hasPart() && !state.pending;
 const playablePart = part => part && Boolean(part.composed===true || part.notes.length || part.chords.some(chord => parseChord(chord.symbol)));
@@ -2581,8 +2583,6 @@ async function compositionDialog(name){
     const choice=await compositionInput({title:`Sprongen · maat ${measureLabel(index)}`,body:`<div data-composition-dialog="navigation">${select('Terugspringen','navigation',command,[['','Geen sprong'],['dc-end','D.C.'],['dc-fine','D.C. al Fine'],['dc-coda','D.C. al Coda'],['ds-end','D.S.'],['ds-fine','D.S. al Fine'],['ds-coda','D.S. al Coda']])}${check('Segno','segno',Boolean(bar.segno))}${check('Fine','fine',Boolean(bar.fine))}${check('Coda','coda',Boolean(bar.coda))}${check('Naar coda','toCoda',Boolean(bar.toCoda))}${check('Herhalingen opnieuw na de sprong','repeatAfterJump',Boolean(bar.repeatAfterJump))}</div>`,buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]},{kind:'navigation'});if(choice?.result==='apply'){const data=choice.fields,value=data.get('navigation'),[kind,mode]=value.split('-');commitStructurePatch(index,{daCapo:kind==='dc'?mode:null,dalSegno:kind==='ds'?mode:null,segno:data.get('segno')==='on',fine:data.get('fine')==='on',coda:data.get('coda')==='on',toCoda:data.get('toCoda')==='on',repeatAfterJump:data.get('repeatAfterJump')==='on'},'Afspeelsprongen wijzigen');}return;
   }
 }
-function toolPaneActions(){return '';}
-function viewPanel(){
 async function changeMeasureKey(index){
   const {key,mode}=measureTonalities(state.edited.score,state.edited.part)[index];
   const choices=['Cb','C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
@@ -2593,6 +2593,8 @@ async function changeMeasureKey(index){
   commitStructurePatch(index,{key:transposeChord(selected,-state.edited.transposition,selected.includes('b')),mode:selectedMode},'Toonsoort wijzigen');
   notify(`${index===0?'Toonsoort is nu':`Vanaf maat ${measureLabel(index)}`} ${tonalityLabel({key:selected,mode:selectedMode},projectGenre(state.score))}.`);
 }
+function toolPaneActions(){return '';}
+function viewPanel(){
   const windows=DOCK_TOOLS.map(key=>{
     const own=docking.windows.find(row=>row.key===key),detached=docking.isDetached(key);
     const [label,picture]=detached?(own?.visible?['Los venster','window-restore']:['Verborgen','window-hidden']):['In het lint','dock'];
@@ -3583,9 +3585,9 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     document.documentElement.dataset.genre=genre;
     refreshUiIcons(document);
   }
+  genreTextView.setGenre(genre);
   rememberRibbonTasks();
   if(!state.builder){builderPreviewObserver?.disconnect();builderPreviewTarget=null;}
-  genreTextView.setGenre(genre);
   const focusAnchor=fresh||!restoreFocus?null:captureWorkspaceFocus($('#app'));
   captureSheetDrafts($('#tool-panel'));
   for(const control of document.querySelectorAll('[data-busy-disabled]')){control.disabled=false;delete control.dataset.busyDisabled;}

@@ -1,3 +1,5 @@
+import { stepBarMarkup } from './ui/step-bar.mjs';
+
 export const CHORD_WORKFLOW_STEPS=Object.freeze([
   ['range','Bereik'],
   ['preferences','Greepvoorkeur'],
@@ -5,12 +7,23 @@ export const CHORD_WORKFLOW_STEPS=Object.freeze([
   ['apply','Toepassen'],
 ]);
 
-export function chordWorkflowMarkup({ribbon=false,active}={}){
-  const action=ribbon?'data-action':'data-p-action';
-  const prefix=ribbon?'chord-step:':'step:';
-  return `<nav class="chord-workflow-steps" aria-label="Akkoorden in vier stappen">${CHORD_WORKFLOW_STEPS.map(([step,label],index)=>
-    `<button type="button" class="button" ${action}="${ribbon&&step==='range'?'progression:cards':prefix+step}" ${step===active?'aria-current="step"':''}><span class="chord-step-number" aria-hidden="true">${index+1}</span><span>${label}</span></button>`
-  ).join('')}</nav>`;
+const workflowIcons = { preferences: 'harmony-grip', compare: 'harmony-compare', apply: 'check' };
+
+export function chordWorkflowMarkup({ ribbon = false, active, available = () => true } = {}) {
+  const index = CHORD_WORKFLOW_STEPS.findIndex(([id]) => id === active);
+  return stepBarMarkup({
+    label: 'Akkoorden in vier stappen',
+    classes: 'chord-workflow-steps',
+    actionAttribute: ribbon ? 'data-action' : 'data-p-action',
+    steps: CHORD_WORKFLOW_STEPS.map(([id, label], position) => ({
+      id,
+      label,
+      icon: workflowIcons[id],
+      state: position === index ? 'current' : position < index ? 'done' : 'next',
+      action: available(id) ? (ribbon ? id === 'range' ? 'progression:cards' : 'chord-step:' + id : 'step:' + id) : undefined,
+      reason: available(id) ? '' : 'Kies eerst een greep of voorstel.',
+    })),
+  });
 }
 
 export function selectedMeasureLabel(labels,indices=[]){

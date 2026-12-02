@@ -2,6 +2,7 @@ import {renderSheet} from './notation.mjs';
 import {scoreToMidi,scoreToXml} from './export.mjs';
 import {readPdf,scanCanvasBounds} from './scan-preview.mjs';
 import {scoreTheoryBand,scoreTheoryBands} from './score-theory-view.mjs';
+import {uiIcon} from './ui-icons.mjs';
 
 const formats={
   pdf:['PDF','pdf','Afdrukken en delen'],
@@ -88,7 +89,7 @@ export function openOutputDialog({parts,activeId,title,suggested='pdf',getPart,a
         <div class="score-export-page" data-output-image></div>
       </section>
     </div>
-    <footer class="score-export-footer"><p data-output-status role="status"></p><div><button type="button" class="button" data-output-cancel>Annuleren</button><button type="submit" class="button primary" data-output-save disabled>Exporteren</button></div></footer>
+    <footer class="score-export-footer"><p data-output-status role="status"></p><div><button type="button" class="button" data-output-cancel>Annuleren</button><button type="submit" class="button primary btn btn-primary" data-output-save disabled>${uiIcon('output')}Exporteer bestand</button></div></footer>
   </form>`;
   const $=selector=>modal.querySelector(selector),form=$('form');
   const {part,format,previewPart,pages}=form.elements;
