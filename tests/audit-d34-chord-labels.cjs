@@ -147,8 +147,21 @@ async function auditChordReminders({c,dialog,output,openProject,exportPdf}) {
   assert.deepEqual(await states(c,inspector),[[primary,true,false],[measure,false,false],[system,false,false],[page,true,false]]);
   await checkVariant('page');
   await choose(c,inspector,measure,true);
-  assert.deepEqual(await states(c,inspector),[[primary,true,false],[measure,true,false],[system,true,true],[page,true,true]]);
+  const inherited = [[primary,true,false],[measure,true,false],[system,true,true],[page,true,true]];
+  assert.deepEqual(await states(c,inspector),inherited);
+  const lockCount = async scope => c.read(`document.querySelectorAll(${JSON.stringify(`${scope} .chord-display-inherited [data-icon="lock"]`)}).length`);
+  const inspectorLocks = await lockCount(inspector);
+  if (process.argv.includes('--d36-locks')) assert.equal(inspectorLocks,2);
+  await c.screenshot('d36-akkoorden-elke-maat');
   await checkVariant('measure');
+  await outputStation();
+  await openStyle();
+  assert.deepEqual(await states(c,sheetStyle),inherited);
+  const sheetStyleLocks = await lockCount(sheetStyle);
+  if (process.argv.includes('--d36-locks')) assert.equal(sheetStyleLocks,2);
+  await c.screenshot('d36-bladstijl-elke-maat');
+  await closeStyle();
+  await chordsStation();
   await c.click('.workspace-top-actions [data-action="save-project"]');
   await c.until('document.querySelector("#notice")?.textContent.includes("Bewaard")','Maat- en paginakeuze zijn opgeslagen');
   const stored = JSON.parse(await fs.readFile(file,'utf8'));
@@ -164,7 +177,13 @@ async function auditChordReminders({c,dialog,output,openProject,exportPdf}) {
   await choose(c,inspector,measure,false);
   assert.deepEqual(await states(c,inspector),[[primary,true,false],[measure,false,false],[system,false,false],[page,true,false]]);
   await choose(c,inspector,page,false);
-  assert.deepEqual((await assertNotation(c,'default')).names,observed.default.notation.names);
+  assert.deepEqual(await states(c,inspector),initial);
+  assert.equal(await lockCount(inspector),0);
+  await c.screenshot('d36-standaard-hersteld');
+  await checkVariant('reset');
+  assert.deepEqual(observed.reset.notation,observed.default.notation);
+  assert.deepEqual(observed.reset.pdf.printed,observed.default.pdf.printed);
+  assert.deepEqual(observed.reset.pdf.shapeCounts,observed.default.pdf.shapeCounts);
   await choose(c,inspector,primary,false);
   assert.deepEqual(await states(c,inspector),[[primary,false,false],...controls.slice(1).map(name=>[name,false,true])]);
   await checkVariant('all');
@@ -190,7 +209,7 @@ async function auditChordReminders({c,dialog,output,openProject,exportPdf}) {
     contrast[theme]=samples;
   }
   await selectTheme(c,'light');
-  return { visible,persisted:true,sharedSettings:true,observed,contrast };
+  return { visible,persisted:true,sharedSettings:true,inherited,inspectorLocks,sheetStyleLocks,resetEqual:true,observed,contrast };
 }
 
 module.exports = {auditChordReminders};

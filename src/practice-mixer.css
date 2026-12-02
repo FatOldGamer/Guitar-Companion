@@ -53,11 +53,11 @@
   .recording-flow-arrow { flex:1;max-width:23px;color:var(--ui-colour-text-223); }
   .recording-list {
     display:flex;flex-direction:column;gap:var(--space-4);max-height:clamp(186px,36vh,294px);min-height:0;overflow:auto;scrollbar-gutter:stable;
-    box-sizing:border-box;padding:var(--space-4);border:1px solid var(--ui-colour-border-231);border-radius:var(--radius-8);background:var(--sheet-white);
+    box-sizing:border-box;padding:var(--space-4);border:1px solid var(--ui-colour-border-231);border-radius:var(--radius-8);background:var(--panel);
   }
   .recording-choice {
     display:grid;grid-template-columns:44px minmax(0,1fr) 11px;align-items:center;gap:var(--space-8);flex:none;min-height:53px;
-    border:1px solid transparent;border-radius:var(--radius-4);padding:var(--space-4) var(--space-4);background:var(--sheet-white);color:var(--ui-colour-text-123);box-sizing:border-box;
+    border:1px solid transparent;border-radius:var(--radius-4);padding:var(--space-4) var(--space-4);background:var(--panel);color:var(--text);box-sizing:border-box;
     font:inherit;font-size:var(--type-12);line-height:1.25;text-align:left;cursor:pointer;
   }
   .recording-choice span { overflow-wrap:anywhere; }
@@ -70,21 +70,21 @@
   [data-sample-details] .recording-details { margin:var(--space-4) 0 0;padding:var(--space-4) 2px 0;font-size:var(--type-12); }
   .mixer-eq {
     display:grid;grid-template-columns:68px minmax(0,1fr);gap:var(--space-8);min-width:0;
-    border:1px solid var(--ui-colour-border-231);border-radius:var(--radius-8);margin:var(--space-12) 0 0;padding:var(--space-4) var(--space-8) var(--space-4) var(--space-4);background:var(--sheet-white);
+    border:1px solid var(--ui-colour-border-231);border-radius:var(--radius-8);margin:var(--space-12) 0 0;padding:var(--space-4) var(--space-8) var(--space-4) var(--space-4);background:var(--panel);
   }
   .mixer-eq legend { font-weight:650;padding-inline:var(--space-4); }
-  .eq-preamp { display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--space-8);padding:var(--space-8) 0;color:var(--ui-colour-text-223);font-size:var(--type-12); }
+  .eq-preamp { display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--space-8);padding:var(--space-8) 0;color:var(--text);font-size:var(--type-12); }
   .eq-preamp input { writing-mode:vertical-lr;direction:rtl;width:23px;height:clamp(92px,20vw,150px);margin:0;accent-color:var(--ui-colour-elevated);cursor:ns-resize; }
   .eq-preamp output,.eq-chart-footer output { font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650; }
   .eq-chart { min-width:0; }
   .eq-chart svg { display:block;width:100%;height:auto;touch-action:none;user-select:none; }
-  .eq-chart svg text { font-size:var(--type-13);fill:var(--ui-colour-text-223);pointer-events:none; }
+  .eq-chart svg text { font-size:var(--type-13);fill:var(--text);pointer-events:none; }
   .eq-chart svg .eq-unit { font-size:var(--type-11);font-weight:650; }
-  .eq-grid-band { fill:var(--sheet-white); }
+  .eq-grid-band { fill:var(--elevated); }
   .eq-grid-line { stroke:var(--ui-colour-separator);stroke-width:1; }
   .eq-grid-zero { stroke:var(--ui-colour-separator);stroke-dasharray:4 4; }
-  .eq-curve { stroke:var(--ui-colour-separator);stroke-width:2.5;fill:none;pointer-events:none; }
-  .eq-node { fill:var(--sheet-white);stroke:var(--ui-colour-theory-line);stroke-width:2.5;cursor:ns-resize; }
+  .eq-curve { stroke:var(--focus);stroke-width:2.5;fill:none;pointer-events:none; }
+  .eq-node { fill:var(--panel);stroke:var(--ui-colour-theory-line);stroke-width:2.5;cursor:ns-resize; }
   .eq-node:hover,.eq-node:focus-visible { fill:var(--ui-colour-theory-surface);stroke:var(--ui-colour-theory-line);outline:none; }
   .eq-chart-footer { display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding:0 var(--space-4) 0 var(--space-8);color:var(--ui-colour-text-223);font-size:var(--type-12); }
   .eq-chart-footer button { min-height:28px;padding:var(--space-4) var(--space-8);white-space:nowrap; }

@@ -6,8 +6,8 @@
     margin: auto;
     padding: 0;
     border: 1px solid var(--ui-colour-border-131);
-    background: var(--sheet-white);
-    color: var(--ui-colour-text-123);
+    background: var(--panel);
+    color: var(--text);
     overflow: hidden;
   }
   .score-export form { display: grid; grid-template-rows: auto minmax(0,1fr) auto; max-height: inherit; }
@@ -18,7 +18,7 @@
     justify-content: space-between;
     gap: var(--space-8);
     padding: var(--space-8) var(--space-16);
-    background: var(--sheet-white);
+    background: var(--panel);
   }
   .score-export .score-export-head { border-bottom: 1px solid var(--ui-colour-border-231); }
   .score-export .score-export-head h2 { margin: 0; }
@@ -51,10 +51,10 @@
   .score-export-page canvas { max-width: 100%; max-height: min(440px,55vh); aspect-ratio: auto; object-fit: contain; box-shadow: 0 1px 5px var(--ui-colour-shadow-1); }
   .score-export-page > .paper { zoom: .42; }
   .score-export .score-export-footer { border-top: 1px solid var(--ui-colour-border-131); }
-  .score-export-footer p { flex: 1 1 160px; margin: 0; font-size: var(--type-13); }
-  .score-export-footer p[role="alert"] { color: var(--ui-colour-text-222); }
+  .score-export .score-export-footer [data-output-status] { flex: 1 1 160px; margin: 0; font-size: var(--type-13); color: var(--text); }
+  .score-export .score-export-footer [data-output-status][role="alert"] { color: var(--ui-colour-text-222); }
   .score-export-footer > div { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .score-export .score-export-footer .primary { background: var(--ui-colour-elevated); color: var(--sheet-white); border-color: var(--ui-colour-border-321); }
+  .score-export .score-export-footer .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent-outline); }
   .score-export :focus-visible { outline: 2px solid var(--ui-colour-focus); outline-offset: 2px; }
   .companion-shell > #import-failure { flex: 0 0 auto; max-height: none; margin-block: var(--space-4); }
   .import-error { overflow: visible; }

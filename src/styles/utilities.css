@@ -290,12 +290,12 @@
 }
 
 .is-root>.harmony-tone-dot {
-  fill: var(--ui-colour-theory-root,var(--palette-306dac));
+  fill: var(--accent);
   stroke: var(--ui-colour-separator,var(--palette-306dac));
 }
 
 .is-root>.harmony-tone-label,.is-root>.harmony-neck-note-label {
-  fill: var(--ui-colour-text-441,white);
+  fill: var(--on-accent);
 }
 
 .is-selected>.harmony-tone-dot {

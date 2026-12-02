@@ -35,6 +35,10 @@ files:
   - tests/audit-d33-reading.cjs
   - tests/audit-d34-chord-labels.cjs
   - tests/audit-d34-palette.cjs
+  - tests/audit-d35-pdf.cjs
+  - tests/d36-painted-contrast.cjs
+  - tests/audit-d36-cascade.cjs
+  - tests/audit-d36-reachability.cjs
   - tests/audit-d30-genre.cjs
   - tests/audit-op14-style.cjs
   - tests/audit-op7-op8.cjs
@@ -69,6 +73,7 @@ files:
   - package.json
   - '!node_modules/**/*'
 asar: true
+afterPack: scripts/verify-packaged-asar.cjs
 electronFuses:
   runAsNode: false
   enableNodeOptionsEnvironmentVariable: false
@@ -108,5 +113,5 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.13-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.14-Portable.${ext}
   unpackDirName: true

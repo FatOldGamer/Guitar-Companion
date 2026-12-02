@@ -5,6 +5,9 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { controls } = require('./audit-d9.cjs');
 const { configuration, openTool, prepare, tools } = require('./audit-d29-tools.cjs');
+const { createPaintedContrast } = require('./d36-painted-contrast.cjs');
+const { createCascadeAudit } = require('./audit-d36-cascade.cjs');
+const { createReachability, extendedCoverageScenes } = require('./audit-d36-reachability.cjs');
 
 const viewport = [1424, 921];
 const themes = ['light', 'dark', 'contrast'];
@@ -149,7 +152,7 @@ async function harmonyScenes(c, record, unavailable) {
   }
 }
 
-async function scenes(c, record) {
+async function scenes(c, record, holdPdf) {
   const station = name => c.click(c.actions('station:' + name));
   const close = () => c.key('Escape');
   await station('write');
@@ -215,8 +218,11 @@ async function scenes(c, record) {
     await record(name + '-uitleg', id === 'style');
     await c.click('#sheet-dialog [data-action="sheet-dialog-close"]');
   }
-  await c.click('#tool-panel [data-action="export-dialog:pdf"]');
-  await record('export-pdf');
+  const resume = holdPdf?.();
+  try {
+    await c.click('#tool-panel [data-action="export-dialog:pdf"]');
+    await record('export-pdf');
+  } finally { resume?.(); }
   await close();
 }
 
@@ -249,12 +255,29 @@ async function runAuditD34Palette({win, app, dialog, output}) {
   const byId = new Map(data.map(row=>[row.id,row]));
   const c = controls(win,output);
   const originalOpen = dialog.showOpenDialog;
+  const originalPrint = c.wc.printToPDF;
+  const painted = process.argv.includes('--d36-painted-contrast') ? await createPaintedContrast(c,output,{win,viewport}) : null;
+  const cascade = await createCascadeAudit({c,output,source,version:app.getVersion()});
+  const coveragePath = process.env.GC_D36_REACHABILITY_INPUT;
+  const reach = coveragePath ? await createReachability(c,source,coveragePath) : null;
+  const coverageFailures = [];
+  let printGate = null;
+  const holdPdf = painted ? () => {
+    let resume;
+    printGate = new Promise(resolve=>{resume=resolve;});
+    return () => { printGate=null; resume(); };
+  } : null;
   try {
+    if (painted) c.wc.printToPDF = async (...args) => { await printGate; return originalPrint.apply(c.wc,args); };
     c.wc.debugger.attach('1.3');
     win.setContentSize(...viewport);
     if (process.argv.includes('--visible-tool-windows')) win.show();
     report.visible = win.isVisible();
     await c.until('innerWidth===1424 && innerHeight===921 && Boolean(document.getElementById("workspace"))', 'Appvenster');
+    if (reach) {
+      const theme = await c.read('document.documentElement.dataset.interfaceTheme||"light"');
+      await reach.record(theme,'lege-werkruimte-bij-start');
+    }
     const project = configuration();
     const input = path.join(output,'kleurmeting.guitarist');
     await fs.writeFile(input, JSON.stringify(project));
@@ -273,7 +296,10 @@ async function runAuditD34Palette({win, app, dialog, output}) {
         const view = `${theme}-${label}`;
         mergeSample(byId,view,values);
         report.views.push({ theme, label, matched:values.length, exact:values.filter(row => row.agrees).length });
+        await painted?.record(view);
         if (screenshot) await c.screenshot(view);
+        await cascade?.record(theme,label);
+        await reach?.record(theme,label);
       };
       await setTheme(c,theme,record);
       const roles = Object.fromEntries(Object.keys(source.definitions).map(name => [name,source.definitions[name]?.[theme]])
@@ -289,7 +315,15 @@ async function runAuditD34Palette({win, app, dialog, output}) {
       const unavailable = report.unavailable[theme] = [];
       await harmonyScenes(c,record,unavailable);
       await reopen();
-      await scenes(c,record);
+      await scenes(c,record,holdPdf);
+      if (reach) {
+        const recordExtra = async (label, screenshot = false) => {
+          await c.frame();
+          await reach.record(theme,label);
+          if (screenshot) await c.screenshot(`${theme}-${label}`);
+        };
+        coverageFailures.push(...await extendedCoverageScenes({c,win,dialog,theme,record:recordExtra,reopen,output,reach}));
+      }
       assert.ok(report.views.filter(view=>view.theme===theme).length >= 35, `Onvoldoende metingen in ${theme}`);
     }
     if (!process.argv.includes('--d34-palette-baseline')) assert.equal(new Set(Object.values(report.roleColours).flat()).size,104);
@@ -304,7 +338,13 @@ async function runAuditD34Palette({win, app, dialog, output}) {
     report.previouslyUnseenOrUnknown = Object.fromEntries(Object.entries(stats(data.filter(row=>row.baselineCoverage!=='in-beeld-gemeten'))).map(([key,rows])=>[key,rows.length]));
     report.applications = data.map(row => ({ ...row, values:[...row.values], findings:[...row.findings.values()] }));
     await fs.writeFile(path.join(output,'d34-kleurmeting.json'),JSON.stringify(report,null,2));
+    await painted?.finish(report);
+    await cascade?.finish(report.status);
+    await reach?.finish(output,coverageFailures,{
+      status:report.status, version:report.version, visible:report.visible, packaged:report.packaged,
+    });
     dialog.showOpenDialog = originalOpen;
+    c.wc.printToPDF = originalPrint;
     if (c.wc.debugger.isAttached()) c.wc.debugger.detach();
   }
 }

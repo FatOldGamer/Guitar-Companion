@@ -251,6 +251,9 @@
 .d5-chord-strip .d5-chord-cell[aria-pressed='true'] {
   border-top-color: var(--d5-harmonic-role, var(--d5-line, var(--ui-colour-selection-outline,var(--palette-d9d5cb))));
 }
+.d5-chord-cell[aria-pressed='true'] > small:not(.d5-chord-measure) {
+  color: var(--text);
+}
 .d5-chord-pages,
 .d5-chord-qualities {
   display: flex;

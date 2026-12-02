@@ -1,4 +1,5 @@
 import { chordChangesOnlyEnabled, chordChangesOnlyLabel, chordReminderLabels } from '../chord-display.mjs';
+import { uiIcon } from '../ui-icons.mjs';
 
 export function chordDisplayOptions(settings, check) {
   const changesOnly = chordChangesOnlyEnabled(settings);
@@ -9,7 +10,10 @@ export function chordDisplayOptions(settings, check) {
       ${chordReminderLabels
         .map(([name, label], index) => {
           const inherited = index > 0 && everyMeasure;
-          return check(label, name, inherited || settings[name] === true, !changesOnly || inherited);
+          const control = check(label, name, inherited || settings[name] === true, !changesOnly || inherited);
+          return inherited && changesOnly
+            ? `<div class="chord-display-inherited" title="Inbegrepen bij Elke maat">${control}${uiIcon('lock')}</div>`
+            : control;
         })
         .join('')}
     </fieldset>

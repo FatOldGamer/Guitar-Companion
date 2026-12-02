@@ -29,6 +29,20 @@
   cursor: pointer;
 }
 .chord-display-options .check:has(input:disabled) { cursor: default; }
+.chord-display-inherited {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+.chord-display-inherited > .ui-icon {
+  color: var(--text-muted);
+  flex: 0 0 auto;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-block-start: .15em;
+}
 .chord-display-options input[type='checkbox'] {
   appearance: none;
   flex: 0 0 auto;
