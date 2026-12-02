@@ -1,6 +1,7 @@
 import { parseHarmonyChord } from '../harmony-theory.mjs';
 import { getIconGenre, uiIcon } from '../ui-icons.mjs';
 import { genrePitchText } from '../project-genre.mjs';
+import { tonalityLabel } from '../score-tonality.mjs';
 import { CHORD_TASK_STEPS, createChordTaskState } from './d5-chord-task-state.mjs';
 import { shortcutForAction } from './keyboard-shortcuts.mjs';
 import {
@@ -47,13 +48,13 @@ function chordCell(row, index, active) {
 
 function schema(model, offset) {
   const end = Math.min(offset + windowSize, model.chords.length);
-  const key = toneTitle(model.tonality);
+  const key = tonalityLabel(model.openingKey, getIconGenre());
   const chords = model.chords
     .slice(offset, end)
     .map((row, i) => chordCell(row, offset + i, model.current))
     .join('');
   return `<section class="d5-chord-surface d5-chord-schema" aria-labelledby="d5-schema-title">
-    <div class="d5-chord-toolbar"><h2 id="d5-schema-title">Akkoordenschema</h2>${key ? `<span class="d5-key-chip">${escape(key)}</span>` : ''}
+    <div class="d5-chord-toolbar"><h2 id="d5-schema-title">Akkoordenschema</h2><span class="d5-key-chip" data-project-key="${escape(key)}">${escape(key)}</span>
       ${chords ? '<div class="d5-chord-legend"><span data-harmony-role="T">T · tonica</span><span data-harmony-role="S">S · subdominant</span><span data-harmony-role="D">D · dominant</span></div>' : ''}
       <div class="d5-chord-pages">
         ${offset > 0 ? iconButton('d5-chord:page:back', 'Vorige akkoorden', 'back') : ''}
@@ -230,7 +231,7 @@ function nextChoices(snapshot, task) {
 
 function researchPanel(model) {
   const analysis = chordAnalysis(model.active.chord.symbol, model.tonality);
-  const key = toneTitle(model.tonality);
+  const key = tonalityLabel(model.tonality, getIconGenre());
   return `<details class="d5-chord-research"><summary>Onderzoek</summary>
     ${analysis.roleName ? `<strong class="d5-chord-degree" data-harmony-role="${analysis.role}">${escape(analysis.label)} · ${escape(analysis.roleName)}</strong>` : ''}
     ${analysis.detail ? message(analysis.detail + '.') : ''}${key ? message(key) : ''}

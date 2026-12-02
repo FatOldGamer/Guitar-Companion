@@ -21,7 +21,7 @@ export function scoreTheory(score){
     const root=key||'C',quality=mode,id=root+':'+quality;
     if(!scales.has(id))scales.set(id,scaleFamily(root,quality).notes);
     const previous=keys[index-1];
-    return {key:root,mode:quality,scale:scales.get(id),changed:Boolean(previous&&(key!==previous.key||mode!==previous.mode))};
+    return {key:root,keyKnown:Boolean(key),mode:quality,scale:scales.get(id),changed:Boolean(previous&&(key!==previous.key||mode!==previous.mode))};
   });
   let measureIndex=0,previous=null;
   const attacks=[],changes=[];
@@ -88,7 +88,7 @@ export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveSh
   const attack=theory.attacks.findLast(item=>item.chord.beat<=selectedBeat+EPS);
   const attackInMeasure=attack?.measureIndex===index?attack:null;
   const row=attackInMeasure?.row??(attack?.row.key===center.key&&attack?.row.mode===center.mode?attack.row:null);
-  const scale=percussion?[]:center.scale;
+  const scale=percussion||!center.keyKnown?[]:center.scale;
   const scaleTones=scale.map(tone=>showPitch(tone.name));
   const noteText=pairs.length?pitchText(pairs[0].written,center,octaveShift):'';
   const scaleDegree=pairs.length?scale.find(tone=>tone.pitchClass===mod12(pairs[0].written.midi))?.degree:null;
@@ -104,7 +104,7 @@ export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveSh
   const tick=Number((1+(selectedBeat-measure.start)*measure.denominator/4).toFixed(3));
   let beginner=percussion?'De maatsoort verdeelt deze maat in tellen. Toonfuncties gelden voor partijen met een bepaalde toonhoogte.':`Deze maat staat in ${showPitch(center.key)} ${center.mode==='minor'?'mineur':'majeur'}.`;
   let advanced='',expert='';
-  if(ongoing?.secondary){
+  if(ongoing?.secondary&&center.keyKnown){
     const target=showPitch(ongoing.secondary.symbol);
     const third=ongoing.definition.degrees.find(tone=>tone.degree===3&&tone.alter===0);
     beginner=`${showPitch(ongoing.symbol)} leidt naar ${target}. Beluister hoe de spanning verandert.`;
@@ -123,6 +123,11 @@ export function describeTheorySelection(theory,{index=0,beat,noteIds=[],octaveSh
     expert=`${noteText!==soundingName?`Geschreven ${showPitch(noteText,true)} · klinkend ${showPitch(soundingName,true)}. `:''}${ongoing?`De toon ${ongoing.definition.pitchClasses.includes(mod12(pairs[0].written.midi))?'hoort bij':'ligt buiten'} ${showPitch(ongoing.symbol)}.`:scaleDegree===7&&mod12(pairs[0].written.midi+1)===scale[0]?.pitchClass?'Deze leidtoon ligt een halve toon onder de grondtoon.':'De volgende tonen bepalen de melodische functie.'}`;
   }
   if(ongoing?.cadence&&!notes.length)expert+=` ${ongoing.cadence} is een mogelijke slotbeweging. De frase bepaalt of dit als slot klinkt.`;
+  if(!percussion&&!center.keyKnown){
+    if(!notes.length&&!ongoing)beginner='De toonsoort is niet ingesteld.';
+    advanced='De toonsoort is niet ingesteld.';
+    if(!notes.length)expert='';
+  }
   return {title,measure:measure.label??index+1,tick,center,scaleTones,scaleDegree,interval,notes,row:ongoing,
     beginner:genrePitchText(beginner,genre),advanced:genrePitchText(advanced,genre),expert:genrePitchText(expert,genre)};
 }

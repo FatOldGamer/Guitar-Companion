@@ -853,10 +853,12 @@ function arrangeInstrumentPart(score,source,options){
   for(const p of options.tempoOverrides??[]){const bar=measures[p.measure-1];if(!bar||!Number.isFinite(p.bpm)||p.bpm<15||p.bpm>1000)throw Error('Een bewerkt tempopunt is ongeldig.');points.set(bar.start,{beat:bar.start,bpm:p.bpm,...(p.transition?{transition:p.transition}:{}),...(p.beforeBpm===undefined?{}:{beforeBpm:p.beforeBpm})});}
   const part={...structuredClone(source),program:definition.program,percussion:definition.percussion,channel:definition.channel,clef:definition.clef,clefLine:definition.clefLine,
     writtenOctaveShift:definition.writtenOctaveShift,key:options.targetKey,notes,chords,...(source.measures?{measures}:{})};
-  const arranged={...score,key:options.targetKey,tempo,tempoMap:[...points.values()].sort((a,b)=>a.beat-b.beat),measures,parts:[part],warnings};
+  const arranged={...score,key:options.targetKey,openingKeyUnknown:unknownSourceKey(score,source,options),tempo,tempoMap:[...points.values()].sort((a,b)=>a.beat-b.beat),measures,parts:[part],warnings};
   if((options.measureOverrides??[]).some(p=>Object.keys(p).some(k=>['repeatStart','repeatEnd','volta','coda','toCoda'].includes(k))))delete arranged.performanceOrder;
   return {score:arranged,part,options,warnings,walkdowns:[],transposition:shift};
 }
+
+const unknownSourceKey = (score, part, options) => !(part.key ?? score.key) && options.targetKey === 'C';
 
 export function arrangeScore(score, partId, settings={}) {
   const source=score?.parts?.find(part=>part.id===partId);
@@ -979,7 +981,7 @@ export function arrangeScore(score, partId, settings={}) {
     tempoByBeat.set(bar.start,{beat:bar.start,bpm:change.bpm,...(change.transition?{transition:change.transition}:{}),...(change.beforeBpm===undefined?{}:{beforeBpm:change.beforeBpm})});
   }
   const tempoMap=[...tempoByBeat.values()].sort((a,b)=>a.beat-b.beat);
-  const arranged={...score,key:options.targetKey,mode:sourceMode,tempo:tempoMap[0]?.beat===0?tempoMap[0].bpm:tempo,tempoMap,measures,parts:[part],warnings};
+  const arranged={...score,key:options.targetKey,openingKeyUnknown:unknownSourceKey(score,source,options),mode:sourceMode,tempo:tempoMap[0]?.beat===0?tempoMap[0].bpm:tempo,tempoMap,measures,parts:[part],warnings};
   if(reviewedRouteChanged)delete arranged.performanceOrder;
   return {score:arranged,part,options,warnings,walkdowns,transposition:shift,[walkdownScan]:context};
 }

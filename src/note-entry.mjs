@@ -3,11 +3,10 @@ import {sourceSpelling} from './pitch-spelling.mjs';
 import {percussionEntryDisplay} from './note-entry-pitches.mjs';
 import {writtenEntryReference} from './written-part.mjs';
 import {staffMiddlePitch} from './staff-clefs.mjs';
+import {keySignatureFifths} from './score-tonality.mjs';
 export {percussionEntryDisplay} from './note-entry-pitches.mjs';
 
 const EPS=1e-7,letters=['C','D','E','F','G','A','B'],natural={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-const major={Cb:-7,Gb:-6,Db:-5,Ab:-4,Eb:-3,Bb:-2,F:-1,C:0,G:1,D:2,A:3,E:4,B:5,'F#':6,'C#':7};
-const minor={Ab:-7,Eb:-6,Bb:-5,F:-4,C:-3,G:-2,D:-1,A:0,E:1,B:2,'F#':3,'C#':4,'G#':5,'D#':6,'A#':7};
 const near=(a,b)=>Math.abs(a-b)<EPS,mod=(n,m)=>((n%m)+m)%m;
 const clone=value=>structuredClone(value);
 const midiFor=spelling=>(spelling.octave+1)*12+natural[spelling.step]+spelling.alter;
@@ -20,7 +19,7 @@ export function noteEntryKey(context,beat){
   return {key,mode};
 }
 function signature({key='C',mode='major'}){
-  const isMinor=mode==='minor'||String(key).endsWith('m'),name=String(key).replace(/m$/,'').replaceAll('♭','b').replaceAll('♯','#'),count=(isMinor?minor:major)[name];
+  const count=keySignatureFifths(key,mode);
   if(count===undefined)throw Error('Deze toonsoort heeft nog geen ondersteunde letterspelling.');
   const result=Object.fromEntries(letters.map(letter=>[letter,0]));
   for(const letter of(count<0?'BEADGCF':'FCGDAEB').slice(0,Math.abs(count)))result[letter]=Math.sign(count);

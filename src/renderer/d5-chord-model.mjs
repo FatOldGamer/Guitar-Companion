@@ -8,6 +8,7 @@ import { chordPreviewNotes, harmonyContext, harmonySettingsPatch } from '../harm
 import { diatonicChords, mod12, parseHarmonyChord, pitchClassName, romanNumeral } from '../harmony-theory.mjs';
 import { generateHarmonyVoicings, validateManualHarmonyVoicing } from '../harmony-voicings.mjs';
 import { instrumentDefinition } from '../instruments.mjs';
+import { measureTonalities, openingTonality } from '../score-tonality.mjs';
 
 const EPS = 1e-7;
 const progression = {
@@ -53,21 +54,10 @@ function measureIndex(measures, beat) {
   return Math.max(0, first - 1);
 }
 
-function musicalKeys(score, part) {
-  let key = part?.key ?? score.key;
-  let mode = part?.mode ?? score.mode ?? 'major';
-  return score.measures.map((bar) => {
-    key = bar.key ?? key;
-    mode = bar.mode ?? mode;
-    const minor = typeof key === 'string' && key.endsWith('m');
-    return { key: minor ? key.slice(0, -1) : key, mode: minor ? 'minor' : mode };
-  });
-}
-
 export function chordWorkspaceModel({ edited, settings, selection = [], measure = 0 }) {
   if (!edited?.part || !edited.score.measures.length) return null;
   const { score, part } = edited;
-  const keys = musicalKeys(score, part);
+  const keys = measureTonalities(score, part);
   const measures = score.measures;
   const chords = part.chords
     .map((chord, sourceIndex) => {
@@ -86,6 +76,7 @@ export function chordWorkspaceModel({ edited, settings, selection = [], measure 
     current,
     measures,
     part,
+    openingKey: openingTonality(score, part),
     tonality: active?.tonality ?? keys[Math.min(measure, keys.length - 1)] ?? keys[0],
     ...definition,
   };

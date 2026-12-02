@@ -166,8 +166,6 @@ const group = (title, content, open = false) => `<details class="tool-group" ${o
 const field = (label, name, value, type = 'text', extra = '') => `<label class="field"><span>${escape(label)}</span><input name="${name}" type="${type}" value="${escape(value)}" ${extra}></label>`;
 const input = (label, name, value, min, max, step = 1) => field(label, name, value, 'number', `min="${min}" max="${max}" step="${step}" required`);
 const select = (label, name, value, list) => `<label class="field"><span>${escape(label)}</span><select name="${name}">${options(list).map(([id,text]) => `<option value="${escape(id)}" ${String(value) === String(id) ? 'selected' : ''}>${escape(text)}</option>`).join('')}</select></label>`;
-const check = (label, name, checked, disabled=false) => `<label class="check"><input name="${name}" type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${escape(label)}</span></label>`;
-const get = (form, name) => String(new FormData(form).get(name) ?? '').trim();
 function keySelect(label,name,value,list){
   const genre=projectGenre(state.score);
   const choices=genreKeyChoices(list,genre);
@@ -175,6 +173,8 @@ function keySelect(label,name,value,list){
 }
 const number = (form, name) => Number(get(form, name));
 const bar = () => state.edited?.score.measures[state.measure];
+const check = (label, name, checked, disabled=false) => `<label class="check"><input name="${name}" type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${escape(label)}</span></label>`;
+const get = (form, name) => String(new FormData(form).get(name) ?? '').trim();
 const hasPart = () => Boolean(state.score && state.partId && state.edited);
 const partReady = () => hasPart() && !state.pending;
 const playablePart = part => part && Boolean(part.composed===true || part.notes.length || part.chords.some(chord => parseChord(chord.symbol)));
@@ -2573,8 +2573,8 @@ async function compositionDialog(name){
     const data=choice.fields,beat=bar.start+(Number(data.get('beat'))-1)/unit,duration=Number(data.get('duration'));runNoteOperation(data.get('rest')==='on'?{type:'clear-range',startBeat:beat,endBeat:beat+duration}:{type:'insert-note',beat,duration,midi:Number(data.get('midi')),voice:data.get('voice')});return;
   }
   if(name==='compose-key'){
-    const prior=state.edited.score.measures.slice(0,index+1),activeKey=prior.findLast(item=>item.key)?.key??state.edited.score.key,activeMode=prior.findLast(item=>item.mode)?.mode??state.edited.score.mode??'major';
-    const choice=await compositionInput({title:`Toonsoort vanaf maat ${measureLabel(index)}`,body:`<div data-composition-dialog="key">${select('Toonsoort','key',activeKey,['Cb','C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'])}${select('Toongeslacht','mode',activeMode,[['major','Majeur'],['minor','Mineur']])}</div>`,buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]},{kind:'key'});if(choice?.result==='apply')commitStructurePatch(index,{key:transposeChord(choice.fields.get('key'),-state.edited.transposition,choice.fields.get('key').includes('b')),mode:choice.fields.get('mode')},'Toonsoort wijzigen');return;
+    await changeMeasureKey(index);
+    return;
   }
   if(name==='compose-navigation'){
     const command=bar.daCapo?'dc-'+bar.daCapo:bar.dalSegno?'ds-'+bar.dalSegno:'';
@@ -2583,6 +2583,16 @@ async function compositionDialog(name){
 }
 function toolPaneActions(){return '';}
 function viewPanel(){
+async function changeMeasureKey(index){
+  const {key,mode}=measureTonalities(state.edited.score,state.edited.part)[index];
+  const choices=['Cb','C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
+  const choice=await compositionInput({title:`Toonsoort vanaf maat ${measureLabel(index)}`,body:`<div data-composition-dialog="key">${keySelect('Toonsoort','key',key,choices)}${select('Toongeslacht','mode',mode,[['major','Majeur'],['minor','Mineur']])}</div>`,buttons:[['cancel','Annuleren'],['apply','Toepassen',true]]},{kind:'key'});
+  if(choice?.result!=='apply')return;
+  const selected=String(choice.fields.get('key')),selectedMode=String(choice.fields.get('mode'));
+  if(!selected)return;
+  commitStructurePatch(index,{key:transposeChord(selected,-state.edited.transposition,selected.includes('b')),mode:selectedMode},'Toonsoort wijzigen');
+  notify(`${index===0?'Toonsoort is nu':`Vanaf maat ${measureLabel(index)}`} ${tonalityLabel({key:selected,mode:selectedMode},projectGenre(state.score))}.`);
+}
   const windows=DOCK_TOOLS.map(key=>{
     const own=docking.windows.find(row=>row.key===key),detached=docking.isDetached(key);
     const [label,picture]=detached?(own?.visible?['Los venster','window-restore']:['Verborgen','window-hidden']):['In het lint','dock'];
@@ -3056,7 +3066,8 @@ async function chordBuilderTool(){
   setOptions({chordSymbolOverrides:overrides,voicingOverrides:(state.settings.voicingOverrides||[]).filter(row=>!state.selection.includes(row.beat))});
 }
 async function theoryTool(kind){
-  const waiting=dialog({title:kind==='scales'?'Toonladders en akkoordtonen':'Modulatie',body:`${select('Grondtoon','root',state.settings.targetKey,keys)}${kind==='scales'?select('Toonladder','scale','major',[['major','Majeur'],['minor','Natuurlijk mineur'],['dorian','Dorisch'],['mixolydian','Mixolydisch'],['blues','Blues'],['pentatonic','Majeur pentatonisch']]):select('Naar toonsoort','target','G',keys)}<div id="theory-result" role="status"></div>`,buttons:[['cancel','Gereed']]});
+  const {key}=measureTonalities(state.edited.score,state.edited.part)[state.measure];
+  const waiting=dialog({title:kind==='scales'?'Toonladders en akkoordtonen':'Modulatie',body:`${keySelect('Grondtoon','root',key||state.settings.targetKey,keys)}${kind==='scales'?select('Toonladder','scale','major',[['major','Majeur'],['minor','Natuurlijk mineur'],['dorian','Dorisch'],['mixolydian','Mixolydisch'],['blues','Blues'],['pentatonic','Majeur pentatonisch']]):keySelect('Naar toonsoort','target','G',keys)}<div id="theory-result" role="status"></div>`,buttons:[['cancel','Gereed']]});
   const modal=document.querySelector('dialog.modal:last-of-type'),target=modal.querySelector('#theory-result');
   const refresh=()=>{const root=modal.querySelector('[name="root"]').value;if(kind==='scales'){const notes=scaleNotes(root,modal.querySelector('[name="scale"]').value);target.innerHTML=`<div class="theory-notes">${notes.map(n=>`<span><strong>${escape(n.name)}</strong><small>${n.degree}</small></span>`).join('')}</div>`;}else{const pivot=modulationPivots(root,modal.querySelector('[name="target"]').value);target.innerHTML=`<h3>Gemeenschappelijke tonen</h3><p>${escape(pivot.commonNotes.join(' · ')||'Geen')}</p><h3>Gemeenschappelijke akkoorden</h3><div class="theory-notes">${pivot.pivotChords.map(name=>`<span><strong>${escape(name)}</strong></span>`).join('')||'<p>Geen diatonisch drieklankakkoord gemeenschappelijk.</p>'}</div>`;}};
   for(const control of modal.querySelectorAll('select'))control.addEventListener('change',refresh);refresh();await waiting;
@@ -3574,6 +3585,7 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
   }
   rememberRibbonTasks();
   if(!state.builder){builderPreviewObserver?.disconnect();builderPreviewTarget=null;}
+  genreTextView.setGenre(genre);
   const focusAnchor=fresh||!restoreFocus?null:captureWorkspaceFocus($('#app'));
   captureSheetDrafts($('#tool-panel'));
   for(const control of document.querySelectorAll('[data-busy-disabled]')){control.disabled=false;delete control.dataset.busyDisabled;}
@@ -3585,7 +3597,6 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
   const anchor=!fresh?paperAnchor():null;
   const previousScroll=fresh?0:$('#paper-view')?.scrollTop||0;
   const panelScroll=$('#tool-panel')?.scrollTop||0;
-  genreTextView.setGenre(genre);
   const station=activeD5Station();
   if(fresh)sourceDesk.resetSelection();
   const panelDisclosure=$('#tool-panel')?.dataset.context===station?inspectorDisclosures($('#tool-panel')):new Map();

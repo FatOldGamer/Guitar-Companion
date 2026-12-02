@@ -72,6 +72,7 @@ async function run({ win, app, dialog }) {
   if(process.argv.some(arg=>['--accept-audit-d5','--accept-audit-d6','--accept-audit-d7','--accept-audit-d8'].includes(arg)))return require('./audit-d5.cjs').runAuditD5({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-c3'))return require('./audit-c3.cjs').runAuditC3({win,app,output});
   if(process.argv.includes('--accept-audit-c2'))return require('./audit-c2.cjs').runAuditC2({win,app,dialog,output});
+  if(process.argv.includes('--accept-audit-op7-op8'))return require('./audit-op7-op8.cjs').runAuditOp7Op8({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-c1-windows'))return require('./audit-c1-windows.cjs').runAuditC1Windows({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-c1-theory'))return require('./audit-c1-theory.cjs').runAuditC1Theory({win,app,dialog,output});
   if(process.argv.includes('--accept-audit-c-practice'))return require('./audit-c-practice.cjs').runAuditCPractice({win,app,dialog,output});

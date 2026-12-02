@@ -7,6 +7,7 @@ import {transposeExpressionPitches} from './note-expression.mjs';
 import {instrumentDefinition} from './instruments.mjs';
 import {percussionEntryDisplay} from './note-entry-pitches.mjs';
 import {editStaffClef} from './staff-clefs.mjs';
+import {keySignatureFifths} from './score-tonality.mjs';
 
 const EPS=1e-7,clone=value=>structuredClone(value);
 const natural={C:0,D:2,E:4,F:5,G:7,A:9,B:11},letters=Object.keys(natural);
@@ -189,10 +190,7 @@ function spellings(midi){
   return letters.flatMap(step=>Array.from({length:11},(_,octave)=>octave-1).flatMap(octave=>{const alter=midi-(octave+1)*12-natural[step];return Math.abs(alter)<=2?[{step,alter,octave}]:[];}));
 }
 function signature(key,mode){
-  const keysMajor={Cb:-7,Gb:-6,Db:-5,Ab:-4,Eb:-3,Bb:-2,F:-1,C:0,G:1,D:2,A:3,E:4,B:5,'F#':6,'C#':7};
-  const keysMinor={Ab:-7,Eb:-6,Bb:-5,F:-4,C:-3,G:-2,D:-1,A:0,E:1,B:2,'F#':3,'C#':4,'G#':5,'D#':6,'A#':7};
-  const minor=mode==='minor'||String(key).endsWith('m'),name=String(key).replace(/m$/,'').replaceAll('♭','b').replaceAll('♯','#');
-  const fifths=(minor?keysMinor:keysMajor)[name];if(fifths===undefined)throw Error('Kies een ondersteunde majeur- of mineurtoonsoort.');
+  const fifths=keySignatureFifths(key,mode);if(fifths===undefined)throw Error('Kies een ondersteunde majeur- of mineurtoonsoort.');
   const result=Object.fromEntries(letters.map(step=>[step,0]));for(const step of(fifths<0?'BEADGCF':'FCGDAEB').slice(0,Math.abs(fifths)))result[step]=Math.sign(fifths);return result;
 }
 function diatonic(note,steps,key,mode){

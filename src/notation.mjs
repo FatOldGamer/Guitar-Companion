@@ -2,6 +2,7 @@ import { Renderer, Stave, StaveConnector, TabStave, StaveNote, TabNote, GhostNot
 import { GUITAR_TUNINGS, parseChord, pitchClass, planLines, planPages, voiceChord } from './arrangement.mjs';
 import { sourceAccidental, sourceSpelling } from './pitch-spelling.mjs';
 import { genrePitchText, sharpWrittenScore } from './project-genre.mjs';
+import { openingTonality, tonalityLabel } from './score-tonality.mjs';
 import { fineLabel, isNavigationLabel, navigationLabel, toCodaLabel } from './navigation.mjs';
 import {endingDisplay,endingKey,endingNumbers,hasEnding,validateEndingText} from './ending-data.mjs';
 import { validateBeamMetadata } from './beam-metadata.mjs';
@@ -1374,7 +1375,9 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   };
   const makeHeader = first => {
     const header = element('header','paper-head');
-    const keyName = score.key && genrePitchText(`${score.key}${score.mode === 'minor' && !score.key.endsWith('m') ? ' mineur' : ''}`,genre);
+    const opening = openingTonality(score, part);
+    const keyName = tonalityLabel(opening,genre);
+    header.dataset.projectKey = tonalityLabel(openingTonality(soundingScore),genre);
     const {edited,label:provenance}=scoreProvenance(score,settings);
     const details = [part.name,keyName,`${Number(Number(score.tempo || 90).toFixed(2))} BPM`,staff ? notationPitchDescription(part,settings) : '',
       showInlineGrips && part.capo ? `Capo ${part.capo}` : '',score.rhythmUnknown ? 'Ritme als leesindeling' : '',edited ? 'Bewerkte partij' : '',provenance];

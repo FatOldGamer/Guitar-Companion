@@ -4,6 +4,7 @@ import {scoreTheory,describeTheorySelection,THEORY_LEVELS,theoryGlossary} from '
 import {writtenInterval} from './written-part.mjs';
 import {getIconGenre,uiIcon} from './ui-icons.mjs';
 import {genrePitchText} from './project-genre.mjs';
+import {tonalityLabel} from './score-tonality.mjs';
 
 const shown=value=>genrePitchText(value,getIconGenre());
 const esc=value=>shown(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -66,32 +67,35 @@ function exampleNotes(theory,description,kind){
   }
   if(kind==='selection'&&description.row){
     const index=theory.changes.indexOf(description.row);
-    const sequence=description.row.secondary?theory.changes.slice(index,index+3):[description.row];
+    const sequence=description.center.keyKnown&&description.row.secondary?theory.changes.slice(index,index+3):[description.row];
     return sequence.flatMap((row,i)=>chordPreviewNotes(parseHarmonyChord(row.soundingSymbol),{duration:1.55}).map(note=>({...note,beat:i*1.65})));
   }
   const semitones=writtenInterval(theory.part.notationTransposition)?.semitones??0;
   return description.center.scale.map((tone,i)=>({midi:tone.midi+semitones,beat:i*.5,duration:.48}));
 }
 
-export function openScoreTheory({score,index,beat,noteIds,octaveShift,percussion,play,stop}){
+export function openScoreTheory({score,index,beat,noteIds,octaveShift,percussion,play,stop,genre=getIconGenre()}){
   const theory=scoreTheory(score);
-  const description=describeTheorySelection(theory,{index,beat,noteIds,octaveShift,percussion});
+  const description=describeTheorySelection(theory,{index,beat,noteIds,octaveShift,percussion,genre});
   if(!description)return;
   const modal=document.createElement('dialog');
   modal.className='modal score-theory-dialog';
   modal.setAttribute('aria-labelledby','score-theory-title');
   const trigger=document.activeElement;
   const {center,title,tick,measure,scaleTones,row}=description;
-  const context=percussion?'Slagwerk':`${center.key} ${center.mode==='minor'?'mineur':'majeur'}`;
+  const openingKey=tonalityLabel(theory.openingKey,genre);
+  const currentKey=tonalityLabel(center.keyKnown?center:theory.openingKey,genre);
+  const context=percussion?'Slagwerk':currentKey===openingKey?openingKey:`${openingKey} · hier ${currentKey}`;
+  const isChordTransition=center.keyKnown&&row?.secondary&&!description.notes.length;
   const level=theoryLevel();
   modal.innerHTML=`<header><div><h2 id="score-theory-title">Wat is dit?</h2><p>${esc(theory.part.name)} · maat ${esc(measure)} · tel ${tick}</p></div><button class="button icon-button" type="button" data-theory-close aria-label="Uitleg sluiten">${uiIcon('close')}</button></header>
     <div class="score-theory-dialog-entry">
-      <div><strong>${esc(title)}</strong><small>${esc(context)}</small></div>
+      <div><strong>${esc(title)}</strong><small data-project-key="${esc(openingKey)}">${esc(context)}</small></div>
       <label class="field"><span>Niveau</span><select data-theory-level>${theoryLevelOptions(level)}</select></label>
     </div>
     <div data-theory-explanation aria-live="polite"></div>
     ${scaleTones.length?`<div class="score-theory-tones" aria-label="Toonladder">${scaleTones.map((tone,i)=>`<span ${description.scaleDegree===i+1?'data-current':''}><small>${i+1}</small>${esc(tone)}</span>`).join('')}</div>`:''}
-    ${!percussion?`<div class="score-theory-listen">${description.notes.length||row?`<button type="button" class="button" data-theory-listen="selection">${uiIcon('play')} ${row?.secondary&&!description.notes.length?'Akkoordovergang horen':'Selectie horen'}</button>`:''}<button type="button" class="button" data-theory-listen="scale">${uiIcon('play')} Toonladder horen</button><button type="button" class="button icon-button" data-theory-stop aria-label="Voorbeeld stoppen">${uiIcon('stop')}</button><span data-theory-audio-status role="status"></span></div>`:''}
+    ${!percussion?`<div class="score-theory-listen">${description.notes.length||row?`<button type="button" class="button" data-theory-listen="selection">${uiIcon('play')} ${isChordTransition?'Akkoordovergang horen':'Selectie horen'}</button>`:''}${scaleTones.length?`<button type="button" class="button" data-theory-listen="scale">${uiIcon('play')} Toonladder horen</button>`:''}<button type="button" class="button icon-button" data-theory-stop aria-label="Voorbeeld stoppen">${uiIcon('stop')}</button><span data-theory-audio-status role="status"></span></div>`:''}
     <details class="score-theory-glossary"><summary>Woordenlijst</summary><dl data-theory-glossary></dl></details>
     <footer><button class="button primary" type="button" data-theory-close>Gereed</button></footer>`;
   const render=value=>{
