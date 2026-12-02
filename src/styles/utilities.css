@@ -142,7 +142,7 @@
 
 @media screen {
   .tempo-edit-row input,.tempo-edit-row select {
-    padding: 5px;
+    padding: var(--space-4);
   }
 }
 
@@ -154,7 +154,7 @@
 
 @media screen {
   .tempo-edit-row .field>span {
-    font-size: 10px;
+    font-size: var(--type-11);
   }
 }
 
@@ -208,7 +208,7 @@
     min-height: 25px;
     width: 25px;
     min-width: 25px;
-    padding: 4px;
+    padding: var(--space-4);
   }
 }
 
@@ -280,7 +280,7 @@
 }
 
 .harmony-explanation .field,.harmony-explanation .check {
-  margin-top: 9px;
+  margin-top: var(--space-8);
 }
 
 .harmony-manual-frets .field {
@@ -304,7 +304,7 @@
 
 .harmony-step-title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--type-12);
 }
 
 .harmony-grip-option [data-harmony-choice-indicator] {
@@ -317,7 +317,7 @@
 }
 
 .harmony-grip-option .harmony-grip-choice-label {
-  font-size: 10px;
+  font-size: var(--type-11);
   font-weight: 650;
 }
 
@@ -402,7 +402,7 @@
 }
 
 @media screen {
-  @media (max-width: 899px) {
+  @media (width <= 970px) {
     #workspace:not([data-station]) .workspace-body:not([data-practice-controls]) {
       --side-width: 0px !important;
     }
@@ -410,7 +410,7 @@
 }
 
 @media screen {
-  @media (max-width: 899px) {
+  @media (width <= 970px) {
     #workspace:not([data-station]) .workspace-body:not([data-practice-controls]) > .workspace-tools {
       grid-area: auto;
     }

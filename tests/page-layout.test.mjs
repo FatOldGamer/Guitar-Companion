@@ -121,9 +121,10 @@ test('sheet style keeps legacy grip defaults and only stores a changed chord-nam
     chordFont: '',
   };
   const read = (name) => fields[name];
-  assert.equal(sheetStyleChanges(settings, read, false), null);
-  const changed = sheetStyleChanges(settings, read, true);
-  assert.equal(changed.chordsOnChangeOnly, true);
+  assert.equal(sheetStyleChanges(settings, read, true), null);
+  const changed = sheetStyleChanges(settings, read, false);
+  assert.equal(changed.chordsOnChangeOnly, false);
   assert.equal(changed.chordGripDisplay, 'overview');
   assert.equal(changed.titleFont, undefined);
+  assert.equal(sheetStyleChanges({ ...settings, chordsOnChangeOnly: false }, read, false), null);
 });

@@ -60,7 +60,7 @@
   .import-error { overflow: visible; }
   #import-failure > div:first-child { flex: 1 1 26rem; min-width: 0; }
   #import-failure [data-import-cause] { color: var(--palette-66351e); overflow-wrap: anywhere; }
-  @media(max-width: 640px){
+  @media(width <= 560px){
     .score-export .score-export-body { grid-template-columns: 1fr; }
     .score-export .score-export-preview { border-left: 0; border-top: 1px solid var(--palette-d6e2eb); }
   }

@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords')]
     [string[]] $Case,
     [string] $ColourPlan,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
@@ -53,7 +53,7 @@ function Read-CaseReports($Record, $ReportNames) {
 
 function Start-PortableCase([string] $Id, $Route) {
     $resultPath = Join-Path $runDirectory $Id
-    $commandArguments = @('--self-test', '--visible-tool-windows') + $Route.arguments + @("--smoke-out=$resultPath")
+    $commandArguments = @('--self-test', '--visible-tool-windows', '--force-device-scale-factor=1') + $Route.arguments + @("--smoke-out=$resultPath")
     $record = [ordered]@{
         id = $Id; sha256 = $sha256; arguments = $commandArguments; output = $Id
         startedUtc = Get-UtcStamp; status = 'running'; visible = $null; exitCode = $null
@@ -130,6 +130,8 @@ $routes = @{
     genre = @{ arguments = @('--accept-audit-d30-genre'); reports = @('d30-genrewissels.json') }
     bouwstenen = @{ arguments = @('--accept-audit-op14-style'); reports = @('opdracht-14-bouwstenen.json') }
     repertoire = @{ arguments = @('--accept-audit-d8'); reports = @('audit-d8.json') }
+    'd31-layout' = @{ arguments = @('--accept-audit-d31-layout'); reports = @('d31-opmaak.json') }
+    'd32-chords' = @{ arguments = @('--accept-audit-d32-chords'); reports = @('audit-d32-chords.json') }
 }
 
 if ($ColourPlan) {
@@ -147,12 +149,15 @@ $versions = @{
     'Guitarist-Companion-0.6d.11-stap-0-Portable.exe' = @('0.6d.11-stap-0', '0.6.0-d.11-step.0')
     'Guitarist-Companion-0.6d.11-Portable.exe' = @('0.6d.11', '0.6.0-d.11')
     'Guitarist-Companion-0.6d.11-opmaak-Portable.exe' = @('0.6d.11-opmaak','0.6.0-d.11-layout.0')
+    'Guitarist-Companion-0.6d.12-Portable.exe' = @('0.6d.12','0.6.0-d.12')
 }[$portableName]
-if (!$versions) { throw 'Kies de Portable van 0.6d.11-stap-0, 0.6d.11-opmaak of 0.6d.11.' }
+if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
     $Case = @('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel')
     if ($versions[0] -ne '0.6d.11-stap-0') { $Case += @('genre', 'bouwstenen', 'repertoire') }
+    if ($versions[0] -eq '0.6d.12') { $Case += @('d31-layout','d32-chords') }
 }
+if ($versions[0] -eq '0.6d.12') { $routes.style.arguments += '--d31-fixed-viewport' }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if ($Case -contains 'repertoire') {
     foreach ($fixture in $env:GC_D5_PDF_PROJECT, $env:GC_D6_SCAN_PDF) {

@@ -49,10 +49,10 @@
   .composer-editor .builder-event-function { display: block; text-align: center; min-height: 1.3em; font-weight: 680; font-size: var(--type-12); }
   .composer-score-shell .music-entry { padding-block-start: var(--space-16); }
   .companion-shell.composer-score-shell .builder-bottom { background: var(--interface-panel, var(--sheet-white)); color: var(--interface-text, inherit); border: 1px solid var(--interface-border, var(--palette-bcc7d0)); border-radius: var(--radius-8); padding: var(--space-4) var(--space-8); }
-  @media (max-width: 680px) {
+  @media (width <= 760px) {
     .gc-new-score-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 510px) {
+  @media (width <= 560px) {
     .companion-shell .composer-editor .builder-metadata { grid-template-columns: minmax(105px, 1fr) minmax(110px, 1fr); }
   }
 }

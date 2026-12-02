@@ -107,7 +107,14 @@ async function assertPersisted(c, filename, original, item) {
   assert.equal(stored.partStates.trumpet.practice.bpm,110);
   assert.equal(stored.score.parts[1].notationTransposition,'b-flat');
   assert.deepEqual(stored.score.parts.map(part=>part.notes.map(note=>note.midi)), original.score.parts.map(part=>part.notes.map(note=>note.midi)));
-  return { keys:[stored.score.key, stored.score.measures[4].key], trumpet:['Ab','Bb'], midiPreserved:true };
+  const sourceTrumpet=original.score.parts[1],savedTrumpet=stored.score.parts[1];
+  const expectedWrittenKeys={Ab:'Bb',Bb:'C'};
+  const trumpetChanges=savedTrumpet.measures.flatMap((bar,index)=>bar.key?[{
+    measure:index+1,sourceConcertKey:sourceTrumpet.measures[index].key,
+    savedConcertKey:bar.key,expectedWrittenKey:expectedWrittenKeys[bar.key],
+  }]:[]);
+  return {keys:[stored.score.key,stored.score.measures[4].key],trumpet:trumpetChanges.map(change=>change.savedConcertKey),
+    trumpetChanges,notationTransposition:savedTrumpet.notationTransposition,midiPreserved:true};
 }
 
 async function runAuditD30Genre({ win, app, dialog, output }) {

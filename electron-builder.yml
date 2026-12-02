@@ -10,6 +10,8 @@ files:
   - '!dist/soundfonts/upstream-files.json'
   - desktop/**/*
   - assets/mark.png
+  - src/icons-data.json
+  - src/ui-icons.mjs
   - tests/desktop.cjs
   - tests/audit-c-files.cjs
   - tests/audit-c-workspace.cjs
@@ -28,6 +30,8 @@ files:
   - tests/audit-b6-previews.cjs
   - tests/audit-d29-harmony.cjs
   - tests/audit-d29-tools.cjs
+  - tests/audit-d31-layout.cjs
+  - tests/audit-d32-chords.cjs
   - tests/audit-d30-genre.cjs
   - tests/audit-op14-style.cjs
   - tests/audit-op7-op8.cjs
@@ -101,5 +105,5 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.11-opmaak-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.12-Portable.${ext}
   unpackDirName: true

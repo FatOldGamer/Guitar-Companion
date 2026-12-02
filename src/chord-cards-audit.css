@@ -4,7 +4,7 @@
     height: 5px;
     overflow: hidden;
     background: var(--palette-d6e2eb);
-    border-radius: 3px;
+    border-radius: var(--radius-4);
   }
   .chord-timing-track > span {
     flex: 0 0 var(--time-share);
@@ -15,11 +15,11 @@
   .chord-timing-track[data-overflow] > span { background: var(--palette-bd5967); }
   .chord-timing-track[data-overflow] > span:nth-child(2n) { background: var(--palette-d78691); }
 
-  .companion-shell .composer-editor .builder-topline { margin-bottom: 10px; }
-  .companion-shell .composer-editor .composer-selection-tools { min-height: 38px; margin-bottom: 8px; }
+  .companion-shell .composer-editor .builder-topline { margin-bottom: var(--space-8); }
+  .companion-shell .composer-editor .composer-selection-tools { min-height: 38px; margin-bottom: var(--space-8); }
   .companion-shell .composer-editor .builder-bars {
     align-items: stretch;
-    gap: 10px 0;
+    gap: var(--space-8) 0;
     margin-inline: -8px 0;
   }
   .builder-measure-slot { display: flex; min-width: 0; max-width: 100%; }
@@ -28,11 +28,11 @@
   .companion-shell .composer-editor .builder-bars .builder-measure {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--space-4);
     min-width: 141px;
     max-width: calc(100% - 8px);
     min-height: 0;
-    padding: 7px;
+    padding: var(--space-8);
   }
   .companion-shell .composer-editor .builder-bars .builder-measure[data-card-selected] {
     border-color: var(--palette-286f9f);
@@ -48,8 +48,8 @@
   .companion-shell .composer-editor .builder-measure > header {
     min-height: 29px;
     margin: 0;
-    padding-inline: 3px;
-    border-radius: 5px;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-4);
   }
   .companion-shell .composer-editor .builder-measure .measure-checkbox { width: 17px; height: 17px; }
   .companion-shell .composer-editor .builder-measure .builder-events {
@@ -60,7 +60,7 @@
   .companion-shell .composer-editor .builder-measure .builder-event {
     flex: 0 0 clamp(52px, calc(41px + var(--card-beats, 1) * 20px), 156px);
     min-width: 0;
-    padding: 4px 3px 2px;
+    padding: var(--space-4) var(--space-4) 2px;
     border-color: var(--palette-b9d1e6);
     background: var(--sheet-white);
   }
@@ -74,14 +74,14 @@
     min-height: 25px;
     padding: 2px;
   }
-  .companion-shell .composer-editor .builder-event input { height: 31px; font-size: 17px; padding: 3px 1px; }
+  .companion-shell .composer-editor .builder-event input { height: 31px; font-size: var(--type-16); padding: var(--space-4) 1px; }
   .companion-shell .composer-editor .builder-event .event-duration { height: 42px; min-height: 42px; margin: 1px 0 0; }
   .companion-shell .composer-editor .event-duration .duration-glyph { height: 41px; width: 32px; }
   .composer-editor .chord-drop { flex-basis: 5px; }
   .composer-editor .builder-dragging { opacity: .55; }
   .companion-shell .composer-editor .builder-card-footer { min-height: 27px; margin: 0; }
   .composer-editor .builder-card-footer .drag-handle { width: 27px; height: 27px; }
-  .companion-shell .composer-editor .builder-card-footer .builder-beat-fill { margin: 0; padding: 0; font-size: 11px; color: var(--palette-405b74); }
+  .companion-shell .composer-editor .builder-card-footer .builder-beat-fill { margin: 0; padding: 0; font-size: var(--type-11); color: var(--palette-405b74); }
   .composer-editor .builder-beat-fill::before { content: none; }
   .companion-shell .composer-editor .builder-measure[data-invalid] .builder-beat-fill { color: var(--palette-992d3e); }
   .companion-shell .composer-editor .builder-error { margin: 0; color: var(--palette-992d3e); }

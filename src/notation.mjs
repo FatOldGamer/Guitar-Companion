@@ -14,6 +14,7 @@ import {instrumentDefinition} from './instruments.mjs';
 import {defaultNoteEntryPitch,percussionEntryDisplay} from './note-entry.mjs';
 import {scoreInWrittenPitch,writtenInterval} from './written-part.mjs';
 import {sheetSizeRatio} from './sheet-sizes.mjs';
+import {chordChangesOnlyEnabled} from './chord-display.mjs';
 import {defaultStaffClef,legacyMeasureClef,staffClefAnnotation,staffClefType,staffCount,staffMiddlePitch,showStaffClef,withStaffClefEdits} from './staff-clefs.mjs';
 
 const EPS = 1e-6;
@@ -1306,7 +1307,8 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const gripPlacement = settings.chordGripPlacement === 'above' ? 'above' : 'below';
   const gripWidth = Object.hasOwn(settings,'gripSize') ? 60*sheetSizeRatio('gripSize',settings.gripSize) : Math.round(Math.max(42,Math.min(90,60*textScale)));
   const chordEvents = showChords ? [...(part.chords || [])].sort((a,b) => a.beat - b.beat) : [];
-  const chordsToPrint=settings.chordsOnChangeOnly?chordChanges(chordEvents):chordEvents;
+  const changesOnly=chordChangesOnlyEnabled(settings);
+  const chordsToPrint=changesOnly?chordChanges(chordEvents):chordEvents;
   const chordsWithDiagrams=showChordLegend?chordEvents:chordsToPrint;
   const noteBuckets=chordOnly?null:indexNotesByMeasure(part.notes||[],score.measures);
   const grips = showInlineGrips || showChordLegend ? observedChordGrips(part,chordEvents) : new Map();
@@ -1472,7 +1474,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
       const row = element('section', 'music-line');
       row.dataset.rowStart = line.first;
       const linePlans = line.indices.map(index => plans[index]);
-      const hasHarmony=showChords&&(!settings.chordsOnChangeOnly||chordOnly||linePlans.some(plan=>plan.chords.length));
+      const hasHarmony=showChords&&(!changesOnly||chordOnly||linePlans.some(plan=>plan.chords.length));
       const widths = linePlans.map((plan,index) => index === 0 ? plan.startMinimumWidth : plan.minimumWidth);
       const rowWidth = Math.max(logicalWidth,line.width);
       const rowScale = Math.min(1,maximumWidth/rowWidth);
@@ -1831,7 +1833,7 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
   const showChords=chordOnly||settings.showChords!==false;
   const notes=chordOnly?null:indexNotesByMeasure(part.notes??[],reference);
   const chordEvents=showChords?[...(part.chords??[])].sort((a,b)=>a.beat-b.beat):[];
-  const chords=settings.chordsOnChangeOnly?chordChanges(chordEvents):chordEvents;
+  const chords=chordChangesOnlyEnabled(settings)?chordChanges(chordEvents):chordEvents;
   const chordBuckets=reference.map(()=>[]),textScale=.84;
   const native=part.measures??written.measures;
   const staffFrames=chordOnly?[]:planStaffClefs(part,native,reference,instrument,settings);

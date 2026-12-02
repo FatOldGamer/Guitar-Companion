@@ -309,7 +309,7 @@ export function openProgressionWorkbench(context,actions={}){
       <div class="progression-grip-move">
         ${iconButton('gallery:previous',previous.title,'back',`aria-keyshortcuts="${esc(previous.aria)}" ${gallery.active===0?'disabled':''}`)}
         <button type="button" class="button btn btn-secondary btn-sm" data-p-action="gallery:skip" title="Akkoord overslaan · bestaande greep behouden">${uiIcon('harmony-omit')}Overslaan</button>
-        ${iconButton('gallery:next',next.title,'next-chord',`aria-keyshortcuts="${esc(next.aria)}"`)}
+        ${iconButton('gallery:next',next.title,'next-chord',`aria-keyshortcuts="${esc(next.aria)}" ${gallery.active===gallery.groups.length-1?'disabled':''}`)}
       </div></nav>`;
   }
   function galleryGripCard(group,index,grip,choice,gallery,selected){
@@ -339,8 +339,7 @@ export function openProgressionWorkbench(context,actions={}){
     const chosenCount=gallery.groups.filter(group=>gripGroupStatus(group,gallery)==='chosen').length;
     const canApply=galleryCanApply(gallery);
     const comparing=state.step==='compare'&&gallery.preview;
-    const unanswered=gallery.groups.some(group=>gripGroupStatus(group,gallery)==='open');
-    const step=comparing||state.step==='apply'?'apply':canApply&&!unanswered?'compare':'preferences';
+    const step=comparing||state.step==='apply'?'apply':'preferences';
     const review=arrangementGripReview(gallery.context,gallery.groups,gallery.selected,state.options,gallery.applyMode);
     const gripGroups=gallery.groups.map((group,index)=>galleryGripGroup(group,index,gallery,review)).join('');
     modal.innerHTML=`<header class="progression-header ui-panel-head"><div><span class="progression-scope">${esc(partName)} · ${esc(galleryRange(gallery))} · ${occurrenceCount(gallery.total)}</span><h2 id="progression-title">Grepen voorstellen</h2></div><div>${iconButton('arrangement-grips-back','Terug naar kaarten','back')}${iconButton('close','Sluiten zonder toepassen','close')}</div></header>
@@ -454,6 +453,8 @@ export function openProgressionWorkbench(context,actions={}){
       }
       gallery.groups=groups;
       gallery.total=targets.reduce((sum,group)=>sum+group.occurrences.length,0);
+      gallery.active=Math.min(gallery.active,Math.max(0,groups.length-1));
+      gallery.open=new Set([...gallery.open].filter(index=>index<groups.length));
       const byId=new Map(groups.map(group=>[group.id,group]));
       const cleared=[...gallery.selected].filter(([id,choice])=>{
         const group=byId.get(id);
@@ -463,6 +464,8 @@ export function openProgressionWorkbench(context,actions={}){
       });
       for(const [id] of cleared)gallery.selected.delete(id);
       if(cleared.length)gallery.error='Eerder gekozen grepen buiten de nieuwe voorstellen zijn uit de selectie gehaald.';
+      // Older drafts may no longer fit the selected scope or grip filters.
+      gallery.undo.length=0;gallery.redo.length=0;
     }catch(error){gallery.error=firstError(error);}
     if(ticket!==calculation||closed)return;
     gallery.busy=false;render({focus});
@@ -477,7 +480,9 @@ export function openProgressionWorkbench(context,actions={}){
     if(!changed)pending=null;
     const full=contextWithMaterializedProgression(context,pending?.material),cardMeasures=[...state.selectedBars];
     state.step='preferences';
-    state.arrangementGrips={context:full,cardMeasures,scope:context.wholePart&&!cardMeasures.length?'part':'cards',applyMode:'notes',passage:pending?.request,pendingInvalid:changed&&!pending,groups:[],total:0,selected:new Map(),custom:new Map(),active:0,open:new Set([0]),skipped:new Set()};
+    state.arrangementGrips={context:full,cardMeasures,scope:context.wholePart&&!cardMeasures.length?'part':'cards',
+      applyMode:'notes',passage:pending?.request,pendingInvalid:changed&&!pending,groups:[],total:0,
+      selected:new Map(),custom:new Map(),active:0,open:new Set([0]),skipped:new Set(),undo:[],redo:[]};
     await calculateArrangementGrips();
     if(closed||!state.arrangementGrips)return;
     if(state.arrangementGrips.groups.length)gripNavigation.show(0);
@@ -501,6 +506,7 @@ export function openProgressionWorkbench(context,actions={}){
     pickGrip({symbol:group.symbol,frets:gallery.selected.get(group.id)?.frets??gallery.custom.get(group.id)?.frets??(existing.length===1?existing[0].frets:undefined),trigger,
       gripContext:gallery.context,arrangement:true,
       onChoose:(frets,grip)=>{
+        gripNavigation.remember(index);
         gallery.preview=null;
         gallery.custom.set(group.id,grip);
         gallery.selected.set(group.id,{id:group.id,frets,custom:true});
@@ -516,6 +522,7 @@ export function openProgressionWorkbench(context,actions={}){
     gallery.error='';gallery.preview=null;
     const sameChoice=selected&&(!selected.custom||selected.existing)&&same(selected.frets,grip.frets);
     if(sameChoice&&!confirmed){
+      gripNavigation.remember(index);
       gallery.selected.delete(group.id);
       gripNavigation.show(index,{choice});return;
     }
@@ -523,6 +530,7 @@ export function openProgressionWorkbench(context,actions={}){
       const checked=validateArrangementCustomGrip(gallery.context,group,grip.frets,state.options);
       if(!checked.candidate){gallery.error=checked.error;gripNavigation.show(index,{choice});return;}
     }
+    if(!sameChoice)gripNavigation.remember(index);
     gallery.selected.set(group.id,{id:group.id,frets:grip.frets,...(grip.configuredCount?{custom:true,existing:true}:{})});
     gallery.skipped.delete(group.id);
     gripNavigation.advance(index);

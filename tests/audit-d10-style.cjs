@@ -248,6 +248,7 @@ function compareColors(before, after) {
 
 async function runAuditD10Style({ win, app, dialog, output }) {
   const before = process.argv.includes('--style-before');
+  const fixedViewport = process.argv.includes('--d31-fixed-viewport');
   const c = controls(win, output);
   const previewInput = process.argv.find(arg=>arg.startsWith('--b6-preview='))?.slice(13);
   const preview = previewInput ? await require('./audit-b6-previews.cjs').loadPreview(previewInput, output, app) : null;
@@ -301,6 +302,10 @@ async function runAuditD10Style({ win, app, dialog, output }) {
     await fs.writeFile(iconReportFile, JSON.stringify([...registeredIcons.values()], null, 2));
   };
   try {
+    if(fixedViewport){
+      win.setContentSize(1424,921);
+      await c.until('innerWidth===1424 && innerHeight===921', 'Vergelijkingsvenster 1424 bij 921');
+    }
     await c.key('o', 'KeyO', 2);
     await c.until(`document.querySelector(".workspace-title h1")?.textContent===${JSON.stringify(probeTitle)}`, 'Voorbeeld openen');
     if (process.argv.includes('--visible-tool-windows')) {

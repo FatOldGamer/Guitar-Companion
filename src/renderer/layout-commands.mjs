@@ -1,7 +1,14 @@
 import { setLayoutOverride } from '../arrangement.mjs';
 import { tabReadability } from '../audit-c-workspace.mjs';
+import { chordChangesOnlyEnabled } from '../chord-display.mjs';
 
 export const layoutCommands = [
+  {
+    ids: ['chord-changes-only'],
+    run: ({ setOptions, state }) => {
+      setOptions({ chordsOnChangeOnly: !chordChangesOnlyEnabled(state.settings) }, { layoutOnly: true });
+    },
+  },
   {
     prefixes: ['layer:'],
     run: ({ notify, setOptions, state }, name) => {

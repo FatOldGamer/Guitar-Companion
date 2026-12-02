@@ -133,6 +133,8 @@ export const SHORTCUTS = Object.freeze([
   gallery(54, 'gallery:previous', 'ArrowLeft', 'Vorig akkoord', 'back'),
   gallery(54, 'gallery:next', 'ArrowRight', 'Volgend akkoord', 'next-chord'),
   gallery(55, 'gallery:apply', 'Control+Enter', 'Gekozen grepen toepassen', 'check'),
+  gallery(41, 'gallery:undo', 'Control+Z', 'Greepkeuze ongedaan maken', 'undo'),
+  gallery(41, 'gallery:redo', 'Control+Y Control+Shift+Z', 'Greepkeuze opnieuw uitvoeren', 'redo'),
   score(56, 'zoom-wheel', '', 'In- of uitzoomen op de muispositie', 'zoom-in', { wheel: true }),
   score(57, 'zoom-in', 'Control+= Control+Plus', 'Inzoomen', 'zoom-in'),
   score(57, 'zoom-out', 'Control+-', 'Uitzoomen', 'zoom-out'),

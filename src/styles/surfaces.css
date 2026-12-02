@@ -108,6 +108,14 @@
     outline-color: var(--focus);
   }
 
+  #sheet-dialog :is(.c-print-note, #editor-controls legend, #editor-controls .field > span,
+    #editor-controls .check, #editor-controls .check > span, #editor-controls summary) {
+    color: var(--text);
+  }
+  #sheet-dialog .editor-preview-side > details > summary {
+    color: var(--palette-615848);
+  }
+
   .d5-source-pipeline { color: var(--text); }
   .d5-source-progress progress { accent-color: var(--focus); }
   .d5-source-issue[aria-current] { border-color: var(--focus); box-shadow: inset 3px 0 var(--focus); }

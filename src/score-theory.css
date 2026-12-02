@@ -10,9 +10,9 @@
     font: 600 12px/1.1 system-ui,sans-serif;
   }
   .score-theory-key,.score-theory-degree {
-    padding: 1px 5px;
+    padding: 1px var(--space-4);
     border: 1px solid var(--palette-a9bfd3);
-    border-radius: 4px;
+    border-radius: var(--radius-4);
     color: var(--palette-203449);
     background: var(--palette-e9f3fb);
     white-space: nowrap;
@@ -33,40 +33,40 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-12);
   }
   .score-theory-dialog h2,.score-theory-dialog p { margin: 0; }
-  .score-theory-dialog header p,.score-theory-dialog-entry small { font-size: 13px; }
-  .score-theory-dialog-entry { margin: 14px 0 10px; }
+  .score-theory-dialog header p,.score-theory-dialog-entry small { font-size: var(--type-13); }
+  .score-theory-dialog-entry { margin: var(--space-12) 0 var(--space-8); }
   .score-theory-dialog-entry > div { display: grid; }
-  .score-theory-dialog-entry strong { font-size: 24px; }
+  .score-theory-dialog-entry strong { font-size: var(--type-24); }
   .score-theory-dialog-entry .field { margin: 0; }
-  .score-theory-dialog [data-theory-explanation] { display: grid; gap: 5px; }
-  .score-theory-dialog summary { cursor: pointer; margin-block: 4px; }
+  .score-theory-dialog [data-theory-explanation] { display: grid; gap: var(--space-4); }
+  .score-theory-dialog summary { cursor: pointer; margin-block: var(--space-4); }
   .score-theory-tones,.score-theory-listen {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-block: 12px;
+    gap: var(--space-4);
+    margin-block: var(--space-12);
   }
   .score-theory-tones span {
     display: grid;
     min-width: 24px;
-    padding: 3px 4px;
+    padding: var(--space-4) var(--space-4);
     text-align: center;
     border: 1px solid var(--palette-a9bfd3);
-    border-radius: 5px;
+    border-radius: var(--radius-4);
   }
   .score-theory-tones span[data-current] { color: var(--palette-203449); background: var(--palette-e9f3fb); border-color: var(--palette-6490a9); }
-  .score-theory-tones small { font-size: 12px; }
-  .score-theory-glossary dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; }
+  .score-theory-tones small { font-size: var(--type-12); }
+  .score-theory-glossary dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4) var(--space-12); }
   .score-theory-glossary dt { font-weight: 700; }
   .score-theory-glossary dd { margin: 0; }
-  .score-theory-dialog > footer { justify-content: flex-end; margin-top: 12px; }
+  .score-theory-dialog > footer { justify-content: flex-end; margin-top: var(--space-12); }
   .harmony-dialog-header > .tool-actions { max-width: 100%; }
-  .harmony-learning-level { display: grid; min-width: 0; gap: 2px; font-size: 12px; }
-  .harmony-learning-level select { border: 1px solid var(--palette-8bb1d4); border-radius: 4px; background: var(--app-surface,var(--sheet-white)); color: inherit; }
-  .harmony-selection-reason { margin: 4px 0; font-size: 13px; }
+  .harmony-learning-level { display: grid; min-width: 0; gap: 2px; font-size: var(--type-12); }
+  .harmony-learning-level select { border: 1px solid var(--palette-8bb1d4); border-radius: var(--radius-4); background: var(--app-surface,var(--sheet-white)); color: inherit; }
+  .harmony-selection-reason { margin: var(--space-4) 0; font-size: var(--type-13); }
   .harmony-dialog [aria-disabled=true] { border-color: var(--palette-bcc7d0); color: var(--palette-526b7d); background: var(--palette-e9f3fb); cursor: help; }
 }
 
@@ -80,7 +80,7 @@
   #ribbon-inline-editor > dialog.harmony-dialog.modal[open] {
     height: 100%;
     min-height: 0;
-    padding: 8px;
+    padding: var(--space-8);
     overflow: hidden;
     border: 0;
   }
@@ -91,12 +91,12 @@
   }
   #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-controls { order: -1; flex: none; }
   #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-visual-stage { flex: none; }
-  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-footer { margin-top: 6px; padding-top: 6px; }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-footer { margin-top: var(--space-4); padding-top: var(--space-4); }
   #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-tabs {
     display: flex;
     flex-wrap: wrap;
-    margin: 4px 0;
+    margin: var(--space-4) 0;
   }
-  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-header { flex-wrap: wrap; gap: 4px 8px; }
+  #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-header { flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
   #ribbon-inline-editor > dialog.harmony-dialog.modal .harmony-dialog-header .tool-actions { flex-wrap: wrap; }
 }

@@ -13,7 +13,7 @@
     min-width: max(36px, calc(var(--notation-tool-width, 24px) + 10px));
     height: 36px;
     min-height: 36px;
-    padding: 4px;
+    padding: var(--space-4);
     justify-content: center;
   }
 

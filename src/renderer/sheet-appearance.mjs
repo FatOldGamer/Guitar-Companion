@@ -1,3 +1,4 @@
+import { chordChangesOnlyEnabled, chordChangesOnlyLabel } from '../chord-display.mjs';
 import {
   dimensionMark,
   gripDisplayExample,
@@ -109,7 +110,7 @@ function renderStyle(settings, { check, field, select }, styles) {
       ],
       gripDisplayExample,
     )}
-    ${check('Akkoordnamen en grepen alleen bij wisselingen', 'chordsOnChangeOnly', settings.chordsOnChangeOnly)}
+    ${check(chordChangesOnlyLabel, 'chordsOnChangeOnly', chordChangesOnlyEnabled(settings))}
     ${visual(
       'Greep bij akkoord',
       'chordGripPlacement',
@@ -152,7 +153,7 @@ export function sheetStyleChanges(settings, read, changesOnly) {
     chordGripDisplay: settings.chordGripDisplay ?? (settings.chordLegend ? 'overview' : 'none'),
     chordGripPlacement: settings.chordGripPlacement ?? 'below',
   };
-  if (changesOnly !== Boolean(settings.chordsOnChangeOnly)) values.chordsOnChangeOnly = changesOnly;
+  if (changesOnly !== chordChangesOnlyEnabled(settings)) values.chordsOnChangeOnly = changesOnly;
   return Object.keys(values).some((name) => values[name] !== current[name]) ? values : null;
 }
 

@@ -3,6 +3,7 @@ import { createSourceWorkspace } from './renderer/d5-source-workspace.mjs';
 import { createD5Practice } from './renderer/d5-practice.mjs';
 import { createD5Output } from './renderer/d5-output.mjs';
 import { createChordWorkspace } from './renderer/d5-chord-workspace.mjs';
+import { chordChangesOnlyEnabled, chordChangesOnlyLabel } from './chord-display.mjs';
 import { chordSystemZoomLimit,createChordScoreFocus } from './renderer/d5-chord-score-focus.mjs';
 import { ZOOM_PRESETS, attachWheelZoom, ensembleScale, paperScale, wheelScale, zoomAtPoint } from './renderer/score-zoom.mjs';
 import { bindWorkspaceKeyboard } from './renderer/workspace-keyboard.mjs';
@@ -3666,7 +3667,10 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     const emptyPart=state.edited.part.composed&&!state.edited.part.notes.length&&!state.edited.part.chords.length;
     updateChrome($('#c-first-note'),station==='write'&&emptyPart&&!state.offerStart&&!noteEntry.cursor?emptyEntryGuide(state.settings.notation):'');
     const analysis=action('analysis-toggle','Analyse','','harmony-function').replace('data-action=',`aria-pressed="${state.analysisVisible}" title="Harmonische functies op het blad tonen of verbergen" data-action=`);
-    updateChrome($('#c-score-tools'),`<div class="ribbon-group" role="group" aria-label="Lagen op het blad">${Object.values(ribbonLayerButtons(definition)).join('')}${analysis}</div>${iconAction('score-theory','Wat is dit? · Muzikale uitleg bij de selectie','harmony-explain')}${action('toggle-outline','Structuur','','parts').replace('data-action=',`aria-expanded="${state.outlineOpen}" title="Structuur van het stuk" data-action=`)}`);
+    const chordChanges=station==='chords'
+      ? iconAction('chord-changes-only',chordChangesOnlyLabel,'next-chord',`aria-pressed="${chordChangesOnlyEnabled(state.settings)}"`)
+      : '';
+    updateChrome($('#c-score-tools'),`<div class="ribbon-group" role="group" aria-label="Lagen op het blad">${Object.values(ribbonLayerButtons(definition)).join('')}${chordChanges}${analysis}</div>${iconAction('score-theory','Wat is dit? · Muzikale uitleg bij de selectie','harmony-explain')}${action('toggle-outline','Structuur','','parts').replace('data-action=',`aria-expanded="${state.outlineOpen}" title="Structuur van het stuk" data-action=`)}`);
     updateWorkspaceTools();
     updateChrome($('.selection-bar'),selectionBar(),{preserveValues:true});
     $('#workspace').dataset.selectionMode=state.selectionMode;
