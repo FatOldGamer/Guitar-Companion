@@ -1,0 +1,478 @@
+/* Bestaande uitzonderingen voor afdrukken, verborgen bediening en oudere panelen. */
+[data-layout-guide-empty] .layout-guide-label {
+  transform: none;
+}
+
+.editor-diagram-system button {
+  position: absolute;
+}
+
+@media print {
+  .rail, .app-toolbar, .work-header, .tool-panel, .sheet-tools, .busy-strip, .notice, .selection-box {
+    display: none;
+  }
+}
+
+@media print {
+  .editor-dialog {
+    display: none;
+  }
+}
+
+@media print {
+  .paper {
+    zoom: 1 !important;
+  }
+}
+
+@media screen {
+  .companion-shell [hidden] {
+    display: none;
+  }
+}
+
+@media print {
+  .companion-shell, .workspace-body, .music-canvas, .sheet-preview {
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: white;
+    overflow: visible;
+  }
+}
+
+@media print {
+  .workspace-header, .workspace-tools, .score-outline, .context-inspector, .transport-bar,
+    .music-entry, .workspace-bottom-status {
+    display: none;
+  }
+}
+
+@media print {
+  .practice-tempo-mark, .music-bar[data-walkdown-possible]::after, .score-playhead {
+    display: none;
+  }
+}
+
+@media print {
+  .music-bar[data-walkdown-possible] {
+    outline: 0;
+  }
+}
+
+@media print {
+  .proposal-difference, [data-proposal-difference] {
+    color: var(--ink);
+    filter: none;
+  }
+}
+
+@media print {
+  .proposal-difference path, [data-proposal-difference] path {
+    fill: currentColor;
+  }
+}
+
+@media print {
+  .source-comparison,.recent-projects,.history-description {
+    display: none;
+  }
+}
+
+@media screen {
+  .builder-preview .paper {
+    height: auto;
+    padding: 20px;
+  }
+}
+
+@media screen {
+  .scan-page-view canvas[hidden],.scan-preview [hidden] {
+    display: none;
+  }
+}
+
+@media print {
+  .neck-position-picker,.grip-fingers,.tempo-line,.scan-preview,.selection-bar,.builder-continue {
+    display: none;
+  }
+}
+
+@media screen {
+  .companion-shell .workspace-library {
+    background: var(--palette-e9f3fb);
+    color: var(--palette-306dac);
+    border-color: transparent;
+  }
+}
+
+@media screen {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media screen {
+  .composer-back {
+    padding-left: 0;
+    color: var(--palette-527696);
+    border-color: transparent;
+    background: transparent;
+  }
+}
+
+@media screen {
+  .companion-shell .context-scope {
+    display: none;
+  }
+}
+
+@media screen {
+  .tempo-edit-row input,.tempo-edit-row select {
+    padding: 5px;
+  }
+}
+
+@media screen {
+  .tempo-edit-row .field {
+    margin: 0;
+  }
+}
+
+@media screen {
+  .tempo-edit-row .field>span {
+    font-size: 10px;
+  }
+}
+
+@media screen {
+  .ribbon-group-more {
+    border: 0;
+    border-left: 1px solid var(--palette-d6e2eb);
+    border-radius: 0;
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body[data-tool-detached]>.context-inspector {
+    display: none;
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body[data-tool-detached] {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body[data-tool-detached]>.workspace-tools,.workspace-body[data-tool-detached]>#music-sheet {
+    grid-column: 1;
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body[data-tool-detached][data-outline-open] {
+    grid-template-columns: 170px minmax(0,1fr);
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body[data-tool-detached][data-outline-open]>.workspace-tools,.workspace-body[data-tool-detached][data-outline-open]>#music-sheet {
+    grid-column: 2;
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body[data-tool-detached][data-outline-open]>.score-outline {
+    grid-column: 1;
+  }
+}
+
+@media screen {
+  .tool-pane-actions .button.icon-button {
+    height: 25px;
+    min-height: 25px;
+    width: 25px;
+    min-width: 25px;
+    padding: 4px;
+  }
+}
+
+@media screen {
+  .native-tool-window {
+    min-width: 0;
+    margin: 0;
+  }
+}
+
+@media screen {
+  .native-tool-window .tool-window-shell {
+    display: flex;
+    min-height: 0;
+  }
+}
+
+@media screen {
+  .native-tool-window .tool-properties .context-inspector,.native-tool-window .tool-properties .inspector-content {
+    display: block;
+  }
+}
+
+@media screen {
+  .companion-shell:not([data-station]) .workspace-body {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(0,1fr);
+  }
+}
+
+@media screen {
+  .companion-shell:not([data-station]) .workspace-body>.workspace-tools {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+@media screen {
+  .companion-shell:not([data-station]) .workspace-body>#music-sheet {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media screen {
+  .companion-shell:not([data-station]) .workspace-body[data-outline-open] {
+    grid-template-columns: 170px minmax(0,1fr);
+  }
+}
+
+@media screen {
+  .companion-shell:not([data-station]) .workspace-body[data-outline-open]>.workspace-tools,.companion-shell:not([data-station]) .workspace-body[data-outline-open]>#music-sheet {
+    grid-column: 2;
+  }
+}
+
+@media screen {
+  .companion-shell:not([data-station]) .workspace-body[data-outline-open]>.score-outline {
+    grid-column: 1;
+    grid-row: 1/span 2;
+  }
+}
+
+.harmony-controls .field {
+  margin: 0;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+}
+
+.harmony-explanation .field,.harmony-explanation .check {
+  margin-top: 9px;
+}
+
+.harmony-manual-frets .field {
+  min-width: 0;
+  width: auto;
+  max-width: none;
+}
+
+.is-root>.harmony-tone-dot {
+  fill: var(--palette-306dac);
+  stroke: var(--palette-306dac);
+}
+
+.is-root>.harmony-tone-label,.is-root>.harmony-neck-note-label {
+  fill: white;
+}
+
+.is-selected>.harmony-tone-dot {
+  stroke: var(--palette-a66314);
+}
+
+.harmony-step-title {
+  margin: 0;
+  font-size: 12px;
+}
+
+.harmony-grip-option [data-harmony-choice-indicator] {
+  font: 700 12px/1 'Segoe UI',sans-serif;
+}
+
+.harmony-grip-option .harmony-grip-frets {
+  font: 11px/1.3 'Consolas',monospace;
+  letter-spacing: .015em;
+}
+
+.harmony-grip-option .harmony-grip-choice-label {
+  font-size: 10px;
+  font-weight: 650;
+}
+
+@media print {
+  #part-tabs,.workspace-part-tabs,dialog,[data-screen-only],[data-entry-grid] {
+    display: none;
+  }
+}
+
+@media print {
+  #workspace #ensemble-view {
+    display: none;
+  }
+}
+
+@media print {
+  #workspace #paper-view {
+    display: block;
+  }
+}
+
+@media print {
+  [data-entry-selected] {
+    outline: none;
+  }
+}
+
+@media print {
+  .practice-console {
+    display: none;
+  }
+}
+
+@media print {
+  .practice-results,.practice-loop-marker,.entry-keys {
+    display: none;
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body {
+    grid-template-columns: var(--rail-width) var(--side-width) var(--outline-width) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr);
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body > .score-outline {
+    grid-area: 1 / 3;
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body > #music-sheet {
+    grid-area: 1 / 4;
+  }
+}
+
+@media screen {
+  #workspace:not([data-station]) .workspace-body > .workspace-tools {
+    grid-area: 1 / 2;
+  }
+}
+
+@media screen {
+  #workspace .practice-next-score > .practice-next-page {
+    zoom: 1 !important;
+  }
+}
+
+@media print {
+  .workspace-rail,.workspace-tools,#practice-next-system {
+    display: none;
+  }
+}
+
+@media screen {
+  .c-monitored-part>button .ui-icon {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+@media screen {
+  @media (max-width: 899px) {
+    #workspace:not([data-station]) .workspace-body:not([data-practice-controls]) {
+      --side-width: 0px !important;
+    }
+  }
+}
+
+@media screen {
+  @media (max-width: 899px) {
+    #workspace:not([data-station]) .workspace-body:not([data-practice-controls]) > .workspace-tools {
+      grid-area: auto;
+    }
+  }
+}
+
+@media screen {
+  .score-export [hidden] {
+    display: none;
+  }
+}
+
+@media print {
+  body:has(> .score-export-print) > :not(.score-export-print) {
+    display: none;
+  }
+}
+
+@media print {
+  body:has(> .score-export-print) {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: var(--sheet-white);
+  }
+}
+
+@media print {
+  body > .score-export-print {
+    display: block;
+  }
+}
+
+@media print {
+  #import-failure {
+    display: none;
+  }
+}
+
+.progression-dialog [aria-invalid=true] {
+  border: 2px solid var(--palette-b84555);
+}
+
+.is-drop-target {
+  outline: 3px dashed var(--palette-2f7cb4);
+  background: var(--palette-e9f3fb);
+}
+
+.d5-source-original [hidden] {
+  display: none;
+}
+
+/* Iconen: begin */
+svg.ui-icon[data-genre][data-icon] {
+  height: var(--icon-render-size);
+  width: calc(var(--icon-render-size) * var(--icon-aspect));
+  flex: none;
+  color: inherit;
+  stroke-width: var(--icon-screen-stroke);
+}
+svg.ui-icon[data-genre][data-icon][data-min-size='20'] { --icon-min-size: 20px; }
+svg.ui-icon[data-genre][data-icon][data-min-size='24'] { --icon-min-size: 24px; }
+svg.ui-icon[data-genre][data-icon][data-icon-width='32'] { --icon-aspect: 1.3333333333; }
+svg.ui-icon[data-genre][data-icon][data-icon-width='40'] { --icon-aspect: 1.6666666667; }
+/* Iconen: einde */

@@ -7,14 +7,14 @@
   }
   #c-score-tools button { min-height: 27px; padding: 3px 7px; }
   #c-score-tools .ui-icon { width: 17px; height: 17px; }
-  #c-score-tools [aria-pressed="true"] { color: #183e65; background: #e0edf9; border-color: #739cba; }
+  #c-score-tools [aria-pressed="true"] { color: var(--palette-123f69); background: var(--palette-e9f3fb); border-color: var(--palette-7ea0bf); }
   #workspace .c-target {
     display: flex;
     align-items: center;
     flex: 1 1 100%;
     flex-wrap: wrap;
     gap: 4px;
-    color: #224867;
+    color: var(--palette-244963);
     line-height: 1.35;
     font-size: 12px;
     font-weight: 700;
@@ -27,8 +27,8 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 4;
-    background: var(--interface-panel,#f5f9fd);
-    border-bottom: 1px solid var(--interface-border,#c3d3e2);
+    background: var(--interface-panel,var(--sheet-white));
+    border-bottom: 1px solid var(--interface-border,var(--palette-b9d1e6));
   }
   #ribbon-tools .c-command-status {
     display: grid;
@@ -41,7 +41,7 @@
     margin: 0;
     padding: 2px 3px;
     align-self: center;
-    color: var(--interface-text,#385571);
+    color: var(--interface-text,var(--palette-405b74));
     font-size: 12px;
     line-height: 1.35;
   }
@@ -124,50 +124,50 @@
   #workspace #ribbon-tools[data-command-list="true"] [data-c-command] > .ui-icon { flex: 0 0 17px; width: 17px; height: 17px; }
   #ribbon-tools[data-command-list="true"] .ribbon-button-group:has([data-c-command]) { flex: 1 0 100%; }
   #ribbon-tools[data-command-list="true"] .ribbon-group-content { gap: 3px; }
-  #ribbon-tools[data-command-list="true"] .ribbon-set-name { flex: 1 0 100%; display: block; padding: 2px 3px; font-size: 12px; color: var(--interface-text,#405b74); }
+  #ribbon-tools[data-command-list="true"] .ribbon-set-name { flex: 1 0 100%; display: block; padding: 2px 3px; font-size: 12px; color: var(--interface-text,var(--palette-405b74)); }
   #ribbon-tools details[data-ribbon-more] { width: 100%; }
-  #ribbon-tools details[data-ribbon-more] > summary { cursor: pointer; color: var(--interface-text,#2c4a66); padding: 3px 4px; font-size: 12px; }
+  #ribbon-tools details[data-ribbon-more] > summary { cursor: pointer; color: var(--interface-text,var(--palette-244963)); padding: 3px 4px; font-size: 12px; }
   #ribbon-tools details[data-ribbon-more] > div { display: flex; flex-wrap: wrap; gap: 3px; }
   #workspace #ribbon-tools [data-c-command][aria-disabled="true"] {
-    color: #52697d;
-    border-color: #c8d6e3;
-    background: #edf1f5;
+    color: var(--palette-526b7d);
+    border-color: var(--palette-d6e2eb);
+    background: var(--palette-e9f3fb);
     cursor: help;
   }
-  #workspace #ribbon-tools [data-c-destructive]:not([aria-disabled="true"]) { color: #982b31; border-color: #c28285; }
+  #workspace #ribbon-tools [data-c-destructive]:not([aria-disabled="true"]) { color: var(--palette-982b31); border-color: var(--palette-c28285); }
   #ribbon-tools :is([data-c-command],.ribbon-task,.ribbon-button-group,[data-ribbon-more],[data-action="c-focus-score"])[hidden] { display: none; }
   #workspace:not([data-station]) .workspace-body > .workspace-tools { scroll-padding-block: 145px 34px; }
-  #workspace .composition-inline-form > .tool-actions { position: sticky; inset-block-end: 0; z-index: 3; background: var(--interface-panel,#edf5fc); padding-block: 4px; }
+  #workspace .composition-inline-form > .tool-actions { position: sticky; inset-block-end: 0; z-index: 3; background: var(--interface-panel,var(--sheet-white)); padding-block: 4px; }
   .c-help dl { display: grid; grid-template-columns: minmax(0,1fr) max-content; column-gap: 14px; row-gap: 5px; margin: 0 0 16px; }
   .c-help dd { margin: 0; }
-  .c-help kbd { border: 1px solid var(--interface-border,#adbdcb); border-radius: 3px; padding: 1px 5px; color: inherit; }
+  .c-help kbd { border: 1px solid var(--interface-border,var(--palette-abb5c2)); border-radius: 3px; padding: 1px 5px; color: inherit; }
   .c-help h3 { margin: 0 0 8px; }
   .c-help-examples { display: flex; flex-wrap: wrap; gap: 6px; }
   .c-help-examples .button { min-height: 35px; white-space: normal; }
-  #workspace :is(button,input,select,summary):focus-visible { outline: 2px solid #315e8b; outline-offset: 2px; }
+  #workspace :is(button,input,select,summary):focus-visible { outline: 2px solid var(--palette-2d5e89); outline-offset: 2px; }
   #workspace .c-start {
     padding: 11px;
-    border-bottom: 1px solid #cbd9e6;
-    background: #f4f8fc;
+    border-bottom: 1px solid var(--palette-d6e2eb);
+    background: var(--sheet-white);
   }
   #c-start:not(:empty) { width: min(100% - 20px, 794px); margin: 11px auto 0; }
-  #c-start .c-start { border: 1px solid #cbd9e6; border-radius: 8px; }
+  #c-start .c-start { border: 1px solid var(--palette-d6e2eb); border-radius: 8px; }
   #workspace .c-start-routes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
   #workspace .c-start-routes .button { min-height: 43px; padding: 7px 8px; justify-content: flex-start; text-align: left; white-space: normal; }
   #workspace .c-start-routes .ui-icon { width: 21px; height: 21px; flex: none; }
   #workspace .c-recents { padding-top: 8px; }
-  #workspace .c-recents h3 { font-size: 13px; margin: 0 0 4px; color: #294e70; }
+  #workspace .c-recents h3 { font-size: 13px; margin: 0 0 4px; color: var(--palette-294f72); }
   #workspace .c-recents>div { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-  #workspace .c-recents time { flex: none; font-size: 11px; color: #415d77; }
+  #workspace .c-recents time { flex: none; font-size: 11px; color: var(--palette-405b74); }
   #workspace .c-start-secondary { padding: 4px 10px 7px; }
   #workspace .c-key-help {
-    background: #edf4f9;
-    color: #284f70;
+    background: var(--sheet-white);
+    color: var(--palette-294f72);
     margin: 0;
     padding: 3px 9px;
     height: 20px;
     min-height: 20px;
-    border-top: 1px solid #d2dfe9;
+    border-top: 1px solid var(--palette-d6e2eb);
     font-size: 11px;
     line-height: 13px;
     white-space: nowrap;
@@ -180,21 +180,21 @@
     width: 100%;
     max-width: none;
     padding: 4px 9px;
-    background: #eaf3fc;
-    color: #284d70;
+    background: var(--palette-e9f3fb);
+    color: var(--palette-294f72);
     border: 0;
-    border-top: 1px solid #cad9e6;
+    border-top: 1px solid var(--palette-d6e2eb);
     border-radius: 0;
     box-shadow: none;
     pointer-events: auto;
   }
   #c-workspace-status > #notice.notice.show { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: flex-end; }
-  #c-workspace-status > #notice.notice.error { background: #ffefeb; color: #782f2a; }
+  #c-workspace-status > #notice.notice.error { background: var(--palette-ffeff1); color: var(--palette-702b25); }
   #notice .button { min-height: 23px; padding: 1px 5px; pointer-events: auto; }
   .c-history-list { display: grid; gap: 5px; padding-inline-start: 22px; }
   .c-history-list button { width: 100%; justify-content: flex-start; }
-  .c-print-note { color: #355675; margin: 1px 0; font-size: 11px; }
-  .c-route-order { margin: 0; padding: 5px 9px; font-size: 11px; color: #315777; background: #f0f7fc; }
+  .c-print-note { color: var(--palette-294f72); margin: 1px 0; font-size: 11px; }
+  .c-route-order { margin: 0; padding: 5px 9px; font-size: 11px; color: var(--palette-294f72); background: var(--palette-e9f3fb); }
   .c-tab-presets { padding: 4px 6px; }
   .c-tab-presets > div { display: flex; gap: 4px; flex-wrap: wrap; }
   body > #sheet-dialog.c-enlarged { width: calc(100vw - 26px); }
@@ -209,15 +209,14 @@
     #workspace:not([data-station]) .workspace-body:not([data-ribbon-collapsed],[data-reading],[data-practice-controls]) { --side-width: min(300px,30vw); }
   }
   @media (max-width: 899px) {
-    #workspace:not([data-station]) .workspace-body:not([data-practice-controls]) { position: relative; --side-width: 0px !important; }
+    #workspace:not([data-station]) .workspace-body:not([data-practice-controls]) { position: relative; }
     #workspace:not([data-station]) .workspace-body:not([data-practice-controls]) > .workspace-tools {
       display: none;
       position: absolute;
       inset: 0 auto 0 var(--rail-width);
-      grid-area: auto !important;
       width: min(315px, 48vw);
       z-index: 6;
-      box-shadow: 5px 0 12px #142b4829;
+      box-shadow: 5px 0 12px var(--palette-142b4829);
     }
     #workspace:not([data-station]) .workspace-body[data-c-pane-open]:not([data-practice-controls],[data-ribbon-collapsed]) > .workspace-tools { display: block; }
     #workspace #ribbon-inline-editor #editor-controls { order: 0; }

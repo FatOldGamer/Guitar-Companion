@@ -1,15 +1,15 @@
 @media screen {
   #workspace[data-station] {
-    --d5-bg: #e9e5da;
-    --d5-surface: #fbf9f5;
-    --d5-card: #fffdfa;
-    --d5-line: #ded8ce;
-    --d5-ink: #1d2226;
-    --d5-muted: #615d56;
-    --d5-accent: #a54812;
-    --d5-tint: #f5e5d7;
-    --d5-rail: #202429;
-    --d5-rail-active: #343a40;
+    --d5-bg: var(--surface);
+    --d5-surface: var(--panel);
+    --d5-card: var(--elevated);
+    --d5-line: var(--border);
+    --d5-ink: var(--text);
+    --d5-muted: var(--text-muted);
+    --d5-accent: var(--focus);
+    --d5-tint: var(--accent-tint);
+    --d5-rail: var(--palette-1b1d21);
+    --d5-rail-active: var(--palette-41474d);
     color: var(--d5-ink);
     background: var(--d5-bg);
     display: grid;
@@ -17,32 +17,6 @@
     block-size: 100dvh;
     min-block-size: 0;
     overflow: hidden;
-  }
-
-  [data-interface-theme="dark"] #workspace[data-station] {
-    --d5-bg: #22272d;
-    --d5-surface: #282e34;
-    --d5-card: #30373f;
-    --d5-line: #4a5058;
-    --d5-ink: #f1eee8;
-    --d5-muted: #c8c0b5;
-    --d5-accent: #e58b50;
-    --d5-tint: #4c3428;
-    --d5-rail: #161a1e;
-    --d5-rail-active: #41474e;
-  }
-
-  [data-interface-theme="contrast"] #workspace[data-station] {
-    --d5-bg: #0e131a;
-    --d5-surface: #171d25;
-    --d5-card: #1b2530;
-    --d5-line: #d3dae2;
-    --d5-ink: #fff;
-    --d5-muted: #f3f5f8;
-    --d5-accent: #ffd37f;
-    --d5-tint: #42321b;
-    --d5-rail: #0c1118;
-    --d5-rail-active: #2b394a;
   }
 
   #workspace[data-station] :is(.workspace-header, .sheet-tools, .transport-bar, .workspace-tools) {
@@ -153,7 +127,7 @@
     place-items: center;
     border-radius: 9px;
     background: var(--d5-accent);
-    color: #fff;
+    color: var(--sheet-white);
     inline-size: 32px;
     block-size: 32px;
     flex: none;
@@ -202,7 +176,7 @@
     justify-content: space-between;
     padding: 7px;
     background: var(--d5-rail);
-    color: #fff;
+    color: var(--sheet-white);
     border: 0;
     overflow-y: auto;
   }
@@ -222,7 +196,7 @@
     padding: 5px 1px;
     border: 0;
     border-radius: 8px;
-    color: #f9f8f6;
+    color: var(--sheet-white);
     background: transparent;
     font-weight: 580;
     font-size: calc(11px * var(--interface-scale, 1));
@@ -240,7 +214,7 @@
   }
 
   #workspace[data-station] .d5-station[aria-current="page"] {
-    box-shadow: inset 3px 0 #e89556;
+    box-shadow: inset 3px 0 var(--palette-e89556);
   }
 
   #workspace[data-station] .workspace-tools {
@@ -288,6 +262,10 @@
     max-height: 66%;
     min-height: 0;
     overflow: auto;
+  }
+
+  #workspace:is([data-station='chords'], [data-station='sources']) #d5-workspace-content {
+    background: var(--surface);
   }
 
   #workspace[data-station] .d5-score-region {
@@ -438,8 +416,8 @@
     padding: 3px;
     border-radius: 10px;
     gap: 3px;
-    background: #22272b;
-    box-shadow: 0 4px 13px #0005;
+    background: var(--palette-1b1d21);
+    box-shadow: 0 4px 13px var(--palette-00000055);
   }
 
   #workspace[data-station] #d5-note-tools[hidden] {
@@ -447,7 +425,7 @@
   }
 
   #workspace[data-station] #d5-note-tools .button {
-    color: #fff;
+    color: var(--sheet-white);
     border-color: transparent;
     background: transparent;
     min-inline-size: 34px;
@@ -455,7 +433,7 @@
   }
 
   #workspace[data-station] #d5-note-tools .button:hover {
-    background: #4c5158;
+    background: var(--palette-41474d);
   }
 
   #workspace[data-station] .transport-bar {
@@ -465,9 +443,9 @@
   }
 
   #workspace[data-station] .transport-bar #transport-play {
-    color: #fff;
-    background: #a54812;
-    border-color: #a54812;
+    color: var(--sheet-white);
+    background: var(--palette-a64b0f);
+    border-color: var(--palette-a64b0f);
   }
 
   #workspace[data-station="practice"][data-d5-practice-focus] .workspace-body {
@@ -529,7 +507,7 @@
     grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
   }
   dialog .c-global-command-results button[data-d5-unavailable] {
-    color: var(--interface-text,#596675);
+    color: var(--interface-text,var(--palette-526b7d));
   }
   @media (max-width: 1100px) {
     #workspace[data-station] .d5-score-region.d5-source-split {

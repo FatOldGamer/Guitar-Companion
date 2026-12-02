@@ -96,9 +96,9 @@ const contrast = (a,b) => {
 };
 
 test('accents reach 4.5:1 on all reference surfaces and actual working, selected and dark panels', () => {
-  const d5 = readFileSync(new URL('../src/renderer/d5-workspace.css', import.meta.url),'utf8');
-  const views = [...d5.matchAll(/(?:#workspace\[data-station\]|\[data-interface-theme="(?:dark|contrast)"\] #workspace\[data-station\]) *\{([^}]+)}/g)]
-    .map(match=>[...match[1].matchAll(/--d5-(?:bg|surface|card|tint):\s*(#[\da-f]{6});/g)].map(bit=>bit[1]))
+  const tokens = readFileSync(new URL('../src/styles/tokens.css', import.meta.url),'utf8');
+  const views = [...tokens.matchAll(/:root(?:\[data-interface-theme='(?:dark|contrast)'\])?\s*\{([^}]+)}/g)]
+    .map(match=>[...match[1].matchAll(/--(?:surface|panel|elevated|accent-tint):\s*(#[\da-f]{6});/g)].map(bit=>bit[1]))
     .filter(colors=>colors.length===4);
   assert.equal(views.length,3);
   const surfaces={

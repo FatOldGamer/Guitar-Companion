@@ -38,55 +38,6 @@
   margin-bottom: 12px;
 }
 
-.d5-source-steps {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.d5-source-steps > li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.d5-source-steps > li > span {
-  display: grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-}
-
-.d5-source-steps > li[data-complete] > span {
-  color: #fff;
-  background: #41474d;
-  border-color: #41474d;
-}
-
-.d5-source-steps > li[aria-current] {
-  font-weight: 700;
-}
-
-.d5-source-steps > li[aria-current] > span {
-  color: #fff;
-  background: #a64b0f;
-  border-color: #a64b0f;
-}
-
-.d5-source-steps .ui-icon,
-.d5-source-verified .ui-icon {
-  width: 15px;
-  height: 15px;
-}
-
 .d5-source-progress {
   display: grid;
   gap: 2px;
@@ -97,7 +48,7 @@
 .d5-source-progress progress {
   width: 100%;
   height: 8px;
-  accent-color: #a64b0f;
+  accent-color: var(--palette-a64b0f);
 }
 
 .d5-source-verified {
@@ -111,17 +62,17 @@
   min-width: 0;
   min-height: 240px;
   max-height: 100%;
-  border: 1px solid var(--d5-line, #d9d5cb);
+  border: 1px solid var(--d5-line, var(--palette-d9d5cb));
   border-radius: 12px;
   overflow: hidden;
-  background: var(--d5-surface, #fbfaf7);
+  background: var(--d5-surface, var(--sheet-white));
 }
 
 .d5-source-original > header {
   padding: 8px 12px;
   min-width: 0;
-  background: var(--d5-surface, #fbfaf7);
-  border-bottom: 1px solid var(--d5-line, #d9d5cb);
+  background: var(--d5-surface, var(--sheet-white));
+  border-bottom: 1px solid var(--d5-line, var(--palette-d9d5cb));
 }
 
 .d5-source-original > header > div {
@@ -160,7 +111,7 @@
   min-height: 0;
   overflow: auto;
   padding: 12px;
-  background: var(--d5-bg, #e4e1da);
+  background: var(--d5-bg, var(--palette-d9d5cb));
 }
 
 .d5-source-original :is(canvas, img) {
@@ -168,12 +119,8 @@
   height: auto;
   width: 100%;
   margin-inline: auto;
-  background: #fff;
-  box-shadow: 0 1px 5px #0002;
-}
-
-.d5-source-original [hidden] {
-  display: none !important;
+  background: var(--sheet-white);
+  box-shadow: 0 1px 5px var(--palette-00000022);
 }
 
 .d5-source-match {
@@ -187,7 +134,7 @@
 
 .d5-source-match:has([data-d5-source-match]:not([hidden])) {
   padding: 5px 10px;
-  border-bottom: 1px solid var(--d5-line, #d9d5cb);
+  border-bottom: 1px solid var(--d5-line, var(--palette-d9d5cb));
 }
 
 .d5-source-match .button {
@@ -198,9 +145,9 @@
 [data-d5-source-marker] {
   position: absolute;
   box-sizing: border-box;
-  border: 2px solid #954700;
-  background-color: #fbbc6433;
-  box-shadow: inset 0 0 0 1px #fff;
+  border: 2px solid var(--palette-954700);
+  background-color: var(--palette-fbbc6433);
+  box-shadow: inset 0 0 0 1px var(--sheet-white);
   pointer-events: none;
 }
 
@@ -215,7 +162,7 @@
 
 @media screen {
   #workspace[data-station='sources'] [data-d5-source-selected] {
-    outline: 2px solid var(--d5-accent, #954700);
+    outline: 2px solid var(--d5-accent, var(--palette-954700));
     outline-offset: -2px;
   }
 }
@@ -226,10 +173,10 @@
   flex-wrap: wrap;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--d5-accent, #b7791f);
+  border: 1px solid var(--d5-accent, var(--palette-b27723));
   border-radius: 9px;
   margin-bottom: 12px;
-  background: var(--d5-tint, #f8eed8);
+  background: var(--d5-tint, var(--palette-f8e9ce));
 }
 
 .d5-source-callout > div {
@@ -270,11 +217,11 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  border: 1px solid var(--d5-line, #d9d5cb);
+  border: 1px solid var(--d5-line, var(--palette-d9d5cb));
   border-radius: 8px;
   padding: 8px;
   color: inherit;
-  background: var(--d5-surface, #fbfaf7);
+  background: var(--d5-surface, var(--sheet-white));
   text-align: left;
   cursor: pointer;
 }
@@ -286,8 +233,8 @@
 }
 
 .d5-source-issue[aria-current] {
-  box-shadow: inset 3px 0 #a64b0f;
-  border-color: #a64b0f;
+  box-shadow: inset 3px 0 var(--palette-a64b0f);
+  border-color: var(--palette-a64b0f);
 }
 
 .d5-source-issue > .ui-icon,

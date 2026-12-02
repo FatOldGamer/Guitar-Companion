@@ -3,9 +3,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFile(new URL(file, root), 'utf8');
-const [data, accents, renderer] = await Promise.all([
+const [data, renderer] = await Promise.all([
   read('src/icons-data.json').then(JSON.parse),
-  read('src/accent-tokens.json').then(JSON.parse),
   read('scripts/ui-icons-renderer.txt'),
 ]);
 const generated = '// Gegenereerd door scripts/generate-ui-icons.mjs uit de gegevens van iconenset 3.\n';
@@ -14,18 +13,11 @@ const declarations = ['ICON_GENRES', 'ICON_GENRE_LABELS', 'ICON_GENRE_THEMES', '
 const javascript = declarations.map((key) => key.startsWith('ICON_GENRE')
   ? `export const ${key} = Object.freeze(${JSON.stringify(data[key])});`
   : `const ${key} = ${JSON.stringify(data[key])};`).join('\n');
-const css = data.ICON_GENRES.flatMap((genre) => {
-  const { light, dark, contrast } = accents[genre];
-  return [
-    `.ui-icon[data-genre='${genre}'] { --genre-k: ${data.RECIPE[genre].k}; }`,
-    `:root[data-genre='${genre}'] { --genre-accent: ${light}; }`,
-    `:root[data-genre='${genre}'][data-interface-theme='dark'] { --genre-accent: ${dark}; }`,
-    `:root[data-genre='${genre}'][data-interface-theme='contrast'] { --genre-accent: ${contrast}; }`,
-  ];
-}).join('\n');
+const css = data.ICON_GENRES.map((genre) =>
+  `.ui-icon[data-genre='${genre}'] { --genre-k: ${data.RECIPE[genre].k}; }`).join('\n');
 const files = [
   ['src/ui-icons.mjs', `${generated}\n${javascript}\n\n${renderer}`],
-  ['src/icon-genre-tokens.css', `/* Gegenereerd uit src/accent-tokens.json en src/icons-data.json. */\n${css}\n`],
+  ['src/icon-genre-tokens.css', `/* Penverhoudingen uit src/icons-data.json. De themakleuren staan in styles/tokens.css. */\n${css}\n`],
 ];
 const check = process.argv.includes('--check');
 for (const [file, contents] of files) {

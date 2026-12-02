@@ -18,9 +18,10 @@
   }
 
   #workspace #ribbon-tools button:not(:disabled, [aria-disabled="true"]):has(> svg[data-icon="nt-delete"]) {
-    color: #982b31;
-    border-color: #c28285;
+    color: var(--palette-982b31);
+    border-color: var(--palette-c28285);
   }
+
   :root[data-genre="rock"] button[data-action="composition-tool:cycle-spelling"] {
     display: none;
   }

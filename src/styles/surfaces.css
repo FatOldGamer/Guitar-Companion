@@ -1,0 +1,114 @@
+@media screen {
+  :root { background: var(--surface); color: var(--text); }
+
+  dialog.modal {
+    --ink: var(--text);
+    --muted: var(--text-muted);
+    --white: var(--panel);
+    --cream: var(--elevated);
+    --edge: var(--border);
+    background-color: var(--panel);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  :is(.editor-dialog, .score-export, .progression-dialog, .harmony-dialog) {
+    background-color: var(--panel);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  dialog.modal :is(.field > span, legend, .progression-bar > header small) {
+    color: var(--text-muted);
+  }
+
+  :is(.progression-dialog, .harmony-dialog) :is(
+    .progression-header, .progression-footer, .progression-category-nav, .progression-options,
+    .progression-bar, .progression-body, .progression-chord-card, .progression-bar > header,
+    .progression-grip-review, .progression-grip-navigation, .progression-song-grip-filters,
+    .harmony-controls, .harmony-visual-stage, .harmony-context-strip, .harmony-dialog-footer,
+    .harmony-theory-sidebar, .harmony-result
+  ) {
+    background-color: var(--panel);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .progression-dialog :is(.progression-scope, .progression-status, .progression-help),
+  .harmony-dialog :is(.harmony-help, .harmony-explanation, .harmony-stage-kicker) {
+    color: var(--text-muted);
+  }
+
+  dialog.progression-dialog .progression-chord-card input.progression-symbol,
+  dialog.progression-dialog .progression-chord-card select[data-p-field] {
+    background: var(--elevated);
+    color: var(--text);
+    border-color: var(--control-border);
+  }
+
+  dialog.progression-dialog :is(.progression-category-nav, .progression-grip-modes, .progression-card-voicing)
+    .button:is(.is-selected, [aria-pressed='true']) {
+    background: var(--accent-tint);
+    color: var(--text);
+    border-color: var(--accent-outline);
+  }
+
+  #workspace[data-station] #d5-workspace-content:not(:empty) {
+    background: var(--surface);
+  }
+
+  #workspace[data-station='chords'] #sheet [data-chord-beat][aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  #workspace[data-station] :is(.workspace-header, .d5-source-panel, .d5-source-pipeline, .d5-chord-panel,
+    .d5-work-panel, .sheet-tools, .transport-bar)
+    :is(.button, select, input):not(.primary, .amber, .d5-chord-primary, .btn-primary, [type='range'], [type='checkbox']) {
+    background-color: var(--elevated);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  #workspace[data-station] .d5-palette-trigger kbd {
+    background: var(--panel);
+    color: var(--text);
+    border-color: var(--control-border);
+  }
+  #workspace .c-key-help, #workspace .workspace-bottom-status { background: var(--panel); color: var(--text-muted); }
+  #workspace[data-station] .transport-bar :is(#transport-position, #practice-position, .effective-tempo, .check, .field > span,
+    .transport-range, .c-transport-summary),
+  #workspace[data-station] .mixer-slider > span {
+    color: var(--text-muted);
+  }
+  #workspace[data-station] .sheet-tools .button[aria-pressed='true'] {
+    background-color: var(--accent-tint);
+    color: var(--text);
+    border-color: var(--accent-outline);
+  }
+
+  dialog :is(.button, input, select, textarea):not(.primary, .btn-primary, [type='range'], [type='checkbox'], [type='radio']),
+  #workspace[data-station] .sheet-tools select:not([disabled]) {
+    background-color: var(--elevated);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  dialog :is(input, textarea)::placeholder { color: var(--text-muted); }
+  .d5-key-chip { background: var(--panel); color: var(--text); border-color: var(--control-border); }
+
+  dialog .button.primary, .d5-export-primary, .d5-chord-panel .d5-chord-primary,
+  .d5-source-panel .button.primary, #workspace[data-station] .workspace-top-actions .button.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent-outline);
+  }
+
+  :where(dialog,.companion-shell,.native-tool-window) :is(button,input,select,textarea,a,summary):focus-visible {
+    outline-color: var(--focus);
+  }
+
+  .d5-source-pipeline { color: var(--text); }
+  .d5-source-progress progress { accent-color: var(--focus); }
+  .d5-source-issue[aria-current] { border-color: var(--focus); box-shadow: inset 3px 0 var(--focus); }
+}

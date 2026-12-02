@@ -1362,7 +1362,8 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     warnings.add('Voor enkele akkoorden is met deze stemming en greepvorm geen gitaarvingerzetting gevonden.');
   }
   const makePaper = scale => {
-    const paper = element('article', `paper theme-${style}`);
+    const paper = element('article', 'paper');
+    paper.dataset.sheetGenre = ({ standard: 'standaard', acoustic: 'akoestisch', classical: 'klassiek' })[style] ?? style;
     paper.dataset.sheetStyle = style;
     paper.dataset.paperSize = paperSize;
     paper.style.cssText = `--paper-width:${paperWidth}px;--paper-height:${paperHeight}px;--paper-margin:${margin}px;--ink:${theme.ink};--sheet-accent:${theme.accent};--system-gap:${gap}px;--sheet-note-scale:${noteScale};--sheet-staff-width:${staffWidth};--sheet-text-scale:${textScale}`;

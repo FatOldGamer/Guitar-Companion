@@ -10,19 +10,10 @@ svg.ui-icon[data-genre][data-icon] {
     clamp(0px, (var(--icon-render-size) - 24px) * .03125, .25px)
   );
   --icon-screen-stroke: calc(var(--icon-stroke, var(--icon-stroke-auto)) * var(--genre-k, 1));
-  height: var(--icon-render-size) !important;
-  width: calc(var(--icon-render-size) * var(--icon-aspect)) !important;
-  flex: none !important;
-  color: inherit !important;
   fill: none;
   stroke: currentColor;
-  stroke-width: var(--icon-screen-stroke) !important;
 }
 
-.ui-icon[data-min-size='20'] { --icon-min-size: 20px !important; }
-.ui-icon[data-min-size='24'] { --icon-min-size: 24px !important; }
-.ui-icon[data-icon-width='32'] { --icon-aspect: 1.3333333333 !important; }
-.ui-icon[data-icon-width='40'] { --icon-aspect: 1.6666666667 !important; }
 
 .ui-icon[data-size='s'] { --icon-size: 16px; }
 .ui-icon[data-size='m'] { --icon-size: 20px; }

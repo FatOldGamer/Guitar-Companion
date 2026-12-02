@@ -9,14 +9,14 @@
   .companion-shell #tool-status,
   #workspace .c-key-help {
     font-size: 12px;
-    color: #405b74;
+    color: var(--text-muted);
   }
   #workspace .c-key-help { min-height: 23px; height: auto; line-height: 1.3; }
   #music-sheet .sheet-tools :is(label, select), #music-sheet .sheet-tools > span {
     font-size: 12px;
-    color: #34506d;
+    color: var(--text);
   }
-  #music-sheet .sheet-tools select:not([disabled]) { background-color: #fff; border-color: #899eb3; }
+  #music-sheet .sheet-tools select:not([disabled]) { background-color: var(--sheet-white); border-color: var(--palette-91a8bc); }
   .interface-appearance {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(110px,1fr));
@@ -29,7 +29,7 @@
   .interface-appearance .field { margin: 0; min-width: 0; }
   .interface-appearance .hint { margin: 0; grid-column: 1/-1; }
   .companion-shell :where(button, input, select, textarea, a, summary):focus-visible {
-    outline: 2px solid #2966ac;
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   .native-tool-window #workspace { min-height: 0; }
@@ -48,94 +48,4 @@
   .native-tool-window #tool-content .tool-properties { padding: 8px; }
   .native-tool-window #tool-content > #ribbon-tools > .ribbon-view-tools { display: none; }
 
-  html[data-interface-theme='dark'], html[data-interface-theme='contrast'] {
-    color-scheme: dark;
-    --interface-background: #172335;
-    --interface-panel: #202f43;
-    --interface-elevated: #293d54;
-    --interface-border: #6684a1;
-    --interface-text: #f0f5ff;
-    --interface-link: #b6dcff;
-    --interface-accent: #1d5b9d;
-    --interface-focus: #a6d7ff;
-    --muted: var(--interface-text);
-  }
-  html[data-interface-theme='contrast'] {
-    --interface-background: #080d15;
-    --interface-panel: #101923;
-    --interface-elevated: #1b2b3c;
-    --interface-border: #b8c5d5;
-    --interface-text: #fff;
-    --interface-link: #a9eaff;
-    --interface-accent: #174e85;
-    --interface-focus: #ffe083;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(
-    body, .companion-shell, .workspace-header, .workspace-part-tabs, .workspace-rail,
-    .workspace-tools, .score-outline, #ribbon-tools, .ribbon-sticky, .ribbon-task,
-    .ribbon-task > summary, .ribbon-button-group, .tool-window-row,
-    .ribbon-view-tools, .ribbon-properties, .tool-properties, .sheet-tools, #c-command-legend,
-    #c-command-results, .practice-console, .transport-bar, #transport-practice-panel,
-    #transport-practice-panel header, .c-practice-fields fieldset, #practice-mixer, .c-start,
-    .c-monitored-part, .tool-window-header, .c-key-help, .builder-measure, .builder-event,
-    dialog, .editor-dialog-head, .editor-dialog-body, .editor-dialog-status,
-    .progression-header, .progression-footer, .progression-category-nav,
-    .new-score-fields, .composer-stage, .harmony-theory-sidebar, .harmony-context-strip,
-    .harmony-controls, .harmony-visual-stage, .harmony-dialog-footer, .harmony-result,
-    .progression-body, .progression-options, .progression-bar, .progression-bar > header,
-    .progression-chord-card, .progression-actual-grips figure, .mixer-row
-  ) {
-    background-color: var(--interface-panel) !important;
-    color: var(--interface-text) !important;
-    border-color: var(--interface-border) !important;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(
-    .workspace-title, .workspace-rail, .ribbon-task, .ribbon-properties, #tool-content,
-    .score-outline, .sheet-tools, .practice-console, .c-start, dialog
-  ) :is(p, small, strong, legend, label, summary, h1, h2, h3, .c-target, .hint, #project-state):not(:where(.paper *, .measure *, .chord-grip *)) { color: var(--interface-text) !important; }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(
-    .workspace-title h1, .workspace-title p, .workspace-header #project-state, #tool-status,
-    .c-monitored-part .part-symbol, .tool-window-state .ui-icon, .harmony-context-strip .harmony-scope,
-    .harmony-context-strip .harmony-scope .ui-icon,
-    .c-target, .c-target span, .sheet-tools > span, .sheet-tools label, .transport-bar span
-  ) { color: var(--interface-text) !important; }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(
-    .companion-shell button, .native-tool-window button, dialog button, dialog input, dialog select,
-    dialog textarea, .companion-shell input, .companion-shell select, .companion-shell textarea
-  ):not(:where(.paper *, #ensemble-sheet *, [data-size-target])) {
-    color: var(--interface-text) !important;
-    background-color: var(--interface-elevated) !important;
-    border-color: var(--interface-border) !important;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(
-    .companion-shell, .native-tool-window, dialog
-  ) :is(.primary, [aria-selected='true'], [aria-pressed='true']):not(:where(.paper *, #ensemble-sheet *)) {
-    background-color: var(--interface-accent) !important;
-    color: #fff !important;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(button,input,select,textarea,a,summary):focus-visible {
-    outline: 2px solid var(--interface-focus) !important;
-    outline-offset: 2px;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(
-    .sheet-scroll,.editor-preview-side,.tool-window-shell
-  ) { background-color: var(--interface-background); }
-  [data-interface-theme]:not([data-interface-theme='light']) :is(input,textarea)::placeholder {
-    color: #b0c5d9;
-    opacity: 1;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) #ribbon-tools .ribbon-button-group {
-    border-inline-start: 3px solid #6aa9df !important;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) #ribbon-tools .ribbon-button-group:nth-child(3n + 2) {
-    border-inline-start-color: #83bca0 !important;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) #ribbon-tools .ribbon-button-group:nth-child(3n) {
-    border-inline-start-color: #c2a8de !important;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) #ribbon-tools [aria-disabled='true'] {
-    color: #c1ccda !important;
-    background-color: var(--interface-panel) !important;
-  }
-  [data-interface-theme]:not([data-interface-theme='light']) a { color: var(--interface-link); }
 }
