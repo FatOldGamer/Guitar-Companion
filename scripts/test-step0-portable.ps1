@@ -167,18 +167,19 @@ $versions = @{
     'Guitarist-Companion-0.6d.13-Portable.exe' = @('0.6d.13','0.6.0-d.13')
     'Guitarist-Companion-0.6d.14-Portable.exe' = @('0.6d.14','0.6.0-d.14')
     'Guitarist-Companion-0.6d.15-Portable.exe' = @('0.6d.15','0.6.0-d.15')
+    'Guitarist-Companion-0.6d.16-Portable.exe' = @('0.6d.16','0.6.0-d.16')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
     $Case = @('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel')
     if ($versions[0] -ne '0.6d.11-stap-0') { $Case += @('genre', 'bouwstenen', 'repertoire') }
-    if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15') { $Case += @('d31-layout','d32-chords') }
-    if ($versions[0] -in '0.6d.13','0.6d.14','0.6d.15') { $Case += @('d33-leesbaarheid','d34-kleurmeting') }
-    if ($versions[0] -in '0.6d.14','0.6d.15' -and $env:GC_D36_PREVIOUS_COLOUR -and $env:GC_D36_REACHABILITY_INPUT) { $Case += 'd36-ui' }
-    if ($versions[0] -eq '0.6d.15' -and $env:GC_D37_PDF_LARGE -and $env:GC_D37_PDF_EXPORT -and $env:GC_D37_PDF_EXPORT_PAGE) { $Case += 'd37-pdf' }
+    if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16') { $Case += @('d31-layout','d32-chords') }
+    if ($versions[0] -in '0.6d.13','0.6d.14','0.6d.15','0.6d.16') { $Case += @('d33-leesbaarheid','d34-kleurmeting') }
+    if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16' -and $env:GC_D36_PREVIOUS_COLOUR -and $env:GC_D36_REACHABILITY_INPUT) { $Case += 'd36-ui' }
+    if ($versions[0] -in '0.6d.15','0.6d.16' -and $env:GC_D37_PDF_LARGE -and $env:GC_D37_PDF_EXPORT -and $env:GC_D37_PDF_EXPORT_PAGE) { $Case += 'd37-pdf' }
 }
-if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15') { $routes.style.arguments += '--d31-fixed-viewport' }
-if ($versions[0] -in '0.6d.14','0.6d.15') { $routes.'d32-chords'.arguments += '--d36-locks' }
+if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16') { $routes.style.arguments += '--d31-fixed-viewport' }
+if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16') { $routes.'d32-chords'.arguments += '--d36-locks' }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'

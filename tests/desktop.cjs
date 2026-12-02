@@ -72,7 +72,7 @@ async function run({ win, app, dialog }) {
   if(process.argv.includes('--accept-audit-d32-chords'))return require('./audit-d32-chords.cjs').runAuditD32Chords({app,win,dialog,output});
   if(process.argv.includes('--accept-audit-d33-reading'))return require('./audit-d33-reading.cjs').runAuditD33Reading({app,win,dialog,output});
   if(process.argv.includes('--accept-audit-d34-palette'))return require('./audit-d34-palette.cjs').runAuditD34Palette({app,win,dialog,output});
-  if(process.argv.includes('--accept-audit-d35-pdf'))return require('./audit-d35-pdf.cjs').runAuditD35Pdf({app,win});
+  if(process.argv.includes('--accept-audit-d35-pdf'))return require('./audit-d35-pdf.cjs').runAuditD35Pdf({app,win,dialog});
   if(process.argv.includes('--accept-audit-d37-pdf'))return require('./audit-d37-pdf.cjs').runAuditD37({app,win,dialog,output});
   if(process.argv.includes('--accept-audit-op14-style'))return require('./audit-op14-style.cjs').runAuditOp14Style({win,app,output});
   if(process.argv.includes('--accept-audit-d30-genre'))return require('./audit-d30-genre.cjs').runAuditD30Genre({win,app,dialog,output});

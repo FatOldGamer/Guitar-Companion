@@ -449,7 +449,7 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   if(!Number.isFinite(state.practice.bpm)||state.practice.bpm<15||state.practice.bpm>1000){state.practice.bpm=Math.min(1000,Math.max(15,Number(state.practice.bpm)||90));state.practice.followTempo=false;}
   state.tempoCursor=undefined;
   editHistory=createWorkspaceHistory();
-  await refreshRecents();
+  if(!offerStart)await refreshRecents();
   state.loopLocked=state.practice.loopLocked===true;
   const restoredSpan=saved&&practiceSpan(state.practice.firstMeasure,state.practice.lastMeasure);
   if(restoredSpan&&(restoredSpan[0]>0||restoredSpan[1]<edited.score.measures.length-1)){
@@ -458,7 +458,8 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   }
   state.isExample=isExample;setDirty(!saved&&!pristine);
   render({fresh:true});
-  if(!offerStart)notify(saved?'Muziekstuk geopend · kies een partij of druk op Spelen.':`Partij gekozen · ${part.name}`);
+  if(offerStart)void refreshRecents().then(()=>{if(state.offerStart||state.homeRoute==='recent')render();});
+  else notify(saved?'Muziekstuk geopend · kies een partij of druk op Spelen.':`Partij gekozen · ${part.name}`);
   return true;
 }
 
@@ -4973,4 +4974,7 @@ document.addEventListener('change', event => {
   saveInterfaceAppearance(name==='interfaceScale'?{scale:event.target.value}:{theme:event.target.value});
   docking.rendered();
 });
-newEmptyWorkspace({choose:false}).catch(error=>{document.querySelector('#app').textContent='De werkruimte kon niet worden geopend. '+error.message;});
+newEmptyWorkspace({choose:false}).catch(error=>{
+  const status=document.querySelector('#boot-screen span')??document.querySelector('#app');
+  status.textContent='De werkruimte kon niet worden geopend. '+error.message;
+});

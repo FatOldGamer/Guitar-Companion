@@ -9,6 +9,17 @@ const MAX_PGM_BYTES=16_000_000+4096;
 const abortError=()=>Object.assign(new Error('Het herstellen van de PDF is geannuleerd.'),{name:'AbortError',code:'ABORT_ERR'});
 const error=(message,code)=>Object.assign(new Error(message),{code});
 const sourcePagesValid=pages=>Array.isArray(pages)&&pages.length>0&&pages.length<=MAX_PDF_PAGES&&pages.every((page,index)=>page===index+1);
+const pdfValid=output=>output instanceof Uint8Array&&output.length>=5&&output.length<=MAX_PDF_BYTES&&Buffer.from(output.subarray(0,5)).toString()==='%PDF-';
+const samePages=(left,right)=>JSON.stringify(left)===JSON.stringify(right);
+function validResult(result,expected,requested,notationOnly){
+  if(!result||!samePages(result.sourcePages,expected))return false;
+  if(!notationOnly)return pdfValid(result.bytes)&&samePages(result.rasterizedPages,requested);
+  const rows=result.tabPages;
+  if(!Array.isArray(rows)||rows.length>requested.length)return false;
+  if(!rows.every((row,index)=>row&&requested.includes(row.page)&&Number.isInteger(row.systems)&&row.systems>0&&(!index||row.page>rows[index-1].page)))return false;
+  if(!samePages(result.rasterizedPages,rows.map(row=>row.page)))return false;
+  return rows.length?pdfValid(result.bytes):result.bytes===null;
+}
 async function removeJob(folder){
   if(!folder)return;
   const target=path.resolve(folder),prefix=path.join(path.resolve(os.tmpdir()),'gc-pdf-raster-');
@@ -28,8 +39,8 @@ async function stopChild(child){
 function createPdfRasterizer({workerPath=path.join(__dirname,'pdf-raster-worker.cjs'),timeoutMs=60000,spawnProcess=spawn}={}){
   let active=false;
   if(!Number.isInteger(timeoutMs)||timeoutMs<1||timeoutMs>120000)throw Error('Ongeldige PDF-hersteltijd.');
-  return async function rasterizePdf({bytes,pages,runtimeHome,popplerHome,signal}={}){
-    if(!(bytes instanceof Uint8Array)||bytes.length<5||bytes.length>MAX_PDF_BYTES||Buffer.from(bytes.subarray(0,5)).toString()!=='%PDF-')throw error(`Kies een geldige PDF van maximaal ${MAX_PDF_MB} MB.`,'PDF_RASTER_INPUT');
+  return async function rasterizePdf({bytes,pages,runtimeHome,popplerHome,signal,notationOnly=false}={}){
+    if(!pdfValid(bytes))throw error(`Kies een geldige PDF van maximaal ${MAX_PDF_MB} MB.`,'PDF_RASTER_INPUT');
     if(!Array.isArray(pages)||!pages.length||pages.length>8||pages.some(page=>!Number.isInteger(page)||page<1||page>MAX_PDF_PAGES)||new Set(pages).size!==pages.length)throw error('Kies één tot acht verschillende bestaande bronpagina’s voor PDF-herstel.','PDF_RASTER_PAGES');
     if(signal?.aborted)throw abortError();
     if(active)throw error('Er wordt al een PDF-pagina hersteld. Wacht tot die bewerking klaar is.','PDF_RASTER_BUSY');
@@ -61,7 +72,7 @@ function createPdfRasterizer({workerPath=path.join(__dirname,'pdf-raster-worker.
           return {page:number,bytes:new Uint8Array(await fs.readFile(output,{signal}))};
         };
         try{
-          worker=new Worker(workerPath,{workerData:{bytes:copy,pages:requested,runtimeHome},transferList:[copy.buffer],resourceLimits:{maxOldGenerationSizeMb:256,maxYoungGenerationSizeMb:32,stackSizeMb:4}});
+          worker=new Worker(workerPath,{workerData:{bytes:copy,pages:requested,runtimeHome,notationOnly},transferList:[copy.buffer],resourceLimits:{maxOldGenerationSizeMb:256,maxYoungGenerationSizeMb:32,stackSizeMb:4}});
           signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted){abort();return;}
           timer=setTimeout(()=>finish(error('Het herstellen van deze PDF-pagina duurde te lang. De oorspronkelijke PDF is behouden.','PDF_RASTER_TIMEOUT')),timeoutMs);
           worker.once('error',failure=>finish(error(failure?.code==='ERR_WORKER_OUT_OF_MEMORY'?'Deze PDF-pagina vraagt te veel geheugen.':'De PDF-pagina kon niet veilig worden hersteld.',failure?.code??'PDF_RASTER_WORKER')));
@@ -75,9 +86,9 @@ function createPdfRasterizer({workerPath=path.join(__dirname,'pdf-raster-worker.
               planned=true;expectedSourcePages=[...plan.sourcePages];
               void(async()=>{const rasters=[];for(const page of requested)rasters.push(await renderPage(page));if(!settled)worker.postMessage({rasters},rasters.map(row=>row.bytes.buffer));})().catch(failure=>finish(failure));return;
             }
-            const result=message?.result,output=result?.bytes;
-            if(!planned||!(output instanceof Uint8Array)||output.length<5||output.length>MAX_PDF_BYTES||Buffer.from(output.subarray(0,5)).toString()!=='%PDF-'||!sourcePagesValid(result.sourcePages)||JSON.stringify(result.sourcePages)!==JSON.stringify(expectedSourcePages)||JSON.stringify(result.rasterizedPages)!==JSON.stringify(requested)||requested.at(-1)>result.sourcePages.length){finish(error('De herstelde PDF mist betrouwbare bronpaginagegevens.','PDF_RASTER_RESULT'));return;}
-            finish(null,{bytes:output,sourcePages:result.sourcePages,rasterizedPages:[...requested]});
+            const result=message?.result;
+            if(!planned||!validResult(result,expectedSourcePages,requested,notationOnly)){finish(error('De herstelde PDF mist betrouwbare bronpaginagegevens.','PDF_RASTER_RESULT'));return;}
+            finish(null,{bytes:result.bytes,sourcePages:result.sourcePages,rasterizedPages:result.rasterizedPages,...(notationOnly?{tabPages:result.tabPages}:{})});
           });
         }catch(failure){finish(failure);}
       });
@@ -90,4 +101,23 @@ function createPdfRasterizer({workerPath=path.join(__dirname,'pdf-raster-worker.
     }
   };
 }
-module.exports={rasterizePdf:createPdfRasterizer(),createPdfRasterizer};
+const rasterizePdf=createPdfRasterizer();
+
+async function prepareNotationPdf({source,target,bytes,selection,pageCount,runtimeHome,popplerHome,signal,onPrepare}){
+  const pages=selection.length?selection:Array.from({length:pageCount??0},(_,index)=>index+1);
+  if(!pages.length||pages.length>8){
+    return {input:source,tabPages:[],notice:'TAB kan op maximaal acht gekozen pagina’s tegelijk apart worden gehouden. De volledige selectie is gelezen.'};
+  }
+  onPrepare();
+  try{
+    const raster=await rasterizePdf({bytes:new Uint8Array(bytes),pages,notationOnly:true,runtimeHome,popplerHome,signal});
+    if(!raster.bytes)return {input:source,tabPages:[],notice:'Er is geen TAB onder een notenbalk met voldoende zekerheid gevonden. De volledige bron is gelezen.'};
+    await fs.writeFile(target,raster.bytes,{signal});
+    return {input:target,tabPages:raster.tabPages,notice:''};
+  }catch{
+    signal.throwIfAborted();
+    return {input:source,tabPages:[],notice:'TAB kon niet apart worden gehouden. De volledige bron is gelezen.'};
+  }
+}
+
+module.exports={rasterizePdf,createPdfRasterizer,prepareNotationPdf};

@@ -10,6 +10,7 @@ import {spawn} from 'node:child_process';
 const require=createRequire(import.meta.url);
 const {rasterizePdf,createPdfRasterizer}=require('../desktop/pdf-raster.cjs');
 const {rasterDimensions,parsePgm,grayscaleImagePdf}=require('../desktop/pdf-raster-worker.cjs');
+const {notationOnlyImage}=require('../desktop/pdf-tab-suppression.cjs');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 let fixture;
 async function fixtureRuntime(){
@@ -64,6 +65,38 @@ test('P5 parsing keeps exact gray bytes including leading whitespace pixels and 
   assert.deepEqual([...parsePgm(bytes).gray],[10,13,32,255]);
   const crlf=Buffer.concat([Buffer.from('P5\r\n2 2\r\n255\r\n'),Buffer.from([0,1,2,3])]);assert.deepEqual([...parsePgm(crlf).gray],[0,1,2,3]);
   for(const text of ['P6\n2 2\n255\n1234','P5\n2 2\n1024\n1234','P5\n2 2\n255\n123','P5\n2 2\n255\n12345','P5\n5000 5000\n255\n1234'])assert.throws(()=>parsePgm(Buffer.from(text)));
+});
+
+test('only explicitly labelled TAB paired with notation is masked, without mutating its source pixels',()=>{
+  const width=1250,height=1300,gray=new Uint8Array(width*height).fill(255);
+  const ink=(left,right,top,bottom)=>{
+    for(let y=top;y<bottom;y++)gray.fill(0,y*width+left,y*width+right);
+  };
+  for(let line=0;line<5;line++)ink(40,1001,40+25*line,41+25*line);
+  for(let line=0;line<6;line++)ink(40,1001,280+25*line,281+25*line);
+  assert.equal(notationOnlyImage({width,height,gray}).gray,gray,'an unlabelled second staff remains');
+  ink(49,73,284,289);
+  ink(59,63,292,319);
+  ink(52,54,330,359);
+  ink(68,70,330,359);
+  ink(52,70,350,354);
+  ink(50,67,367,370);
+  ink(50,53,371,389);
+  const original=hash(gray),masked=notationOnlyImage({width,height,gray});
+  assert.equal(masked.suppressed.length,1);
+  assert.equal(hash(gray),original);
+  assert.equal(masked.gray[40*width+400],0);
+  assert.equal(masked.gray[280*width+400],255);
+  const tabByItself=gray.slice();
+  tabByItself.fill(255,0,200*width);
+  assert.equal(notationOnlyImage({width,height,gray:tabByItself}).gray,tabByItself);
+});
+
+test('TAB mode returns original page numbering without rewriting a PDF when no TAB can be confirmed',async()=>{
+  const {bytes}=textPdf(),before=hash(bytes);
+  const result=await fixtureRasterize({bytes,pages:[2],notationOnly:true});
+  assert.deepEqual(result,{bytes:null,sourcePages:[1,2,3],rasterizedPages:[],tabPages:[]});
+  assert.equal(hash(bytes),before);
 });
 
 test('hybrid worker copies all untouched page streams and rasterizes only the requested page',async()=>{

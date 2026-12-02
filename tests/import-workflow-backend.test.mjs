@@ -159,6 +159,7 @@ test('preview cache evicts older entries instead of retaining unlimited source f
 test('actual main recognition handlers emit prepare/recognize/recover/done only for the current job and clean up after cancel',async()=>{
  const {EventEmitter}=await import('node:events'),{pathToFileURL}=await import('node:url');
  const source=await fs.readFile(new URL('../desktop/main.cjs',import.meta.url),'utf8');
+ const audiverisSource=await fs.readFile(new URL('../desktop/audiveris-process.cjs',import.meta.url),'utf8');
  const desktop=path.resolve('desktop'),events=[],removed=[],children=[],handlers=new Map(),xml=Buffer.from('<score-partwise><part-list><score-part id="G"><part-name>Guitar</part-name></score-part></part-list><part id="G"><measure number="1"><attributes><divisions>1</divisions></attributes><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration></note></measure></part></score-partwise>'),timerBudgets=[],chordPages=[],rasterCalls=[];
  const titledMxl=Buffer.from(zipSync({'META-INF/container.xml':bytes('<container><rootfiles><rootfile full-path="score.musicxml"/></rootfiles></container>'),'score.musicxml':bytes(xml.toString().replace('<score-partwise>','<score-partwise><work><work-title>Actual OCR work title</work-title></work>'))}));
  const nativeBook=complete=>zipSync({'book.xml':bytes('<book><sheet number="1" invalid="true"><steps>LOAD BINARY</steps></sheet><sheet number="2"><steps>LOAD BINARY '+(complete?'PAGE':'LINKS')+'</steps>'+(complete?'<page id="1"/>':'')+'</sheet></book>')});
@@ -187,8 +188,11 @@ test('actual main recognition handlers emit prepare/recognize/recover/done only 
  const app={getPath:()=>path.resolve('test-results','backend-unit-profile'),setPath(){},enableSandbox(){},setAppUserModelId(){},whenReady:()=>chain,on(){},quit(){}};
  class BrowserWindow{constructor(){window=this;this.webContents={mainFrame:{url:pathToFileURL(path.resolve('dist/index.html')).href},isDestroyed:()=>false,send:(channel,value)=>events.push({channel,...value}),setWindowOpenHandler(){},on(){}};}on(){}once(){}loadFile(){return Promise.resolve();}}
  const electron={app,BrowserWindow,dialog:{},ipcMain:{handle:(name,fn)=>handlers.set(name,fn)},session:{defaultSession:{setPermissionRequestHandler(){},setPermissionCheckHandler(){},webRequest:{onBeforeRequest(){}},on(){}}},Menu:{setApplicationMenu(){}},shell:{}};
+ const audiveris={exports:{}};
+ vm.runInNewContext(audiverisSource,{module:audiveris,process:{env:{}},require:name=>name==='node:child_process'?{spawn}:require(name)});
  const context={__dirname:desktop,Buffer,Uint8Array,URL,AbortSignal,AbortController,setTimeout:(fn,ms)=>{timerBudgets.push(ms);return setTimeout(fn,ms);},clearTimeout,console,process:{argv:[],env:{},platform:process.platform},require:name=>{
   if(name==='electron')return electron;if(name==='node:fs/promises')return disk;if(name==='node:child_process')return {spawn};
+  if(name==='./audiveris-process.cjs')return audiveris.exports;
   if(name==='./pdf-info.cjs')return {createPdfInspector:()=>async()=>({pageCount:2})};
   if(name==='./pdf-chords.cjs')return {recoverPdfChords:async data=>{chordPages.push(data.selectedPages);return {parts:[],warnings:[]};}};
   if(name==='./pdf-raster.cjs')return {rasterizePdf:async data=>{rasterCalls.push(data);if(mode==='raster-wait')await new Promise((_,reject)=>data.signal.addEventListener('abort',()=>reject(data.signal.reason),{once:true}));return {bytes:bytes('%PDF-hybrid'),sourcePages:[1,2],rasterizedPages:[2]};}};

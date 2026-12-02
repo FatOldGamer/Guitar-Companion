@@ -8,7 +8,6 @@ const fs = require('node:fs/promises');
 const {COPYFILE_EXCL}=require('node:fs').constants;
 const path = require('node:path');
 const os = require('node:os');
-const { spawn } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
 const { setTimeout:delay } = require('node:timers/promises');
 const { fileURLToPath, pathToFileURL } = require('node:url');
@@ -233,7 +232,7 @@ function omrHome() {
   return __dirname.includes('.asar') ? path.resolve(__dirname, '../../audiveris') : path.resolve(__dirname, '../.local/audiveris/Audiveris');
 }
 
-async function recognize({ name, bytes: value, pages }) {
+async function recognize({ name, bytes: value, pages, notationOnly }) {
   if (recognition) throw new Error('Er loopt al een herkenning.');
   const extension = path.extname(name).toLowerCase(), isPdf=extension==='.pdf';
   const bytes = fileBytes(value,isPdf?MAX_PDF_BYTES:limit);
@@ -271,32 +270,24 @@ async function recognize({ name, bytes: value, pages }) {
     await Promise.all([fs.mkdir(output), fs.mkdir(profile), fs.writeFile(source, bytes,{signal:job.controller.signal})]);
     job.controller.signal.throwIfAborted();
     let tail = '', partial = false,rasterRetryNeeded=false;
-    async function runAudiveris(input,selected,target){
-      job.controller.signal.throwIfAborted();
-      const args=['-batch','-export',...(selected.length?['-sheets',...selected.map(String)]:[]),'-output',target,'--',input];
-      try{
-      await new Promise((resolve, reject) => {
-        const heap=workload<=12?1536:Math.min(3072,1536+64*Math.ceil((workload-12)/8));
-        const env = { ...process.env, APPDATA: profile, LOCALAPPDATA: profile, TESSDATA_PREFIX: path.join(home, 'tessdata'), OMP_THREAD_LIMIT: '2', _JAVA_OPTIONS: `-XX:ActiveProcessorCount=2 -Xmx${heap}m -Duser.home="${profile}"` };
-        job.child = spawn(executable, args, { cwd: directory, env, windowsHide: true, signal: job.controller.signal });
-        const capture = chunk => {
-          const message = tail + chunk.toString();
-          partial ||= /no correct rhythm|error visiting measure|unresolved rhythm|Voice\{[^}\r\n]*excess:[^}\r\n]*\}\s+too long/i.test(message);
-          rasterRetryNeeded ||= /Measure\.purgeVoices|org\.audiveris\.omr\.sheet\.rhythm\.PageRhythm|\bMetronomeInter\.getNoteGlyph\b/.test(message);
-          tail = message.slice(-3200);
-          job.progress.readLog(chunk.toString());
-        };
-        job.child.stdout.on('data', capture);
-        job.child.stderr.on('data', capture);
-        let processError;
-        job.child.once('error', error => { processError = error; });
-        job.child.once('close', () => processError ? reject(processError) : resolve());
-      });
-      }catch(error){throw job.controller.signal.reason??error;}
-      job.controller.signal.throwIfAborted();
-    }
+    const audiveris=require('./audiveris-process.cjs');
+    const capture=chunk=>{
+      const message=tail+chunk.toString();
+      partial||=/no correct rhythm|error visiting measure|unresolved rhythm|Voice\{[^}\r\n]*excess:[^}\r\n]*\}\s+too long/i.test(message);
+      rasterRetryNeeded||=/Measure\.purgeVoices|org\.audiveris\.omr\.sheet\.rhythm\.PageRhythm|\bMetronomeInter\.getNoteGlyph\b/.test(message);
+      tail=message.slice(-3200);
+      job.progress.readLog(chunk.toString());
+    };
+    const runAudiveris=(input,selected,target)=>audiveris.runAudiveris({job,input,selected,target,workload,home,profile,directory,executable,capture});
+    const rasterSettings={
+      runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined,
+      popplerHome:app.isPackaged?path.join(process.resourcesPath,'poppler'):path.resolve(__dirname,'../.local/poppler'),signal:job.controller.signal};
+    let {input:recognitionInput,tabPages,notice:tabNotice}=isPdf&&notationOnly
+      ? await require('./pdf-raster.cjs').prepareNotationPdf({source,target:path.join(directory,'score-notation.pdf'),bytes,selection,pageCount:sourcePageCount,...rasterSettings,
+        onPrepare:()=>job.progress.update('prepare','De gekozen pagina’s worden op TAB onder notenbalken gecontroleerd.')})
+      : {input:source,tabPages:[],notice:''};
     job.progress.update('recognize','Audiveris herkent de gekozen bronpagina’s. Dit gebeurt lokaal.', {pageCount:sourcePageCount??1});
-    await runAudiveris(source,selection,output);
+    await runAudiveris(recognitionInput,selection,output);
     job.controller.signal.throwIfAborted();
     const recognizedFiles = [],recognizedBooks=[];
     async function collectMusic(folder) {
@@ -326,14 +317,21 @@ async function recognize({ name, bytes: value, pages }) {
       }
     }
     await exportCompletedBook(output);
+    if(tabPages.length&&(!recognizedFiles.length||recoveryPlan)){
+      const originalOutput=path.join(directory,'original-result');
+      await fs.mkdir(originalOutput);
+      tail='';partial=false;rasterRetryNeeded=false;tabPages=[];
+      tabNotice='Met TAB apart hield de herkenning geen volledige partituur over. De volledige bron is opnieuw gelezen.';
+      job.progress.update('recover','De herkenner leest de oorspronkelijke pagina’s opnieuw, inclusief TAB.');
+      await runAudiveris(source,selection,originalOutput);
+      await exportCompletedBook(originalOutput);
+    }
     // Retry the upstream rhythm or metronome OCR failure once. Only incomplete
     // pages are rasterized, leaving other pages and the selection unchanged.
     if(!recognizedFiles.length&&extension==='.pdf'&&rasterRetryNeeded&&incompletePages.length){
       job.progress.update('recover',`Bronpagina’s ${incompletePages.join(', ')} worden lokaal als verliesloze scan opnieuw gelezen. De overige bronpagina’s blijven gelijk.`);
       const {rasterizePdf}=require('./pdf-raster.cjs');
-      const raster=await rasterizePdf({bytes:new Uint8Array(bytes),pages:incompletePages,
-        runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined,
-        popplerHome:app.isPackaged?path.join(process.resourcesPath,'poppler'):path.resolve(__dirname,'../.local/poppler'),signal:job.controller.signal});
+      const raster=await rasterizePdf({...rasterSettings,bytes:new Uint8Array(bytes),pages:incompletePages});
       job.controller.signal.throwIfAborted();
       const hybrid=path.join(directory,'retry.pdf'),retryOutput=path.join(directory,'retry-result');
       await Promise.all([fs.writeFile(hybrid,fileBytes(raster.bytes,MAX_PDF_BYTES),{signal:job.controller.signal}),fs.mkdir(retryOutput)]);
@@ -349,6 +347,8 @@ async function recognize({ name, bytes: value, pages }) {
     if (!result) throw new Error(`Audiveris vond geen bewerkbare partituur. ${tail.trim().split(/\r?\n/).slice(-3).join(' ').slice(-400)}`);
     let pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions, sourcePages;
     const warnings = partial ? ['Audiveris meldde een probleem met het ritme. Gebruik dit blad als concept en vergelijk de maten met de scan.'] : [];
+    if(tabNotice)warnings.push(tabNotice);
+    if(tabPages.length)warnings.push(`TAB is voor de notenherkenning apart gehouden op bronpagina’s ${tabPages.map(row=>row.page).join(', ')}. De originele PDF bevat nog alle TAB.`);
     if(rasterizedPages.length)warnings.push(`Bronpagina’s ${rasterizedPages.join(', ')} zijn na een herkenningsfout opnieuw gelezen via een verliesloze lokale scan. De oorspronkelijke PDF is ongewijzigd. Dit blijft een herkenningsconcept: controleer de noten en ritmen aan de bron.`);
     if(recoveryPlan)warnings.push(`Bronpagina’s ${recoveryPlan.skippedPages.join(', ')} zijn door de herkenner als ongeldig gemarkeerd en niet overgenomen. De overige herkende pagina’s zijn behouden. Vergelijk deze selectie met de oorspronkelijke PDF.`);
     if (recognizedFiles.length > 1) warnings.push(`De herkenner vond ${recognizedFiles.length} afzonderlijke partituren. Deze import opent het eerste deel. Kies de pagina’s van een volgend deel om het apart te openen.`);
@@ -382,6 +382,7 @@ async function recognize({ name, bytes: value, pages }) {
     job.controller.signal.throwIfAborted();
     outcome='completed';
     return { name: path.parse(name).name+path.extname(result), bytes: resultBytes, recognition:{ partial:partial||Boolean(recoveryPlan)||Boolean(rasterizedPages.length),jobId:job.progress.jobId,
+      ...(tabPages.length?{tabPages}:{}),
       ...(sourcePages?.length?{sourcePages}:{}),
       ...(rasterizedPages.length?{rasterized:true,rasterizedPages,...(!recoveryPlan?{sourcePages:pages.length?[...new Set(pages)].sort((a,b)=>a-b):rasterSourcePages}:{})}:{}),
       ...(recoveryPlan?{recovered:true,sourcePages:recoveryPlan.sourcePages,skippedPages:recoveryPlan.skippedPages}:{}) },
@@ -412,7 +413,7 @@ function start() {
   local.on('will-download', event => event.preventDefault());
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({ width: 1440, height: 960, minWidth: 780, minHeight: 620, show: false,
-    title: `Guitarist Companion ${publicVersion}`, backgroundColor: '#171919', icon: path.join(__dirname, '../assets/mark.png'),
+    title: `Guitarist Companion ${publicVersion}`, backgroundColor: '#152338', icon: path.join(__dirname, '../assets/mark.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), sandbox: true, contextIsolation: true, nodeIntegration: false, webSecurity: true, spellcheck: false, backgroundThrottling:false, offscreen:testMode&&!visibleToolTest },
   });
   win.webContents.setWindowOpenHandler(({ url }) => {

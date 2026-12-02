@@ -194,7 +194,7 @@ for(const sample of input.cases){
       assert.equal(sha256(pdfBytes),historical.sourceSha256);
       result.historicalSourceAlignment=historicalBaby(unverified,historical,text);
     }
-    if(['amazing-grace','amazing-grace-tab-gescheiden'].includes(sample.id)){
+    if(['amazing-grace','amazing-grace-tab-gescheiden','amazing-separate-tab'].includes(sample.id)){
       const labels=sample.id==='amazing-grace'?[1,2,3,6,7,8,11,12,13,16,17,18,21]:[1,2,3,4,5,6,7,8,9,10,11,12,13];
       result.printedSourceAlignment=amazingGrace(imported,labels);
     }

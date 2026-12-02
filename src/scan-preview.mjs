@@ -112,6 +112,8 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
         <div class="scan-thumbnails" data-scan-thumbnails></div>
         <label class="field scan-range-field"><span>Paginabereik</span><input name="pages" type="text" value="" placeholder="Alle pagina’s" aria-describedby="scan-pages-help" autocomplete="off" disabled></label>
         <p id="scan-pages-help" class="hint">Vink pagina’s aan of typ bijvoorbeeld 1–3, 5.</p>
+        <label class="scan-notation-only"><input name="notationOnly" type="checkbox" aria-describedby="scan-tab-help" disabled> TAB apart houden bij herkenning</label>
+        <p id="scan-tab-help" class="hint" hidden></p>
         <details class="scan-metadata"><summary>Bestandsinfo</summary><dl><dt>Titel</dt><dd data-scan-title>Wordt gelezen…</dd><dt>Auteur</dt><dd data-scan-author>Wordt gelezen…</dd><dt>Pagina’s</dt><dd data-scan-count>…</dd></dl></details>
       </aside>
     </div>
@@ -120,7 +122,8 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   document.body.append(modal);modal.showModal();
   const form=modal.querySelector('form'),status=modal.querySelector('[data-scan-status]'),canvas=modal.querySelector('canvas');
   const jump=modal.querySelector('[data-scan-page]'),previous=modal.querySelector('[data-scan-previous]'),next=modal.querySelector('[data-scan-next]');
-  const pages=form.elements.pages,confirm=form.querySelector('[value="scan"]'),loading=modal.querySelector('[data-scan-loading]');
+  const {pages,notationOnly}=form.elements,tabHelp=modal.querySelector('#scan-tab-help');
+  const confirm=form.querySelector('[value="scan"]'),loading=modal.querySelector('[data-scan-loading]');
   const selectionStatus=modal.querySelector('[data-scan-selection]'),thumbnails=modal.querySelector('[data-scan-thumbnails]');
   const groupNav=modal.querySelector('[data-scan-thumbnails-nav]'),groupPrev=modal.querySelector('[data-scan-thumbnails-prev]'),groupNext=modal.querySelector('[data-scan-thumbnails-next]');
   const selectAll=modal.querySelector('[data-scan-select-all]'),selectNone=modal.querySelector('[data-scan-select-none]');
@@ -139,6 +142,11 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   const showSelection=()=>{
     const count=selected.size;
     confirm.disabled=!ready||emptySelection;
+    notationOnly.disabled=count>8||!count;
+    if(notationOnly.disabled)notationOnly.checked=false;
+    tabHelp.hidden=!notationOnly.checked&&count<=8;
+    tabHelp.textContent=count>8?'Selecteer maximaal acht pagina’s om TAB apart te houden.':
+      'Alleen herkenbare TAB onder een notenbalk wordt overgeslagen. In de originele PDF blijft de TAB staan.';
     const text=count===pdf.numPages?`Alle ${count} pagina’s geselecteerd`:count===0?'Kies minstens één pagina':`${count} van ${pdf.numPages} geselecteerd`;
     selectionStatus.textContent=selectionError||(count>=40?`${text}. Een groot bereik kan lang duren.`:text);
     for(const box of thumbnails.querySelectorAll('[data-scan-checked]'))box.checked=selected.has(Number(box.dataset.scanChecked));
@@ -232,6 +240,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
     catch(error){selectionError=error.message;}
     showSelection();
   });
+  notationOnly.addEventListener('change',showSelection);
   pages.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(ready)form.requestSubmit(confirm);}});
   modal.querySelector('[data-scan-close]').addEventListener('click',()=>modal.close('cancel'));
   form.addEventListener('submit',event=>{
@@ -247,7 +256,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   modal.addEventListener('close',()=>{
     closed=true;++sequence;++thumbnailTicket;controller.abort();renderTask?.cancel();thumbnailTask?.cancel();void destroy(pdf);
     void Promise.resolve(cancelPdfLayout?.()).catch(()=>{});
-    const answer=modal.returnValue==='scan'?{pages:pages.value.trim()}:null;
+    const answer=modal.returnValue==='scan'?{pages:pages.value.trim(),...(notationOnly.checked?{notationOnly:true}:{})}:null;
     canvas.width=canvas.height=1;modal.remove();resolveResult(answer);
   },{once:true});
   void(async()=>{

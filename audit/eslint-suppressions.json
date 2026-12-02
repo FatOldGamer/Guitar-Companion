@@ -29,7 +29,7 @@
   },
   "desktop/pdf-raster.cjs": {
     "complexity": {
-      "count": 2
+      "count": 1
     }
   },
   "desktop/public-requests.cjs": {

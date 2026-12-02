@@ -104,7 +104,7 @@ function inspectPdf(value) {
 /** @param {unknown} value */
 function recognize(value) {
   const error = 'Kies een geldige PDF, PNG, JPG of TIFF.';
-  const { name, bytes: data, pages = [] } = record(value, error);
+  const { name, bytes: data, pages = [], notationOnly } = record(value, error);
   const validPages = array(pages, 'Kies geldige paginanummers.');
   if (validPages.length > MAX_PDF_PAGES) throw Error('Kies geldige paginanummers.');
   return {
@@ -116,6 +116,7 @@ function recognize(value) {
       }
       return page;
     }),
+    ...(notationOnly === undefined ? {} : { notationOnly: boolean(notationOnly, error) }),
   };
 }
 

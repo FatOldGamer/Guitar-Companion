@@ -46,7 +46,12 @@ async function chooseScan(services, file, initialPages = '') {
       cancelPdfLayout: () => api.cancelPdfLayout?.(),
       initialPages,
     });
-    return result ? { recognize: (data) => api.recognize(data), pages: result.pages } : null;
+    return result
+      ? {
+          recognize: (data) => api.recognize(result.notationOnly ? { ...data, notationOnly: true } : data),
+          pages: result.pages,
+        }
+      : null;
   }
   const decision = await dialog({
     title: 'Een partituur herkennen',
