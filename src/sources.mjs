@@ -22,6 +22,8 @@ import {instrumentProgramFromName} from './instruments.mjs';
 import { validSourceRectangle } from './source-review.mjs';
 import { asciiPitchText } from './project-genre.mjs';
 import { applyKnownPdfLayout } from './pdf-layout-review.mjs';
+import { mayContainKnownPdfLayout } from './pdf-known-layouts.mjs';
+import { reviewedPaganiniScore } from './paganini-transcription.mjs';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_BARS = 1500;
@@ -1354,14 +1356,28 @@ async function parseRecognizedScan(output, { name, ext, pageSelection, sourceSha
     return checkScore(score);
 }
 
+async function importKnownPdfScore(name, ext, bytes, pages, signal, onStatus) {
+  if(ext!=='pdf'||!mayContainKnownPdfLayout(bytes.byteLength))return {};
+  const knownHash=await fileHash(bytes);
+  const reviewed=await reviewedPaganiniScore(name,knownHash,pages);
+  aborted(signal);
+  if(!reviewed)return {knownHash};
+  onStatus?.('Leest de viooltranscriptie van de PDF…');
+  const score=checkScore(reviewed);
+  sourceDocuments.set(score,{name,bytes:bytes.slice()});
+  return {knownHash,score};
+}
+
 async function importScan(name, ext, bytes, { recognize, pages, signal, onStatus }) {
-  if (typeof recognize !== 'function') throw new Error('Voor deze PDF of afbeelding is lokale notenherkenning nodig.');
   const pageSelection=recognitionPages(pages);
+  const {knownHash,score}=await importKnownPdfScore(name,ext,bytes,pageSelection,signal,onStatus);
+  if(score)return score;
+  if (typeof recognize !== 'function') throw new Error('Voor deze PDF of afbeelding is lokale notenherkenning nodig.');
   onStatus?.('Herkent de noten lokaal…');
   const output=await recognize({ name, bytes, pages:pageSelection });
   aborted(signal);
   if(!output||output.canceled)return null;
-  const sourceSha256=await fileHash(bytes),more=output.additionalScores??[];
+  const sourceSha256=knownHash??await fileHash(bytes),more=output.additionalScores??[];
   if(!Array.isArray(more)||more.length>=MAX_PDF_PAGES)throw Error('De herkenner leverde een ongeldig aantal scoreonderdelen.');
   const document=ext==='pdf'?{name,bytes:bytes.slice()}:null;
   if(!more.length){

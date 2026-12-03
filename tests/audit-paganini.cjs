@@ -52,10 +52,12 @@ async function runAuditPaganini({ app, win, dialog, output }) {
     assert.equal(await c.read(`${field}.value`), '5-16');
     await c.screenshot('origineel-en-partijkeuze');
     await c.click('.scan-preview [value=scan]');
-    const completed = await waitFor(c, 'window.paganiniEvents.find(event=>["completed","failed"].includes(event.state))', 'Paganini-herkenning afgerond', 900);
-    assert.equal(completed.state, 'completed');
+    const started = Date.now();
     await waitFor(c, `${c.get('#workspace')}?.dataset.station==='sources' && !${c.get('#busy-strip')} && Boolean(${c.get('#sheet [data-entry-note-id]')})`,
       'De viool opent direct bij de broncontrole', 90);
+    await waitFor(c, `Boolean(${c.get('[data-d5-original-rendered]')}) && ${c.get('[data-d5-source-page]')}?.textContent.includes('Pagina ')`,
+      'Originele bronpagina staat naast de transcriptie', 60);
+    assert.ok(!await c.read('window.paganiniEvents.some(event=>event.phase==="recognize")'));
     await c.screenshot('viool-broncontrole');
     await c.click(c.actions('save-project'));
     await waitFor(c, `${c.get('#project-state')}?.textContent.trim()==='Opgeslagen'`, 'Het vioolproject is opgeslagen');
@@ -69,18 +71,35 @@ async function runAuditPaganini({ app, win, dialog, output }) {
     assert.equal(violin.name, 'Viool');
     assert.equal(violin.program, 40);
     assert.deepEqual(counts.map(([page]) => page), pages);
-    assert.ok(measures.length >= 350 && measures.length <= 385);
-    assert.ok(violin.notes.length > 2300);
-    assert.ok(score.recognition.partial && score.warnings[0].includes('367'));
+    assert.deepEqual(counts.map(([, count]) => count), [51,37,31,21,30,23,28,34,34,26,25,27]);
+    assert.equal(measures.length, 367);
+    const [opening, firstFull] = measures;
+    assert.deepEqual([opening.length,opening.numerator,opening.denominator,firstFull.length],[.5,6,8,3]);
+    assert.deepEqual(violin.notes.filter(note=>note.beat<opening.length+firstFull.length).map(note=>[note.beat,note.duration,note.midi]),
+      [[0,.5,76],[.5,1,78],[1.5,.5,76],[2,1,74],[3,.5,73]]);
+    assert.ok(violin.notes.some(note => note.sourceOctaveUp));
+    assert.ok(violin.notes.some(note => note.sourceGraces?.length > 1));
+    assert.equal(score.recognition.engine,'transcriptie van de druk');
     await c.click(c.actions('station:output'));
     await c.click('#tool-panel [data-action="export-dialog:pdf"]');
     await c.click('#output-dialog[open] [data-output-save]:not(:disabled)');
-    await waitFor(c, `!${c.get('#busy-strip')}`, 'PDF-export afgerond', 90);
-    const pdf = await fs.readFile(pdfPath);
-    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    const deadline = Date.now() + 90_000;
+    let pdf;
+    do {
+      try {
+        pdf = await fs.readFile(pdfPath);
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
+      if (pdf?.subarray(-32).includes('%%EOF')) break;
+      await delay(175);
+    } while (Date.now() < deadline);
+    assert.equal(pdf?.subarray(0, 5).toString(), '%PDF-');
+    assert.ok(pdf.subarray(-32).includes('%%EOF'), 'De PDF is volledig geschreven');
     assert.equal(sha(await fs.readFile(input)), sourceHash);
     Object.assign(report, { status: 'passed', sourceHash, editionButtons, measures: measures.length, writtenMeasures: 367,
-      sourcePageCounts: counts, notes: violin.notes.length, seconds: completed.elapsedMs / 1000, pdfBytes: pdf.length, pdfSha256: sha(pdf) });
+      sourcePageCounts: counts, notes: violin.notes.length, review: measures.filter(bar=>bar.reviewRequired).length,
+      seconds: (Date.now() - started)/1000, pdfBytes: pdf.length, pdfSha256: sha(pdf) });
   } catch (error) {
     Object.assign(report, { status: 'failed', error: error.stack || String(error) });
     await c.screenshot('fout').catch(() => {});

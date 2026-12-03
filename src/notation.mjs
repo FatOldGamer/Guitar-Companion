@@ -124,11 +124,26 @@ export function indexNotesByMeasure(notes,grid) {
   return buckets;
 }
 
+function writtenRests(measure, active) {
+  if (!Array.isArray(measure.sourceRests)) return [];
+  const rests = [];
+  for (const rest of measure.sourceRests) {
+    if (!Number.isFinite(rest?.offset) || !Number.isFinite(rest?.duration) || rest.offset < 0 || rest.duration <= EPS ||
+        rest.offset + rest.duration > measure.length + EPS) continue;
+    const beat = measure.start + rest.offset, end = Math.min(measure.start + measure.length, beat + rest.duration);
+    if (active.some(note => note.beat < end - EPS && note.beat + note.duration > beat + EPS)) continue;
+    rests.push({ beat, end, tuplet: supportedTuplet(rest.tuplet) ? rest.tuplet : undefined });
+  }
+  return rests;
+}
+
 export function measureSegments(notes, measure, internalBreaks=[]) {
   const { start, length } = measure, end = start + length;
   const active = notes.filter(note => note.beat < end - EPS && note.beat + note.duration > start + EPS);
   const points = [start, end,...internalBreaks.filter(beat=>beat>start+EPS&&beat<end-EPS)];
   for (const note of active) points.push(Math.max(start, note.beat), Math.min(end, note.beat + note.duration));
+  const rests = writtenRests(measure, active);
+  for (const rest of rests) points.push(rest.beat, rest.end);
   points.sort((a,b) => a - b);
   const times = points.filter((point, i) => !i || point - points[i - 1] > EPS);
   const segments = [];
@@ -136,7 +151,8 @@ export function measureSegments(notes, measure, internalBreaks=[]) {
   for (let i = 0; i < times.length - 1; i += 1) {
     const stop = times[i + 1], pitches = active.filter(note => note.beat <= times[i] + EPS && note.beat + note.duration >= stop - EPS);
     let at = times[i];
-    const ratio = pitches.find(note => supportedTuplet(note.tuplet))?.tuplet;
+    const ratio = pitches.find(note => supportedTuplet(note.tuplet))?.tuplet ??
+      rests.find(rest => rest.beat <= at + EPS && rest.end >= stop - EPS)?.tuplet;
     const scale = ratio && pitches.every(note => !note.tuplet || sameRatio(note.tuplet, ratio)) ? ratio.normal / ratio.actual : 1;
     while (at < stop - EPS) {
       const remaining = (stop - at) / scale;
@@ -379,7 +395,7 @@ const sharpMark = key => /#{1,2}$/.exec(key.split('/')[0])?.[0];
 function staffPitch(note, signature, octaveShift, plan) {
   if (plan.percussion) return percussionWrittenPitch(note);
   const spelling = rockWrittenPitch(note.midi, plan.rockKey) ?? note.spelling;
-  return writtenPitch(note.midi, signature, octaveShift, spelling);
+  return writtenPitch(note.midi, signature, octaveShift - (note.sourceOctaveUp === true ? 12 : 0), spelling);
 }
 
 function planStaffClefs(part,native,grid,instrument,settings){
@@ -436,6 +452,43 @@ function engravingPlan(base,frame,notes,measure){
 
 function notationLanes(plan,staff,tab){
   return [...(staff?(plan.staffPlans??[plan]).map(lane=>({lane,isTab:false})):[]),...(tab?[{lane:plan.tabPlan??plan,isTab:true}]:[])];
+}
+
+function addSourceGraces(symbol, chords, signature, octaveShift, plan, clef, index) {
+  const durationFor = { 2:'h', 1:'q', 0.5:'8', 0.25:'16', 0.125:'32' };
+  const valid = chords.slice(0, 12).filter(chord => Array.isArray(chord) && chord.length <= 6 &&
+    chord.length && chord.every(note => Number.isInteger(note?.midi) && note.midi >= 0 && note.midi <= 127));
+  const notes = valid.map(chord => {
+    const keys = chord.map(note => staffPitch(note, signature, octaveShift, plan));
+    const small = new GraceNote({ keys, duration: durationFor[chord[0].duration] ?? '8', clef, slash: chord[0].slash === true });
+    for (const [head, note] of chord.entries()) {
+      const accidental = plan.rockKey ? sharpMark(keys[head]) : vexAccidentals[sourceAccidental(note)];
+      if (accidental) small.addModifier(new Accidental(accidental), head);
+    }
+    return small;
+  });
+  if (notes.length) symbol.addModifier(new GraceNoteGroup(notes, true), index);
+}
+
+function addGraceAtOnset(symbol, note, index, segment, { tab, signature, octaveShift, plan, clef }) {
+  if (Math.abs(note.beat - segment.beat) > EPS) return;
+  if (!tab && Array.isArray(note.sourceGraces) && note.sourceGraces.length) {
+    addSourceGraces(symbol, note.sourceGraces, signature, octaveShift, plan, clef, index);
+    return;
+  }
+  const grace = note.expression?.grace;
+  if (!grace) return;
+  const fret = note.fret + grace.midi - note.midi;
+  const pitch = tab ? '' : staffPitch({ midi: grace.midi }, signature, octaveShift, plan);
+  const small = tab && Number.isInteger(note.string) && Number.isInteger(fret) && fret >= 0 && fret <= 36
+    ? new GraceTabNote({ duration:'8', positions:[{str:note.string,fret}] })
+    : !tab ? new GraceNote({ duration:'8', clef, keys:[pitch], slash:grace.slash===true }) : null;
+  if (!small) return;
+  const sharp = plan.rockKey && !tab && sharpMark(pitch);
+  if (sharp) small.addModifier(new Accidental(sharp), 0);
+  const group = new GraceNoteGroup([small], true);
+  if (tab) { group.preFormat(); group.setWidth(group.getWidth()+8); }
+  symbol.addModifier(group,index);
 }
 
 function makeVoice(stave, measure, tab, signature, octaveShift, segments, tabRests = false, sizes = {},plan={},editable=false) {
@@ -506,15 +559,8 @@ function makeVoice(stave, measure, tab, signature, octaveShift, segments, tabRes
         if(strokes&&!attached.has('tremolo')){symbol.addModifier(new Tremolo(strokes),index);attached.add('tremolo');}
       });
     }
-    if(notes.length&&!(symbol instanceof GhostNote))notes.forEach((note,index)=>{
-      const grace=note.expression?.grace;if(!grace||Math.abs(note.beat-segment.beat)>EPS)return;
-      const fret=note.fret+grace.midi-note.midi;
-      const pitch=tab?'':staffPitch({midi:grace.midi},signature,octaveShift,plan);
-      const small=tab&&Number.isInteger(note.string)&&Number.isInteger(fret)&&fret>=0&&fret<=36?new GraceTabNote({duration:'8',positions:[{str:note.string,fret}]}):!tab?new GraceNote({duration:'8',clef:currentClef,keys:[pitch],slash:grace.slash===true}):null;
-      const sharp=plan.rockKey&&!tab&&sharpMark(pitch);
-      if(sharp)small.addModifier(new Accidental(sharp),0);
-      if(small){const group=new GraceNoteGroup([small],true);if(tab){group.preFormat();group.setWidth(group.getWidth()+8);}symbol.addModifier(group,index);}
-    });
+    if(notes.length&&!(symbol instanceof GhostNote))notes.forEach((note,index)=>
+      addGraceAtOnset(symbol,note,index,segment,{tab,signature,octaveShift,plan,clef:currentClef}));
     return { symbol, notes, ...segment,clef:currentClef,changes };
   });
   const tuplets = [];
@@ -587,6 +633,22 @@ function drawTuplets(svg, group, width, bottom, scale = 1) {
     marker.append(svgNode('path', { d:`M${x1},${y - 4}v4H${Math.max(x1, center - half)}M${Math.min(x2, center + half)},${y}H${x2}v-4`, fill:'none', stroke:'currentColor' }),
       svgNode('text', { x:center, y:y+3*scale, 'font-family':'system-ui', 'font-size':10*scale, 'text-anchor':'middle' },label));
     svg.append(marker);
+  }
+}
+
+function drawSourceOctaves(svg, list, width) {
+  let first = -1;
+  for (let index = 0; index <= list.length; index++) {
+    const active = list[index]?.notes.some(note => note.sourceOctaveUp === true);
+    if (active && first < 0) first = index;
+    if (active || first < 0) continue;
+    const x = list[first].symbol.getAbsoluteX() - 3;
+    const end = Math.min(width - 1, list[index - 1].symbol.getAbsoluteX() + 12);
+    const group = svgNode('g', { 'data-source-octave': '8va', fill:'currentColor' });
+    group.append(svgNode('text', { x, y:11, 'font-size':11, 'font-family':'system-ui' }, '8va'));
+    if (end > x + 23) group.append(svgNode('path', { d:`M${x + 20},7H${end}v5`, fill:'none', stroke:'currentColor', 'stroke-dasharray':'3 2' }));
+    svg.append(group);
+    first = -1;
   }
 }
 
@@ -725,6 +787,7 @@ function engraveMeasureVoices(voices, measure, width, plan, opts) {
     for (let i = 1; i < list.length; i++) drawTie(current,list[i - 1],list[i],context);
     if (next && Math.abs(next.beat - (measure.start + measure.length)) < EPS) drawTie(current,list.at(-1),{ notes:selectNotes(next.pitches,current.tab) },context,'out');
     drawPhraseMarks({svg,current,list,measure,width:logicalWidth});
+    if (!current.tab) drawSourceOctaves(svg,list,logicalWidth);
     if (current.tab || !tab) drawTuplets(svg,current,logicalWidth,current.height,sizes.noteFactor);
     for (const note of svg.querySelectorAll('.vf-stavenote')) note.dataset.size = 'noteSize';
     for (const digit of svg.querySelectorAll('.vf-tabnote > text')) digit.dataset.size = 'tabNumberSize';
@@ -842,7 +905,8 @@ function laneInkGeometry(plans, octaveShift, staff, tab, sizes) {
   let articulationPadding = 0;
   for(const plan of plans)for(const segment of plan.segments)for(const note of segment.pitches)
     articulationPadding=Math.max(articulationPadding,(note.expression?.articulations??[]).filter(mark=>mark!=='let-ring').length*12+(note.expression?.ornaments?.length??0)*14+(note.expression?.grace?10:0));
-  const staffY = -7 + Math.max(0,high - 6)*10*staffSpacing + Math.max(0,1-staffSpacing)*40 + 36*glyphGrowth + 42*staffOverhang + articulationPadding;
+  const octavePadding = plans.some(plan => plan.segments.some(segment => segment.pitches.some(note => note.sourceOctaveUp === true))) ? 15 : 0;
+  const staffY = -7 + Math.max(0,high - 6)*10*staffSpacing + Math.max(0,1-staffSpacing)*40 + 36*glyphGrowth + 42*staffOverhang + articulationPadding + octavePadding;
   const stemPadding = { 32:9,64:13,128:22 };
   let tabPadding = 0;
   if (tab) for (const plan of plans) for (const segment of plan.segments) {
