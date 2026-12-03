@@ -70,6 +70,7 @@
   .scan-preview .scan-notation-only input{width:auto;min-height:0;margin:0}
   .scan-page-actions,.scan-thumbnails-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-4);margin:0 0 var(--space-8)}
   .scan-preview .scan-page-actions .button,.scan-preview .scan-thumbnails-navigation .button{min-height:30px;padding:var(--space-4) var(--space-8);font-size:var(--type-12)}
+  .scan-preview [data-scan-part][aria-pressed="true"]{color:var(--ui-colour-selection-ink);border-color:var(--ui-colour-selection-outline);background:var(--ui-colour-accent-tint)}
   .scan-thumbnails-navigation{justify-content:space-between;font-size:var(--type-12);font-variant-numeric:tabular-nums}
   .scan-thumbnails{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:var(--space-4);max-height:min(53dvh,430px);overflow:auto;padding:var(--space-4)}
   .scan-thumbnail{overflow:hidden;min-width:0;border:1px solid var(--ui-colour-border-231);border-radius:var(--radius-4);background:var(--sheet-white)}

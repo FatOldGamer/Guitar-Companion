@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini')]
     [string[]] $Case,
     [string] $ColourPlan,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
@@ -154,6 +154,7 @@ $routes = @{
     'd36-ui' = @{ arguments = @('--accept-audit-d34-palette','--d36-painted-contrast','--d36-require-readable'); reports = @('d34-kleurmeting.json','d36-werkelijk-contrast.json','d36-bereikbaarheid.json') }
     'd37-pdf' = @{ arguments = @('--accept-audit-d37-pdf'); reports = @('audit-d37-pdf.json') }
     'd37-debussy' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('audit-debussy-preview.json') }
+    'paganini' = @{ arguments = @('--accept-audit-paganini'); reports = @('audit-paganini.json') }
 }
 
 if ($ColourPlan) {
@@ -177,6 +178,7 @@ $versions = @{
     'Guitarist-Companion-0.6d.15-Portable.exe' = @('0.6d.15','0.6.0-d.15')
     'Guitarist-Companion-0.6d.16-Portable.exe' = @('0.6d.16','0.6.0-d.16')
     'Guitarist-Companion-0.6d.17-Portable.exe' = @('0.6d.17','0.6.0-d.17')
+    'Guitarist-Companion-0.6d.18-Portable.exe' = @('0.6d.18','0.6.0-d.18')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
@@ -189,7 +191,7 @@ if (!$Case) {
 }
 if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.style.arguments += '--d31-fixed-viewport' }
 if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.'d32-chords'.arguments += '--d36-locks' }
-if ($versions[0] -eq '0.6d.17') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
+if ($versions[0] -in '0.6d.17','0.6d.18') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'
@@ -211,6 +213,10 @@ if ($Case -contains 'd35-tab') {
 if ($Case -contains 'd37-debussy') {
     if (!$env:GC_D37_DEBUSSY_PDF -or !(Test-Path -LiteralPath $env:GC_D37_DEBUSSY_PDF -PathType Leaf)) { throw 'De Debussy-proef vereist de originele PDF.' }
     $routes.'d37-debussy'.arguments += "--d35-pdf-debussy=$((Resolve-Path -LiteralPath $env:GC_D37_DEBUSSY_PDF).ProviderPath)"
+}
+if ($Case -contains 'paganini') {
+    if (!$env:GC_PAGANINI_PDF -or !(Test-Path -LiteralPath $env:GC_PAGANINI_PDF -PathType Leaf)) { throw 'De Paganini-proef vereist de originele PDF.' }
+    $routes.paganini.arguments += "--paganini-pdf=$((Resolve-Path -LiteralPath $env:GC_PAGANINI_PDF).ProviderPath)"
 }
 if (!$Checksums) { $Checksums = Join-Path $portableDirectory 'SHA256SUMS.txt' }
 $checksumsPath = (Resolve-Path -LiteralPath $Checksums).ProviderPath

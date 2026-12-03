@@ -5,10 +5,11 @@ import {zipSync} from 'fflate';
 import {importMusic,parseMusicXml} from '../src/sources.mjs';
 import {parseProject,projectBytes} from '../src/project.mjs';
 import {sourceReviewIssues} from '../src/source-review.mjs';
-const require=createRequire(import.meta.url),{omrRecoveryPlan,omrIncompletePages,omrCompletedPages}=require('../desktop/omr-book.cjs');
+const require=createRequire(import.meta.url),{omrRecoveryPlan,omrIncompletePages,omrCompletedPages,omrExportPages}=require('../desktop/omr-book.cjs');
 const bytes=text=>new TextEncoder().encode(text);
 const stub=(number,{invalid=false,complete=true,page=number}={})=>'<sheet number="'+number+'"'+(invalid?' invalid="true"':'')+'><input><number>'+page+'</number></input><steps>'+ (complete?'LOAD BINARY SCALE GRID PAGE':'LOAD BINARY')+'</steps>'+ (complete?'<page id="1"><system><part logical-id="1"/></system></page>':'')+'</sheet>';
 const book=rows=>zipSync({'book.xml':bytes('<book>'+rows.join('')+'</book>')});
+const movement=(...refs)=>'<score>'+refs.map(([sheet,id=1])=>`<page sheet-number="${sheet}" sheet-page-id="${id}"/>`).join('')+'</score>';
 
 test('completed page links are backed by the recognition book and reject omitted or incomplete sheets', () => {
  assert.deepEqual(omrCompletedPages(book([stub(1),stub(2)])),[1,2]);
@@ -24,6 +25,36 @@ test('OMR recovery exports all completed selected sheets and excludes only expli
  assert.deepEqual(omrRecoveryPlan(input,{requestedPages:[8,6,3,1]}),{validSheetIds:[3,6],sourcePages:[3,6],skippedPages:[1,8]});
  assert.equal(omrRecoveryPlan(input,{requestedPages:[3,4,5,6]}),null);
  assert.deepEqual(input,before);
+});
+
+test('split OMR exports preserve movement indices and physical pages shared by logical pages',()=>{
+ const threePages=stub(2,{page:5}).replace('</sheet>','<page id="2" movement-start="true"/><page id="3"/></sheet>');
+ const input=book([stub(1,{page:4}),threePages,stub(3,{page:6,invalid:true}),stub(4,{page:7}),
+  movement([1],[2]),movement([2,2],[2,3]),movement([4])]);
+ assert.deepEqual(omrExportPages(input),{
+  movements:new Map([[1,[4,5]],[2,[5,5]],[3,[7]]]),skippedPages:[6],incompletePages:[],unmappedPages:[],
+ });
+ assert.deepEqual(omrExportPages(input,{requestedPages:[4,3,2]}),{
+  movements:new Map([[2,[5,5]],[3,[7]]]),skippedPages:[6],incompletePages:[],unmappedPages:[5],
+ });
+});
+
+test('OMR mapping separates skipped, incomplete and completed but unmapped source pages',()=>{
+ const input=book([stub(1),stub(2,{invalid:true}),stub(3,{complete:false}),stub(4),movement([1])]);
+ assert.deepEqual(omrExportPages(input),{
+  movements:new Map([[1,[1]]]),skippedPages:[2],incompletePages:[3],unmappedPages:[4],
+ });
+ assert.deepEqual(omrExportPages(book([stub(1)])),{
+  movements:new Map(),skippedPages:[],incompletePages:[],unmappedPages:[1],
+ });
+});
+
+test('OMR mapping never guesses a source page from a duplicated, incomplete or missing logical reference',()=>{
+ const sheets=[stub(1),stub(2),stub(3,{complete:false}),stub(4,{invalid:true})];
+ for(const scores of [[movement([1]),movement([1])],[movement([1,2])],[movement([3])],[movement([4])],
+  [movement([5])],[movement([2],[1])],[movement()]]){
+  assert.equal(omrExportPages(book([...sheets,...scores])),null);
+ }
 });
 
 test('recognized sparse parts align only by unique ordered source-page measure labels and mark the missing part for review',async()=>{

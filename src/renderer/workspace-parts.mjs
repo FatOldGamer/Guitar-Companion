@@ -280,27 +280,33 @@ async function saveCurrentPart({ api, notify, rememberExport, workspaceDocument 
   setTimeout(() => URL.revokeObjectURL(url), 1200);
 }
 
-function partsView({ action, escape, getPartContext, playablePart }) {
-  const { pending, score, edition, partId, hasSelectedPart } = getPartContext();
-  const current = pending?.choices ? null : pending?.score || score;
-  const choices =
-    pending?.choices ||
-    (current?.parts || []).map((item) => ({ ...item, kind: 'part', available: playablePart(item) }));
-  const known = choices.map((item, index) => ({ item, index })).filter(({ item }) => item.kind === 'part');
-  const unread = choices.map((item, index) => ({ item, index })).filter(({ item }) => item.kind !== 'part');
-  const title = escape(current?.title || edition?.title || 'Je muziek');
+function partButtons(known, escape, activeId) {
   const names = partDisplayNames(known.map(({ item }) => item));
-  const parts = known
+  return known
     .map(
       (
         { item, index },
         i,
       ) => `<button type="button" class="part-card" data-action="part:${index}" ${item.available === false ? 'disabled' : ''}>
     ${partSymbol(item)}<span><strong>${escape(names[i])}</strong>${item.sourceName ? `<small>${escape(item.sourceName)}</small>` : ''}</span>
-    ${hasSelectedPart && item.id === partId ? uiIcon('check') : uiIcon('next')}</button>`,
+    ${item.id === activeId ? uiIcon('check') : uiIcon('next')}</button>`,
     )
     .join('');
-  const files = unread
+}
+
+function pickerEntries({ pending, score, edition, partId, hasSelectedPart }, playablePart) {
+  const current = pending?.choices ? null : pending?.score || score;
+  const choices =
+    pending?.choices ||
+    (current?.parts || []).map((item) => ({ ...item, kind: 'part', available: playablePart(item) }));
+  const known = choices.map((item, index) => ({ item, index })).filter(({ item }) => item.kind === 'part');
+  const unread = choices.map((item, index) => ({ item, index })).filter(({ item }) => item.kind !== 'part');
+  const title = pending?.title || current?.title || edition?.title || 'Je muziek';
+  return { title, known, unread, activeId: hasSelectedPart && !pending?.scan ? partId : null };
+}
+
+function sourceButtons(unread, action, escape) {
+  return unread
     .map(
       ({ item, index }) => `<article class="entry-card part-source-card">
     ${action('part:' + index, item.filename || item.name || (item.needsRecognition ? 'Bekijk PDF' : 'Bekijk partijen'), '', 'score-preview')}
@@ -308,10 +314,19 @@ function partsView({ action, escape, getPartContext, playablePart }) {
     ${item.sourceName ? `<small>${escape(item.sourceName)}</small>` : ''}</article>`,
     )
     .join('');
-  return `<section class="part-picker"><div class="entry-header"><div><h1>${title}</h1></div>${hasSelectedPart ? action('cancel-part', 'Terug naar huidige muziek', '', 'back') : action('back-source', 'Terug', '', 'back')}</div>
+}
+
+function partsView({ action, escape, getPartContext, playablePart }) {
+  const context = getPartContext();
+  const { pending, hasSelectedPart } = context;
+  const { title, known, unread, activeId } = pickerEntries(context, playablePart);
+  const parts = partButtons(known, escape, activeId);
+  const files = sourceButtons(unread, action, escape);
+  return `<section class="part-picker"><div class="entry-header"><div><h1>${escape(title)}</h1></div>${hasSelectedPart ? action('cancel-part', 'Terug naar huidige muziek', '', 'back') : action('back-source', 'Terug', '', 'back')}</div>
+    ${pending?.scan ? '<h2>Kies een herkende partij</h2>' : ''}
     ${known.length ? `<h2 class="sr-only">Beschikbare partijen</h2><div class="part-list">${parts}</div>` : ''}
     ${unread.length ? `<section class="unread-sources"><h2>Bronbestanden</h2>${files}</section>` : ''}
-    ${!choices.length ? '<p>Er zijn nog geen speelbare partijen gelezen. Open een andere bron of je eigen bestand.</p>' : ''}
+    ${!known.length && !unread.length ? '<p>Er zijn nog geen speelbare partijen gelezen. Open een andere bron of je eigen bestand.</p>' : ''}
     ${pending?.issues?.length ? `<details><summary>Welke bronnen konden niet volledig worden gelezen?</summary><ul>${pending.issues.map((issue) => `<li>${escape(issue.message || issue)}</li>`).join('')}</ul></details>` : ''}</section>`;
 }
 

@@ -190,11 +190,17 @@ test('actual main recognition handlers emit prepare/recognize/recover/done only 
  const electron={app,BrowserWindow,dialog:{},ipcMain:{handle:(name,fn)=>handlers.set(name,fn)},session:{defaultSession:{setPermissionRequestHandler(){},setPermissionCheckHandler(){},webRequest:{onBeforeRequest(){}},on(){}}},Menu:{setApplicationMenu(){}},shell:{}};
  const audiveris={exports:{}};
  vm.runInNewContext(audiverisSource,{module:audiveris,process:{env:{}},require:name=>name==='node:child_process'?{spawn}:require(name)});
+ const omrExports={exports:{}};
+ const omrExportSource=await fs.readFile(path.join(desktop,'omr-exports.cjs'),'utf8');
+ vm.runInNewContext(omrExportSource,{module:omrExports,AbortSignal,console,require:name=>{
+  if(name==='./pdf-chords.cjs')return {recoverPdfChords:async data=>{chordPages.push(data.selectedPages);return {parts:[],warnings:[]};}};
+  return name.startsWith('.')?require(path.resolve(desktop,name)):require(name);
+ }});
  const context={__dirname:desktop,Buffer,Uint8Array,URL,AbortSignal,AbortController,setTimeout:(fn,ms)=>{timerBudgets.push(ms);return setTimeout(fn,ms);},clearTimeout,console,process:{argv:[],env:{},platform:process.platform},require:name=>{
   if(name==='electron')return electron;if(name==='node:fs/promises')return disk;if(name==='node:child_process')return {spawn};
   if(name==='./audiveris-process.cjs')return audiveris.exports;
   if(name==='./pdf-info.cjs')return {createPdfInspector:()=>async()=>({pageCount:2})};
-  if(name==='./pdf-chords.cjs')return {recoverPdfChords:async data=>{chordPages.push(data.selectedPages);return {parts:[],warnings:[]};}};
+  if(name==='./omr-exports.cjs')return omrExports.exports;
   if(name==='./pdf-raster.cjs')return {rasterizePdf:async data=>{rasterCalls.push(data);if(mode==='raster-wait')await new Promise((_,reject)=>data.signal.addEventListener('abort',()=>reject(data.signal.reason),{once:true}));return {bytes:bytes('%PDF-hybrid'),sourcePages:[1,2],rasterizedPages:[2]};}};
   return name.startsWith('./')?require(path.join(desktop,name)):require(name);
  }};
@@ -223,7 +229,8 @@ test('actual main recognition handlers emit prepare/recognize/recover/done only 
  assert.deepEqual(timerBudgets.slice(budgets),[pdfRecognitionBudgetMs(500),pdfRecognitionBudgetMs(2)],
   'The budget is refined once from the PDF page count and shared by recognition and recovery.');
  assert.equal(children[3].signal,children[4].signal);
- assert.equal(children[4].args.at(-1).endsWith('.omr'),true);assert.equal(children[4].args[children[4].args.indexOf('-sheets')+1],'2');
+ assert.equal(children[4].args.at(-1).endsWith('.omr'),true);
+ assert.ok(!children[4].args.includes('-sheets'),'Whole-book recovery keeps Audiveris movement indices and lets it skip invalid sheets.');
  assert.deepEqual(Array.from(recovered.recognition.sourcePages),[2]);assert.deepEqual(Array.from(recovered.recognition.skippedPages),[1]);
  assert.equal(recovered.recognition.partial,true);assert.deepEqual(Array.from(chordPages.at(-1)),[2]);
  mode='recover-wait';resumed=false;

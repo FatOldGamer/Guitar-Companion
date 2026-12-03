@@ -26856,6 +26856,65 @@ var reviewedCopies = /* @__PURE__ */ new Map([
   ["61766c909d5e850faa05ce58bb3d715ba1bed9195754eee88349709401292ed2", big_butter_and_egg_man_default.sha256]
 ]);
 
+// src/pdf-known-layouts.mjs
+function printedPart({ id, name, label, firstPage, measureCounts, program, key: key2 }) {
+  const pages = Array.from({ length: measureCounts.length }, (_, index) => firstPage + index);
+  return Object.freeze({
+    id,
+    name,
+    label,
+    pages: Object.freeze(pages),
+    range: pages.length === 1 ? String(firstPage) : `${firstPage}-${pages.at(-1)}`,
+    measureCounts: Object.freeze(measureCounts),
+    writtenMeasures: measureCounts.reduce((total, count2) => total + count2, 0),
+    program,
+    key: key2
+  });
+}
+var carnival = Object.freeze({
+  title: "Il carnevale di Venezia",
+  composer: "Niccol\xF2 Paganini",
+  pageCount: 16,
+  byteLength: 3355616,
+  confidence: "verified",
+  defaultPartId: "violin",
+  nonMusicPages: Object.freeze([1, 4]),
+  description: "Losse vioolpartij en twee versies van de pianobegeleiding.",
+  parts: Object.freeze([
+    printedPart({
+      id: "violin",
+      name: "Viool",
+      label: "Viool \xB7 p. 5\u201316",
+      firstPage: 5,
+      measureCounts: [51, 37, 31, 21, 30, 23, 28, 34, 34, 26, 25, 27],
+      program: 40,
+      key: "A"
+    }),
+    printedPart({
+      id: "piano-2",
+      name: "Piano",
+      label: "Piano \xB7 B\u266D \xB7 p. 2",
+      firstPage: 2,
+      measureCounts: [27],
+      program: 0,
+      key: "Bb"
+    }),
+    printedPart({
+      id: "piano-3",
+      name: "Piano",
+      label: "Piano \xB7 A \xB7 p. 3",
+      firstPage: 3,
+      measureCounts: [27],
+      program: 0,
+      key: "A"
+    })
+  ])
+});
+var layouts = /* @__PURE__ */ new Map([
+  ["a37756b8880998f727a126d024ab42fc0bc9b68b0437f7fbc5834e24deb3bcce", carnival]
+]);
+var knownSizes = new Set([...layouts.values()].map(({ byteLength }) => byteLength));
+
 // src/sources.mjs
 var MAX_BYTES = 20 * 1024 * 1024;
 var MAX_BARS2 = 1500;

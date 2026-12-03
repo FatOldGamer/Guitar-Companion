@@ -20,7 +20,8 @@ import { createSheetEditorPreview } from './renderer/sheet-editor-preview.mjs';
 import { activeLayoutControl, queueSheetFormChange } from './renderer/sheet-form-focus.mjs';
 import {bindInterfaceAppearance, interfaceScales, interfaceThemes, readInterfaceAppearance, saveInterfaceAppearance} from './interface-appearance.mjs';
 import { normalizeSelection, getSelectionSummary, dominantSheetSelection, itemPracticeRange, mixedChordPreferences, updateChordPreferences, validateChordCells, chordCellsToChordPro, addChordCell, moveChordCell, removeChordCell, validateTempoRows, beatGrid, manualHitsFromGrid } from './workspace-model.mjs';
-import { getSourceDocument, parseChordText, searchMusic, resolveMusicPart, previewMusicPart } from './sources.mjs';
+import { getRecognizedScoreChoices, getSourceDocument, parseChordText, searchMusic, resolveMusicPart, previewMusicPart } from './sources.mjs';
+import { scanPartChoices } from './renderer/scan-part-choices.mjs';
 import { arrangeScore, createArrangementOptions, editablePitchRange, noteFretPositions, previewWalkdown, transposeChord, pitchClass, parseChord, updateNotePitchOverrides, walkdownsInMeasures, compareChordVoicings } from './arrangement.mjs';
 import { instrumentDefinition, instrumentPlaybackPreset, CLEFS } from './instruments.mjs';
 
@@ -475,18 +476,25 @@ function setPending(score, scanApproval) {
   stopPractice();
 }
 
-async function chooseImported(score, scanApproval, {mode=state.importMode}={}) {
+async function chooseImported(score, scanApproval, {mode=state.importMode,partId}={}) {
   verifyScore(score);
+  const choices=getRecognizedScoreChoices(score);
+  if(choices&&!partId){
+    state.pending=scanPartChoices(choices,{mode,scanApproval,playablePart});
+    state.view='parts';stopPractice();
+    return true;
+  }
   if(mode==='append'){
     const document=state.importScore===score?state.importSource:getSourceDocument(score);
     const source=document?workspaceSource(await rememberSource(document)):undefined;
     const reviewImport=recognizedPdfReview(score,document), preserveReview=activeD5Station()==='sources'&&!reviewImport;
-    adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),score,{source,activate:!preserveReview}),
+    adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),partId?{score,partId}:score,{source,activate:!preserveReview}),
       {label:'Muziekpartijen toevoegen',reviewImport,preserveReview});
     return true;
   }
   const parts=score.parts.filter(playablePart);
   if(!parts.length)throw Error('Deze bron bevat geen speelbare partij. Je huidige muziek blijft behouden.');
+  if(partId)return startProject(score,partId,null,{scanApproval});
   if(parts.length===1)return startProject(score,parts[0].id,null,{scanApproval});
   setPending(score,scanApproval);return true;
 }
@@ -4001,12 +4009,20 @@ async function openCatalogPart(choice,index,previousPages) {
     const resolved = await resolveMusicPart(choice, { request, acceptedAlternative, ...scan, ...context });
     context.signal.throwIfAborted();
     if (!resolved) return 'Geannuleerd. Je project is ongewijzigd.';
-    if (resolved.partId) await startProject(resolved.score, resolved.partId,null,{scanApproval});
+    if (resolved.partId&&!getRecognizedScoreChoices(resolved.score)) await startProject(resolved.score, resolved.partId,null,{scanApproval});
     else await chooseImported(resolved.score,scanApproval);
   }, 'Partij uit de bron openen…',true,{recognizing:Boolean(scan.recognize),importName:choice.filename});
 }
 
 async function selectPartAt(index,{previousPages=''}={}) {
+  if (state.pending?.scan) {
+    const pending=state.pending, candidate=pending.scan.candidates[index];
+    if(!candidate)return;
+    if(await chooseImported(candidate.score,pending.scanApproval,{mode:pending.scan.mode,partId:candidate.partId})&&state.pending===pending){
+      state.pending=null;state.view='edit';render();
+    }
+    return;
+  }
   if (state.pending?.choices) return openCatalogPart(state.pending.choices[index],index,previousPages);
   const score = state.pending?.score || state.score, id = score?.parts[index]?.id;
   if (!id) return;

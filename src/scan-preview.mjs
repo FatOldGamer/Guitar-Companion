@@ -1,4 +1,5 @@
 import {fileByteArray} from './file-bytes.mjs';
+import {layoutForPdfBytes} from './pdf-known-layouts.mjs';
 import {MAX_PDF_BYTES,MAX_PDF_MB,MAX_PDF_PAGES} from './pdf-limits.mjs';
 
 const MAX_PIXELS=16_000_000,MAX_SIDE=8192;
@@ -109,6 +110,24 @@ function describePageLayout(page){
   return ['Voorcontrole',type,staff||descriptions[page.notation],tablature].filter(Boolean).join(' · ');
 }
 
+export function initialScanRange(initialPages,layout,pageCount){
+  if(String(initialPages??'').trim()||layout?.pageCount!==pageCount)return initialPages;
+  return layout.parts.find(part=>part.id===layout.defaultPartId)?.range??initialPages;
+}
+
+function showPartChoices(container, layout){
+  if(!layout)return;
+  container.querySelector('p').textContent=layout.description;
+  const choices=container.querySelector('[data-scan-part-choices]');
+  for(const part of layout.parts){
+    const button=document.createElement('button');
+    button.type='button';button.className='button';button.dataset.scanPart=part.id;
+    button.textContent=part.label;button.setAttribute('aria-pressed','false');
+    choices.append(button);
+  }
+  container.hidden=false;
+}
+
 /** Preview is opt-in and has no recognition side effects; Escape always returns null. */
 export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=readPdf,initialPages=''}={}){
   const modal=document.createElement('dialog');modal.className='modal scan-preview';modal.setAttribute('aria-labelledby','scan-preview-title');
@@ -121,6 +140,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
       </section>
       <aside class="scan-details" aria-label="Pagina’s voor herkenning">
         <h3>Pagina’s herkennen</h3><p data-scan-selection role="status">Selectie voorbereiden…</p>
+        <div data-scan-part-layout hidden><p class="hint"></p><div class="scan-page-actions" data-scan-part-choices role="group" aria-label="Partij in deze PDF"></div></div>
         <div class="scan-page-actions"><button type="button" class="button" data-scan-select-all disabled>Alles</button><button type="button" class="button" data-scan-select-none disabled>Wis selectie</button><button type="button" class="button" data-scan-suggest hidden></button></div>
         <p data-scan-layout class="hint" hidden></p>
         <nav class="scan-thumbnails-navigation" data-scan-thumbnails-nav aria-label="Groep PDF-pagina’s" hidden><button type="button" class="button" data-scan-thumbnails-prev aria-label="Vorige groep pagina’s">‹</button><span data-scan-thumbnails-range></span><button type="button" class="button" data-scan-thumbnails-next aria-label="Volgende groep pagina’s">›</button></nav>
@@ -143,9 +163,10 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   const groupNav=modal.querySelector('[data-scan-thumbnails-nav]'),groupPrev=modal.querySelector('[data-scan-thumbnails-prev]'),groupNext=modal.querySelector('[data-scan-thumbnails-next]');
   const selectAll=modal.querySelector('[data-scan-select-all]'),selectNone=modal.querySelector('[data-scan-select-none]');
   const suggest=modal.querySelector('[data-scan-suggest]'),layoutStatus=modal.querySelector('[data-scan-layout]');
+  const partChoices=modal.querySelector('[data-scan-part-layout]');
   modal.querySelector('[data-scan-filename]').textContent=clean(file?.name)||'Bron.pdf';
   const controller=new AbortController();
-  let pdf,renderTask,closed=false,ready=false,pageIndex=0,sequence=0;
+  let pdf,partLayout,renderTask,closed=false,ready=false,pageIndex=0,sequence=0;
   let selected=new Set(),selectionError='',emptySelection=false,selectionAnchor,thumbnailGroup=-1,thumbnailTicket=0,thumbnailTask;
   let tabPreference,layoutReady,layoutPending=false,confirming=false,submitBusy=false;
   const pageLayouts=new Map();
@@ -167,6 +188,10 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
       'Alleen herkenbare TAB onder een notenbalk wordt overgeslagen. In de originele PDF blijft de TAB staan.';
     const text=count===pdf.numPages?`Alle ${count} pagina’s geselecteerd`:count===0?'Kies minstens één pagina':`${count} van ${pdf.numPages} geselecteerd`;
     selectionStatus.textContent=selectionError||(estimate?`${text}. ${estimate}`:text);
+    for(const button of partChoices.querySelectorAll('[data-scan-part]')){
+      const {pages:partPages}=partLayout.parts.find(part=>part.id===button.dataset.scanPart);
+      button.setAttribute('aria-pressed',String(!selectionError&&partPages.length===count&&partPages.every(page=>selected.has(page))));
+    }
     for(const box of thumbnails.querySelectorAll('[data-scan-checked]'))box.checked=selected.has(Number(box.dataset.scanChecked));
     for(const button of thumbnails.querySelectorAll('[data-scan-preview-page]')){
       if(Number(button.dataset.scanPreviewPage)===pageIndex+1)button.setAttribute('aria-current','page');
@@ -241,6 +266,12 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   previous.addEventListener('click',()=>{void draw(pageIndex-1);});next.addEventListener('click',()=>{void draw(pageIndex+1);});
   selectAll.addEventListener('click',()=>{selectionAnchor=undefined;setSelection(pageSelection('',pdf.numPages));});
   selectNone.addEventListener('click',()=>{selectionAnchor=undefined;setSelection(new Set());});
+  partChoices.addEventListener('click',event=>{
+    const button=event.target.closest('[data-scan-part]');
+    if(!button)return;
+    const part=partLayout.parts.find(row=>row.id===button.dataset.scanPart);
+    selectionAnchor=undefined;setSelection(new Set(part.pages));void draw(part.pages[0]-1);
+  });
   suggest.addEventListener('click',()=>{
     const start=Number(suggest.dataset.start);
     selectionAnchor=undefined;setSelection(pageSelection(`${start}-${pdf.numPages}`,pdf.numPages));void draw(start-1);
@@ -295,15 +326,20 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   modal.addEventListener('close',()=>{
     closed=true;++sequence;++thumbnailTicket;controller.abort();renderTask?.cancel();thumbnailTask?.cancel();void destroy(pdf);
     void Promise.resolve(cancelPdfLayout?.()).catch(()=>{});
-    const answer=modal.returnValue==='scan'?{pages:pages.value.trim(),...(notationOnly.checked?{notationOnly:true}:{})}:null;
+    const confirmedRange=pages.value.trim()||(partLayout?`1-${partLayout.pageCount}`:'');
+    const answer=modal.returnValue==='scan'?{pages:confirmedRange,...(notationOnly.checked?{notationOnly:true}:{})}:null;
     canvas.width=canvas.height=1;modal.remove();resolveResult(answer);
   },{once:true});
   void(async()=>{
     try{
       const bytes=await fileBytes(file);if(closed)return;
       const info=typeof inspectPdf==='function'?inspectPdf({name:clean(file.name)||'Bron.pdf',bytes,layout:true}).catch(()=>null):null;
+      const knownLayout=layoutForPdfBytes(bytes).catch(()=>undefined);
       pdf=await pdfLoader(bytes,{signal:controller.signal});if(closed){await destroy(pdf);return;}
       if(scanPageIndex(1,pdf.numPages)===null)throw Error(`Kies een PDF met één tot ${MAX_PDF_PAGES} pagina’s.`);
+      const edition=await knownLayout;if(closed)return;
+      if(edition?.pageCount===pdf.numPages)partLayout=edition;
+      showPartChoices(partChoices,partLayout);
       layoutPending=Boolean(info);
       layoutReady=Promise.all([info,pdf.getMetadata().catch(()=>null)]).then(([native, pdfMetadata])=>{
         if(closed)return;
@@ -314,7 +350,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
         showLayout();showSelection();
         let start=1;
         while(pageLayouts.get(start)?.notation==='none')start++;
-        if(start>1&&[...pageLayouts.values()].some(row=>row.page>=start&&row.notation==='likely')){
+        if(!partLayout&&start>1&&[...pageLayouts.values()].some(row=>row.page>=start&&row.notation==='likely')){
           suggest.dataset.start=String(start);suggest.textContent=`Voorstel vanaf pagina ${start}`;suggest.hidden=false;
         }
       }).catch(()=>{}).finally(()=>{layoutPending=false;});
@@ -322,7 +358,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
       modal.querySelector('[data-scan-page-count]').textContent=`van ${pdf.numPages}`;
       jump.max=String(pdf.numPages);jump.disabled=false;pages.disabled=false;selectAll.disabled=false;selectNone.disabled=false;
       ready=true;
-      const initial=pageSelection(initialPages,pdf.numPages);
+      const initial=pageSelection(initialScanRange(initialPages,partLayout,pdf.numPages),pdf.numPages);
       setSelection(initial);setNavigation();await draw(initial.values().next().value-1);
     }catch(error){fail(error);}
   })();

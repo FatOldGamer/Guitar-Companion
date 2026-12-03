@@ -21,6 +21,7 @@ import {MAX_STAVES,staffCount,validStaffClef} from './staff-clefs.mjs';
 import {instrumentProgramFromName} from './instruments.mjs';
 import { validSourceRectangle } from './source-review.mjs';
 import { asciiPitchText } from './project-genre.mjs';
+import { applyKnownPdfLayout } from './pdf-layout-review.mjs';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_BARS = 1500;
@@ -28,6 +29,8 @@ const MAX_NOTES = 50_000;
 const MAX_PARTS = 128;
 const sourceDocuments = new WeakMap();
 export const getSourceDocument=score=>sourceDocuments.get(score)??null;
+const recognizedScoreChoices = new WeakMap();
+export const getRecognizedScoreChoices=score=>recognizedScoreChoices.get(score)??null;
 const standardTuning = [40, 45, 50, 55, 59, 64];
 const defaultMeter = [4, 4];
 const chromatic = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -1315,26 +1318,22 @@ async function readMusicXml(bytes, name, options) {
   return parseMusicXml(text, { name, ...options });
 }
 
-export async function importMusic(file, { recognize, pages, signal, onStatus } = {}) {
-  const name = clean(file?.name, 400), ext = extension(name);
-  if (audioExtensions.has(ext)) throw new Error('Een geluidsopname levert hier geen uitgelezen bladmuziek. Kies een notatiebestand, tab of scan.');
-  const bytes = await inputBytes(file, signal);
-  onStatus?.(`Leest ${name}…`);
-  let score;
-  if (scanExtensions.has(ext)) {
-    if (typeof recognize !== 'function') throw new Error('Voor deze PDF of afbeelding is lokale notenherkenning nodig.');
-    const pageSelection = recognitionPages(pages);
-    onStatus?.('Herkent de noten lokaal…');
-    const output = await recognize({ name, bytes, pages: pageSelection });
-    aborted(signal);
-    if (!output || output.canceled) return null;
-    if (!['xml', 'musicxml', 'mxl'].includes(extension(output.name))) throw new Error('De notenherkenner leverde geen MusicXML.');
-    const pageList=value=>Array.isArray(value)&&value.length<=MAX_PDF_PAGES&&value.every(page=>Number.isInteger(page)&&page>=1&&page<=MAX_PDF_PAGES)&&new Set(value).size===value.length;
+function scanPageMetadata(output, pageSelection) {
+    const isPage=page=>Number.isInteger(page)&&page>=1&&page<=MAX_PDF_PAGES;
+    const pageList=value=>Array.isArray(value)&&value.length<=MAX_PDF_PAGES&&value.every(isPage)&&new Set(value).size===value.length;
     const recovered=output.recognition?.recovered===true,rasterized=output.recognition?.rasterized===true,rasterizedPages=output.recognition?.rasterizedPages??[];
     const sourcePages=output.recognition?.sourcePages??pageSelection,skippedPages=output.recognition?.skippedPages??[];
     if(!pageList(sourcePages)||!pageList(skippedPages)||!pageList(rasterizedPages)||sourcePages.some(page=>skippedPages.includes(page))||recovered&&(!sourcePages.length||!skippedPages.length)||rasterized&&(!rasterizedPages.length||rasterizedPages.some(page=>!sourcePages.includes(page))))throw new Error('De herkenner leverde ongeldige bronpaginagegevens. Je huidige partij blijft behouden.');
-    score = await readMusicXml(await inputBytes(output, signal), output.name, { recognizedPdf: ext === 'pdf', recognizedScan: true, sourcePages });
-    const sourceSha256 = await fileHash(bytes);
+    const pageSequence=output.recognition?.pageSequence??sourcePages;
+    if(!Array.isArray(pageSequence)||pageSequence.length>MAX_PDF_PAGES*2||!pageSequence.every(isPage)||
+      String([...new Set(pageSequence)])!==String(sourcePages))throw new Error('De volgorde van de herkende bronpagina’s kon niet worden gecontroleerd.');
+    return {sourcePages,pageSequence,skippedPages,rasterizedPages,recovered,rasterized};
+}
+
+async function parseRecognizedScan(output, { name, ext, pageSelection, sourceSha256, signal, multiple }) {
+    if (!['xml', 'musicxml', 'mxl'].includes(extension(output.name))) throw new Error('De notenherkenner leverde geen MusicXML.');
+    const {sourcePages,pageSequence,skippedPages,rasterizedPages,recovered,rasterized}=scanPageMetadata(output,pageSelection);
+    let score = await readMusicXml(await inputBytes(output, signal), output.name, { recognizedPdf: ext === 'pdf', recognizedScan: true, sourcePages:pageSequence });
     score.recognition = { engine: 'lokale notenherkenning', reviewRequired: true, pages: pageSelection, sourceSha256,
       ...(output.recognition?.partial === true||recovered||rasterized ? { partial: true } : {}),
       ...(rasterized?{rasterized:true,rasterizedPages:[...rasterizedPages]}:{}),
@@ -1347,19 +1346,64 @@ export async function importMusic(file, { recognize, pages, signal, onStatus } =
       restorePrintedChords(score, output.pdfChords);
       retainPdfPositions(score, output.pdfMeasurePositions);
       score = joinRecognizedMeasures(score, output.pdfMeasureJoins, output.pdfFirstMeasureLabel);
-      score = verifiedPdfTranscription(score, sourceSha256, pageSelection);
+      if(!multiple)score = verifiedPdfTranscription(score, sourceSha256, pageSelection);
       applyPdfHeader(score, output.pdfHeader, sourcePages);
       reviewRecognizedPdfChords(score, output);
+      applyKnownPdfLayout(score, sourceSha256, sourcePages, { checkMeasures:!multiple });
     }
-    score = checkScore(score);
-  } else if (isLegacyGp(bytes) || /^gp(?:[3-8]|x)?$/.test(ext)) score = await parseGuitarPro(bytes, { name });
+    return checkScore(score);
+}
+
+async function importScan(name, ext, bytes, { recognize, pages, signal, onStatus }) {
+  if (typeof recognize !== 'function') throw new Error('Voor deze PDF of afbeelding is lokale notenherkenning nodig.');
+  const pageSelection=recognitionPages(pages);
+  onStatus?.('Herkent de noten lokaal…');
+  const output=await recognize({ name, bytes, pages:pageSelection });
+  aborted(signal);
+  if(!output||output.canceled)return null;
+  const sourceSha256=await fileHash(bytes),more=output.additionalScores??[];
+  if(!Array.isArray(more)||more.length>=MAX_PDF_PAGES)throw Error('De herkenner leverde een ongeldig aantal scoreonderdelen.');
+  const document=ext==='pdf'?{name,bytes:bytes.slice()}:null;
+  if(!more.length){
+    const score=await parseRecognizedScan(output,{name,ext,pageSelection,sourceSha256,signal,multiple:false});
+    aborted(signal);
+    if(document)sourceDocuments.set(score,document);
+    return score;
+  }
+  const scores=[],issues=[];
+  for(const [index,result] of [output,...more].entries()){
+    try {
+      const score=await parseRecognizedScan(result,{name,ext,pageSelection,sourceSha256,signal,multiple:true});
+      if(!editedParts(score).length)throw Error('Dit onderdeel bevat geen speelbare noten.');
+      if(document)sourceDocuments.set(score,document);
+      scores.push({score,number:index+1});
+    }catch(error){
+      aborted(signal);
+      issues.push(`Deel ${index+1}: ${error.message}`);
+    }
+  }
+  aborted(signal);
+  if(!scores.length)throw Error(issues[0]??'Er kon geen bewerkbaar herkenningsdeel worden geopend.');
+  const first=scores[0].score;
+  recognizedScoreChoices.set(first,{scores,issues});
+  return first;
+}
+
+export async function importMusic(file, options = {}) {
+  const {signal,onStatus}=options;
+  const name=clean(file?.name,400),ext=extension(name);
+  if(audioExtensions.has(ext))throw new Error('Een geluidsopname levert hier geen uitgelezen bladmuziek. Kies een notatiebestand, tab of scan.');
+  const bytes=await inputBytes(file,signal);
+  onStatus?.(`Leest ${name}…`);
+  if(scanExtensions.has(ext))return importScan(name,ext,bytes,options);
+  let score;
+  if (isLegacyGp(bytes) || /^gp(?:[3-8]|x)?$/.test(ext)) score = await parseGuitarPro(bytes, { name });
   else if (decode.decode(bytes.subarray(0, 4)) === 'MThd' || ext === 'mid' || ext === 'midi') score = await parseMidi(bytes, { name });
   else if (['mxl', 'xml', 'musicxml'].includes(ext)) score = await readMusicXml(bytes, name);
   else if (ext === 'tab' || ext === 'txt' && decode.decode(bytes.subarray(0, 80_000)).split(/\r?\n/).some(line => stringRow.test(line))) score = parseAsciiTab(decode.decode(bytes), { name });
   else if (['txt', 'cho', 'chopro', 'chordpro'].includes(ext)) score = parseChordText(decode.decode(bytes), { name });
   else throw new Error('Kies MusicXML, MXL, MIDI, Guitar Pro, ChordPro, teksttab, PDF of een partituurscan.');
   aborted(signal);
-  if(ext==='pdf')sourceDocuments.set(score,{name,bytes:bytes.slice()});
   return score;
 }
 

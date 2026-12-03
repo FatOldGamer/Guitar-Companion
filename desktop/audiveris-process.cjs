@@ -2,10 +2,11 @@
 const path=require('node:path');
 const {spawn}=require('node:child_process');
 
-async function runAudiveris({job,input,selected,target,workload,home,profile,directory,executable,capture}){
+async function runAudiveris({job,input,selected,target,workload,home,profile,directory,executable,capture,continuous=false}){
   const signal=job.controller.signal;
   signal.throwIfAborted();
-  const args=['-batch','-export',...(selected.length?['-sheets',...selected.map(String)]:[]),'-output',target,'--',input];
+  const args=['-batch','-export',...(continuous?['-option','org.audiveris.omr.sheet.ProcessingSwitches.indentations=false']:[]),
+    ...(selected.length?['-sheets',...selected.map(String)]:[]),'-output',target,'--',input];
   const heap=workload<=12?1536:Math.min(3072,1536+64*Math.ceil((workload-12)/8));
   const env = {
     ...process.env,

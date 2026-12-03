@@ -7,11 +7,6 @@
       "count": 1
     }
   },
-  "desktop/omr-book.cjs": {
-    "complexity": {
-      "count": 1
-    }
-  },
   "desktop/pdf-chords.cjs": {
     "complexity": {
       "count": 3

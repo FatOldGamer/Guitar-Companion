@@ -8,10 +8,10 @@ const fs = require('node:fs/promises');
 const {COPYFILE_EXCL}=require('node:fs').constants;
 const path = require('node:path');
 const os = require('node:os');
-const { randomUUID } = require('node:crypto');
+const { createHash, randomUUID } = require('node:crypto');
 const { setTimeout:delay } = require('node:timers/promises');
 const { fileURLToPath, pathToFileURL } = require('node:url');
-const { recoverPdfChords } = require('./pdf-chords.cjs');
+const { readOmrExportSet } = require('./omr-exports.cjs');
 const { createSavedOutputs } = require('./saved-outputs.cjs');
 const { createRecentProjects, isProjectPath, projectTitle } = require('./recent-projects.cjs');
 const {mainRequest}=require('./ipc-contracts.cjs');
@@ -22,8 +22,9 @@ const inspectPdf=createPdfInspector();
 const {publicUrl,createPublicRequests,musicSearchUrl}=require('./public-requests.cjs');
 const publicRequests=createPublicRequests();
 const requestPublic=publicRequests.request;
-const {omrRecoveryPlan,omrIncompletePages,omrCompletedPages}=require('./omr-book.cjs');
+const {omrRecoveryPlan,omrIncompletePages}=require('./omr-book.cjs');
 const {MAX_PDF_BYTES,MAX_PDF_PAGES,pdfRecognitionBudgetMs}=require('../src/pdf-limits.mjs');
+const {layoutForPdfSha,mayContainKnownPdfLayout,pdfLayoutPart}=require('../src/pdf-known-layouts.mjs');
 
 const entry = path.resolve(__dirname, '../dist/index.html');
 const entryUrl = pathToFileURL(entry).href;
@@ -251,6 +252,8 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
     `De herkenner heeft ${count===1?'de gekozen pagina':`de ${count} gekozen pagina’s`} niet binnen de beschikbare tijd afgerond. Probeer een kleiner paginabereik.`
   )),pdfRecognitionBudgetMs(count));
   const selection=[...new Set(pages)].sort((a,b)=>a-b);
+  const knownLayout=isPdf&&mayContainKnownPdfLayout(bytes.length)?layoutForPdfSha(createHash('sha256').update(bytes).digest('hex')):null;
+  const continuous=Boolean(pdfLayoutPart(knownLayout,selection));
   let timeout=timeForPages(isPdf?(selection.length||MAX_PDF_PAGES):1);
   try {
     await fs.access(executable).catch(() => { throw new Error('De lokale Audiveris-bundel ontbreekt.'); });
@@ -262,6 +265,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       job.progress.update('prepare','PDF gecontroleerd. Lokale herkenning wordt gestart.',{pageCount:info.pageCount});
     }catch{job.controller.signal.throwIfAborted();}
     if(sourcePageCount&&pages.some(page=>page>sourcePageCount))throw new Error(`Deze PDF heeft ${sourcePageCount} pagina’s. Kies alleen bestaande bronpagina’s.`);
+    const audiverisSelection=selection.length===sourcePageCount?[]:selection;
     const workload=isPdf?(selection.length||sourcePageCount||MAX_PDF_PAGES):1;
     clearTimeout(timeout);timeout=timeForPages(workload);
     directory = await fs.mkdtemp(path.join(temp, 'gc-omr-'));
@@ -278,7 +282,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       tail=message.slice(-3200);
       job.progress.readLog(chunk.toString());
     };
-    const runAudiveris=(input,selected,target)=>audiveris.runAudiveris({job,input,selected,target,workload,home,profile,directory,executable,capture});
+    const runAudiveris=(input,selected,target)=>audiveris.runAudiveris({job,input,selected,target,workload,home,profile,directory,executable,capture,continuous});
     const rasterSettings={
       runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined,
       popplerHome:app.isPackaged?path.join(process.resourcesPath,'poppler'):path.resolve(__dirname,'../.local/poppler'),signal:job.controller.signal};
@@ -287,7 +291,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
         onPrepare:()=>job.progress.update('prepare','De gekozen pagina’s worden op TAB onder notenbalken gecontroleerd.')})
       : {input:source,tabPages:[],notice:''};
     job.progress.update('recognize','Audiveris herkent de gekozen bronpagina’s. Dit gebeurt lokaal.', {pageCount:sourcePageCount??1});
-    await runAudiveris(recognitionInput,selection,output);
+    await runAudiveris(recognitionInput,audiverisSelection,output);
     job.controller.signal.throwIfAborted();
     const recognizedFiles = [],recognizedBooks=[];
     async function collectMusic(folder) {
@@ -310,7 +314,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       if(recoveryPlan){
         job.progress.update('recover',`De herkenner kon bronpagina’s ${recoveryPlan.skippedPages.join(', ')} niet lezen. De reeds herkende muziekpagina’s worden geëxporteerd.`);
         const resumed=path.join(folder,'recovered');await fs.mkdir(resumed);
-        await runAudiveris(recognizedBooks[0],recoveryPlan.validSheetIds,resumed);
+        await runAudiveris(recognizedBooks[0],audiverisSelection.length?recoveryPlan.validSheetIds:[],resumed);
         // Audiveris can retain the export path stored in book.xml rather than
         // the new -output folder. Search this job's original book directory too.
         recognizedFiles.length=0;recognizedBooks.length=0;await collectMusic(folder);
@@ -323,7 +327,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       tail='';partial=false;rasterRetryNeeded=false;tabPages=[];
       tabNotice='Met TAB apart hield de herkenning geen volledige partituur over. De volledige bron is opnieuw gelezen.';
       job.progress.update('recover','De herkenner leest de oorspronkelijke pagina’s opnieuw, inclusief TAB.');
-      await runAudiveris(source,selection,originalOutput);
+      await runAudiveris(source,audiverisSelection,originalOutput);
       await exportCompletedBook(originalOutput);
     }
     // Retry the upstream rhythm or metronome OCR failure once. Only incomplete
@@ -338,56 +342,28 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       rasterizedPages=[...raster.rasterizedPages];
       rasterSourcePages=[...raster.sourcePages];
       job.progress.update('recognize',`Dezelfde bron wordt opnieuw herkend; alleen bronpagina’s ${rasterizedPages.join(', ')} zijn als verliesloze scan voorbereid.`);
-      await runAudiveris(hybrid,[...new Set(pages)].sort((a,b)=>a-b),retryOutput);
+      await runAudiveris(hybrid,audiverisSelection,retryOutput);
       await exportCompletedBook(retryOutput);
       if(recoveryPlan?.skippedPages.some(page=>rasterizedPages.includes(page)))throw new Error(`De opnieuw gelezen bronpagina’s ${rasterizedPages.join(', ')} konden niet volledig worden herkend. Deze muziekpagina’s zijn niet weggelaten. Bekijk de oorspronkelijke PDF en kies zo nodig een ander bereik.`);
     }
-    const [result] = recognizedFiles.sort((a,b) => a.localeCompare(b, 'en', { numeric:true }));
-    if(!result&&incompletePages.length)throw new Error(`De notenherkenning kon bronpagina’s ${incompletePages.join(', ')} niet afronden. Daardoor kon geen volledige bewerkbare partij worden gemaakt. De oorspronkelijke PDF is niet gewijzigd. Bekijk deze pagina’s in het bronvoorbeeld of kies een ander bereik.`);
-    if (!result) throw new Error(`Audiveris vond geen bewerkbare partituur. ${tail.trim().split(/\r?\n/).slice(-3).join(' ').slice(-400)}`);
-    let pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions, pdfHeader, sourcePages;
+    if(!recognizedFiles.length&&incompletePages.length)throw new Error(`De notenherkenning kon bronpagina’s ${incompletePages.join(', ')} niet afronden. Daardoor kon geen volledige bewerkbare partij worden gemaakt. De oorspronkelijke PDF is niet gewijzigd. Bekijk deze pagina’s in het bronvoorbeeld of kies een ander bereik.`);
+    if (!recognizedFiles.length) throw new Error(`Audiveris vond geen bewerkbare partituur. ${tail.trim().split(/\r?\n/).slice(-3).join(' ').slice(-400)}`);
     const warnings = partial ? ['Audiveris meldde een probleem met het ritme. Gebruik dit blad als concept en vergelijk de maten met de scan.'] : [];
     if(tabNotice)warnings.push(tabNotice);
     if(tabPages.length)warnings.push(`TAB is voor de notenherkenning apart gehouden op bronpagina’s ${tabPages.map(row=>row.page).join(', ')}. De originele PDF bevat nog alle TAB.`);
     if(rasterizedPages.length)warnings.push(`Bronpagina’s ${rasterizedPages.join(', ')} zijn na een herkenningsfout opnieuw gelezen via een verliesloze lokale scan. De oorspronkelijke PDF is ongewijzigd. Dit blijft een herkenningsconcept: controleer de noten en ritmen aan de bron.`);
     if(recoveryPlan)warnings.push(`Bronpagina’s ${recoveryPlan.skippedPages.join(', ')} zijn door de herkenner als ongeldig gemarkeerd en niet overgenomen. De overige herkende pagina’s zijn behouden. Vergelijk deze selectie met de oorspronkelijke PDF.`);
-    if (recognizedFiles.length > 1) warnings.push(`De herkenner vond ${recognizedFiles.length} afzonderlijke partituren. Deze import opent het eerste deel. Kies de pagina’s van een volgend deel om het apart te openen.`);
-    if (extension === '.pdf') {
-      if(!recoveryPlan&&!rasterizedPages.length&&recognizedFiles.length===1&&recognizedBooks.length===1){
-        try {
-          sourcePages=omrCompletedPages(await readBounded(recognizedBooks[0],{signal:job.controller.signal,maximum:MAX_PDF_BYTES}),{requestedPages:pages,
-            runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined});
-        } catch { job.controller.signal.throwIfAborted(); }
-      }
-      job.progress.update('recover','Akkoordtekens en maatposities uit de oorspronkelijke PDF controleren.');
-      const signal = AbortSignal.any([job.controller.signal, AbortSignal.timeout(30000)]);
-      try {
-        const recovery = await recoverPdfChords({
-          inputPath: source, resultPath: result, selectedPages: recoveryPlan?.sourcePages??[...new Set(pages)].sort((a, b) => a - b), signal,
-          audiverisHome:home,runtimeHome: app.isPackaged ? path.join(process.resourcesPath, 'pdf-runtime') : undefined,
-        });
-        pdfChords = recovery?.parts;
-        pdfMeasureJoins = recovery?.joins;
-        pdfFirstMeasureLabel = recovery?.firstMeasureLabel;
-        pdfMeasurePositions = recovery?.positions;
-        pdfHeader = recovery?.header;
-        warnings.push(...(recovery?.warnings || []));
-      } catch (error) {
-        job.controller.signal.throwIfAborted();
-        console.warn('PDF-akkoordtekst kon niet worden uitgelezen:', error.message);
-        warnings.push('De akkoordtekst kon niet rechtstreeks uit deze PDF worden gelezen. Controleer de herkende akkoorden aan de bron.');
-      }
-    }
-    job.controller.signal.throwIfAborted();
-    const resultBytes=await readBounded(result,{signal:job.controller.signal});
+    const exports=await readOmrExportSet({
+      files:recognizedFiles,books:recognizedBooks,requestedPages:selection,
+      fallbackPages:recoveryPlan?.sourcePages??(rasterizedPages.length&&(!selection.length)?rasterSourcePages:selection),
+      skippedPages:recoveryPlan?.skippedPages,rasterizedPages,partial,source:isPdf?source:undefined,
+      name,jobId:job.progress.jobId,home,runtimeHome:rasterSettings.runtimeHome,signal:job.controller.signal,warnings,readBounded,
+      onCheck:()=>job.progress.update('recover','Akkoordtekens en maatposities uit de oorspronkelijke PDF controleren.'),
+    });
     job.controller.signal.throwIfAborted();
     outcome='completed';
-    return { name: path.parse(name).name+path.extname(result), bytes: resultBytes, recognition:{ partial:partial||Boolean(recoveryPlan)||Boolean(rasterizedPages.length),jobId:job.progress.jobId,
-      ...(tabPages.length?{tabPages}:{}),
-      ...(sourcePages?.length?{sourcePages}:{}),
-      ...(rasterizedPages.length?{rasterized:true,rasterizedPages,...(!recoveryPlan?{sourcePages:pages.length?[...new Set(pages)].sort((a,b)=>a-b):rasterSourcePages}:{})}:{}),
-      ...(recoveryPlan?{recovered:true,sourcePages:recoveryPlan.sourcePages,skippedPages:recoveryPlan.skippedPages}:{}) },
-      warnings, pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions, pdfHeader };
+    if(tabPages.length)exports.recognition.tabPages=tabPages;
+    return exports;
   } catch (error) {
     if (job.canceled) {outcome='canceled';return { canceled:true };}
     throw error;
