@@ -3,6 +3,8 @@
 const IDENTITY = [1, 0, 0, 1, 0, 0];
 const RASTER_SIDE = 1600;
 const MAX_OPERATORS = 100_000;
+const DARK_LINE_INK = 130;
+const FAINT_LINE_INK = 175;
 // Chosen on the 15 manually counted Bladmuziek pages. Held-out scores are not used to fit it.
 const PROFILE = {lineInk:.38};
 const MUSIC_GLYPH = /[\uE000-\uF8FF\u{1D100}-\u{1D1FF}]/gu;
@@ -188,7 +190,7 @@ function detectStaves(bands,minSpace,maxSpace,tolerance) {
   return found.sort((a,b)=>a.y-b.y);
 }
 
-function scanColumns(data,width,height) {
+function scanColumns(data,width,height,maxInk) {
   const columns = [];
   const margin = Math.ceil(width*.05);
   let ink = 0;
@@ -196,7 +198,7 @@ function scanColumns(data,width,height) {
     const rows = [];
     for (let y=0;y<height;y++) {
       const i = 4*(y*width+x);
-      if (data[i+3]>=150 && data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722<=130) rows.push(y);
+      if (data[i+3]>=150 && data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722<=maxInk) rows.push(y);
     }
     ink += rows.length;
     columns.push({x,rows});
@@ -233,8 +235,8 @@ function rasterBands(columns, width, height, slope, profile) {
   return bands;
 }
 
-function rasterGeometry({data,width,height}, profile) {
-  const {columns,inkFraction} = scanColumns(data,width,height);
+function rasterGeometry({data,width,height},profile,maxInk) {
+  const {columns,inkFraction} = scanColumns(data,width,height,maxInk);
   let best = {bands:[],staves:[],slope:0,inkFraction,quality:0};
   const maximumSpacing = Math.min(42,height*.025);
   for (const slope of [0,-.004,.004,-.008,.008,-.012,.012,-.018,.018,-.024,.024,-.032,.032]) {
@@ -307,9 +309,13 @@ async function pixelLayout(page,signal,rasterize,vectorStaves,profile) {
   const pixels = await rasterize(page,signal);
   signal?.throwIfAborted();
   if (!pixels) return {raster:null,staves:[]};
-  const raster = rasterGeometry(pixels,scoreProfile(profile));
+  const detectionProfile = scoreProfile(profile);
+  const raster = rasterGeometry(pixels,detectionProfile,DARK_LINE_INK);
   const staves = raster.staves.map(staff=>normalizedStaff(staff,pixels.width,pixels.height));
-  return {raster,staves};
+  // Pale geometry can establish likely music, but can include partially visible
+  // TAB. Keep staff counts and positions based on the stronger dark geometry.
+  const faintStaves = !staves.length && rasterGeometry(pixels,detectionProfile,FAINT_LINE_INK).staves.length;
+  return {raster,staves,faintStaves};
 }
 
 function layoutGeometry(normalized,viewport,vector,text) {
@@ -334,9 +340,9 @@ async function inspectScorePage(page, ops, {signal,rasterize,profile} = {}) {
   const vectorStaves = detectStaves(bands,1.1,14,.62);
   const preliminaryText = textFeatures(text,viewport,vectorStaves);
   const kind = bounded?pageKind(vector,preliminaryText.musicGlyphs,vectorStaves,text.items.some(item=>item.str?.trim())):'unknown';
-  const {raster,staves} = await pixelLayout(page,signal,rasterize,vectorStaves,profile);
+  const {raster,staves,faintStaves} = await pixelLayout(page,signal,rasterize,vectorStaves,profile);
   const normalized = vectorStaves.length ? vectorStaves.map(staff=>normalizedStaff(staff,width,height)) : staves;
-  const notation = scoreNotation(normalized,raster,bands,!bounded||!raster&&kind!=='vector'||preliminaryText.musicGlyphs>=4);
+  const notation = faintStaves ? 'likely' : scoreNotation(normalized,raster,bands,!bounded||!raster&&kind!=='vector'||preliminaryText.musicGlyphs>=4);
   const features = {vectorStaves:vectorStaves.length,pixelStaves:raster?.staves.length??0,vectorBands:bands.length,
     pixelBands:raster?.bands.length??0,imageCoverage:vector.imageCoverage,vectorPaths:vector.vectorPaths,
     musicGlyphs:preliminaryText.musicGlyphs,skew:raster?.slope??null,inkFraction:raster?.inkFraction??null};

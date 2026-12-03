@@ -3,6 +3,7 @@ import {validatedImportScore as checkScore} from './core/music-model.ts';
 import { parseChord, transposeChord } from './arrangement.mjs';
 import { fileByteArray } from './file-bytes.mjs';
 import { reviewRecognizedPdfChords } from './pdf-chord-review.mjs';
+import { OPENING_METER_MEASURES, uncertainOpeningMeter } from './recognition-meter.mjs';
 import { mergeRecognizedLeadSheet } from './recognized-lead-sheet.mjs';
 import { joinRecognizedMeasures } from './recognized-measures.mjs';
 import { verifiedPdfTranscription } from './verified-pdf.mjs';
@@ -560,8 +561,8 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
     const transposeByStaff = new Map(),sourceNotation={version:1,display:'concert',transpositions:[],clefOctaves:[]};
     let writtenPresetEligible=true;
     const bars = entry.part.filter(row => row.measure);
-    const timeline = [], keyChanges = new Map(),writtenDirections=[],staffClefs=new Map();
-    timelines.push({ part, timeline, keyChanges,writtenDirections,staffClefs });
+    const timeline = [], keyChanges = new Map(),writtenDirections=[],staffClefs=new Map(),opening=[];
+    timelines.push({ part, timeline, keyChanges,writtenDirections,staffClefs,opening });
     if (bars.length > MAX_BARS) throw new Error('Kies maximaal 1.500 MusicXML-maten.');
     for (const [localIndex, bar] of bars.entries()) {
       const index=alignedIndexes?.get(bar)??localIndex;
@@ -846,6 +847,12 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       if (overflow) warnings.add('Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.');
       const barIssue = recognizedScan ? recognitionMeasureIssue(bar, overflow) : undefined;
       const reviewReason = noteIssues && [barIssue, ...noteIssues].filter(Boolean).join(' ');
+      if (recognizedPdf && localIndex < OPENING_METER_MEASURES) {
+        opening.push({
+          index, used, implicit, hasNotes: part.notes.length > notesBefore,
+          declaredTime: bar.measure.some((event) => has(event.attributes, 'time')),
+        });
+      }
       const graceGroups=Map.groupBy(writtenGraces,grace=>`${grace.beat}:${grace.staff}:${grace.voice}`),noteGroups=Map.groupBy(part.notes.slice(notesBefore),note=>`${note.beat}:${note.staff}:${note.voice}`);
       for(const [key,notes]of noteGroups){
         const graces=graceGroups.get(key)??[];
@@ -874,7 +881,13 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       if ((part.key || keyChanges.size) && JSON.stringify([...keyChanges]) !== primarySignature) part.measures = applyMeasureKeys(bars, keyChanges);
     }
   }
-  for (const { part, timeline,writtenDirections,staffClefs } of timelines) {
+  const openingIssues = recognizedPdf ? uncertainOpeningMeter(timelines.map(({ opening }) => opening), defaultMeter) : [];
+  for (const [partIndex, { part, timeline,writtenDirections,staffClefs }] of timelines.entries()) {
+    const issue = openingIssues[partIndex];
+    if (issue) {
+      const entry = timeline[issue.index];
+      entry.reviewReason = [entry.reviewReason, issue.reason].filter(Boolean).join(' ');
+    }
     if (recognizedScan) markRecognitionMeasures(part, score, timeline, { aligned: Boolean(alignedIndexes), singlePart: timelines.length === 1 });
     const simpleRecognizedClef=recognizedPdf&&staffClefs.size===1&&staffClefs.get(0)?.length===1&&
       staffClefs.get(0).every(change=>change.staff===1&&change.offset===0&&change.sign===part.clef&&!change.hidden&&change.octaveChange===undefined&&

@@ -63,8 +63,21 @@ async function runTabPreview({app,win,dialog,output,input}){
     await c.click(tab);
     assert.equal(await c.read(`${c.get(tab)}.checked`),true);
     assert.ok(await c.read(`${c.get('#scan-tab-help')}.checkVisibility()`));
+    const verifyFaintLayout=process.argv.includes('--d35-pdf-faint-layout');
+    if(verifyFaintLayout){
+      await waitFor(c.read,`${c.get('[data-scan-layout]')}?.textContent.includes('Waarschijnlijk bladmuziek')`,'Voorcontrole vindt de lichte notenbalken',60);
+      report.preflight=await c.read(`${c.get('[data-scan-layout]')}.textContent`);
+      report.previewContrast=await testContrast(c,'.scan-preview .scan-details','voorcontrole');
+      report.previewHeadingContrast=await testContrast(c,'.scan-preview-header h2','PDF-kop',false);
+      report.previewFooterContrast=await testContrast(c,'.scan-preview-footer>p','PDF-voettekst',false);
+    }
     await c.screenshot('origineel-en-tab-keuze');
     await c.click('.scan-preview [value=scan]');
+    if(verifyFaintLayout){
+      await waitFor(c.read,`${c.get('#busy-strip')}?.textContent.includes('Gekozen bereik · Alle pagina’s')`,'Het gekozen PDF-bereik is zichtbaar tijdens herkenning',30);
+      report.progressContrast=await testContrast(c,'.task-progress-window','voortgang');
+      report.cancelContrast=await testContrast(c,'.task-progress-window [data-action="cancel"]','Annuleren',false);
+    }
     const done=await waitFor(c.read,'window.d35Events.find(row=>["completed","failed"].includes(row.state))','Herkenning van Amazing Grace afgerond',180);
     assert.equal(done.state,'completed');
     const notes='#sheet [data-entry-note-id]';
@@ -107,6 +120,38 @@ async function runTabPreview({app,win,dialog,output,input}){
     console.log(JSON.stringify(report));
   }
   return report.status==='passed'?0:1;
+}
+
+async function testContrast(c,selector,name,capture=true){
+  const rows=[];
+  for(const theme of ['dark','contrast']){
+    const measurement=await c.read(`(() => {
+      const root=document.documentElement;
+      const previous=root.dataset.interfaceTheme;
+      root.dataset.interfaceTheme=${JSON.stringify(theme)};
+      const target=document.querySelector(${JSON.stringify(selector)});
+      const {color}=getComputedStyle(target);
+      let backgroundColor='rgba(0, 0, 0, 0)';
+      for(let node=target;node&&backgroundColor==='rgba(0, 0, 0, 0)';node=node.parentElement){
+        backgroundColor=getComputedStyle(node).backgroundColor;
+      }
+      function luminance(value){
+        return value.match(/[0-9]+/g).slice(0,3).map(channel=>Number(channel)/255)
+          .map(channel=>channel<=.04045?channel/12.92:((channel+.055)/1.055)**2.4)
+          .reduce((sum,channel,index)=>sum+channel*[.2126,.7152,.0722][index],0);
+      }
+      const values=[luminance(color),luminance(backgroundColor)].sort((a,b)=>a-b);
+      return {color,backgroundColor,previous,ratio:(values[1]+.05)/(values[0]+.05)};
+    })()`);
+    try{
+      assert.ok(measurement.ratio>=4.5,`${name} ${theme}: ${measurement.ratio.toFixed(2)}:1`);
+      if(capture)await c.screenshot(`${name}-${theme}`);
+      rows.push({theme,contrast:+measurement.ratio.toFixed(2),text:measurement.color,background:measurement.backgroundColor});
+    }finally{
+      await c.read(`document.documentElement.dataset.interfaceTheme=${JSON.stringify(measurement.previous)}`);
+    }
+  }
+  return rows;
 }
 
 async function runAuditD35Pdf({win, app, dialog}) {

@@ -645,10 +645,10 @@ function resetSheetItem() {
   notify('Bron hersteld.');
 }
 
-async function task(work, initial = 'Bezig…', cancelable = true, {recognizing=false,importName}={}) {
+async function task(work, initial = 'Bezig…', cancelable = true, {recognizing=false,importName,pageRange}={}) {
   if (state.busy) return;
   const focusAnchor=captureWorkspaceFocus($('#app')),previousScore=state.score;
-  const ticket = { status:'',initial,started:Date.now(),phase:'prepare',controller:new AbortController(),cancelable,recognizing,isImport:/muziek|partij|bron|herken/i.test(initial) };
+  const ticket = { status:'',initial,started:Date.now(),phase:'prepare',controller:new AbortController(),cancelable,recognizing,pageRange,isImport:/muziek|partij|bron|herken/i.test(initial) };
   state.importFailure=null;
   state.busy = ticket;
   render();
@@ -670,7 +670,7 @@ function taskProgressView(){
     <div class="progress-activity" role="progressbar" aria-label="Bewerking is bezig"></div>
     <ol class="recognition-steps" aria-label="Stappen van notenherkenning" ${ticket.recognizing?'':'hidden'}>${[['prepare','Bron voorbereiden'],['recognize','Noten en ritme herkennen'],['recover','Muziekpartijen maken']].map(([phase,text],index)=>`<li data-progress-phase="${phase}"><span aria-hidden="true">${index+1}</span>${text}</li>`).join('')}</ol>
     <p id="busy-status" role="status" ${ticket.status?'':'hidden'}>${escape(ticket.status)}</p>
-    <div class="task-progress-meta"><span id="task-source-page" hidden></span><span id="task-elapsed">0 sec bezig</span></div>
+    <div class="task-progress-meta">${ticket.pageRange?`<span>Gekozen bereik · ${escape(ticket.pageRange)}</span>`:''}<span id="task-source-page" hidden></span><span id="task-elapsed">0 sec bezig</span></div>
     <div class="task-progress-actions">${state.playing?action('practice-stop','Afspelen stoppen'):''}${ticket.cancelable?action('cancel','Annuleren',''):''}</div>
   </div>`;
 }
@@ -680,7 +680,7 @@ function updateTaskProgress(){
   const status=$('#busy-status');if(status){status.hidden=!ticket.status;if(status.textContent!==ticket.status)status.textContent=ticket.status;}
   const seconds=Math.max(0,Math.floor((Date.now()-ticket.started)/1000));
   if($('#task-elapsed'))$('#task-elapsed').textContent=seconds<60?`${seconds} sec bezig`:`${Math.floor(seconds/60)} min ${seconds%60} sec bezig`;
-  const page=$('#task-source-page');if(page){page.hidden=!ticket.recognizing||!ticket.page&&!ticket.pageCount;page.textContent=ticket.page?`Bronpagina ${ticket.page}${ticket.pageCount?` van ${ticket.pageCount}`:''}`:ticket.pageCount?`${ticket.pageCount} bronpagina’s`:'';}
+  const page=$('#task-source-page');if(page){page.hidden=!ticket.recognizing||!ticket.page;page.textContent=ticket.page?`Melding herkenner · pagina ${ticket.page}`:'';}
   const steps=$('#busy-strip .recognition-steps');if(steps)steps.hidden=!ticket.recognizing;
   const phases=['prepare','recognize','recover','done'],index=phases.indexOf(ticket.phase);
   for(const item of document.querySelectorAll('[data-progress-phase]')){

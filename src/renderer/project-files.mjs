@@ -140,7 +140,11 @@ async function openLocal(services, file, { previousPages = '', mode = services.s
       },
       isScan ? 'Noten herkennen…' : 'Muziek inladen…',
       true,
-      { recognizing: isScan, importName: file.name },
+      {
+        recognizing: isScan,
+        importName: file.name,
+        pageRange: /\.pdf$/i.test(file.name) ? scan.pages || 'Alle pagina’s' : undefined,
+      },
     );
   } catch (error) {
     showImportFailure(services, error, file.name);

@@ -1,10 +1,11 @@
 @media screen{
   #notice{pointer-events:none}
   body>.busy-strip.task-progress{position:fixed;inset:0;width:auto;bottom:0;display:grid;place-items:center;background:var(--ui-colour-progress-track);z-index:1200;padding:var(--space-12);border:0;border-radius:0;color:var(--ui-colour-text-123);box-shadow:none}
-  .task-progress-window{background:var(--sheet-white);width:min(460px,100%);max-height:calc(100dvh - 30px);overflow:auto;padding:clamp(15px,3vw,26px);border-radius:var(--radius-12);border:1px solid var(--ui-colour-border-231);box-shadow:0 1px 5px var(--ui-colour-shadow-1)}
+  .task-progress-window{background:var(--ui-colour-panel);width:min(460px,100%);max-height:calc(100dvh - 30px);overflow:auto;padding:clamp(15px,3vw,26px);border-radius:var(--radius-12);border:1px solid var(--ui-colour-border-231);box-shadow:0 1px 5px var(--ui-colour-shadow-1)}
   .task-progress-window h2{font-size:clamp(var(--type-16),4vw,var(--type-24));line-height:1.25;margin:0 0 var(--space-12);overflow-wrap:anywhere}
   .task-progress-window #busy-status{font-size:var(--type-14);font-weight:650;line-height:1.4;margin:var(--space-12) 0 var(--space-8);overflow-wrap:anywhere}
   .task-progress-window button{min-height:38px}
+  .task-progress-window [data-action="cancel"]{background:var(--ui-colour-elevated);color:var(--ui-colour-text-123)}
   .task-progress-meta,.task-progress-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-8) var(--space-12)}
   .task-progress-meta{justify-content:space-between;margin-top:var(--space-8);font-size:var(--type-12);color:var(--ui-colour-text-223);font-variant-numeric:tabular-nums}
   .task-progress-actions{justify-content:flex-end;margin-top:var(--space-12)}
@@ -16,7 +17,7 @@
   .recognition-steps li>span{display:inline-grid;place-items:center;border:1px solid currentColor;border-radius:var(--radius-round);width:20px;height:20px;flex:none;font-size:var(--type-11)}
   .recognition-steps li[data-progress-state="done"]>span{font-size:0}
   .recognition-steps li[data-progress-state="done"]>span::after{content:'✓';font-size:var(--type-12)}
-  .progress-activity{height:6px;background:linear-gradient(90deg,var(--ui-colour-progress-track),var(--ui-colour-progress-track),var(--ui-colour-progress-track));background-size:200% 100%;animation:task-activity 1.8s ease-in-out infinite;border-radius:var(--radius-8)}
+  .progress-activity{height:6px;background:linear-gradient(90deg,var(--ui-colour-progress-track),var(--ui-colour-focus),var(--ui-colour-progress-track));background-size:200% 100%;animation:task-activity 1.8s ease-in-out infinite;border-radius:var(--radius-8)}
   @keyframes task-activity{from{background-position:100% 0}to{background-position:-100% 0}}
   @media(prefers-reduced-motion:reduce){.progress-activity{animation:none}}
   .import-error{display:flex;gap:var(--space-12);justify-content:space-between;flex-wrap:wrap;border:1px solid var(--ui-colour-border-311);border-radius:var(--radius-8);padding:var(--space-12) var(--space-16);margin:var(--space-8) var(--space-16);background:var(--ui-colour-elevated);color:var(--ui-colour-text-122);max-height:32dvh;overflow:auto}
@@ -62,7 +63,7 @@
   .source-inspector details{margin-top:var(--space-8)}
 
   .scan-preview .scan-preview-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(208px,31%);min-height:0}
-  .scan-preview .scan-details{min-width:0;min-height:0;overflow:auto;padding:var(--space-12) var(--space-12);border-left:1px solid var(--ui-colour-border-231);background:var(--sheet-white);color:var(--ui-colour-text-123)}
+  .scan-preview .scan-details{min-width:0;min-height:0;overflow:auto;padding:var(--space-12) var(--space-12);border-left:1px solid var(--ui-colour-border-231);background:var(--ui-colour-panel);color:var(--ui-colour-text-123)}
   .scan-preview .scan-details h3{display:block;font-size:var(--type-16);margin:0}
   .scan-preview .scan-details [data-scan-selection]{font-size:var(--type-12);line-height:1.35;margin:var(--space-4) 0 var(--space-8);color:var(--ui-colour-text-223)}
   .scan-preview .scan-notation-only{display:flex;align-items:center;gap:var(--space-8);font-size:var(--type-12);margin:var(--space-8) 0}
