@@ -345,7 +345,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
     const [result] = recognizedFiles.sort((a,b) => a.localeCompare(b, 'en', { numeric:true }));
     if(!result&&incompletePages.length)throw new Error(`De notenherkenning kon bronpagina’s ${incompletePages.join(', ')} niet afronden. Daardoor kon geen volledige bewerkbare partij worden gemaakt. De oorspronkelijke PDF is niet gewijzigd. Bekijk deze pagina’s in het bronvoorbeeld of kies een ander bereik.`);
     if (!result) throw new Error(`Audiveris vond geen bewerkbare partituur. ${tail.trim().split(/\r?\n/).slice(-3).join(' ').slice(-400)}`);
-    let pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions, sourcePages;
+    let pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions, pdfHeader, sourcePages;
     const warnings = partial ? ['Audiveris meldde een probleem met het ritme. Gebruik dit blad als concept en vergelijk de maten met de scan.'] : [];
     if(tabNotice)warnings.push(tabNotice);
     if(tabPages.length)warnings.push(`TAB is voor de notenherkenning apart gehouden op bronpagina’s ${tabPages.map(row=>row.page).join(', ')}. De originele PDF bevat nog alle TAB.`);
@@ -364,12 +364,13 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       try {
         const recovery = await recoverPdfChords({
           inputPath: source, resultPath: result, selectedPages: recoveryPlan?.sourcePages??[...new Set(pages)].sort((a, b) => a - b), signal,
-          runtimeHome: app.isPackaged ? path.join(process.resourcesPath, 'pdf-runtime') : undefined,
+          audiverisHome:home,runtimeHome: app.isPackaged ? path.join(process.resourcesPath, 'pdf-runtime') : undefined,
         });
         pdfChords = recovery?.parts;
         pdfMeasureJoins = recovery?.joins;
         pdfFirstMeasureLabel = recovery?.firstMeasureLabel;
         pdfMeasurePositions = recovery?.positions;
+        pdfHeader = recovery?.header;
         warnings.push(...(recovery?.warnings || []));
       } catch (error) {
         job.controller.signal.throwIfAborted();
@@ -386,7 +387,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       ...(sourcePages?.length?{sourcePages}:{}),
       ...(rasterizedPages.length?{rasterized:true,rasterizedPages,...(!recoveryPlan?{sourcePages:pages.length?[...new Set(pages)].sort((a,b)=>a-b):rasterSourcePages}:{})}:{}),
       ...(recoveryPlan?{recovered:true,sourcePages:recoveryPlan.sourcePages,skippedPages:recoveryPlan.skippedPages}:{}) },
-      warnings, pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions };
+      warnings, pdfChords, pdfMeasureJoins, pdfFirstMeasureLabel, pdfMeasurePositions, pdfHeader };
   } catch (error) {
     if (job.canceled) {outcome='canceled';return { canceled:true };}
     throw error;

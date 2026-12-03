@@ -177,14 +177,8 @@ async function checkLinkedSource({wc,click,evalJs,until,action,screenshot}, issu
 
 async function checkChordReviewAndParts({click,until,evalJs,screenshot,action,station}){
   await until('document.querySelector("[data-d5-source-measure-count]")?.textContent.includes("13 maten")&&document.querySelector("[data-d5-source-measure-count]").textContent.includes("21 maten")','De bron en herkenning tonen verschillende maatgetallen');
-  const comparisons=[];
-  for(const [index,symbol] of [[5,'D7'],[7,'G']]){
-    const row='.d5-source-issues '+action('d5-source:measure:'+index);
-    await until(`document.querySelector(${JSON.stringify(row)})?.textContent.includes(${JSON.stringify('heeft '+symbol)})`,'Het gedrukte akkoord staat bij de twijfelmaat');
-    await click(row);
-    await until(`Boolean(document.querySelector('#sheet [data-measure-index="${index}"][data-d5-source-selected]'))`,'De vergeleken maat staat uitgelicht');
-    comparisons.push(await evalJs('document.querySelector('+JSON.stringify(row)+').textContent.trim().replace(/ +/g," ")'));
-  }
+  const installedWrongChordComparison=await evalJs('Boolean(document.querySelector(".d5-source-issues")?.textContent.match(/Gedrukte maat .* heeft /u))');
+  assert.equal(installedWrongChordComparison,false,'De vergelijking wijst geen gedrukte akkoorden toe aan verkeerd uitgelijnde maten.');
   await screenshot('d13-akkoordcontrole');
   await click('.d5-source-issues '+action('d5-source:measure:3'));
   await click('#tool-panel '+action('d5-source:checked:3'));
@@ -217,7 +211,7 @@ async function checkChordReviewAndParts({click,until,evalJs,screenshot,action,st
   assert.deepEqual(names.tracks,names.mixer);
   assert.ok(names.wordKept,JSON.stringify(names));
   await screenshot('d14-d15-partijnamen');
-  return {comparisons,printedMeasures:13,recognizedMeasures:21,checkedCountPreserved:1,sourcePartPreserved:true,...names};
+  return {unmatchedGridNotCompared:true,printedMeasures:13,recognizedMeasures:21,checkedCountPreserved:1,sourcePartPreserved:true,...names};
 }
 
 async function checkScanReview(controls,{liveFollowup=false,latestFollowup=false}={}){
@@ -234,6 +228,9 @@ async function checkScanReview(controls,{liveFollowup=false,latestFollowup=false
     await click(action('d5-project-menu'));
     await click('dialog[open] [value=open-project]');
     await until('document.querySelector(".scan-preview [value=scan]")?.disabled===false','Origineel en paginakeuze zichtbaar');
+    await until('document.querySelector("[data-scan-layout]")?.hidden===false','De PDF-voorcontrole is klaar');
+    const separateTab='.scan-preview [name=notationOnly]';
+    if(await evalJs(`document.querySelector(${JSON.stringify(separateTab)})?.checked`))await click(separateTab);
     await click('.scan-preview [value=scan]');
     await until('Boolean(document.querySelector('+JSON.stringify(consent)+'))','Keuze voor onbewaarde wijzigingen vóór herkenning');
     assert.ok(await cancelled(),'Herkenning mag nog geen startmelding hebben verstuurd.');
@@ -249,9 +246,8 @@ async function checkScanReview(controls,{liveFollowup=false,latestFollowup=false
     await until('window.d6ScanProgress.some(event=>event.state==="completed")','Audiveris voltooit herkenning van Amazing Grace',240000);
     await until('Boolean(document.querySelector(".part-card"))||/amazing.?grace/i.test(document.querySelector(".workspace-title h1")?.textContent??"")','De herkende partij is beschikbaar');
     if(await evalJs('Boolean(document.querySelector(".part-card"))'))await click('.part-card:not(:disabled)');
-    await until('Boolean(document.querySelector("#workspace[data-station]"))','Het herkende blad opent');
+    await until('Boolean(document.querySelector("#workspace[data-station=sources]"))','De import opent rechtstreeks in Twijfelmaten');
     assert.ok(await evalJs('!document.querySelector('+JSON.stringify(consent)+')'),'De opslagvraag verschijnt één keer.');
-    await station('sources');
     await until('Boolean(document.querySelector("[data-d5-original-rendered]"))','Originele Amazing Grace-PDF naast de herkende partij',24000);
     const issue='.d5-source-issues '+action('d5-source:measure:3');
     await until('Boolean(document.querySelector('+JSON.stringify(issue)+'))','Maat 4 staat bij Twijfelmaten');
@@ -264,9 +260,60 @@ async function checkScanReview(controls,{liveFollowup=false,latestFollowup=false
     }
     await screenshot('d8-twijfelmaat-amazing-grace');
     const latest=latestFollowup?await checkChordReviewAndParts(controls):undefined;
-    return {beforeRecognition:true,cancelledWithoutRecognition:true,originalRendered:true,evidence,followup,latest};
+    const deferred=latestFollowup?await checkDeferredReview(controls):undefined;
+    return {beforeRecognition:true,cancelledWithoutRecognition:true,originalRendered:true,reviewOpenedAutomatically:true,evidence,followup,latest,deferred};
   }finally{
     await evalJs('window.d6ScanUnsubscribe?.();true').catch(()=>{});
+  }
+}
+
+async function checkDeferredReview({click,until,evalJs,screenshot,action,station,dialog,output}){
+  const tab=index=>`#part-tabs [role="tab"]:nth-of-type(${index})`;
+  const part=index=>`#part-tabs [role="tab"]:nth-of-type(${index})[data-current-part]`;
+  const activeTab=()=>evalJs('document.querySelector("#part-tabs [data-current-part]").dataset.action');
+  const deferredButton='#tool-panel [data-action^="d5-source:later:"]';
+  const anyMark='Boolean(document.querySelector("#sheet [data-d5-source-later]"))';
+  await station('sources');
+  await click(tab(2));
+  await until(`Boolean(document.querySelector(${JSON.stringify(part(2))}))`,'Partij 2 staat in broncontrole');
+  const row=await activeTab();
+  await until(`Boolean(document.querySelector(${JSON.stringify(deferredButton)}))`,'Markeer voor later is beschikbaar');
+  const mark=await evalJs(`Number(document.querySelector(${JSON.stringify(deferredButton)}).dataset.action.split(":").at(-1))`);
+  await click(deferredButton);
+  await until(anyMark,'De maat heeft een zichtbare markering voor later');
+  const marked=`#sheet .music-bar[data-measure-index="${mark}"][data-d5-source-later]`;
+  assert.ok(await evalJs(`Boolean(document.querySelector(${JSON.stringify(marked)}))`));
+  await click(tab(1));
+  await until(`Boolean(document.querySelector(${JSON.stringify(part(1))}))`,'Partij 1 is actief');
+  assert.equal(await evalJs(anyMark),false,'Partij 1 neemt geen markering van partij 2 over.');
+  await click(tab(2));
+  await until(anyMark,'De markering komt terug bij partij 2');
+  await click('#part-tabs '+action('part-add'));
+  await until('Boolean(document.querySelector("dialog[open] [name=partName]"))','Een nieuw instrument kan worden toegevoegd');
+  await click('dialog[open] [value=apply]');
+  await until('document.querySelectorAll("#part-tabs [role=tab]").length===4','De vierde partij is toegevoegd');
+  assert.equal(await activeTab(),row);
+  assert.ok(await evalJs(anyMark),'Partij toevoegen wist de markering niet.');
+  const projectFile=path.join(output,'twijfelmaten-per-partij.guitarist');
+  const previousSave=dialog.showSaveDialog,previousOpen=dialog.showOpenDialog;
+  try{
+    dialog.showSaveDialog=async()=>({canceled:false,filePath:projectFile});
+    await click(action('save-project'));
+    await until('document.querySelector("#project-state")?.textContent.trim()==="Opgeslagen"','De broncontrole wordt opgeslagen');
+    const saved=JSON.parse(await fs.readFile(projectFile,'utf8'));
+    assert.ok(saved.partStates[saved.partId].settings.sourceReview.marks.some(mark=>mark.status==='later'));
+    dialog.showOpenDialog=async()=>({canceled:false,filePaths:[projectFile]});
+    await click(action('d5-project-menu'));
+    await click('dialog[open] [value=open-project]');
+    await until(anyMark,'De opgeslagen markering staat na heropenen op het blad');
+    await station('sources');
+    await click('.d5-source-issues '+action(`d5-source:measure:${mark}`));
+    await screenshot('d37-twijfelmaat-voor-later');
+    await click('#tool-panel '+action(`d5-source:checked:${mark}`));
+    await until(`!${anyMark}`,'Klopt zo verwijdert de uitgestelde markering');
+    return {partId:saved.partId,measure:mark+1,partIsolation:true,keptOnPartAdd:true,keptOnReopen:true,confirmed:true};
+  }finally{
+    dialog.showSaveDialog=previousSave;dialog.showOpenDialog=previousOpen;
   }
 }
 

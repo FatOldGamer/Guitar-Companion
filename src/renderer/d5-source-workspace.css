@@ -165,6 +165,16 @@
     outline: 2px solid var(--d5-accent, var(--ui-colour-selection-outline));
     outline-offset: -2px;
   }
+
+  .music-bar[data-d5-source-later] .bar-index {
+    outline: 1px dashed var(--ui-colour-selection-outline);
+    outline-offset: -1px;
+  }
+
+  .music-bar[data-d5-source-later] .bar-index::after {
+    content: '◷';
+    margin-inline-start: var(--space-4);
+  }
 }
 
 .d5-source-callout {
@@ -251,6 +261,36 @@
 .d5-source-review-controls h3 {
   font-size: var(--type-13);
   margin-bottom: var(--space-4);
+}
+
+.d5-source-review-controls > .d5-source-actions + .d5-source-actions {
+  margin-top: var(--space-8);
+}
+
+.d5-source-part-overview {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.d5-source-part-overview li > :is(button, span) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  min-height: 34px;
+  width: 100%;
+  padding: var(--space-4) var(--space-8);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.d5-source-part-overview [aria-current] {
+  border: 1px solid var(--ui-colour-selection-outline);
+  border-radius: var(--radius-8);
 }
 
 .d5-source-details > summary {

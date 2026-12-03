@@ -56,10 +56,10 @@ test('reads vector chord names and links them to their recognized measure geomet
 
 test('leaves unsupported geometry and multiple possible parts without inferred chords', async () => {
   const unanchored = await exercise(mark('Bb',38,258));
-  assert.deepEqual(unanchored,{ parts:[],warnings:[] });
+  assert.deepEqual(unanchored,{ parts:[],warnings:[],header:{} });
   const multipart = score.replace('</score-partwise>','<part id="P2"/></score-partwise>');
   const result = await exercise([staff,mark('Bb',38,258)].join('\n'),multipart);
-  assert.deepEqual(result,{ parts:[],warnings:[] });
+  assert.deepEqual(result,{ parts:[],warnings:[],header:{} });
 });
 
 test('exact source measure rectangles require the drawn barline endpoints in the original PDF', async () => {

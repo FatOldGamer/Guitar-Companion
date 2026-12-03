@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scanCanvasBounds,scanPageIndex,scanPageRange} from '../src/scan-preview.mjs';
+import {scanCanvasBounds,scanDurationEstimate,scanPageIndex,scanPageRange} from '../src/scan-preview.mjs';
 
 test('PDF cursor accepts only nonempty existing integral pages of a bounded document',()=>{
   for(const value of ['',null,0,-1,2.1,NaN,Infinity,'1x',4])assert.equal(scanPageIndex(value,3),null);
@@ -24,4 +24,10 @@ test('page selection keeps blank-all semantics while rejecting nonexistent or ov
   assert.equal(scanPageRange('2-220, 100-125',220),'2-220, 100-125');
   assert.equal(scanPageRange('1-500',500),'1-500');
   assert.throws(()=>scanPageRange('1-501',500));
+});
+
+test('only large PDF selections get a rounded range estimate for the whole recognition',()=>{
+  for(const count of [NaN,0,20,20.5,501])assert.equal(scanDurationEstimate(count),'');
+  assert.equal(scanDurationEstimate(21),'Ruwe schatting 16 min tot 21 min.');
+  assert.equal(scanDurationEstimate(220),'Ruwe schatting 2 uur 45 min tot 3 uur 40 min.');
 });

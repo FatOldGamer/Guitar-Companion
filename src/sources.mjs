@@ -3,6 +3,7 @@ import {validatedImportScore as checkScore} from './core/music-model.ts';
 import { parseChord, transposeChord } from './arrangement.mjs';
 import { fileByteArray } from './file-bytes.mjs';
 import { reviewRecognizedPdfChords } from './pdf-chord-review.mjs';
+import { applyPdfHeader } from './pdf-metadata.mjs';
 import { OPENING_METER_MEASURES, uncertainOpeningMeter } from './recognition-meter.mjs';
 import { mergeRecognizedLeadSheet } from './recognized-lead-sheet.mjs';
 import { joinRecognizedMeasures } from './recognized-measures.mjs';
@@ -557,7 +558,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
     }
     if(percussion||percussionKeys.size){part.percussion=true;part.channel=9;part.instrument='drums';}
     score.parts.push(part);
-    let meter = defaultMeter, divisions = 1, transposition = 0, activeVolta, activeEndingText,sourcePageIndex=0;
+    let meter = defaultMeter, divisions = 1, transposition = 0, activeVolta, activeEndingText,sourcePageIndex=0,sourceSystem;
     const transposeByStaff = new Map(),sourceNotation={version:1,display:'concert',transpositions:[],clefOctaves:[]};
     let writtenPresetEligible=true;
     const bars = entry.part.filter(row => row.measure);
@@ -566,12 +567,20 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
     if (bars.length > MAX_BARS) throw new Error('Kies maximaal 1.500 MusicXML-maten.');
     for (const [localIndex, bar] of bars.entries()) {
       const index=alignedIndexes?.get(bar)??localIndex;
-      if(localIndex>0&&bar.measure.some(event=>event.print&&attrs(event)['new-page']==='yes'))sourcePageIndex++;
+      const print = recognizedPdf ? bar.measure.find((event) => event.print) : undefined;
+      const printFlags = attrs(print);
+      if (printFlags['new-page'] === 'yes' && localIndex > 0) sourcePageIndex++;
+      if (printFlags['new-page'] === 'yes' ||
+        (localIndex === 0 && print && (printFlags['new-system'] === 'yes' || child(print.print,'system-layout')))) sourceSystem = 1;
+      else if (printFlags['new-system'] === 'yes' && sourceSystem !== undefined) sourceSystem++;
       const notesBefore = part.notes.length, chordsBefore = part.chords.length, gracesBefore = part.graceNotes?.length || 0;
       let cursor = 0, used = 0, onset = 0, barMeter = meter, details = activeVolta ? { volta: activeVolta } : {};
       const writtenGraces=[],clefsInBar=new Map();
       const noteIssues = recognizedScan ? new Set() : null;
-      if(recognizedPdf&&Number.isInteger(sourcePages[sourcePageIndex]))details.sourcePage=sourcePages[sourcePageIndex];
+      if(recognizedPdf&&Number.isInteger(sourcePages[sourcePageIndex])){
+        details.sourcePage=sourcePages[sourcePageIndex];
+        if(sourceSystem!==undefined)details.sourceSystem=sourceSystem;
+      }
       if(activeEndingText!==undefined)details.endingText=activeEndingText;
       for (const event of bar.measure) {
         if (event.attributes) {
@@ -1339,6 +1348,7 @@ export async function importMusic(file, { recognize, pages, signal, onStatus } =
       retainPdfPositions(score, output.pdfMeasurePositions);
       score = joinRecognizedMeasures(score, output.pdfMeasureJoins, output.pdfFirstMeasureLabel);
       score = verifiedPdfTranscription(score, sourceSha256, pageSelection);
+      applyPdfHeader(score, output.pdfHeader, sourcePages);
       reviewRecognizedPdfChords(score, output);
     }
     score = checkScore(score);

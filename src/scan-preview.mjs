@@ -65,6 +65,20 @@ function pageRange(selection,count){
 }
 
 const THUMBNAILS_PER_GROUP=12,THUMBNAIL_BOUNDS={scale:1,maxSide:144,maxPixels:16000};
+const MAX_TAB_PAGES=8, LARGE_SCAN_PAGES=20;
+
+export function scanDurationEstimate(count){
+  if(!Number.isInteger(count)||count<=LARGE_SCAN_PAGES||count>MAX_PDF_PAGES)return '';
+  const duration=minutes=>{
+    const hours=Math.floor(minutes/60),rest=minutes%60;
+    return [hours?`${hours} uur`:'',rest?`${rest} min`:''].filter(Boolean).join(' ');
+  };
+  return `Ruwe schatting ${duration(Math.ceil(count*.75))} tot ${duration(count)}.`;
+}
+
+function tabRecommendation(selected, layouts){
+  return [...selected].some(page=>layouts.get(page)?.confirmedTab>0);
+}
 
 export async function readPdf(bytes,{signal}={}){
   runtime??=import('pdfjs-dist/build/pdf.mjs').then(async api=>{
@@ -91,7 +105,8 @@ function describePageLayout(page){
   const type={vector:'Digitale PDF',raster:'Scan',mixed:'Tekening en scan'}[page.kind];
   const staff=page.staffCount===1?'1 vermoedelijke notenbalk':page.staffCount>1?`${page.staffCount} vermoedelijke notenbalken`:'';
   const descriptions={none:'Geen duidelijke notenbalken gevonden',unknown:'Mogelijk bladmuziek',likely:'Waarschijnlijk bladmuziek'};
-  return ['Voorcontrole',type,staff||descriptions[page.notation],page.tablatureCount?'Mogelijk TAB':''].filter(Boolean).join(' · ');
+  const tablature=page.confirmedTab?'TAB onder notenbalk gevonden':page.tablatureCount?'Mogelijk TAB':'';
+  return ['Voorcontrole',type,staff||descriptions[page.notation],tablature].filter(Boolean).join(' · ');
 }
 
 /** Preview is opt-in and has no recognition side effects; Escape always returns null. */
@@ -132,6 +147,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   const controller=new AbortController();
   let pdf,renderTask,closed=false,ready=false,pageIndex=0,sequence=0;
   let selected=new Set(),selectionError='',emptySelection=false,selectionAnchor,thumbnailGroup=-1,thumbnailTicket=0,thumbnailTask;
+  let tabPreference,layoutReady,layoutPending=false,confirming=false,submitBusy=false;
   const pageLayouts=new Map();
   const showLayout=()=>{
     layoutStatus.textContent=describePageLayout(pageLayouts.get(pageIndex+1));
@@ -141,21 +157,29 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   const result=new Promise(resolve=>{resolveResult=resolve;});
   const showSelection=()=>{
     const count=selected.size;
-    confirm.disabled=!ready||emptySelection;
-    notationOnly.disabled=count>8||!count;
-    if(notationOnly.disabled)notationOnly.checked=false;
-    tabHelp.hidden=!notationOnly.checked&&count<=8;
-    tabHelp.textContent=count>8?'Selecteer maximaal acht pagina’s om TAB apart te houden.':
+    const estimate=scanDurationEstimate(count);
+    confirm.disabled=!ready||emptySelection||submitBusy;
+    notationOnly.disabled=count>MAX_TAB_PAGES||!count;
+    const recommended=!notationOnly.disabled&&tabRecommendation(selected,pageLayouts);
+    notationOnly.checked=!notationOnly.disabled&&(tabPreference??recommended);
+    tabHelp.hidden=!notationOnly.checked&&count<=MAX_TAB_PAGES;
+    tabHelp.textContent=count>MAX_TAB_PAGES?'Selecteer maximaal acht pagina’s om TAB apart te houden.':
       'Alleen herkenbare TAB onder een notenbalk wordt overgeslagen. In de originele PDF blijft de TAB staan.';
     const text=count===pdf.numPages?`Alle ${count} pagina’s geselecteerd`:count===0?'Kies minstens één pagina':`${count} van ${pdf.numPages} geselecteerd`;
-    selectionStatus.textContent=selectionError||(count>=40?`${text}. Een groot bereik kan lang duren.`:text);
+    selectionStatus.textContent=selectionError||(estimate?`${text}. ${estimate}`:text);
     for(const box of thumbnails.querySelectorAll('[data-scan-checked]'))box.checked=selected.has(Number(box.dataset.scanChecked));
     for(const button of thumbnails.querySelectorAll('[data-scan-preview-page]')){
       if(Number(button.dataset.scanPreviewPage)===pageIndex+1)button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     }
   };
+  const resetConfirmation=()=>{
+    if(!confirming)return;
+    confirming=false;confirm.textContent='Noten herkennen →';
+    if(status.textContent.startsWith('Bevestig het bereik'))status.textContent=`Voorbeeld · pagina ${pageIndex+1} van ${pdf.numPages}`;
+  };
   const setSelection=nextSelection=>{
+    resetConfirmation();
     selected=nextSelection;emptySelection=!selected.size;pages.value=pageRange(selected,pdf.numPages);
     pages.setCustomValidity('');selectionError='';
     showSelection();
@@ -235,21 +259,36 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
     selectionAnchor=number;setSelection(nextSelection);
   });
   pages.addEventListener('input',()=>{
+    resetConfirmation();
     pages.setCustomValidity('');selectionAnchor=undefined;emptySelection=false;
     try{selected=pageSelection(pages.value,pdf.numPages);selectionError='';}
     catch(error){selectionError=error.message;}
     showSelection();
   });
-  notationOnly.addEventListener('change',showSelection);
+  notationOnly.addEventListener('change',()=>{tabPreference=notationOnly.checked;showSelection();});
   pages.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(ready)form.requestSubmit(confirm);}});
   modal.querySelector('[data-scan-close]').addEventListener('click',()=>modal.close('cancel'));
-  form.addEventListener('submit',event=>{
+  form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(event.submitter?.value==='cancel'){modal.close('cancel');return;}
     if(!ready||confirm.disabled)return;
     try{
       if(emptySelection&&!pages.value.trim())throw Error('Kies minstens één pagina voor herkenning.');
-      pages.value=scanPageRange(pages.value,pdf.numPages);pages.setCustomValidity('');modal.close('scan');
+      const submittedPages=scanPageRange(pages.value,pdf.numPages);
+      pages.value=submittedPages;pages.setCustomValidity('');
+      if(selected.size>LARGE_SCAN_PAGES&&!confirming){
+        confirming=true;confirm.textContent='Start herkenning';
+        status.textContent=`Bevestig het bereik van ${selected.size} pagina’s. Je kunt tijdens herkenning annuleren.`;
+        return;
+      }
+      if(layoutPending&&!notationOnly.disabled&&tabPreference===undefined){
+        submitBusy=true;showSelection();status.textContent='Voorcontrole afronden…';
+        await layoutReady;
+        if(closed)return;
+        submitBusy=false;showSelection();
+        if(pages.value!==submittedPages||confirm.disabled)return;
+      }
+      modal.close('scan');
     }
     catch(error){pages.setCustomValidity(error.message);pages.reportValidity();status.textContent=error.message;status.setAttribute('role','alert');}
   });
@@ -265,19 +304,20 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
       const info=typeof inspectPdf==='function'?inspectPdf({name:clean(file.name)||'Bron.pdf',bytes,layout:true}).catch(()=>null):null;
       pdf=await pdfLoader(bytes,{signal:controller.signal});if(closed){await destroy(pdf);return;}
       if(scanPageIndex(1,pdf.numPages)===null)throw Error(`Kies een PDF met één tot ${MAX_PDF_PAGES} pagina’s.`);
-      void Promise.all([info,pdf.getMetadata().catch(()=>null)]).then(([native, pdfMetadata])=>{
+      layoutPending=Boolean(info);
+      layoutReady=Promise.all([info,pdf.getMetadata().catch(()=>null)]).then(([native, pdfMetadata])=>{
         if(closed)return;
         const metadata=native?.pageCount===pdf.numPages?native:pdfMetadata?.info??{};
         modal.querySelector('[data-scan-title]').textContent=clean(metadata.title??metadata.Title)||'Niet vermeld';
         modal.querySelector('[data-scan-author]').textContent=clean(metadata.author??metadata.Author)||'Niet vermeld';
         for(const row of metadata.layout??[])pageLayouts.set(row.page,row);
-        showLayout();
+        showLayout();showSelection();
         let start=1;
         while(pageLayouts.get(start)?.notation==='none')start++;
         if(start>1&&[...pageLayouts.values()].some(row=>row.page>=start&&row.notation==='likely')){
           suggest.dataset.start=String(start);suggest.textContent=`Voorstel vanaf pagina ${start}`;suggest.hidden=false;
         }
-      }).catch(()=>{});
+      }).catch(()=>{}).finally(()=>{layoutPending=false;});
       modal.querySelector('[data-scan-count]').textContent=String(pdf.numPages);
       modal.querySelector('[data-scan-page-count]').textContent=`van ${pdf.numPages}`;
       jump.max=String(pdf.numPages);jump.disabled=false;pages.disabled=false;selectAll.disabled=false;selectNone.disabled=false;

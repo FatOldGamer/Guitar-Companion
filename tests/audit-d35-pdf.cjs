@@ -59,8 +59,13 @@ async function runTabPreview({app,win,dialog,output,input}){
     await c.click('dialog[open] [value=open-project]');
     const tab='.scan-preview [name=notationOnly]';
     await waitFor(c.read,`Boolean(${c.get(tab)}?.checkVisibility()&&!${c.get(tab)}.disabled)`,'TAB-optie in origineel PDF-voorbeeld',60);
-    assert.equal(await c.read(`${c.get(tab)}.checked`),false);
-    await c.click(tab);
+    const defaultTab=process.argv.includes('--d35-pdf-default-tab');
+    if(defaultTab)await waitFor(c.read,`${c.get(tab)}?.checked===true`,'TAB staat automatisch aan bij de bevestigde combinatie',60);
+    else {
+      assert.equal(await c.read(`${c.get(tab)}.checked`),false);
+      await c.click(tab);
+    }
+    report.automaticTab=defaultTab;
     assert.equal(await c.read(`${c.get(tab)}.checked`),true);
     assert.ok(await c.read(`${c.get('#scan-tab-help')}.checkVisibility()`));
     const verifyFaintLayout=process.argv.includes('--d35-pdf-faint-layout');
@@ -85,6 +90,10 @@ async function runTabPreview({app,win,dialog,output,input}){
     const part='.part-card:not(:disabled)';
     if(await c.read(`Boolean(${c.get(part)})`))await c.click(part);
     await c.until(`Boolean(${c.get(notes)})`,'Leesbare noten op het blad');
+    if(defaultTab){
+      assert.equal(await c.read(`${c.get('#workspace')}?.dataset.station`),'sources');
+      report.opensSourceReview=true;
+    }
     assert.equal(await c.read('document.querySelectorAll("#sheet .music-bar").length'),13);
     await c.screenshot('herkende-partij');
     await c.click(c.actions('save-project'));
@@ -94,6 +103,16 @@ async function runTabPreview({app,win,dialog,output,input}){
     assert.equal(saved.score.measures.length,13);
     assert.equal(saved.score.origin.sourceSha256,sourceSha256);
     assert.ok(saved.score.warnings.some(warning=>/TAB.*apart gehouden/iu.test(warning)));
+    if(defaultTab){
+      const measures=saved.score.parts[0].measures??saved.score.measures;
+      assert.deepEqual(measures.filter(bar=>bar.reviewReason?.includes('ontbreekt een akkoord')).map(bar=>bar.label),['9','13']);
+      assert.deepEqual(measures.filter(bar=>bar.reviewReason?.includes('Bij alleen akkoordwisselingen kan G wegvallen')).map(bar=>bar.label),['10']);
+      report.missingPrintedChords=['9','13'];
+      report.hiddenPrintedChordChange='10';
+      assert.equal(saved.score.tempo,84);
+      report.tempo=saved.score.tempo;
+      report.title=saved.score.title;
+    }
     await c.click(c.actions('station:sources'));
     await waitFor(c.read,`Boolean(${c.get('[data-d5-original-rendered]')})`,'Bronvenster toont de bewaarde originele PDF',30);
     await c.screenshot('origineel-naast-herkende-partij');
@@ -118,6 +137,57 @@ async function runTabPreview({app,win,dialog,output,input}){
     await c.read('window.d35Unsubscribe?.();true').catch(()=>{});
     await fs.writeFile(path.join(output,'audit-tab-preview.json'),JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify(report));
+  }
+  return report.status==='passed'?0:1;
+}
+
+async function runDebussyPreview({app,win,dialog,output,input}){
+  const c=controls(win,output);
+  const originalOpen=dialog.showOpenDialog,originalSave=dialog.showSaveDialog;
+  const report={version:app.getVersion(),packaged:app.isPackaged,status:'running',visible:win.isVisible()};
+  try{
+    assert.ok(path.isAbsolute(input));
+    win.setContentSize(1424,921);
+    const sourceSha256=sha(await fs.readFile(input));
+    const projectPath=path.join(output,'La fille aux cheveux de lin.guitarist');
+    const pdfPath=path.join(output,'La fille aux cheveux de lin.pdf');
+    dialog.showOpenDialog=async()=>({canceled:false,filePaths:[input]});
+    dialog.showSaveDialog=async(_window,options)=>({canceled:false,filePath:options.filters[0].extensions.includes('pdf')?pdfPath:projectPath});
+    await c.click(c.actions('d5-project-menu'));
+    await c.click('dialog[open] [value=open-project]');
+    await waitFor(c.read,`${c.get('.scan-preview [value=scan]')}?.disabled===false`,'Originele Debussy-scan is gereed',55);
+    assert.equal(await c.read(`${c.get('.scan-preview [name=notationOnly]')}.checked`),false);
+    await c.click('.scan-preview [value=scan]');
+    await waitFor(c.read,`${c.get('#workspace')}?.dataset.station==='sources' && !${c.get('#busy-strip')} && Boolean(${c.get('#sheet [data-entry-note-id]')})`,
+      'De herkenning opent direct bij de broncontrole',225);
+    await waitFor(c.read,`Boolean(${c.get('[data-d5-original-rendered]')})`,'Originele Debussy-scan naast de herkende partij',45);
+    await c.screenshot('debussy-direct-controleren');
+    await c.click(c.actions('save-project'));
+    await waitFor(c.read,`${c.get('#project-state')}?.textContent.trim()==='Opgeslagen'`,'Herkende Debussy-partij opgeslagen',30);
+    const saved=JSON.parse(await fs.readFile(projectPath,'utf8'));
+    assert.equal(saved.score.origin.sourceSha256,sourceSha256);
+    assert.equal(saved.score.title,'La Fille aux Cheveux de Lin');
+    assert.equal(saved.score.tempo,66);
+    assert.equal(saved.score.parts.length,1);
+    assert.equal(saved.score.measures.length,38);
+    const first=saved.score.measures[0];
+    assert.deepEqual([first.numerator,first.denominator],[3,4]);
+    await c.click(c.actions('station:output'));
+    await c.click('#tool-panel [data-action="export-dialog:pdf"]');
+    await c.click('#output-dialog[open] [data-output-save]:not(:disabled)');
+    await waitFor(c.read,`!${c.get('#busy-strip')}`,'PDF-export afgerond',30);
+    const pdf=await fs.readFile(pdfPath);
+    assert.equal(pdf.subarray(0,5).toString(),'%PDF-');
+    assert.equal(sha(await fs.readFile(input)),sourceSha256);
+    Object.assign(report,{sourceSha256,title:saved.score.title,tempo:saved.score.tempo,parts:saved.score.parts.length,
+      measures:saved.score.measures.length,meter:[first.numerator,first.denominator],firstMeasureLabel:first.label,
+      pdfBytes:pdf.length,pdfSha256:sha(pdf),status:'passed'});
+  }catch(error){
+    Object.assign(report,{status:'failed',error:error.stack||String(error)});
+    await c.screenshot('fout').catch(()=>{});
+  }finally{
+    dialog.showOpenDialog=originalOpen;dialog.showSaveDialog=originalSave;
+    await fs.writeFile(path.join(output,'audit-debussy-preview.json'),JSON.stringify(report,null,2)+'\n');
   }
   return report.status==='passed'?0:1;
 }
@@ -158,6 +228,8 @@ async function runAuditD35Pdf({win, app, dialog}) {
   const input = argument('--d35-pdf-cases');
   const output = argument('--smoke-out');
   const preview = argument('--d35-pdf-preview');
+  const debussy = argument('--d35-pdf-debussy');
+  if(debussy&&path.isAbsolute(output??''))return runDebussyPreview({app,win,dialog,output,input:debussy});
   if(preview&&path.isAbsolute(output??''))return runTabPreview({app,win,dialog,output,input:preview});
   assert.ok(path.isAbsolute(input ?? '') && path.isAbsolute(output ?? ''));
   const cases = JSON.parse(await fs.readFile(input, 'utf8'));

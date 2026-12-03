@@ -1,5 +1,7 @@
 'use strict';
 
+const {pairedTabRegions} = require('./pdf-tab-suppression.cjs');
+
 const IDENTITY = [1, 0, 0, 1, 0, 0];
 const RASTER_SIDE = 1600;
 const MAX_OPERATORS = 100_000;
@@ -304,18 +306,29 @@ function scoreProfile(profile) {
   return Number.isFinite(lineInk)&&lineInk>0&&lineInk<=1 ? {lineInk} : PROFILE;
 }
 
+function pairedTabCount({data,width,height}) {
+  const gray=new Uint8Array(width*height);
+  for(let pixel=0,index=0;pixel<gray.length;pixel++,index+=4){
+    gray[pixel]=data[index+3]>=150?Math.round(data[index]*.2126+data[index+1]*.7152+data[index+2]*.0722):255;
+  }
+  return pairedTabRegions({width,height,gray}).length;
+}
+
 async function pixelLayout(page,signal,rasterize,vectorStaves,profile) {
-  if (!rasterize || vectorStaves.length) return {raster:null,staves:[]};
+  const vectorPairs=vectorStaves.some((staff,index)=>staff.lines===6&&precedingStaff(staff,vectorStaves[index-1]));
+  if (!rasterize || vectorStaves.length&&!vectorPairs) return {raster:null,staves:[]};
   const pixels = await rasterize(page,signal);
   signal?.throwIfAborted();
   if (!pixels) return {raster:null,staves:[]};
+  const confirmedTab=pairedTabCount(pixels);
+  if(vectorStaves.length)return {raster:null,staves:[],confirmedTab};
   const detectionProfile = scoreProfile(profile);
   const raster = rasterGeometry(pixels,detectionProfile,DARK_LINE_INK);
   const staves = raster.staves.map(staff=>normalizedStaff(staff,pixels.width,pixels.height));
   // Pale geometry can establish likely music, but can include partially visible
   // TAB. Keep staff counts and positions based on the stronger dark geometry.
   const faintStaves = !staves.length && rasterGeometry(pixels,detectionProfile,FAINT_LINE_INK).staves.length;
-  return {raster,staves,faintStaves};
+  return {raster,staves,faintStaves,confirmedTab};
 }
 
 function layoutGeometry(normalized,viewport,vector,text) {
@@ -340,14 +353,14 @@ async function inspectScorePage(page, ops, {signal,rasterize,profile} = {}) {
   const vectorStaves = detectStaves(bands,1.1,14,.62);
   const preliminaryText = textFeatures(text,viewport,vectorStaves);
   const kind = bounded?pageKind(vector,preliminaryText.musicGlyphs,vectorStaves,text.items.some(item=>item.str?.trim())):'unknown';
-  const {raster,staves,faintStaves} = await pixelLayout(page,signal,rasterize,vectorStaves,profile);
+  const {raster,staves,faintStaves,confirmedTab=0} = await pixelLayout(page,signal,rasterize,vectorStaves,profile);
   const normalized = vectorStaves.length ? vectorStaves.map(staff=>normalizedStaff(staff,width,height)) : staves;
-  const notation = faintStaves ? 'likely' : scoreNotation(normalized,raster,bands,!bounded||!raster&&kind!=='vector'||preliminaryText.musicGlyphs>=4);
+  const notation = faintStaves||confirmedTab ? 'likely' : scoreNotation(normalized,raster,bands,!bounded||!raster&&kind!=='vector'||preliminaryText.musicGlyphs>=4);
   const features = {vectorStaves:vectorStaves.length,pixelStaves:raster?.staves.length??0,vectorBands:bands.length,
     pixelBands:raster?.bands.length??0,imageCoverage:vector.imageCoverage,vectorPaths:vector.vectorPaths,
     musicGlyphs:preliminaryText.musicGlyphs,skew:raster?.slope??null,inkFraction:raster?.inkFraction??null};
   return {page:page.pageNumber,kind,notation,...layoutGeometry(normalized,viewport,vectorStaves.length>0,text),staves:normalized,
-    musicFont:preliminaryText.musicGlyphs>=4,chordSymbols:preliminaryText.chordSymbols,features};
+    musicFont:preliminaryText.musicGlyphs>=4,chordSymbols:preliminaryText.chordSymbols,confirmedTab,features};
 }
 
 function createScoreRasterizer(createCanvas) {

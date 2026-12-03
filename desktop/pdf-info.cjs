@@ -32,8 +32,8 @@ async function readLayout(document,{runtimeHome,signal}={}){
   signal.throwIfAborted();
   try{
    const page=await document.getPage(number);
-   const {kind,notation,staffCount,tablatureCount,musicFont,chordSymbols}=await inspectScorePage(page,OPS,{signal,rasterize});
-   pages.push({page:number,kind,notation,staffCount,tablatureCount,musicFont,chordSymbols});
+   const {kind,notation,staffCount,tablatureCount,musicFont,chordSymbols,confirmedTab}=await inspectScorePage(page,OPS,{signal,rasterize});
+   pages.push({page:number,kind,notation,staffCount,tablatureCount,musicFont,chordSymbols,confirmedTab});
    page.cleanup();
   }catch{signal.throwIfAborted();}
  }

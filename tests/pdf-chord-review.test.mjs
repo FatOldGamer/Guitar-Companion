@@ -34,7 +34,7 @@ test('printed chord comparison respects shell voicings, monophony and differing 
   assert.deepEqual(sourceReviewIssues(transposed, 'voice'), []);
 });
 
-test('independent source labels expose the mismatch on both Amazing Grace measures by hash', () => {
+test('independent source labels report a mismatched measure count without comparing misaligned chords', () => {
   const score = document([[55,59,62],[55,59,62],[62,66,72],[],[],[55,59,62],[55,59,62],[62,66,72]], 21);
   score.recognition = { sourceSha256: edition.sha256, sourcePages: [1,2] };
   const original = structuredClone(score.parts[0].notes);
@@ -42,9 +42,7 @@ test('independent source labels expose the mismatch on both Amazing Grace measur
   assert.equal(score.recognition.printedMeasureCount, 13);
   assert.match(score.warnings[0], /13 gedrukte maten.*21/);
   const issues = sourceReviewIssues(score, 'voice');
-  assert.deepEqual(issues.map(row => row.measure+1), [6,8]);
-  assert.match(issues[0].reason, /maat 6 heeft D7.*G–B–D/);
-  assert.match(issues[1].reason, /maat 8 heeft G.*D–F#–C/);
+  assert.deepEqual(issues, []);
   assert.deepEqual(score.parts[0].notes, original);
 });
 
@@ -62,4 +60,20 @@ test('automatic vector chord comparison requires verified location and unambiguo
     ] }],
   });
   assert.deepEqual(sourceReviewIssues(score, 'voice').map(row => row.measure), [0]);
+});
+
+test('marks missing C and G and the visually suppressed G return on the aligned Amazing Grace part', () => {
+  const pitches = { G: [55,59,62], D7: [62,66,72], C: [60,64,67] };
+  const score = document(edition.symbols.map((symbol) => pitches[symbol]));
+  score.recognition = { sourceSha256: edition.sha256, sourcePages: [1,2] };
+  const part = score.parts[0];
+  part.chords = [1,3,4,6,7,10,12].map((number) => ({ beat: (number - 1) * 3, symbol: edition.symbols[number-1] }));
+  const previous = structuredClone(part.chords);
+  reviewRecognizedPdfChords(score, {});
+  const issues = sourceReviewIssues(score, part.id);
+  assert.deepEqual(issues.map((row) => row.measure + 1), [9,10,13]);
+  assert.match(issues[0].reason, /maat 9 heeft C.*ontbreekt/i);
+  assert.match(issues[1].reason, /maat 10 heeft G.*akkoord is herkend.*C in maat 9 ontbreekt/i);
+  assert.match(issues[2].reason, /maat 13 heeft G.*ontbreekt/i);
+  assert.deepEqual(part.chords, previous);
 });

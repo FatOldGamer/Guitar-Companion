@@ -34,9 +34,17 @@ async function startRecognition(c,range){
     field.value=${JSON.stringify(range)};
     field.dispatchEvent(new Event('input',{bubbles:true}));
   })()`);
+  const beforeSubmit=await c.read('window.d37Events.length');
   await c.click('.scan-preview [value=scan]');
+  const confirmation=await c.read(`${c.get('[data-scan-status]')}?.textContent ?? ''`);
+  if(confirmation.includes('Bevestig het bereik')){
+    assert.equal(await c.read('window.d37Events.length'),beforeSubmit);
+    await c.screenshot('groot-bereik-bevestigen');
+    await c.click('.scan-preview [value=scan]');
+  }
   const consent='dialog[open] [value=open]';
   if(await c.read(`Boolean(${c.get(consent)})`))await c.click(consent);
+  return confirmation.includes('Bevestig het bereik')?confirmation:'';
 }
 
 async function checkCancel(c,report,large){
@@ -52,7 +60,7 @@ async function checkCancel(c,report,large){
 
   await openPdf(c);
   const range='2-122';
-  await startRecognition(c,range);
+  const confirmation=await startRecognition(c,range);
   const started=await waitFor(c,'window.d37Events.find(row=>row.phase==="recognize"&&row.page>=2)',
     'Audiveris verwerkt de grote PDF',100);
   const cancel='#busy-strip [data-action=cancel]';
@@ -65,7 +73,7 @@ async function checkCancel(c,report,large){
   assert.ok(!await c.read('window.d37Events.some(row=>row.state==="completed")'));
   report.canceled={file:path.basename(large),fileBytes:(await fs.stat(large)).size,pageCount:220,range,
     pagesInRange:121,budgetMs:pdfRecognitionBudgetMs(121),firstRecognizedPage:started.page,stopAfterMs:stopped.elapsedMs,
-    projectPreserved:true,previewCanceledWithoutStarting:true};
+    confirmation:confirmation||undefined,projectPreserved:true,previewCanceledWithoutStarting:true};
   await c.screenshot('project-behouden');
 }
 
@@ -135,6 +143,7 @@ async function runAuditD37({app,win,dialog,output}){
     await c.read('window.d37Events=[];window.d37Unsubscribe=guitarist.onRecognitionProgress(row=>window.d37Events.push(row));true');
     dialog.showOpenDialog=async()=>({canceled:false,filePaths:[large]});
     await checkCancel(c,report,large);
+    assert.ok(report.canceled.confirmation,'Een groot bereik moet vóór herkenning worden bevestigd.');
     report.export=await checkExport(c,dialog,output,exportSource,Number(exportPage));
     report.status='passed';
   }catch(error){

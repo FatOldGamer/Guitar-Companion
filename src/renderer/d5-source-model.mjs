@@ -1,4 +1,7 @@
-import { sourceReviewIssues } from '../source-review.mjs';
+import { sourcePageForMeasure, sourceReviewIssues } from '../source-review.mjs';
+import { sourceReviewMeasureKey, sourceReviewStatuses } from '../source-review-marks.mjs';
+import { MAX_PDF_PAGES } from '../pdf-limits.mjs';
+import { partDisplayNames } from '../workspace-shell.mjs';
 
 function documentKind(filename, mime) {
   const suffix = String(filename ?? '')
@@ -10,17 +13,18 @@ function documentKind(filename, mime) {
   return /^image\/(png|jpeg|tiff)$/.exec(mime ?? '')?.[1] ?? (mime === 'application/pdf' ? 'pdf' : null);
 }
 
-function groupIssues(issues, checked, measureCount) {
+function groupIssues(issues, statuses, measureCount) {
   const grouped = new Map();
+  for (const [index, status] of statuses) if (status === 'later') grouped.set(index, new Set());
   for (const { measure, reason } of issues) {
-    if (measure < 0 || measure >= measureCount || checked.has(measure)) continue;
+    if (measure < 0 || measure >= measureCount || statuses.get(measure) === 'confirmed') continue;
     const reasons = grouped.get(measure) ?? new Set();
     reasons.add(reason);
     grouped.set(measure, reasons);
   }
   return [...grouped]
     .sort(([first], [second]) => first - second)
-    .map(([measure, reasons]) => ({ measure, reasons: [...reasons] }));
+    .map(([measure, reasons]) => ({ measure, reasons: [...reasons], later: statuses.get(measure) === 'later' }));
 }
 
 function sourceDocument(source, attached) {
@@ -28,15 +32,22 @@ function sourceDocument(source, attached) {
   return { filename, kind: documentKind(filename, attached?.mime) };
 }
 
-export function sourceWorkspaceSnapshot({ source, score, partId, measure, attached }, checked = new Set()) {
+export function recognizedPdfReview(source, attached) {
+  return Boolean(source?.recognition && sourceDocument(source, attached).kind === 'pdf');
+}
+
+export function sourceWorkspaceSnapshot(context) {
+  const { source, score, partId, measure, attached, review, partName } = context;
   const part = score.parts.find((candidate) => candidate.id === partId);
   const grid = part?.measures ?? score.measures;
   const selected = Math.max(0, Math.min(grid.length - 1, Number.isInteger(measure) ? measure : 0));
   const recognition = source.recognition;
   const { filename, kind } = sourceDocument(source, attached);
+  const reviewKey = sourceReviewKey(context);
+  const statuses = sourceReviewStatuses(grid, review, reviewKey);
   const flagged = recognition ? sourceReviewIssues(score, partId) : [];
-  const issues = groupIssues(flagged, checked, grid.length);
-  const confirmed = [...checked].filter((index) => index >= 0 && index < grid.length);
+  const issues = groupIssues(flagged, statuses, grid.length);
+  const confirmed = [...statuses].flatMap(([index, status]) => (status === 'confirmed' ? [index] : []));
   const verified = recognition?.sourceVerified === true;
   const printedCount = recognition?.printedMeasureCount;
   const measureMismatch =
@@ -54,11 +65,27 @@ export function sourceWorkspaceSnapshot({ source, score, partId, measure, attach
     stage,
     selected,
     grid,
+    reviewKey,
+    canMark: sourceReviewMeasureKey(grid[selected], selected) !== null,
     confirmed,
     issues,
+    openCount: issues.filter((issue) => !issue.later).length,
+    laterCount: issues.filter((issue) => issue.later).length,
     measureMismatch,
+    selectedStatus: statuses.get(selected),
     selectedIssue: issues.find((issue) => issue.measure === selected),
     measureLabel: (index) => grid[index]?.label ?? index + 1,
+    location(index) {
+      const bar = grid[index];
+      const page = sourcePageForMeasure({ ...score, origin: source.origin, recognition }, index, MAX_PDF_PAGES, partId);
+      const system = page && bar?.sourcePage === page && Number.isInteger(bar?.sourceSystem) ? bar.sourceSystem : null;
+      return [
+        partName ?? part?.name ?? 'Partij',
+        `Maat ${bar?.label ?? index + 1}`,
+        ...(system ? [`herkende regel ${system}`] : []),
+        ...(page ? [`bronpagina ${page}`] : []),
+      ].join(' · ');
+    },
   };
 }
 
@@ -69,4 +96,28 @@ export function originalDocumentIdentity({ source, attached, partId }) {
     hash,
     key: JSON.stringify([partId, filename, kind, hash ?? null]),
   };
+}
+
+export function sourceReviewKey(context) {
+  const { hash } = originalDocumentIdentity(context);
+  return JSON.stringify([context.partId, hash ?? sourceDocument(context.source, context.attached).filename]);
+}
+
+export function sourcePartReviewCounts({ originalScore, partId, partStates, documents }, current) {
+  if (!originalScore || originalScore.parts.length < 2) return [];
+  const names = partDisplayNames(originalScore.parts);
+  return originalScore.parts.flatMap((part, index) => {
+    if (part.id === partId)
+      return [{ id: part.id, name: names[index], current: true, open: current.openCount, later: current.laterCount }];
+    const source = part.independent ? part : originalScore;
+    if (!source.recognition) return [];
+    const other = sourceWorkspaceSnapshot({
+      score: originalScore,
+      source,
+      partId: part.id,
+      attached: documents?.[part.sourceId],
+      review: partStates?.[part.id]?.settings?.sourceReview,
+    });
+    return [{ id: part.id, name: names[index], open: other.openCount, later: other.laterCount }];
+  });
 }

@@ -1,5 +1,6 @@
 import { D5_STATIONS, stationForRibbon, stationLabel, d5Rail, d5PaletteButton, d5WritePanel, d5NoteQuickActions } from './renderer/d5-workspace.mjs';
 import { createSourceWorkspace } from './renderer/d5-source-workspace.mjs';
+import { recognizedPdfReview } from './renderer/d5-source-model.mjs';
 import { createD5Practice } from './renderer/d5-practice.mjs';
 import { createD5Output } from './renderer/d5-output.mjs';
 import { createChordWorkspace } from './renderer/d5-chord-workspace.mjs';
@@ -422,6 +423,7 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   const settings = { ...defaults(score, id), ...(saved?.settings || {}), ...sheetSizeSettings(saved?.settings),...initialSettings };
   const initialEdited=arrangeScore(score,id,settings);
   const sourceDocument=getSourceDocument(score)??(state.importScore===score?state.importSource:undefined);
+  const reviewImport=!saved&&recognizedPdfReview(score,sourceDocument);
   const source=sourceDocument?workspaceSource(await rememberSource(sourceDocument)):undefined;
   const practice={...defaultPractice,bpm:score.tempo,lastMeasure:initialEdited.score.measures.length,
     mode:score.rhythmUnknown?'metronome':'score',...(saved?.practice||{})};
@@ -445,6 +447,8 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   state.importMode=null;noteEntry.reset();
   lastGrade = null;
   state.noteSelection=[];state.selectionMode=part.chords.length?'chords':'auto';state.ribbonTab=part.chords.length?'chords':'compose';state.inspector=part.chords.length?'guitar':'measure';state.guitarScope='global';state.gripFeedback='';
+  if(reviewImport)prepareSourceReview();
+  else state.d5Station=stationForRibbon(state.ribbonTab);
   if(saved&&!Object.hasOwn(saved.practice??{},'followTempo'))state.practice.followTempo=Math.abs(state.practice.bpm-settings.tempo)<.00001;
   if(!Number.isFinite(state.practice.bpm)||state.practice.bpm<15||state.practice.bpm>1000){state.practice.bpm=Math.min(1000,Math.max(15,Number(state.practice.bpm)||90));state.practice.followTempo=false;}
   state.tempoCursor=undefined;
@@ -476,7 +480,9 @@ async function chooseImported(score, scanApproval, {mode=state.importMode}={}) {
   if(mode==='append'){
     const document=state.importScore===score?state.importSource:getSourceDocument(score);
     const source=document?workspaceSource(await rememberSource(document)):undefined;
-    adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),score,{source}),{label:'Muziekpartijen toevoegen'});
+    const reviewImport=recognizedPdfReview(score,document), preserveReview=activeD5Station()==='sources'&&!reviewImport;
+    adoptPartsWorkspace(appendWorkspaceScore(workspaceDocument(),score,{source,activate:!preserveReview}),
+      {label:'Muziekpartijen toevoegen',reviewImport,preserveReview});
     return true;
   }
   const parts=score.parts.filter(playablePart);
@@ -512,7 +518,7 @@ function setOptions(values, { restore = false, layoutOnly = false, validate, foc
   discardSheetDraft(draftForm);
   const anchor = state.view === 'output' && focusMeasure == null && focusPage == null ? paperAnchor() : null;
   if(!restore){
-    const names={noteOverrides:'Toonhoogte wijzigen',chordSymbolOverrides:'Akkoord wijzigen',harmonyOverrides:'Lokale greep wijzigen',fingeringOverrides:'Vingerzetting wijzigen',neckPosition:'Halspositie wijzigen',capo:'Capo wijzigen',family:'Greepvorm wijzigen',measureOverrides:'Maatmarkering wijzigen',lineOverrides:'Muziekregel indelen',pageOverrides:'Pagina indelen',lineBreaks:'Regelafbreking wijzigen',walkdownChoices:'Walkdown kiezen',title:'Titel wijzigen'};
+    const names={noteOverrides:'Toonhoogte wijzigen',chordSymbolOverrides:'Akkoord wijzigen',harmonyOverrides:'Lokale greep wijzigen',fingeringOverrides:'Vingerzetting wijzigen',neckPosition:'Halspositie wijzigen',capo:'Capo wijzigen',family:'Greepvorm wijzigen',measureOverrides:'Maatmarkering wijzigen',lineOverrides:'Muziekregel indelen',pageOverrides:'Pagina indelen',lineBreaks:'Regelafbreking wijzigen',walkdownChoices:'Walkdown kiezen',sourceReview:'Broncontrole wijzigen',title:'Titel wijzigen'};
     const changed=Object.keys(values).filter(key=>JSON.stringify(values[key])!==JSON.stringify(state.settings[key]));
     const label=names[changed[0]]||(changed.some(key=>key.startsWith('chordsOn')||['fitPages','notation','showChords','sheetStyle','margin','systemGap','measuresPerLine','rowsPerPage'].includes(key))?'Bladopmaak wijzigen':changed[0]?.endsWith('Size')?'Grootte wijzigen':'Gitaarinstelling wijzigen');
     editHistory??=createWorkspaceHistory();
@@ -903,7 +909,7 @@ function commitComposition(score,settings=state.settings,practice=state.practice
   setDirty(true);render({fresh:!preserveWorkspace,restoreFocus:!preserveWorkspace});
 }
 
-function adoptPartsWorkspace(next,{label='Partij toevoegen',changed=true,preserveReview=false}={}){
+function adoptPartsWorkspace(next,{label='Partij toevoegen',changed=true,preserveReview=false,reviewImport=false}={}){
   const prepared=changed?prepareEditorWorkspace(next):next;
   const edited=arrangeScore(prepared.score,prepared.partId,prepared.settings);
   stopPractice();sheetDrafts.clear();practiceDraft={};noteEntry.reset();
@@ -920,6 +926,7 @@ function adoptPartsWorkspace(next,{label='Partij toevoegen',changed=true,preserv
   practiceAnchor=null;lastGrade=null;
   state.selectionMode=edited.part.chords.length?'chords':'auto';state.guitarScope='global';state.gripFeedback='';
   state.ribbonTab=instrumentDefinition(edited.part,prepared.settings).guitarCapable&&edited.part.chords.length?'chords':'compose';state.inspector=state.ribbonTab==='chords'?'guitar':'measure';
+  if(reviewImport||activeD5Station()==='sources')prepareSourceReview();
   if(changed)setDirty(true);render({fresh:true});
 }
 
@@ -2019,6 +2026,21 @@ function activateD5Station(name){
   if(desk)setRibbon(desk.ribbon);
 }
 
+function prepareSourceReview(){
+  Object.assign(state,{d5Station:'sources',ribbonTab:'files',inspector:'files',panelOpen:true,
+    selectionMode:'auto',sheetView:'part'});
+}
+
+function activeSourceReviewContext(){
+  const partId=state.partId, parts=state.score.parts;
+  const index=parts.findIndex(part=>part.id===partId);
+  return {source:activeSourceScore(),score:state.edited.score,partId,measure:state.measure,
+    partName:partDisplayNames(parts)[index], review:state.settings.sourceReview,
+    originalScore:state.score,partStates:state.partStates,documents:state.documents,
+    readSource:()=>getWorkspacePartSource(workspaceDocument(),partId),
+    attached:state.documents?.[parts[index]?.sourceId]};
+}
+
 function renderD5Stage(station){
   const stage=$('#d5-workspace-content'),slot=$('#d5-original-slot'),region=slot.parentElement;
   let desk=null, center='';
@@ -2026,9 +2048,7 @@ function renderD5Stage(station){
   if(station==='practice')center=d5Practice.stage();
   if(station==='output')center=d5Output.stage();
   if(station==='sources'){
-    desk=sourceDesk.view({source:activeSourceScore(),score:state.edited.score,partId:state.edited.part.id,measure:state.measure,
-      readSource:()=>getWorkspacePartSource(workspaceDocument(),state.partId),
-      attached:state.documents?.[state.score.parts.find(part=>part.id===state.partId)?.sourceId]});
+    desk=sourceDesk.view(activeSourceReviewContext());
     if(desk.initialMeasure!==undefined){
       const index=desk.initialMeasure;
       applySelection({kind:'measure',first:index,last:index,anchor:index});
@@ -2188,9 +2208,15 @@ async function d5SourceAction(name){
       {click:false,backing:true,instrumentProgram:mixerPreset(part).id});
     return;
   }
-  if(operation==='checked'||operation==='uncheck'){
-    sourceDesk.setChecked(index,operation==='checked');
-    render();
+  if(operation==='edit'){
+    applySelection({kind:'measure',first:index,last:index,anchor:index});
+    activateD5Station('write');
+    scrollToMeasure(index);
+    return;
+  }
+  if(operation==='checked'||operation==='uncheck'||operation==='later'){
+    const review=sourceDesk.changeReview(index,operation==='checked'?'confirmed':operation==='later'?'later':null);
+    if(review)setOptions({sourceReview:review},{layoutOnly:true});
   }
 }
 
@@ -3742,6 +3768,8 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     if(!state.playing)revealChordSystem(paperView,d5ChordSystem());
     if(desk?.initialMeasure!==undefined)scrollToMeasure(desk.initialMeasure);
     sourceDesk.paintMeasure(desk?.selected);
+    if(state.settings.sourceReview||sheet.querySelector('[data-d5-source-later]'))
+      sourceDesk.paintLater(sheet,activeSourceReviewContext());
     syncPageNumber(paperView);
     if(playbackFrame)paintPlaybackFrame(playbackFrame,{force:true});
     syncD5NoteTools();

@@ -82,9 +82,7 @@ function pairedNotation(upper, lower) {
     lower.spacing>=upper.spacing*.9 && lower.spacing<=upper.spacing*1.65;
 }
 
-// Only suppress identified TAB under a matching five-line notation staff. The
-// original PDF, including all TAB and other page content, remains available.
-function notationOnlyImage(image) {
+function pairedTabRegions(image) {
   const {width,height,gray}=image;
   const systems=staves(horizontalBands(image),height), suppressed=[];
   for (const [index,system] of systems.entries()) {
@@ -96,6 +94,14 @@ function notationOnlyImage(image) {
     if (next && area.bottom>=next.top-2.5*next.spacing) continue;
     suppressed.push(area);
   }
+  return suppressed;
+}
+
+// Only suppress identified TAB under a matching five-line notation staff. The
+// original PDF, including all TAB and other page content, remains available.
+function notationOnlyImage(image) {
+  const {width,gray}=image;
+  const suppressed=pairedTabRegions(image);
   if (!suppressed.length) return {gray,suppressed};
   const result=gray.slice();
   for (const {left,right,top,bottom} of suppressed) {
@@ -104,4 +110,4 @@ function notationOnlyImage(image) {
   return {gray:result,suppressed};
 }
 
-module.exports={notationOnlyImage};
+module.exports={notationOnlyImage,pairedTabRegions};

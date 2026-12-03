@@ -16463,6 +16463,14 @@ var projectGenres = Object.freeze(["standaard", "akoestisch", "klassiek", "blues
 var flatDegree = new RegExp("(?<!\\p{L})(?:bb|\u266D\u266D|\u{1D12B}|b|\u266D)(?=\\d|[IViv]+\\b)", "gu");
 var spelledWord = new RegExp("\\b(Trompet\\s+in\\s+Bes)\\b|(?<![\\p{L}\\p{N}])(As|Bes|Ces|Des|Es|Fes|Ges)(?!\\p{L})", "giu");
 
+// src/source-review-marks.mjs
+var reviewStatuses = /* @__PURE__ */ new Set(["confirmed", "later"]);
+var validIndex = (index) => Number.isInteger(index) && index >= 0 && index < 1500;
+function validSourceReview(value2) {
+  if (!value2 || typeof value2.key !== "string" || value2.key.length > 2e3 || !Array.isArray(value2.marks)) return false;
+  return value2.marks.length <= 1500 && value2.marks.every((mark2) => mark2 && validIndex(mark2.measure) && reviewStatuses.has(mark2.status)) && new Set(value2.marks.map((mark2) => mark2.measure)).size === value2.marks.length;
+}
+
 // src/project.mjs
 var finite2 = (value2, min, max) => Number.isFinite(value2) && value2 >= min && value2 <= max;
 var text3 = (value2) => typeof value2 === "string" && value2.length <= 1e3;
@@ -16537,6 +16545,7 @@ function settingsAreValid(settings, measureCount) {
     measureOverrides: (value2) => rows(measureCount, (item) => integer3(item.measure, 0, measureCount - 1) && optional(item, "beginBarline", choice("single", "double", "none")) && optional(item, "endBarline", choice("single", "double", "final", "none")) && optional(item, "breakMark", flag) && optional(item, "repeatStart", flag) && optional(item, "coda", flag) && optional(item, "toCoda", flag) && optional(item, "repeatEnd", (value3) => value3 === 0 || integer3(value3, 2, 16)) && optional(item, "volta", (value3) => Array.isArray(value3) && value3.length <= 16 && value3.every((pass) => integer3(pass, 1, 16)) && new Set(value3).size === value3.length) && optional(item, "endingText", validEndingText) && ["sectionLetter", "sectionName", "text"].every((field) => optional(item, field, (value3) => typeof value3 === "string" && value3.length <= 120)))(value2) && uniqueBy(value2, "measure"),
     harmonyOverrides: rows(5e3, (item) => beat(item.startBeat) && beat(item.endBeat) && item.startBeat <= item.endBeat && optional(item, "family", family) && optional(item, "inversions", flag) && optional(item, "neckPosition", neck) && optional(item, "inherit", (value2) => Array.isArray(value2) && value2.length <= 3 && new Set(value2).size === value2.length && value2.every((field) => preferenceFields.includes(field)))),
     harmonyContexts: validHarmonyContexts,
+    sourceReview: validSourceReview,
     fingeringOverrides: (value2) => rows(5e3, (item) => beat(item.beat) && Array.isArray(item.fingers) && item.fingers.length === 6 && item.fingers.every((finger) => integer3(finger, 0, 4)))(value2) && uniqueBy(value2, "beat"),
     voicingOverrides: (value2) => rows(5e3, (item) => beat(item.beat) && Array.isArray(item.frets) && item.frets.length === 6 && item.frets.every((fret) => fret === null || integer3(fret, 0, 24)))(value2) && uniqueBy(value2, "beat"),
     expressionOverrides: (value2) => {
@@ -16645,7 +16654,7 @@ function verifyMeasureMetadata(measures) {
   const error2 = () => new Error("De bron bevat een ongeldige maatindeling.");
   for (const bar of measures) {
     validateEndingText(bar);
-    if (!optional(bar, "sourceMeasureIndex", (value2) => value2 === null || integer3(value2, 0, 1499)) || !optional(bar, "compositionInserted", flag)) throw error2();
+    if (!optional(bar, "sourceMeasureIndex", (value2) => value2 === null || integer3(value2, 0, 1499)) || !optional(bar, "sourceSystem", (value2) => integer3(value2, 1, 1500)) || !optional(bar, "compositionInserted", flag)) throw error2();
     if (!optional(bar, "staffClefs", (changes) => Array.isArray(changes) && changes.length <= 256 && changes.every((change) => validStaffClef(change, bar.length)))) throw error2();
     validateFineOffset(bar);
   }
@@ -26822,6 +26831,24 @@ var MAX_SOURCE_REFERENCE_BYTES = 2 * MAX_PDF_BYTES;
 // src/source-review.mjs
 var reviewedPages = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, new Map(edition.measures.map((bar) => [String(bar.number), bar.page]))]));
 
+// src/recognition-meter.mjs
+var OPENING_METER_MEASURES = 8;
+var epsilon3 = 1e-7;
+function uncertainOpeningMeter(partOpenings, [numerator, denominator]) {
+  if (partOpenings.some((opening) => opening.some((bar) => bar.declaredTime))) return [];
+  const expected = numerator * 4 / denominator;
+  return partOpenings.map((opening) => {
+    const observed = opening.filter((bar) => !bar.implicit && bar.hasNotes);
+    if (observed.length < 4 || observed.some((bar) => bar.used > expected + epsilon3)) return void 0;
+    const short = observed.filter((bar) => bar.used < expected - epsilon3).length;
+    if (short < observed.length * 0.75) return void 0;
+    return {
+      index: opening[0].index,
+      reason: `De herkenner gaf aan het begin geen maatsoort. De meeste herkende openingsmaten vullen de voorlopige ${numerator}/${denominator} niet. Vergelijk maatsoort en ritme met de PDF.`
+    };
+  });
+}
+
 // src/verified-pdf.mjs
 var editions = new Map([baby_brown_default, big_butter_and_egg_man_default].map((edition) => [edition.sha256, edition]));
 var reviewedCopies = /* @__PURE__ */ new Map([
@@ -27285,21 +27312,28 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       part.instrument = "drums";
     }
     score.parts.push(part);
-    let meter = defaultMeter, divisions = 1, transposition = 0, activeVolta, activeEndingText, sourcePageIndex = 0;
+    let meter = defaultMeter, divisions = 1, transposition = 0, activeVolta, activeEndingText, sourcePageIndex = 0, sourceSystem;
     const transposeByStaff = /* @__PURE__ */ new Map(), sourceNotation = { version: 1, display: "concert", transpositions: [], clefOctaves: [] };
     let writtenPresetEligible = true;
     const bars = entry.part.filter((row) => row.measure);
-    const timeline = [], keyChanges = /* @__PURE__ */ new Map(), writtenDirections = [], staffClefs = /* @__PURE__ */ new Map();
-    timelines.push({ part, timeline, keyChanges, writtenDirections, staffClefs });
+    const timeline = [], keyChanges = /* @__PURE__ */ new Map(), writtenDirections = [], staffClefs = /* @__PURE__ */ new Map(), opening = [];
+    timelines.push({ part, timeline, keyChanges, writtenDirections, staffClefs, opening });
     if (bars.length > MAX_BARS2) throw new Error("Kies maximaal 1.500 MusicXML-maten.");
     for (const [localIndex, bar] of bars.entries()) {
       const index = alignedIndexes?.get(bar) ?? localIndex;
-      if (localIndex > 0 && bar.measure.some((event) => event.print && attrs(event)["new-page"] === "yes")) sourcePageIndex++;
+      const print = recognizedPdf ? bar.measure.find((event) => event.print) : void 0;
+      const printFlags = attrs(print);
+      if (printFlags["new-page"] === "yes" && localIndex > 0) sourcePageIndex++;
+      if (printFlags["new-page"] === "yes" || localIndex === 0 && print && (printFlags["new-system"] === "yes" || child(print.print, "system-layout"))) sourceSystem = 1;
+      else if (printFlags["new-system"] === "yes" && sourceSystem !== void 0) sourceSystem++;
       const notesBefore = part.notes.length, chordsBefore = part.chords.length, gracesBefore = part.graceNotes?.length || 0;
       let cursor = 0, used = 0, onset = 0, barMeter = meter, details = activeVolta ? { volta: activeVolta } : {};
       const writtenGraces = [], clefsInBar = /* @__PURE__ */ new Map();
       const noteIssues = recognizedScan ? /* @__PURE__ */ new Set() : null;
-      if (recognizedPdf && Number.isInteger(sourcePages[sourcePageIndex])) details.sourcePage = sourcePages[sourcePageIndex];
+      if (recognizedPdf && Number.isInteger(sourcePages[sourcePageIndex])) {
+        details.sourcePage = sourcePages[sourcePageIndex];
+        if (sourceSystem !== void 0) details.sourceSystem = sourceSystem;
+      }
       if (activeEndingText !== void 0) details.endingText = activeEndingText;
       for (const event of bar.measure) {
         if (event.attributes) {
@@ -27611,6 +27645,15 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       if (overflow) warnings.add("Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.");
       const barIssue = recognizedScan ? recognitionMeasureIssue(bar, overflow) : void 0;
       const reviewReason = noteIssues && [barIssue, ...noteIssues].filter(Boolean).join(" ");
+      if (recognizedPdf && localIndex < OPENING_METER_MEASURES) {
+        opening.push({
+          index,
+          used,
+          implicit,
+          hasNotes: part.notes.length > notesBefore,
+          declaredTime: bar.measure.some((event) => has(event.attributes, "time"))
+        });
+      }
       const graceGroups = Map.groupBy(writtenGraces, (grace) => `${grace.beat}:${grace.staff}:${grace.voice}`), noteGroups = Map.groupBy(part.notes.slice(notesBefore), (note) => `${note.beat}:${note.staff}:${note.voice}`);
       for (const [key2, notes] of noteGroups) {
         const graces = graceGroups.get(key2) ?? [];
@@ -27644,7 +27687,13 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
       if ((part.key || keyChanges.size) && JSON.stringify([...keyChanges]) !== primarySignature) part.measures = applyMeasureKeys(bars, keyChanges);
     }
   }
-  for (const { part, timeline, writtenDirections, staffClefs } of timelines) {
+  const openingIssues = recognizedPdf ? uncertainOpeningMeter(timelines.map(({ opening }) => opening), defaultMeter) : [];
+  for (const [partIndex, { part, timeline, writtenDirections, staffClefs }] of timelines.entries()) {
+    const issue = openingIssues[partIndex];
+    if (issue) {
+      const entry = timeline[issue.index];
+      entry.reviewReason = [entry.reviewReason, issue.reason].filter(Boolean).join(" ");
+    }
     if (recognizedScan) markRecognitionMeasures(part, score, timeline, { aligned: Boolean(alignedIndexes), singlePart: timelines.length === 1 });
     const simpleRecognizedClef = recognizedPdf && staffClefs.size === 1 && staffClefs.get(0)?.length === 1 && staffClefs.get(0).every((change) => change.staff === 1 && change.offset === 0 && change.sign === part.clef && !change.hidden && change.octaveChange === void 0 && (change.sign !== "TAB" || change.line === void 0));
     if (staffClefs.size && !simpleRecognizedClef) part.measures = (part.measures ?? score.measures).map((bar, index) => {

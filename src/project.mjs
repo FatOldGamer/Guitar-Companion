@@ -19,6 +19,7 @@ import {validPracticeMix} from './practice-mix.mjs';
 import {isTempoLadder} from './practice-tempo-ladder.mjs';
 import {sheetSizes} from './sheet-sizes.mjs';
 import {projectGenres} from './project-genre.mjs';
+import {validSourceReview} from './source-review-marks.mjs';
 
 const finite = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
 const text = value => typeof value === 'string' && value.length <= 1000;
@@ -88,7 +89,7 @@ function settingsAreValid(settings, measureCount){
       optional(item,'family',family)&&optional(item,'inversions',flag)&&optional(item,'neckPosition',neck)&&
       optional(item,'inherit',value=>Array.isArray(value)&&value.length<=3&&new Set(value).size===value.length&&
         value.every(field=>preferenceFields.includes(field)))),
-    harmonyContexts:validHarmonyContexts,
+    harmonyContexts:validHarmonyContexts, sourceReview:validSourceReview,
     fingeringOverrides:value=>rows(5000,item=>beat(item.beat)&&Array.isArray(item.fingers)&&item.fingers.length===6&&item.fingers.every(finger=>integer(finger,0,4)))(value)&&uniqueBy(value,'beat'),
     voicingOverrides:value=>rows(5000,item=>beat(item.beat)&&Array.isArray(item.frets)&&item.frets.length===6&&item.frets.every(fret=>fret===null||integer(fret,0,24)))(value)&&uniqueBy(value,'beat'),
     expressionOverrides:value=>{try{validateNoteExpressionOverrides(value);return true;}catch{return false;}},
@@ -169,6 +170,7 @@ function verifyMeasureMetadata(measures){
   for(const bar of measures){
     validateEndingText(bar);
     if(!optional(bar,'sourceMeasureIndex',value=>value===null||integer(value,0,1499)) ||
+      !optional(bar,'sourceSystem',value=>integer(value,1,1500)) ||
       !optional(bar,'compositionInserted',flag))throw error();
     if(!optional(bar,'staffClefs',changes=>Array.isArray(changes)&&changes.length<=256&&changes.every(change=>validStaffClef(change,bar.length))))throw error();
     validateFineOffset(bar);

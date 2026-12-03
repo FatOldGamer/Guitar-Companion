@@ -4,6 +4,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { createRequire } = require('node:module');
 const { pathToFileURL } = require('node:url');
+const { readOpeningPdfHeader } = require('./pdf-header.cjs');
+const { createScanHeaderReader } = require('./pdf-header-raster.cjs');
 
 const MAX_BYTES = 32 * 1024 * 1024;
 const identity = [1,0,0,1,0,0];
@@ -259,7 +261,7 @@ function placeMark(mark, stave, system) {
   return { measureIndex:selected.measureIndex,offset,...properties,estimated:true };
 }
 
-async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], signal, runtimeHome } = {}) {
+async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], signal, runtimeHome, audiverisHome } = {}) {
   if (path.extname(inputPath).toLowerCase() !== '.pdf') return { parts:[],warnings:[] };
   const load = runtimeHome ? createRequire(path.join(runtimeHome,'package.json')) : require;
   const read = async file => {
@@ -268,7 +270,6 @@ async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], sig
   };
   signal?.throwIfAborted();
   const geometry = readMusicGeometry(await read(resultPath),load);
-  if (!geometry) return { parts:[],warnings:[] };
   const modulePath = load.resolve('pdfjs-dist/legacy/build/pdf.mjs');
   const resource = path.resolve(path.dirname(modulePath),'../..');
   const factoryDir = name => path.join(resource,name).replaceAll('\\','/')+'/';
@@ -280,7 +281,8 @@ async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], sig
   try {
     const document = await task.promise;
     const pages = selectedPages.length ? [...new Set(selectedPages)].sort((a,b)=>a-b) : Array.from({ length:document.numPages },(_,index)=>index+1);
-    if (pages.length > 32 || geometry.systems.at(-1).page >= pages.length) return { parts:[],warnings:[] };
+    const header = await readOpeningPdfHeader(document,pages[0],{signal,ops:OPS,readScanHeader:createScanHeaderReader(audiverisHome,load)});
+    if (!geometry || pages.length > 32 || geometry.systems.at(-1).page >= pages.length) return { parts:[],warnings:[],header };
     const recovered = [], warnings = [], joins = [], systemNumbers = [], positions = [];
     let matches = 0, partial = false;
     for (const [index,pageNumber] of pages.entries()) {
@@ -317,7 +319,7 @@ async function recoverPdfChords({ inputPath, resultPath, selectedPages = [], sig
     if (recovered.some(chord => chord.estimated)) warnings.push('Bij enkele akkoordtekens is de tel uit de gedrukte positie geschat. Controleer de plaatsing in de originele PDF.');
     const starts = systemNumbers.map(({number,first}) => number-first+joins.filter(join=>join.firstIndex<first).length);
     const firstMeasureLabel = !partial && starts.length >= 2 && starts[0] >= 0 && starts.every(number=>number===starts[0]) ? starts[0] : undefined;
-    return { parts:matches ? [{ partId:geometry.partId,chords:recovered,complete:false }] : [],warnings,...(joins.length ? { joins } : {}),
+    return { parts:matches ? [{ partId:geometry.partId,chords:recovered,complete:false }] : [],warnings,header,...(joins.length ? { joins } : {}),
       ...(positions.length ? { positions: { partId:geometry.partId,measures:positions } } : {}),
       ...(firstMeasureLabel !== undefined ? { firstMeasureLabel } : {}) };
   } finally {

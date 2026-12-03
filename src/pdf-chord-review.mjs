@@ -34,6 +34,30 @@ function chordConflict(symbol, lanes) {
   return null;
 }
 
+function suppressedChange(mark, bar, grid, part, chords) {
+  const prior = mark.previousChange;
+  if (!prior || chords.has(attackKey(grid[prior.measureIndex].start))) return '';
+  const current = bar.start + mark.offset;
+  return part.chords.findLast((chord) => attackKey(chord.beat) < attackKey(current))?.symbol === mark.symbol
+    ? `Bij alleen akkoordwisselingen kan ${mark.symbol} wegvallen zolang ${prior.symbol} in maat ${grid[prior.measureIndex].label} ontbreekt.`
+    : '';
+}
+
+function reviewReasons(mark, bar, { grid, part, chords, attacks, numbered }) {
+  const { offset, symbol } = mark;
+  const position = attackKey(bar.start + offset);
+  const conflict = chordConflict(symbol, attacks.get(position));
+  const label = numbered ? `Gedrukte maat ${bar.label} heeft ${symbol}` : `De PDF vermeldt ${symbol}`;
+  const reasons = [];
+  if (mark.checkChange && !chords.has(position)) reasons.push(`${label}. Op deze tel ontbreekt een akkoord in de herkenning.`);
+  if (mark.checkChange && chords.get(position) === symbol) {
+    const hidden = suppressedChange(mark, bar, grid, part, chords);
+    if (hidden) reasons.push(`${label} en het akkoord is herkend. ${hidden}`);
+  }
+  if (conflict) reasons.push(`${label}. Op deze plek klinkt in de herkenning ${conflict}. Vergelijk het akkoord en de maatindeling met de PDF.`);
+  return reasons;
+}
+
 export function reviewPrintedChordAttacks(score, part, marks, { numbered = false } = {}) {
   if (
     !marks.length ||
@@ -45,17 +69,15 @@ export function reviewPrintedChordAttacks(score, part, marks, { numbered = false
     return;
   const grid = part.measures ?? score.measures;
   const attacks = notesAtAttacks(part.notes);
+  const chords = new Map(part.chords.map((chord) => [attackKey(chord.beat), chord.symbol]));
+  const context = { grid, part, attacks, chords, numbered };
   const reviewed = new Map();
-  for (const { measureIndex, offset, symbol } of marks) {
+  for (const mark of marks) {
+    const { measureIndex, offset } = mark;
     const bar = grid[measureIndex];
     if (!bar || !Number.isFinite(offset) || offset < 0 || offset >= bar.length) continue;
-    const conflict = chordConflict(symbol, attacks.get(attackKey(bar.start + offset)));
-    if (!conflict) continue;
-    const label = numbered ? `Gedrukte maat ${bar.label} heeft ${symbol}` : `De PDF vermeldt ${symbol}`;
-    const issue = `${label}. Op deze plek klinkt in de herkenning ${conflict}. Vergelijk het akkoord en de maatindeling met de PDF.`;
-    const reasons = reviewed.get(measureIndex) ?? new Set();
-    reasons.add(issue);
-    reviewed.set(measureIndex, reasons);
+    const additions = reviewReasons(mark, bar, context);
+    if (additions.length) reviewed.set(measureIndex, new Set([...(reviewed.get(measureIndex) ?? []), ...additions]));
   }
   if (reviewed.size)
     part.measures = grid.map((bar, index) => {
@@ -75,11 +97,19 @@ function reviewKnownEdition(score) {
   if (!grid.every((bar, index) => bar.label === String(index + 1))) return false;
   const symbols = amazingGrace.symbols;
   score.recognition.printedMeasureCount = symbols.length;
-  if (grid.length !== symbols.length)
+  if (grid.length !== symbols.length) {
     score.warnings.push(
-      `De PDF telt ${symbols.length} gedrukte maten en de herkenning telt ${grid.length}. Vergelijk de maatindeling op gedrukt maatnummer.`,
+      `De PDF telt ${symbols.length} gedrukte maten en de herkenning telt ${grid.length}. Lijn de bronmaten uit voordat je de akkoorden vergelijkt.`,
     );
-  const marks = symbols.map((symbol, measureIndex) => ({ symbol, measureIndex, offset: 0 }));
+    return true;
+  }
+  let previousChange;
+  const marks = symbols.map((symbol, measureIndex) => {
+    const checkChange = symbol !== symbols[measureIndex - 1];
+    const row = { symbol, measureIndex, offset: 0, checkChange, previousChange };
+    if (checkChange) previousChange = { symbol, measureIndex };
+    return row;
+  });
   reviewPrintedChordAttacks(score, part, marks, { numbered: true });
   return true;
 }

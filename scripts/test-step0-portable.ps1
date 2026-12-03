@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd36-ui', 'd37-pdf')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy')]
     [string[]] $Case,
     [string] $ColourPlan,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
@@ -111,6 +111,12 @@ function Complete-PortableCase($Running) {
             if ($report.status -ne 'passed') { throw "$($report.file) · resultaat $($report.status)." }
             if ($report.version -notin $versions) { throw "Verkeerde of ontbrekende versie in $($report.file)." }
             if ($null -ne $report.packaged -and $report.packaged -ne $true) { throw "Geen portable in $($report.file)." }
+            $reportPath = Join-Path $runDirectory $report.file
+            $proof = Get-Content -LiteralPath $reportPath -Raw | ConvertFrom-Json -AsHashtable
+            $proof.portableExecutable = $portablePath
+            $proof.portableSha256 = $sha256
+            $proof | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $reportPath -Encoding utf8
+            $report.portableSha256 = $sha256
         }
         $record.status = 'passed'
     } catch {
@@ -144,8 +150,10 @@ $routes = @{
     'd32-chords' = @{ arguments = @('--accept-audit-d32-chords'); reports = @('audit-d32-chords.json') }
     'd33-leesbaarheid' = @{ arguments = @('--accept-audit-d33-reading'); reports = @('d33-leesbaarheid.json') }
     'd34-kleurmeting' = @{ arguments = @('--accept-audit-d34-palette'); reports = @('d34-kleurmeting.json') }
+    'd35-tab' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('audit-tab-preview.json') }
     'd36-ui' = @{ arguments = @('--accept-audit-d34-palette','--d36-painted-contrast','--d36-require-readable'); reports = @('d34-kleurmeting.json','d36-werkelijk-contrast.json','d36-bereikbaarheid.json') }
     'd37-pdf' = @{ arguments = @('--accept-audit-d37-pdf'); reports = @('audit-d37-pdf.json') }
+    'd37-debussy' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('audit-debussy-preview.json') }
 }
 
 if ($ColourPlan) {
@@ -168,18 +176,20 @@ $versions = @{
     'Guitarist-Companion-0.6d.14-Portable.exe' = @('0.6d.14','0.6.0-d.14')
     'Guitarist-Companion-0.6d.15-Portable.exe' = @('0.6d.15','0.6.0-d.15')
     'Guitarist-Companion-0.6d.16-Portable.exe' = @('0.6d.16','0.6.0-d.16')
+    'Guitarist-Companion-0.6d.17-Portable.exe' = @('0.6d.17','0.6.0-d.17')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
     $Case = @('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel')
     if ($versions[0] -ne '0.6d.11-stap-0') { $Case += @('genre', 'bouwstenen', 'repertoire') }
-    if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16') { $Case += @('d31-layout','d32-chords') }
-    if ($versions[0] -in '0.6d.13','0.6d.14','0.6d.15','0.6d.16') { $Case += @('d33-leesbaarheid','d34-kleurmeting') }
-    if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16' -and $env:GC_D36_PREVIOUS_COLOUR -and $env:GC_D36_REACHABILITY_INPUT) { $Case += 'd36-ui' }
-    if ($versions[0] -in '0.6d.15','0.6d.16' -and $env:GC_D37_PDF_LARGE -and $env:GC_D37_PDF_EXPORT -and $env:GC_D37_PDF_EXPORT_PAGE) { $Case += 'd37-pdf' }
+    if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $Case += @('d31-layout','d32-chords') }
+    if ($versions[0] -in '0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $Case += @('d33-leesbaarheid','d34-kleurmeting') }
+    if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17' -and $env:GC_D36_PREVIOUS_COLOUR -and $env:GC_D36_REACHABILITY_INPUT) { $Case += 'd36-ui' }
+    if ($versions[0] -in '0.6d.15','0.6d.16','0.6d.17' -and $env:GC_D37_PDF_LARGE -and $env:GC_D37_PDF_EXPORT -and $env:GC_D37_PDF_EXPORT_PAGE) { $Case += 'd37-pdf' }
 }
-if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16') { $routes.style.arguments += '--d31-fixed-viewport' }
-if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16') { $routes.'d32-chords'.arguments += '--d36-locks' }
+if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.style.arguments += '--d31-fixed-viewport' }
+if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.'d32-chords'.arguments += '--d36-locks' }
+if ($versions[0] -eq '0.6d.17') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'
@@ -193,6 +203,14 @@ if ($Case -contains 'repertoire') {
     foreach ($fixture in $env:GC_D5_PDF_PROJECT, $env:GC_D6_SCAN_PDF) {
         if (!$fixture -or !(Test-Path -LiteralPath $fixture -PathType Leaf)) { throw 'De repertoireproef vereist een project met vier partijen en de Amazing Grace-scan.' }
     }
+}
+if ($Case -contains 'd35-tab') {
+    if (!$env:GC_D6_SCAN_PDF -or !(Test-Path -LiteralPath $env:GC_D6_SCAN_PDF -PathType Leaf)) { throw 'De TAB-proef vereist de Amazing Grace-scan.' }
+    $routes.'d35-tab'.arguments += "--d35-pdf-preview=$((Resolve-Path -LiteralPath $env:GC_D6_SCAN_PDF).ProviderPath)"
+}
+if ($Case -contains 'd37-debussy') {
+    if (!$env:GC_D37_DEBUSSY_PDF -or !(Test-Path -LiteralPath $env:GC_D37_DEBUSSY_PDF -PathType Leaf)) { throw 'De Debussy-proef vereist de originele PDF.' }
+    $routes.'d37-debussy'.arguments += "--d35-pdf-debussy=$((Resolve-Path -LiteralPath $env:GC_D37_DEBUSSY_PDF).ProviderPath)"
 }
 if (!$Checksums) { $Checksums = Join-Path $portableDirectory 'SHA256SUMS.txt' }
 $checksumsPath = (Resolve-Path -LiteralPath $Checksums).ProviderPath

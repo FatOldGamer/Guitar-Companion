@@ -1,7 +1,13 @@
 import { uiIcon } from '../ui-icons.mjs';
 import { stepBarMarkup } from '../ui/step-bar.mjs';
-import { originalDocumentIdentity, sourceWorkspaceSnapshot } from './d5-source-model.mjs';
+import {
+  originalDocumentIdentity,
+  sourcePartReviewCounts,
+  sourceReviewKey,
+  sourceWorkspaceSnapshot,
+} from './d5-source-model.mjs';
 import { createOriginalPreview } from './d5-source-preview.mjs';
+import { changeSourceReview, sourceReviewStatuses } from '../source-review-marks.mjs';
 
 const escape = (value) =>
   String(value ?? '').replace(
@@ -71,7 +77,7 @@ function issueNotice(model) {
   if (!issue) return '';
   const { measure, reasons } = issue;
   return `<section class="d5-source-callout" aria-label="Aandachtspunt bij geselecteerde maat">
-    ${uiIcon('info')}<div><strong>Maat ${escape(model.measureLabel(measure))}</strong>
+    ${uiIcon(issue.later ? 'history' : 'info')}<div><strong>${escape(model.location(measure))}</strong>
     <p>${reasons.map(escape).join(' ')}</p></div>
     ${action(`d5-source:listen:${measure}`, 'Beluister maat', 'play')}
   </section>`;
@@ -113,10 +119,10 @@ function originalPanel(model) {
 function issueRows(model) {
   return model.issues
     .map(
-      ({ measure, reasons }) => `<li>
+      ({ measure, reasons, later }) => `<li>
       <button type="button" class="d5-source-issue" data-action="d5-source:measure:${measure}"${model.selected === measure ? ' aria-current="true"' : ''}>
-        ${uiIcon('info')}<span><strong>Maat ${escape(model.measureLabel(measure))}</strong>
-        <small>${reasons.map(escape).join(' ')}</small></span>${uiIcon('next')}
+        ${uiIcon(later ? 'history' : 'info')}<span><strong>${escape(model.location(measure))}</strong>
+        <small>${later ? '<b>Voor later</b> ' : ''}${reasons.map(escape).join(' ')}</small></span>${uiIcon('next')}
       </button></li>`,
     )
     .join('');
@@ -125,16 +131,22 @@ function issueRows(model) {
 function reviewActions(model) {
   if (!model.recognized || (model.verified && !model.issues.length)) return '';
   const index = model.selected;
-  const label = escape(model.measureLabel(index));
-  const checked = model.confirmed.includes(index);
+  const label = escape(model.location(index));
+  const checked = model.selectedStatus === 'confirmed';
+  const later = model.selectedStatus === 'later';
   const previous = index > 0 ? action(`d5-source:measure:${index - 1}`, 'Vorige maat', 'back') : '';
   const next = index + 1 < model.grid.length ? action(`d5-source:measure:${index + 1}`, 'Volgende maat', 'next') : '';
   const confirm = checked
     ? action(`d5-source:uncheck:${index}`, 'Opnieuw bekijken', 'undo')
-    : action(`d5-source:checked:${index}`, 'Markeer maat als bekeken', 'check', 'primary btn btn-primary');
+    : action(`d5-source:checked:${index}`, 'Klopt zo', 'check', 'primary btn btn-primary');
+  const adjustment = action(`d5-source:edit:${index}`, 'Aanpassen', 'edit');
+  const mark = later
+    ? action(`d5-source:uncheck:${index}`, 'Markering weghalen', 'undo')
+    : action(`d5-source:later:${index}`, 'Markeer voor later', 'history');
   const listen = model.selectedIssue ? '' : action(`d5-source:listen:${index}`, 'Beluister maat', 'play');
-  return `<div class="d5-source-review-controls"><h3>Maat ${label}</h3>
-    <div class="d5-source-actions">${confirm}${listen}${previous}${next}</div></div>`;
+  return `<div class="d5-source-review-controls"><h3>${label}</h3>
+    <div class="d5-source-actions">${model.canMark ? confirm : ''}${adjustment}${model.canMark && !checked ? mark : ''}</div>
+    <div class="d5-source-actions">${listen}${previous}${next}</div></div>`;
 }
 
 function reviewDetails(model, source) {
@@ -145,7 +157,7 @@ function reviewDetails(model, source) {
     ? `<details class="d5-source-details"><summary>Herkenningsdetails</summary>${warnings.map((line) => `<p>${escape(line)}</p>`).join('')}</details>`
     : '';
   const checked = model.confirmed.length
-    ? `<details class="d5-source-details"><summary>Bekeken in deze sessie ${model.confirmed.length}</summary><div class="d5-source-actions">${model.confirmed
+    ? `<details class="d5-source-details"><summary>Bekeken ${model.confirmed.length}</summary><div class="d5-source-actions">${model.confirmed
         .toSorted((first, second) => first - second)
         .map((index) => action(`d5-source:measure:${index}`, `Maat ${model.measureLabel(index)}`, 'check'))
         .join('')}</div></details>`
@@ -153,14 +165,30 @@ function reviewDetails(model, source) {
   return notes + checked;
 }
 
-function rightPanel(model, source) {
+function partOverview(rows) {
+  if (rows.length < 2) return '';
+  return `<ul class="d5-source-part-overview" aria-label="Twijfelmaten per partij">${rows
+    .map((row) => {
+      const label = `<strong>${escape(row.name)}</strong><small>${row.open} open · ${row.later} voor later</small>`;
+      return `<li>${
+        row.current
+          ? `<span aria-current="true">${label}</span>`
+          : `<button type="button" class="button" data-action="part-switch:${escape(encodeURIComponent(row.id))}">${label}</button>`
+      }</li>`;
+    })
+    .join('')}</ul>`;
+}
+
+function rightPanel(model, context) {
+  const { source } = context;
   const compare = model.kind === 'pdf' ? action('source-compare', 'Vergelijking vergroten', 'score-preview') : '';
   const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
-    <header class="ui-panel-head"><h2>${title}</h2>${model.issues.length ? `<span>${model.issues.length}</span>` : ''}</header>
+    <header class="ui-panel-head"><h2>${title}</h2>${model.recognized ? `<span>${model.openCount} open · ${model.laterCount} voor later</span>` : ''}</header>
     ${model.stage === 1 ? action('part-import', 'Kies een bronbestand', 'open', 'primary btn btn-primary') : ''}
     ${model.stage === 4 ? action('station:write', 'Gebruik deze partij', 'check', 'primary btn btn-primary') : ''}
     ${model.measureMismatch ? `<p class="d5-source-limit" data-d5-source-measure-count>De PDF telt ${model.measureMismatch.printed} maten. De herkenning telt ${model.measureMismatch.recognized} maten.</p>` : ''}
+    ${partOverview(sourcePartReviewCounts(context, model))}
     ${model.issues.length ? `<p class="d5-source-limit">Gebaseerd op signalen uit de herkenning. Vergelijk ook toonhoogte en ritme met het origineel.</p><ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
     ${model.recognized && !model.verified && !model.issues.length && model.confirmed.length < model.grid.length ? '<p>De herkenning gaf geen openstaande aanwijzingen per maat. Vergelijk de overige maten met het origineel.</p>' : ''}
     ${reviewActions(model)}${reviewDetails(model, source)}
@@ -183,8 +211,26 @@ function previewInput(context, model, identity, manualPositions) {
   };
 }
 
+function paintLater(root, context) {
+  if (!root) return;
+  const { score, partId, review } = context;
+  const grid = score.parts.find((part) => part.id === partId)?.measures ?? score.measures;
+  const statuses = review ? sourceReviewStatuses(grid, review, sourceReviewKey(context)) : new Map();
+  for (const bar of root.querySelectorAll('[data-d5-source-later]')) {
+    if (statuses.get(Number(bar.dataset.measureIndex)) === 'later') continue;
+    delete bar.dataset.d5SourceLater;
+    bar.querySelector('.bar-index')?.removeAttribute('aria-description');
+  }
+  for (const [index, status] of statuses) {
+    if (status !== 'later') continue;
+    const bar = root.querySelector(`.music-bar[data-measure-index="${index}"]`);
+    if (!bar) continue;
+    bar.dataset.d5SourceLater = '';
+    bar.querySelector('.bar-index')?.setAttribute('aria-description', 'Gemarkeerd voor later');
+  }
+}
+
 export function createSourceWorkspace() {
-  const handled = new Map();
   const entered = new Set();
   const manualPositions = new Map();
   const identities = new WeakMap();
@@ -197,19 +243,20 @@ export function createSourceWorkspace() {
       if (!base.hash && context.attached && !identities.has(context.attached))
         identities.set(context.attached, ++sequence);
       const identity = { ...base, key: base.key + (identities.get(context.attached) ?? '') };
-      const checked = handled.get(identity.key);
-      let model = sourceWorkspaceSnapshot(context, checked);
+      let model = sourceWorkspaceSnapshot(context);
       const initialMeasure =
-        model.recognized && !model.verified && !entered.has(identity.key) ? model.issues[0]?.measure : undefined;
+        model.recognized && !entered.has(identity.key)
+          ? (model.issues.find((issue) => !issue.later) ?? model.issues[0])?.measure
+          : undefined;
       if (model.recognized) entered.add(identity.key);
       if (initialMeasure !== undefined && initialMeasure !== model.selected)
-        model = sourceWorkspaceSnapshot({ ...context, measure: initialMeasure }, checked);
+        model = sourceWorkspaceSnapshot({ ...context, measure: initialMeasure });
       if (!manualPositions.has(identity.key)) manualPositions.set(identity.key, new Map());
-      active = { key: identity.key, model };
+      active = { model, review: context.review };
       return {
         top: `<div class="d5-source-pipeline">${stages(model)}${progress(model)}</div>${issueNotice(model)}`,
         original: originalPanel(model),
-        panel: rightPanel(model, context.source),
+        panel: rightPanel(model, context),
         selectedIssue: model.selectedIssue,
         selected: model.recognized ? model.selected : undefined,
         initialMeasure,
@@ -232,7 +279,6 @@ export function createSourceWorkspace() {
       entered.clear();
     },
     resetProject() {
-      handled.clear();
       entered.clear();
       manualPositions.clear();
     },
@@ -245,16 +291,10 @@ export function createSourceWorkspace() {
       ))
         target.dataset.d5SourceSelected = '';
     },
-    setChecked(index, checked) {
-      if (!active?.model.recognized || !Number.isInteger(index) || index < 0 || index >= active.model.grid.length) {
-        return false;
-      }
-      const measures = handled.get(active.key) ?? new Set();
-      const changed = checked ? !measures.has(index) : measures.has(index);
-      if (checked) measures.add(index);
-      else measures.delete(index);
-      handled.set(active.key, measures);
-      return changed;
+    paintLater,
+    changeReview(index, status) {
+      if (!active?.model.recognized || !Number.isInteger(index)) return undefined;
+      return changeSourceReview(active.model.grid, active.review, active.model.reviewKey, index, status);
     },
   };
 }
