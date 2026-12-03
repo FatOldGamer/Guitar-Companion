@@ -277,6 +277,9 @@ async function checkDeferredReview({click,until,evalJs,screenshot,action,station
   await click(tab(2));
   await until(`Boolean(document.querySelector(${JSON.stringify(part(2))}))`,'Partij 2 staat in broncontrole');
   const row=await activeTab();
+  // The preceding probe confirmed measure 4. Select another open issue
+  // before requesting a deferred review in the same part.
+  await click('.d5-source-issues [data-action^="d5-source:measure:"]');
   await until(`Boolean(document.querySelector(${JSON.stringify(deferredButton)}))`,'Markeer voor later is beschikbaar');
   const mark=await evalJs(`Number(document.querySelector(${JSON.stringify(deferredButton)}).dataset.action.split(":").at(-1))`);
   await click(deferredButton);
@@ -302,10 +305,12 @@ async function checkDeferredReview({click,until,evalJs,screenshot,action,station
     await until('document.querySelector("#project-state")?.textContent.trim()==="Opgeslagen"','De broncontrole wordt opgeslagen');
     const saved=JSON.parse(await fs.readFile(projectFile,'utf8'));
     assert.ok(saved.partStates[saved.partId].settings.sourceReview.marks.some(mark=>mark.status==='later'));
+    await click(tab(1));
+    await until(`Boolean(document.querySelector(${JSON.stringify(part(1))}))&&!${anyMark}`,'Partij 1 staat zonder de opgeslagen markering in beeld');
     dialog.showOpenDialog=async()=>({canceled:false,filePaths:[projectFile]});
     await click(action('d5-project-menu'));
     await click('dialog[open] [value=open-project]');
-    await until(anyMark,'De opgeslagen markering staat na heropenen op het blad');
+    await until(`Boolean(document.querySelector(${JSON.stringify(part(2))}))&&${anyMark}`,'De opgeslagen markering staat na heropenen op het blad van partij 2');
     await station('sources');
     await click('.d5-source-issues '+action(`d5-source:measure:${mark}`));
     await screenshot('d37-twijfelmaat-voor-later');

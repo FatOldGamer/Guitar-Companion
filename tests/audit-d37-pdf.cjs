@@ -104,10 +104,14 @@ async function checkExport(c,dialog,output,input,page){
   assert.equal(project.score.parts.length,14);
   assert.match(project.score.parts[0].origin.sourceSha256,/^[a-f0-9]{64}$/u);
   assert.deepEqual(Object.keys(project.documents??{}),[]);
+  dialog.showOpenDialog=async()=>({canceled:false,filePaths:[path.join(output,'bestaand-project.guitarist')]});
+  await openFile(c);
+  await waitFor(c,`${c.get('.workspace-title h1')}?.textContent===${JSON.stringify(probeTitle)}`,
+    'Ander project is open voor de heropenproef',30);
   dialog.showOpenDialog=async()=>({canceled:false,filePaths:[saved]});
   await openFile(c);
-  await c.until(`${c.get('.workspace-title h1')}?.textContent===${JSON.stringify(title)} && Boolean(${c.get('#sheet [data-entry-note-id]')})`,
-    'Bewerkbare partij opent uit het opgeslagen project');
+  await waitFor(c,`${c.get('.workspace-title h1')}?.textContent===${JSON.stringify(title)} && Boolean(${c.get('#sheet [data-entry-note-id]')})`,
+    'Bewerkbare partij opent uit het opgeslagen project',30);
   await c.click(c.actions('station:sources'));
   await waitFor(c,`Boolean(${c.get('[data-d5-original-rendered]')}) && ${c.get('[data-d5-source-page]')}?.textContent?.includes(${JSON.stringify(`Pagina ${page} van `)})`,
     'Bronvenster heropent de grote PDF op dezelfde pagina',30);
