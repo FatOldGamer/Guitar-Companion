@@ -90,7 +90,7 @@ function summarize({ score }) {
   };
 }
 
-async function clickAt(c, selector, fractions = [0.5, 0.35, 0.65]) {
+async function clickAt(c, selector, fractions = [0.5, 0.35, 0.65], modifiers = 0) {
   const point = await c.read(`(() => {
     const node=${c.get(selector)};
     if (!node) return null;
@@ -109,6 +109,7 @@ async function clickAt(c, selector, fractions = [0.5, 0.35, 0.65]) {
       ...point,
       button: type === 'mouseMoved' ? 'none' : 'left',
       clickCount: 1,
+      modifiers,
     });
   }
   await c.frame();
@@ -118,13 +119,17 @@ async function clickAt(c, selector, fractions = [0.5, 0.35, 0.65]) {
 const projectedNotes = (index) =>
   `[...new Set([...document.querySelectorAll(${JSON.stringify(head(index))})].map(node=>node.dataset.entryNoteId))].length`;
 
-async function saveSnapshot(c, file) {
+async function saveEditorProject(c, file) {
   await c.key('s', 'KeyS', control);
   await c.until(
     `!${c.get('#busy-strip')} && ${c.get('#project-state')}?.textContent.trim()==='Opgeslagen'`,
     'Het proefproject is opgeslagen en de werkruimte is weer actief',
   );
-  return summarize(JSON.parse(await fs.readFile(file, 'utf8')));
+  return JSON.parse(await fs.readFile(file, 'utf8'));
+}
+
+async function saveSnapshot(c, file) {
+  return summarize(await saveEditorProject(c, file));
 }
 
 async function activateGap(c) {
@@ -339,4 +344,4 @@ async function runAuditNoteInsertion({ app, win, dialog, output }) {
   return report.status === 'passed' ? 0 : 1;
 }
 
-module.exports = { runAuditNoteInsertion };
+module.exports = { clickAt, runAuditNoteInsertion, saveEditorProject };

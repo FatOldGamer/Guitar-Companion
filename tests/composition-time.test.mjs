@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { arrangeScore, createArrangementOptions } from '../src/arrangement.mjs';
 import { insertCompositionTime } from '../src/composition-time.mjs';
 import { applyArrangedCompositionOperation } from '../src/composition-session.mjs';
+import { measureRhythmStatus } from '../src/measure-rhythm.mjs';
 import { parseProject, projectBytes } from '../src/project.mjs';
+import { copyNotePassage, pastedNotes } from '../src/renderer/note-keyboard.mjs';
 
 const grid = () => [0, 4, 8].map((start) => ({ start, length: 4, numerator: 4, denominator: 4 }));
 const note = (beat, midi, duration = 1) => ({ beat, duration, midi });
@@ -129,4 +131,60 @@ test('composition session remaps practice and preserves the active independent t
   assert.equal(result.score.parts[2].measures[0].rhythmDraft, true);
   assert.deepEqual(result.score.parts.slice(0, 2), score.parts.slice(0, 2));
   assert.deepEqual(parseProject(projectBytes(result.score, partId, result.settings, result.practice)).score, result.score);
+});
+
+test('pasting a selection between notes keeps its rhythm, notation and one archived operation', () => {
+  const score = fixture(), partId = 'g', guitar = score.parts[0];
+  score.mode = 'major';
+  guitar.tuning = [40, 45, 50, 55, 59, 64];
+  const tied = { string: 4, fret: 2, staff: 1, voice: '2' };
+  const phrase = [
+    { ...note(8, 52, .5), ...tied, tieStart: true, expression: { dynamic: 'p' } },
+    { ...note(8.5, 52, .5), ...tied, tieEnd: true },
+    { ...note(9.5, 55), string: 3, fret: 0, staff: 1, voice: '2', expression: { techniques: ['palm-mute'] } },
+  ];
+  guitar.notes.push(...phrase);
+  const before = structuredClone(score);
+  const settings = createArrangementOptions(score, partId, { mode: 'original' });
+  const arranged = arrangeScore(score, partId, settings);
+  const clip = copyNotePassage(phrase, guitar);
+  const notes = pastedNotes(clip, 0, guitar);
+  const operation = { type: 'insert-time', measureIndex: 0, beat: 2, notes };
+  const result = applyArrangedCompositionOperation(score, partId, arranged, settings, { noteIds: [], measureIndices: [] },
+    operation, { firstMeasure: 2, lastMeasure: 3 });
+  const [active, bass] = result.score.parts, [bar] = result.score.measures;
+  assert.equal(result.growth, 2.5);
+  assert.deepEqual([bar.length, bar.numerator, bar.denominator, result.overflow], [6.5, 4, 4, 2.5]);
+  assert.deepEqual(result.noteIds, ['source:2', 'source:3', 'source:4']);
+  const pasted = result.noteIndices.map((index) => active.notes[index]);
+  assert.deepEqual(pasted, notes.map((row) => ({ ...row, beat: row.beat + 2 })));
+  assert.deepEqual(bar.rhythmRests, [{ partId, offset: 3, duration: .5 }]);
+  assert.deepEqual(result.mapping.parts.g.sourceNoteToEdited.slice(0, 5), [[0], [1], [5], [6], [7]]);
+  assert.deepEqual(active.notes.slice(5, 8).map(({ beat, midi, duration }) => [beat, midi, duration]),
+    [[4.5, 64, 1], [5.5, 65, 1], [6.5, 67, 1]]);
+  assert.deepEqual(bass.notes, [note(2, 35, 2), note(6.5, 36)]);
+  assert.deepEqual(result.practice, { firstMeasure: 2, lastMeasure: 3 });
+  assert.deepEqual(result.score.noteCompositionEdits.operations, [{ type: 'insert-time', partId, parameters: operation, notes: 0, measures: [] }]);
+  assert.deepEqual(result.score.noteCompositionEdits.originalPart, before.parts[0]);
+  assert.deepEqual(parseProject(projectBytes(result.score, partId, result.settings, result.practice)).score, result.score);
+  assert.deepEqual(score, before);
+});
+
+test('pasted pauses fill remaining capacity and invalid copied timing leaves the score intact', () => {
+  const score = fixture(), active = score.parts[0], partId = active.id;
+  active.notes = [note(0, 60), note(1, 62), note(4, 67)];
+  active.chords = [];
+  score.tempoMap = [{ beat: 0, bpm: 100 }, { beat: 4, bpm: 120 }];
+  const original = structuredClone(score);
+  const request = { measureIndex: 0, beat: 1, notes: [note(0, 63, .5), note(1.5, 65, .5)] };
+  const result = insertCompositionTime(score, partId, request);
+  const bar = result.score.measures[0], notes = result.score.parts[0].notes;
+  assert.equal(result.growth, 0);
+  assert.deepEqual(bar.rhythmRests, [{ partId, offset: 1.5, duration: 1 }]);
+  assert.deepEqual(notes.map(({ beat, midi }) => [beat, midi]), [[0, 60], [1, 63], [2.5, 65], [3, 62], [4, 67]]);
+  assert.equal(measureRhythmStatus(bar, notes, partId), null);
+  assert.throws(() => insertCompositionTime(score, partId, { ...request, duration: 1 }), /minstens de lengte/);
+  assert.throws(() => insertCompositionTime(score, partId, { ...request, notes: [note(-.5, 63)] }), /ongeldige toonhoogte of tijdsduur/);
+  assert.throws(() => insertCompositionTime(score, partId, { ...request, note: { midi: 63 } }), /geldige selectie/);
+  assert.deepEqual(score, original);
 });

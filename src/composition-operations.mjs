@@ -234,7 +234,7 @@ function tieIndex(rows){
   const find=(map,note,beat)=>[-1,0,1].flatMap(offset=>map.get(`${lane(note)}:${note.midi}:${Math.round(beat/EPS)+offset}`)??[]);
   return {before:note=>find(starts,note,note.beat).filter(row=>near(endOf(row.note),note.beat)),after:note=>find(ends,note,endOf(note)).filter(row=>near(row.note.beat,endOf(note)))};
 }
-function repairTies(rows,protectedMarks=new Set()){
+export function repairTies(rows,protectedMarks=new Set()){
   const index=tieIndex(rows);
   for(const row of rows){const n=row.note;
     if(n.tieStart&&!index.after(n).some(other=>other!==row&&other.note.tieEnd)&&!row.origins.some(origin=>protectedMarks.has(`${origin}:tieStart`)))delete n.tieStart;
@@ -411,17 +411,17 @@ export function applyCompositionOperation(score,partId,selection={},operation={}
 
 const navigationFields=['repeatStart','repeatEnd','volta','coda','toCoda','segno','fine','daCapo','dalSegno','repeatAfterJump','repeatTieTo'];
 
-function spliceCopiedTempo(score,at,from,to,end){
-  const points=scoreTempoPoints(score),duration=to-from,output=[];
-  const segments=[{start:0,end:at,target:0},{start:from,end:to,target:at},{start:at,end,target:at+duration}].filter(segment=>segment.end>segment.start+EPS);
+export function spliceCopiedTempo(score,at,from,to,end,clipboardScore=score){
+  const points=scoreTempoPoints(score),copiedPoints=scoreTempoPoints(clipboardScore),duration=to-from,output=[];
+  const segments=[{start:0,end:at,target:0,tempo:points},{start:from,end:to,target:at,tempo:copiedPoints},{start:at,end,target:at+duration,tempo:points}].filter(segment=>segment.end>segment.start+EPS);
   let incoming=null;
   for(const segment of segments){
-    const current={beat:segment.target,bpm:tempoAt(points,segment.start)};
+    const current={beat:segment.target,bpm:tempoAt(segment.tempo,segment.start)};
     if(incoming?.linear){current.transition='linear';if(!near(incoming.bpm,current.bpm))current.beforeBpm=incoming.bpm;}
     output.push(current);
-    for(const point of points)if(point.beat>segment.start+EPS&&point.beat<segment.end-EPS)output.push({...clone(point),beat:segment.target+point.beat-segment.start});
-    const endpoint=points.find(point=>point.beat>=segment.end-EPS),linear=endpoint?.transition==='linear';
-    incoming={linear,bpm:linear&&near(endpoint.beat,segment.end)?endpoint.beforeBpm??endpoint.bpm:tempoAt(points,segment.end)};
+    for(const point of segment.tempo)if(point.beat>segment.start+EPS&&point.beat<segment.end-EPS)output.push({...clone(point),beat:segment.target+point.beat-segment.start});
+    const endpoint=segment.tempo.find(point=>point.beat>=segment.end-EPS),linear=endpoint?.transition==='linear';
+    incoming={linear,bpm:linear&&near(endpoint.beat,segment.end)?endpoint.beforeBpm??endpoint.bpm:tempoAt(segment.tempo,segment.end)};
   }
   if(incoming?.linear)output.push({beat:end+duration,bpm:incoming.bpm,transition:'linear'});
   // Events beyond the written end are deliberately not invented or dropped.
@@ -430,7 +430,7 @@ function spliceCopiedTempo(score,at,from,to,end){
   return output.sort((a,b)=>a.beat-b.beat);
 }
 
-function copyTimedNotes(originals,from,to,at){
+export function copyTimedNotes(originals,from,to,at){
   return originals.flatMap((original,index)=>{
     const begin=Math.max(from,original.beat),end=Math.min(to,endOf(original));if(end<=begin+EPS)return[];
     const note={...clone(original),beat:at+begin-from,duration:end-begin};
@@ -442,7 +442,7 @@ function copyTimedNotes(originals,from,to,at){
   });
 }
 
-function attachCopiedSlurs(existing,copied,originals,from,to){
+export function attachCopiedSlurs(existing,copied,originals,from,to){
   const originalRows=originals.map((note,index)=>({note,order:index,sourceCopyIndex:index})),pairs=slurPairs(originalRows).pairs;
   for(const row of copied)delete row.note.slurs;
   for(const [begin,end]of pairs){
@@ -454,12 +454,12 @@ function attachCopiedSlurs(existing,copied,originals,from,to){
   }
 }
 
-function harmonyAt(chords,beat,end){
+export function harmonyAt(chords,beat,end){
   const sorted=[...chords].sort((a,b)=>a.beat-b.beat);
   let current=null;for(const [index,event]of sorted.entries()){if(event.beat>beat+EPS)break;const stop=Math.min(event.duration==null?end:event.beat+event.duration,sorted[index+1]?.beat??end);current=stop>beat+EPS?{event,stop}:null;}
   return current;
 }
-function copyChords(originals,from,to,at,end){
+export function copyChords(originals,from,to,at,end){
   const sorted=originals.map((event,index)=>({event,index})).sort((a,b)=>a.event.beat-b.event.beat),rows=[];
   for(const [position,{event,index}]of sorted.entries()){
     const begin=Math.max(from,event.beat),stop=Math.min(to,event.duration==null?end:event.beat+event.duration,sorted[position+1]?.event.beat??end);
@@ -469,8 +469,8 @@ function copyChords(originals,from,to,at,end){
   if(!rows.length||rows[0].chord.beat>at+EPS)rows.unshift({chord:{beat:at,symbol:'N.C.',duration:(rows[0]?.chord.beat??at+to-from)-at},origins:[],order:originals.length});
   return rows;
 }
-function invertOrigins(mapping,length){const result=Array.from({length},()=>[]);mapping.forEach((indices,sourceIndex)=>indices.forEach(index=>result[index]?.push(sourceIndex)));return result;}
-function originMapping(rows,length){const result=Array.from({length},()=>[]);rows.forEach((row,index)=>row.origins.forEach(sourceIndex=>result[sourceIndex].push(index)));return result;}
+export function invertOrigins(mapping,length){const result=Array.from({length},()=>[]);mapping.forEach((indices,sourceIndex)=>indices.forEach(index=>result[index]?.push(sourceIndex)));return result;}
+export function originMapping(rows,length){const result=Array.from({length},()=>[]);rows.forEach((row,index)=>row.origins.forEach(sourceIndex=>result[sourceIndex].push(index)));return result;}
 
 /** Duplicate complete written measures on the shared timeline. The existing
  * structural editor remaps originals; copied notes are then genuinely added

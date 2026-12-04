@@ -1,5 +1,6 @@
 import { applyCompositionOperation } from './composition-operations.mjs';
 import { verifyScore } from './project.mjs';
+import { gapsInRhythm, mergeRhythmRanges } from './core/measure-rhythm.ts';
 
 const EPS = 1e-7;
 const timedPartFields = ['notes', 'chords', 'graceNotes', 'unpitchedNotes', 'staffClefEdits', 'tempoMap'];
@@ -124,17 +125,54 @@ function operationMap(partId, grid, growth, partMaps, remap) {
   };
 }
 
-function insertNewNote(next, partId, change, payload, partMap) {
-  if (payload === undefined) return { score: next, noteIndices: [], noteIds: [] };
+function insertPayload(next, partId, change, { note, notes }, partMap) {
+  if (note === undefined && notes === undefined) return { score: next, noteIndices: [], noteIds: [] };
   const { measureIndex, beat, duration } = change;
-  const result = applyCompositionOperation(next, partId, { measureIndices: [measureIndex] }, {
-    ...payload, type: 'insert-note', beat, duration,
-  });
+  const operation = notes
+    ? { type: 'paste-notes', notes: notes.map((row) => ({ ...row, beat: Number((beat + row.beat).toFixed(9)) })) }
+    : { ...note, type: 'insert-note', beat, duration };
+  const result = applyCompositionOperation(next, partId, { measureIndices: [measureIndex] }, operation);
   const inserted = result.mapping.parts[partId];
   partMap.sourceNoteToEdited = partMap.sourceNoteToEdited.map((indices) => indices.flatMap((index) => inserted.sourceNoteToEdited[index]));
   partMap.editedNoteDurations = inserted.editedNoteDurations;
   partMap.editedNoteAttacks = inserted.editedNoteDurations.map(() => true);
   return result;
+}
+
+function copiedDuration({ note, notes, duration }) {
+  if (notes === undefined) return duration;
+  if (note !== undefined || !Array.isArray(notes) || !notes.length || notes.length > 90000) {
+    throw Error('Kopieer eerst een geldige selectie noten.');
+  }
+  let span = 0;
+  for (const row of notes) {
+    if (!row || !Number.isFinite(row.beat) || row.beat < 0 ||
+        !Number.isFinite(row.duration) || row.duration < .00001 ||
+        !Number.isInteger(row.midi) || row.midi < 0 || row.midi > 127) {
+      throw Error('De gekopieerde noten hebben een ongeldige toonhoogte of tijdsduur.');
+    }
+    span = Math.max(span, endOf(row));
+  }
+  if (duration !== undefined && duration < span - EPS) throw Error('Kies minstens de lengte van de gekopieerde passage.');
+  return duration ?? span;
+}
+
+function recordInsertedRests(score, partId, { measureIndex, beat, duration }) {
+  const part = score.parts.find((row) => row.id === partId), bar = (part.measures ?? score.measures)[measureIndex];
+  const end = beat + duration;
+  const occupied = part.notes
+    .filter((note) => note.beat < end - EPS && endOf(note) > beat + EPS)
+    .map((note) => ({ start: note.beat - beat, end: endOf(note) - beat }));
+  for (const rest of [...(bar.sourceRests ?? []), ...choosePartRests(bar, partId)]) {
+    const start = bar.start + rest.offset - beat;
+    occupied.push({ start, end: start + rest.duration });
+  }
+  const rests = gapsInRhythm(mergeRhythmRanges(occupied, duration), duration);
+  if (rests.length) {
+    (bar.rhythmRests ??= []).push(...rests.map(({ start, end }) => ({
+      partId, offset: beat + start - bar.start, duration: end - start,
+    })));
+  }
 }
 
 function insertionContext(score, partId, { measureIndex, beat, duration, note }) {
@@ -160,13 +198,14 @@ function retainIndependentTempos(original, result, affected) {
   }
 }
 
-/** Insert time at an absolute written quarter beat. Starts before the insertion
- * and existing durations stay fixed. Only time beyond existing capacity is
- * added to the measure shared by other synchronized parts. */
+/** Insert time at an absolute written quarter beat. The optional copied notes
+ * use times relative to that beat. Existing durations stay fixed and only time
+ * beyond the existing measure capacity affects the synchronized measure grid. */
 export function insertCompositionTime(score, partId, request = {}) {
   verifyScore(score);
-  const { part, grid, bar, change } = insertionContext(score, partId, request);
-  const { growth } = change, { note } = request;
+  const duration = copiedDuration(request);
+  const { part, grid, bar, change } = insertionContext(score, partId, { ...request, duration });
+  const { growth } = change, { note, notes } = request;
   const { active, shared } = timingMap(change), next = structuredClone(score);
   const hasSharedGrid = sharesCompositionTimeGrid(score, part);
   if (hasSharedGrid) {
@@ -186,10 +225,12 @@ export function insertCompositionTime(score, partId, request = {}) {
     const before = score.parts.find((row) => row.id === edited.id);
     maps[edited.id] = partsTiming(before, edited, remap, { barline: bar.start, primary });
   }
-  const inserted = insertNewNote(next, partId, change, note, maps[partId]);
+  const inserted = insertPayload(next, partId, change, request, maps[partId]);
+  if (notes) recordInsertedRests(inserted.score, partId, change);
   verifyScore(inserted.score);
   const partMappings = new Map(affected.map(({ id }) => [id, operationMap(id, grid, growth, maps, id === partId ? active : shared)]));
-  return { score: inserted.score, label: note ? 'Noot tussenvoegen' : 'Tijd in de maat invoegen', changed: true,
+  const label = notes ? 'Noten tussenvoegen' : note ? 'Noot tussenvoegen' : 'Tijd in de maat invoegen';
+  return { score: inserted.score, label, changed: true,
     mapping: partMappings.get(partId), partMappings, noteIds: inserted.noteIds, noteIndices: inserted.noteIndices,
     oldLength: bar.length, newLength: bar.length + growth, growth,
     overflow: Math.max(0, bar.length + growth - 4 * bar.numerator / bar.denominator),

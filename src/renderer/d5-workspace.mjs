@@ -83,6 +83,28 @@ function notePositionButtons(positions) {
     .join('');
 }
 
+function clipboardToolbar({ action, clipboardKind, copyMeasures }, notes) {
+  if (notes) {
+    return toolbar(
+      'Klembord',
+      action('keyboard-copy', 'Noten kopiëren', '', 'copy') +
+        (clipboardKind === 'notes'
+          ? action('keyboard-paste', 'Plak op deze tel', '', 'paste') +
+            action('keyboard-paste-between', 'Plak ertussen', '', 'measure-insert-before')
+          : ''),
+    );
+  }
+  if (!copyMeasures) return '';
+  return toolbar(
+    'Klembord',
+    action('keyboard-copy', 'Maten kopiëren', '', 'copy') +
+      (clipboardKind === 'measures'
+        ? action('keyboard-paste-between', 'Plak ervoor', '', 'measure-insert-before') +
+          action('keyboard-paste', 'Plak erna', '', 'measure-add')
+        : ''),
+  );
+}
+
 function noteProperties(services) {
   const { notes, draw, positions, action, iconAction, selectionLabel, theory, escape } = services;
   const title = notes.length === 1 ? '1 noot' : notes.length + ' noten';
@@ -99,13 +121,22 @@ function noteProperties(services) {
     ? `<section class="d5-theory-summary"><div><h3>Theorie</h3><p>${escape(theory)}</p></div>
       ${iconAction('d5-note-listen', 'Geselecteerde noot beluisteren', 'volume')}</section>`
     : '';
-  return heading + sections.slice(0, 2).join('') + where + sections.slice(2).join('') + other + summary;
+  return (
+    heading +
+    clipboardToolbar(services, true) +
+    sections.slice(0, 2).join('') +
+    where +
+    sections.slice(2).join('') +
+    other +
+    summary
+  );
 }
 
 function measureProperties(services) {
   const { draw, action, iconAction, selectionLabel, cursor, escape } = services;
   return `<header class="d5-panel-heading ui-panel-head">${uiIcon('meter')}<div class="ui-panel-titles"><h2>${escape(selectionLabel)}</h2></div>
     ${iconAction('clear-selection', 'Selectie wissen', 'close')}</header>
+    ${clipboardToolbar(services, false)}
     ${toolbar('Maat en vorm', tools(measureTools, draw))}
     ${toolbar(
       'Bewerken',

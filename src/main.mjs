@@ -73,6 +73,7 @@ import { createPartsWorkspace, storeActivePart, appendWorkspaceScore, attachWork
 import {createNoteEntryController,entryCursorMatches} from './note-entry.mjs';
 import {createNoteInsertionMenu} from './renderer/note-insertion.mjs';
 import {withEditedMeasureRhythm} from './renderer/note-edit-rhythm.mjs';
+import {copyMeasurePassage,pasteMeasurePassage} from './measure-clipboard.mjs';
 import {openProgressionWorkbench} from './progression-workbench.mjs';
 import { chordWorkflowMarkup } from './chord-workflow.mjs';
 import {materializeProgressionProposal} from './progression-model.mjs';
@@ -90,7 +91,7 @@ import { auditStart, ribbonCommand, filterRibbonCommands, describeRibbonCommand,
 import { createRibbonCommandDialogs } from './renderer/ribbon-command-dialogs.mjs';
 import { createWorkspaceMixer } from './renderer/workspace-mixer.mjs';
 import { createProjectFiles } from './renderer/project-files.mjs';
-import { compositionBasis as buildCompositionBasis, composerMaterial as buildComposerMaterial } from './renderer/composer-material.mjs';
+import { appliedCompositionMaterial, compositionBasis as buildCompositionBasis, composerMaterial as buildComposerMaterial } from './renderer/composer-material.mjs';
 import { bindCommandContext, createCommandRegistry } from './renderer/command-registry.ts';
 import { navigationCommands } from './renderer/navigation-commands.mjs';
 import { notationCommands } from './renderer/notation-commands.mjs';
@@ -144,6 +145,7 @@ let lastGrade = null, captureMic = false, headphones = false, drag, resizeObserv
 let sheetReport, layoutSelection, sizePreview, sizeFrame, sizeGesture;
 let practiceDraft = {}, practiceAnchor = null;
 let practiceRun = 0;
+let keyboardClipboard=null, clipboardWorkspace={};
 let renderedScore, renderedSettings, renderedSheet, dragCompleted=false;
 let soloSystems=[];
 let builderPreviewObserver,builderPreviewTarget;
@@ -447,7 +449,7 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   practiceDraft = {};
   practiceAnchor = null;
   Object.assign(state, { ...workspace, edited, pending:null, selection:[], anchor:null, undo:[], measure:0, page:1, view:'edit', sheetTab:'layout', sheetItem:null, measureSpan:null, markupAnchor:null, walkdownSearch:null, walkdownAnchor:null, walkdownPick:false, walkdownDraft:null, activeSelection:null,inspector:'guitar',panelOpen:true,loopLocked:false,builder:null,projectFileId,projectName:saved?score.title:'' });
-  state.importMode=null;noteEntry.reset();
+  state.importMode=null;clipboardWorkspace={};noteEntry.reset();
   lastGrade = null;
   state.noteSelection=[];state.selectionMode=part.chords.length?'chords':'auto';state.ribbonTab=part.chords.length?'chords':'compose';state.inspector=part.chords.length?'guitar':'measure';state.guitarScope='global';state.gripFeedback='';
   if(reviewImport)prepareSourceReview();
@@ -1175,6 +1177,7 @@ function commitInsertedNote(result){
 }
 const noteInsertion=createNoteInsertionMenu(document,{
   context:noteEditContext,plan:operation=>planNoteEdit({noteIds:[],measureIndices:[]},operation),commit:commitInsertedNote,pitchLabel,
+  copiedNotes:()=>clipboardNotesAt(0),
   onError:error=>notify(error.message,true),
 });
 function openNoteInsertion(target,event){
@@ -2140,6 +2143,7 @@ function d5Inspector(station,desk){
   return d5WritePanel({
     notes,draw:drawD5CompositionTool,positions,selectionLabel,action,iconAction,escape,
     measureSelected:['measure','line','page','text','clef'].includes(type),
+    copyMeasures:Boolean(clipboardMeasureSelection()),clipboardKind:keyboardClipboard?.kind,
     chordEditor:type==='chord'&&selectedSheetItem()?sheetSelection():'',
     cursor:noteEntry.cursor,hasNotes:state.edited.part.notes.length>0,
     theory:single?d5NoteTheory(single):'',allowPitch:!instrument.percussion,
@@ -4697,7 +4701,6 @@ window.addEventListener('drop', event => {
     Promise.resolve(api?.readDroppedFile?.(file)).then(opened=>openLocal(opened??file)).catch(error=>notify(error.message,true));
   }
 });
-let keyboardClipboard=null;
 function moveKeyboardMeasure(mode) {
   const cursor=noteEntry.cursor,grid=state.edited.score.measures;
   const target=measureKeyboardTarget(grid,cursor?measureAt(cursor.beat):state.measure,mode,cursor?.duration||1);
@@ -4744,21 +4747,56 @@ function restKeyboardSelection() {
   if(state.activeSelection&&!['chord','text','clef'].includes(state.activeSelection.kind)) runNoteOperation({type:'clear-range',explicitRest:true});
 }
 
-function useKeyboardClipboard(mode) {
-  if(!hasPart()||state.sheetView==='ensemble')return;
-  const notes=selectedNotes();
-  if(mode==='paste'){
-    const beat=noteEntry.cursor?.beat??notes[0]?.beat??state.edited.score.measures[state.measure]?.start;
-    const copied=pastedNotes(keyboardClipboard,beat,state.edited.part);
-    if(copied.length)runNoteOperation({type:'paste-notes',beat,notes:copied});
-    else notify('Kopieer eerst een selectie noten.');
-    return;
+function clipboardMeasureSelection(){
+  const active=state.activeSelection;
+  return !noteEntry.cursor&&['measure','line','page'].includes(active?.kind)?active:null;
+}
+function sameClipboardProject(){
+  return keyboardClipboard?.workspace===clipboardWorkspace||Boolean(state.projectFileId&&state.projectFileId===keyboardClipboard?.fileId);
+}
+function clipboardNotesAt(beat){
+  if(keyboardClipboard?.kind!=='notes')return [];
+  const snapshot=keyboardClipboard.snapshot;
+  return pastedNotes(sameClipboardProject()?snapshot:{...snapshot,partId:null},beat,state.edited.part);
+}
+function copyClipboardSelection(mode){
+  const measures=clipboardMeasureSelection(),project={workspace:clipboardWorkspace,fileId:state.projectFileId};
+  if(measures&&mode==='copy'){
+    const snapshot=copyMeasurePassage(compositionBasis(),state.partId,measures);
+    keyboardClipboard={...project,kind:'measures',snapshot};
+    notify(measures.first===measures.last?'Maat gekopieerd.':'Maten gekopieerd.');render();return;
   }
-  const picked=copyNotePassage(notes,state.edited.part);
-  if(!picked)return;
-  keyboardClipboard=picked;
+  const snapshot=copyNotePassage(selectedNotes(),state.edited.part);
+  if(!snapshot)return;
+  keyboardClipboard={...project,kind:'notes',snapshot};
   if(mode==='cut')runNoteOperation({type:'delete-notes'});
-  else notify('Noten gekopieerd.');
+  else {notify(snapshot.notes.length===1?'Noot gekopieerd.':'Noten gekopieerd.');render();}
+}
+function pasteClipboardMeasures(before){
+  const selection=clipboardMeasureSelection();
+  if(!selection){notify('Klik op een maatnummer om de gekopieerde maten te plakken.');return;}
+  const operation=pasteMeasurePassage(compositionBasis(),state.partId,keyboardClipboard.snapshot,{
+    measureIndex:before?selection.first:selection.last,side:before?'before':'after',matchParts:sameClipboardProject(),
+  });
+  const material=appliedCompositionMaterial(state,operation);
+  commitComposition(material.score,material.settings,material.practice,operation.label,{partStates:material.partStates,preserveWorkspace:true});
+  const first=operation.measureIndices[0],last=operation.measureIndices.at(-1);
+  useSelection({kind:'measure',first,last,anchor:first},{inspector:'measure',scroll:true});
+  notify(operation.label,false,{actions:[['undo','Ongedaan maken']]});
+}
+function useKeyboardClipboard(mode){
+  if(!hasPart()||state.sheetView==='ensemble')return;
+  if(mode==='copy'||mode==='cut'){copyClipboardSelection(mode);return;}
+  if(!keyboardClipboard){notify('Kopieer eerst noten of maten.');return;}
+  const between=mode==='paste-between';
+  if(keyboardClipboard.kind==='measures'){pasteClipboardMeasures(between);return;}
+  const beat=noteEntry.cursor?.beat??selectedNotes()[0]?.beat??state.edited.score.measures[state.measure]?.start;
+  if(between){
+    const result=planNoteEdit({noteIds:[],measureIndices:[]},
+      {type:'insert-time',measureIndex:measureAt(beat),beat,notes:clipboardNotesAt(0)});
+    commitInsertedNote(result);return;
+  }
+  runNoteOperation({type:'paste-notes',beat,notes:clipboardNotesAt(beat)});
 }
 
 async function playFromStart() {
@@ -4799,7 +4837,7 @@ const keyboardActions=new Map([
   ['keyboard-extend-left',event=>positionKeyboardNotes(-1,true,event)],
   ['keyboard-extend-right',event=>positionKeyboardNotes(1,true,event)],
   ...['previous','next','start','end'].map(mode=>['keyboard-measure-'+mode,()=>moveKeyboardMeasure(mode)]),
-  ...['copy','cut','paste'].map(mode=>['keyboard-'+mode,()=>useKeyboardClipboard(mode)]),
+  ...['copy','cut','paste','paste-between'].map(mode=>['keyboard-'+mode,()=>useKeyboardClipboard(mode)]),
   ['keyboard-play-pause',()=>actions(state.playing&&!player.paused?'practice-pause':'transport-play')],
   ['keyboard-play-start',playFromStart],
 ]);

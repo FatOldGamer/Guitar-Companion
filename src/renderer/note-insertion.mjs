@@ -144,6 +144,7 @@ function initializeMenu(menu, { bar, measureIndex, beat }) {
     <p data-note-insert-preview role="status" hidden></p>
     <div class="note-insert-actions"><button class="button" type="submit" value="place" data-action="note-insert-here">Plaats op deze tel</button>
     <button class="button primary" type="submit" value="time" data-action="note-insert-time">Voeg tijd in</button>
+    <button class="button" type="submit" value="paste" data-action="note-insert-paste" hidden>Plak ertussen</button>
     <button class="button primary" type="submit" value="confirm" data-action="note-insert-confirm" hidden>Invoegen</button></div></form>`;
   menu.querySelector('[data-note-insert-position]').textContent =
     `Maat ${bar.label ?? measureIndex + 1} · tel ${new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 3 }).format(1 + ((beat - bar.start) * bar.denominator) / 4)}`;
@@ -214,37 +215,73 @@ function safely(work, onError) {
   }
 }
 
-function bindChoices(form, services, { anchor, menu, listeners, context, position, close }) {
-  const { signal } = listeners,
-    { measureIndex, beat } = position,
-    { pitch, duration } = form.elements;
+function preparePreview(form, services, { anchor, menu, context, position }, copied) {
+  const { measureIndex, beat } = position;
   const preview = menu.querySelector('[data-note-insert-preview]'),
-    status = menu.querySelector('[data-note-insert-status]');
-  const time = form.querySelector('[value=time]'),
+    sheet = anchor.closest('#sheet'),
+    time = form.querySelector('[value=time]'),
+    paste = form.querySelector('[value=paste]'),
     confirm = form.querySelector('[value=confirm]');
-  const place = form.querySelector('[value=place]'),
-    sheet = anchor.closest('#sheet');
-  let planned;
+  let planned, mode;
+  function prepare(action) {
+    const pasting = action === 'paste';
+    const operation = { type: 'insert-time', measureIndex, beat };
+    const length = pasting
+      ? copied.reduce((end, note) => Math.max(end, note.beat + note.duration), 0)
+      : Number(form.elements.duration.value);
+    Object.assign(
+      operation,
+      pasting
+        ? { notes: copied }
+        : { duration: length, note: noteAtPosition(position, Number(form.elements.pitch.value)) },
+    );
+    mode = action;
+    planned = undefined;
+    preview.hidden = true;
+    time.hidden = false;
+    paste.hidden = !copied.length;
+    confirm.hidden = true;
+    clearMovement(sheet);
+    planned = services.plan(operation);
+    const moved = paintMovement(sheet, context, position, planned);
+    preview.textContent = describeMovement(planned, length, moved, measureIndex < context.score.measures.length - 1);
+    preview.hidden = false;
+    time.hidden = true;
+    paste.hidden = true;
+    confirm.hidden = false;
+    confirm.textContent = pasting ? 'Plakken en invoegen' : 'Invoegen';
+    if (pasting)
+      for (const control of form.querySelectorAll('.note-insert-fields,[value=place],[data-note-insert-status]')) {
+        control.hidden = true;
+      }
+    placeMenu(menu, anchor);
+  }
+  paste.hidden = !copied.length;
+  return {
+    prepare,
+    confirm,
+    result: () => planned,
+    refresh: () => {
+      if (planned && mode === 'time') prepare(mode);
+    },
+  };
+}
+
+function bindChoices(form, services, session) {
+  const { menu, listeners, context, position, close } = session;
+  const { signal } = listeners,
+    { beat } = position,
+    { pitch, duration } = form.elements;
+  const status = menu.querySelector('[data-note-insert-status]'),
+    place = form.querySelector('[value=place]');
+  const copied = services.copiedNotes?.() ?? [];
+  const preview = preparePreview(form, services, session, copied);
   const readNote = () => noteAtPosition(position, Number(pitch.value));
   function refresh() {
     status.textContent = placementIssue(position, context.part.notes, readNote(), Number(duration.value));
     place.disabled = Boolean(status.textContent);
     status.hidden = !status.textContent;
-  }
-  function prepare() {
-    const length = Number(duration.value);
-    planned = undefined;
-    preview.hidden = true;
-    time.hidden = false;
-    confirm.hidden = true;
-    clearMovement(sheet);
-    planned = services.plan({ type: 'insert-time', measureIndex, beat, duration: length, note: readNote() });
-    const moved = paintMovement(sheet, context, position, planned);
-    preview.textContent = describeMovement(planned, length, moved, measureIndex < context.score.measures.length - 1);
-    preview.hidden = false;
-    time.hidden = true;
-    confirm.hidden = false;
-    placeMenu(menu, anchor);
+    preview.refresh();
   }
   const current = () =>
     services.context().revision === context.revision && services.context().part.id === context.part.id;
@@ -253,14 +290,14 @@ function bindChoices(form, services, { anchor, menu, listeners, context, positio
       close();
       return;
     }
-    if (action === 'time') {
-      prepare();
-      confirm.focus();
+    if (action === 'time' || (action === 'paste' && copied.length)) {
+      preview.prepare(action);
+      preview.confirm.focus();
       return;
     }
-    if (action === 'confirm' && planned) {
+    if (action === 'confirm' && preview.result()) {
       close();
-      services.commit(planned);
+      services.commit(preview.result());
       return;
     }
     if (action === 'place' && !place.disabled) {
@@ -271,15 +308,7 @@ function bindChoices(form, services, { anchor, menu, listeners, context, positio
   }
   choosePitch(form, position, services.pitchLabel);
   refresh();
-  form.addEventListener(
-    'change',
-    () =>
-      safely(() => {
-        refresh();
-        if (planned) prepare();
-      }, services.onError),
-    { signal },
-  );
+  form.addEventListener('change', () => safely(refresh, services.onError), { signal });
   form.addEventListener(
     'submit',
     (event) => {

@@ -38,6 +38,10 @@ export function composerMaterial(state, b, { settings = state.settings, defaults
     };
   }
   const applied = applyCompositionEdit(b.basis, state.partId, b.model, { insertInAllParts: true });
+  return appliedCompositionMaterial(state, applied, settings);
+}
+
+export function appliedCompositionMaterial(state, applied, settings = state.settings) {
   const part = applied.score.parts.find((row) => row.id === state.partId);
   const baseSettings = {
     ...settings,

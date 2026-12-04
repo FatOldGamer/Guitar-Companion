@@ -76,6 +76,7 @@ async function run({ win, app, dialog }) {
   if(process.argv.includes('--accept-audit-d37-pdf'))return require('./audit-d37-pdf.cjs').runAuditD37({app,win,dialog,output});
   if(process.argv.includes('--accept-audit-d38-editor'))return require('./audit-d38-editor.cjs').runAuditD38Editor({app,win,dialog,output});
   if(process.argv.includes('--accept-audit-note-insertion'))return require('./audit-note-insertion.cjs').runAuditNoteInsertion({app,win,dialog,output});
+  if(process.argv.includes('--accept-audit-music-clipboard'))return require('./audit-music-clipboard.cjs').runAuditMusicClipboard({app,win,dialog,output});
   if(process.argv.includes('--accept-audit-paganini'))return require('./audit-paganini.cjs').runAuditPaganini({app,win,dialog,output});
   if(process.argv.includes('--accept-audit-op14-style'))return require('./audit-op14-style.cjs').runAuditOp14Style({win,app,output});
   if(process.argv.includes('--accept-audit-d30-genre'))return require('./audit-d30-genre.cjs').runAuditD30Genre({win,app,dialog,output});

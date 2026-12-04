@@ -110,9 +110,10 @@ export const SHORTCUTS = Object.freeze([
   selection(42, 'keyboard-delete', 'Delete Backspace', 'Selectie of noot verwijderen', 'nt-delete', {
     aliases: ['entry-delete'],
   }),
-  selection(43, 'keyboard-copy', 'Control+C', 'Noten kopiëren', 'copy'),
+  selection(43, 'keyboard-copy', 'Control+C', 'Muziek kopiëren', 'copy'),
   selection(43, 'keyboard-cut', 'Control+X', 'Noten knippen', 'cut'),
-  selection(43, 'keyboard-paste', 'Control+V', 'Noten plakken', 'paste'),
+  selection(43, 'keyboard-paste', 'Control+V', 'Muziek plakken', 'paste'),
+  selection(43, 'keyboard-paste-between', 'Control+Shift+V', 'Muziek ervoor of ertussen plakken', 'paste'),
   tool(44, 'duplicate-notes', 'Control+D'),
   tool(45, 'insert-measure', 'Control+B', { aliases: ['compose-add-measure'] }),
   tool(45, 'insert-measure-before', 'Control+Shift+B', { aliases: ['compose-add-measure-before'] }),
