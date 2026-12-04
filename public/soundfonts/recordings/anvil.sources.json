@@ -1,0 +1,143 @@
+{
+  "id": "anvil",
+  "name": "Aambeeld",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Een hamer slaat op een metalen aambeeld. De klank begint scherp en heeft een metaalachtige resonantie.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Anvil.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "056bc110f54794f858cb5f2c17d8dea96171d4dc31cccaabc1e06923543b59b5"
+  },
+  "file": "anvil.sf3",
+  "bytes": 186660,
+  "sha256": "9759f4f8e6f2e3d2e0d093cadb793e74f69756ebc6c1293a21a599b4af2cfc21",
+  "program": 112,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 76,
+  "range": [
+    60,
+    62
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "anvil",
+    "incudine"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v1_rr1_Mid.wav",
+      "sha256": "1fb23c5f9113a9ac8eea21c7fc59f4e3c8baa956c9b74052fef2630f52aeef9b",
+      "attackTrimFrames": 396,
+      "frames": 73950
+    },
+    {
+      "root": 60,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v2_rr1_Mid.wav",
+      "sha256": "78b1054650cbb3df556307d77b44db00af0bf249e0a8f5ef7a1a2915bb935792",
+      "attackTrimFrames": 388,
+      "frames": 66467
+    },
+    {
+      "root": 60,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit1_v3_rr1_Mid.wav",
+      "sha256": "f832799b7cabeb06163a18ac49d373d21bc5271fc316f9f61e6d6f17ef669a18",
+      "attackTrimFrames": 393,
+      "frames": 102161
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v1_rr1_Mid.wav",
+      "sha256": "c9e469180f6e3996df79e6b83d56e8ceaac00a0c183267928c1a24d0d621c526",
+      "attackTrimFrames": 397,
+      "frames": 68956
+    },
+    {
+      "root": 61,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v2_rr1_Mid.wav",
+      "sha256": "5a104c9e7309b0b99f0f56d023959a0fc21000d886bcaee8f85b8dccf3b9afd1",
+      "attackTrimFrames": 394,
+      "frames": 86826
+    },
+    {
+      "root": 61,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit2_v3_rr1_Mid.wav",
+      "sha256": "1482a60b6da77eecb02dea1710ddc9c6711db4bb6feb0b113cba5de4cf188b0b",
+      "attackTrimFrames": 395,
+      "frames": 89761
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v1_rr1_Mid.wav",
+      "sha256": "89c1d10e50cbff69af8a9f717c4bbceec4e3dc29dd06b59c765131af6c37502b",
+      "attackTrimFrames": 398,
+      "frames": 62137
+    },
+    {
+      "root": 62,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v2_rr1_Mid.wav",
+      "sha256": "165478918d93226fcf41c8e35fba34a7f2da88bdb9ae0a6e551f7bcb1c6830f4",
+      "attackTrimFrames": 396,
+      "frames": 62939
+    },
+    {
+      "root": 62,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Anvil/Anvil_Hit3_v3_rr1_Mid.wav",
+      "sha256": "ef9127b7d0e9fa026cfaefee06d9383c349cab00a9d63dd1ebdd3c9c6841d12e",
+      "attackTrimFrames": 395,
+      "frames": 82750
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

@@ -4,10 +4,18 @@ import {sourceSpelling} from './pitch-spelling.mjs';
 const intervals=Object.freeze({
   'b-flat':Object.freeze({name:'Bes',diatonic:-1,semitones:-2}),
   'e-flat':Object.freeze({name:'Es',diatonic:-5,semitones:-9}),
+  'b-flat-low':Object.freeze({name:'Bes · laag',diatonic:-8,semitones:-14}),
+  'e-flat-low':Object.freeze({name:'Es · laag',diatonic:-12,semitones:-21}),
+  'e-flat-high':Object.freeze({name:'Es · hoog',diatonic:2,semitones:3}),
+  a:Object.freeze({name:'A',diatonic:-2,semitones:-3}),
+  f:Object.freeze({name:'F',diatonic:-4,semitones:-7}),
+  g:Object.freeze({name:'G',diatonic:-3,semitones:-5}),
 });
 
 export const isWrittenTransposition=value=>Object.hasOwn(intervals,value);
 export const writtenInterval=value=>isWrittenTransposition(value)?intervals[value]:null;
+export const notationTranspositionForInterval=(diatonic,semitones)=>Object.entries(intervals)
+  .find(([,interval])=>interval.diatonic===diatonic&&interval.semitones===semitones)?.[0]??null;
 
 function invert(interval){
   return {diatonic:-interval.diatonic,semitones:-interval.semitones};

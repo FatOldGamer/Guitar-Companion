@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {blankWorkspaceScore} from '../src/workspace-shell.mjs';
-import {matchingInstruments,newScoreAudition,newScoreSettings,newScoreTuning,scoreKeyOptions} from '../src/new-score-ui.mjs';
+import {matchingInstruments,newScoreAudition,newScoreSettings,newScoreTuning,pickerInstrument,scoreKeyOptions} from '../src/new-score-ui.mjs';
+import {instrumentPlaybackPreset} from '../src/instruments.mjs';
+import {recordingBank} from '../src/recording-library.mjs';
+import {percussionInstrumentVoices} from '../src/note-entry-pitches.mjs';
 import {arrangeScore} from '../src/arrangement.mjs';
 import {verifyScore} from '../src/project.mjs';
 import {planPractice} from '../src/practice.mjs';
@@ -37,9 +40,28 @@ test('new sheet retains title, F# minor, custom meter, tempo, measure count and 
 
 test('instrument chooser combines text, category and saved favorite membership',()=>{
   assert.deepEqual(matchingInstruments({query:' Altviool '}).map(instrument=>instrument.program),[41]);
-  assert.equal(matchingInstruments({family:'Koperblazers'}).length,8);
+  assert.ok(matchingInstruments({family:'Koperblazers'}).some(row=>row.id==='cornet-bb'));
   assert.deepEqual(matchingInstruments({family:'favorites',favorites:[-1,24,57],query:'trom'}).map(instrument=>instrument.program),[57]);
   assert.deepEqual(matchingInstruments({family:'favorites',favorites:[]}),[]);
   assert.match(scoreKeyOptions('F#m'),/<option value="F#m" selected>F♯ mineur<\/option>/);
   assert.match(scoreKeyOptions('Cb'),/<option value="Cb" selected>C♭ majeur<\/option>/);
+});
+
+test('named instruments can be found with aliases and auditioned in their recorded range',()=>{
+  assert.equal(matchingInstruments({query:'guitjo'})[0]?.id,'guitar-banjo-sx');
+  assert.equal(matchingInstruments({query:'traingel'})[0]?.id,'triangle');
+  assert.equal(matchingInstruments({query:'wine glasses'})[0]?.id,'wine-glasses');
+  assert.deepEqual(matchingInstruments({family:'favorites',favorites:['triangle'],query:'triangel'}).map(row=>row.id),['triangle']);
+  assert.equal(pickerInstrument('57').id,'gm:57');
+  for(const id of ['bass-flute-c','wine-glasses','triangle','hand-claps','guitar-banjo-sx']){
+    const firstInstrument={instrumentType:id},score=blankWorkspaceScore({firstInstrument});
+    const part=score.parts[0],bank=recordingBank(instrumentPlaybackPreset(part));
+    assert.ok(bank,id);
+    assert.equal(part.instrumentType,id);
+    const preview=newScoreAudition(score).parts[0];
+    assert.ok(preview.notes.every(({midi})=>midi>=bank.range[0]&&midi<=bank.range[1]&&(!bank.keys||bank.keys.includes(midi))),id);
+    if(part.percussion)assert.ok(percussionInstrumentVoices(part).some(([midi])=>midi===part.defaultDrumPitch),id);
+  }
+  const pipes=newScoreAudition(blankWorkspaceScore({firstInstrument:{instrumentType:'gm:109'}}));
+  assert.ok(pipes.parts[0].notes.every(({midi})=>midi>=64&&midi<=81),'De doedelzakproef gebruikt de melodiepijp');
 });

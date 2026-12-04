@@ -16,9 +16,10 @@ import {hasEnding,validEndingText} from './ending-data.mjs';
 import {validateNoteExpression,noteExpressionBendTarget,NOTE_DYNAMICS,NOTE_ARTICULATIONS,NOTE_TECHNIQUES,NOTE_ORNAMENTS} from './note-expression.mjs';
 import {scoreTempoPoints} from './tempo-model.mjs';
 import {parseHarmonyChord,transposeSpelledPitch} from './harmony-theory.mjs';
-import {retainSourceNotation,sourceWrittenPreset} from './source-notation.mjs';
+import {declaredWrittenPreset,retainSourceNotation,sourceWrittenPreset} from './source-notation.mjs';
 import {MAX_STAVES,staffCount,validStaffClef} from './staff-clefs.mjs';
-import {instrumentProgramFromName} from './instruments.mjs';
+import {notationInstrument,notationInstrumentFromMusicXml} from './instruments.mjs';
+import {writtenInterval} from './written-part.mjs';
 import { validSourceRectangle } from './source-review.mjs';
 import { asciiPitchText } from './project-genre.mjs';
 import { applyKnownPdfLayout } from './pdf-layout-review.mjs';
@@ -539,7 +540,34 @@ function markRecognitionMeasures(part, score, timeline, { aligned, singlePart })
   else part.measures = marked;
 }
 
-function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedScan, sourcePages, composedParts }) {
+function xmlTypeDefaults(type,percussion){
+  if(!type)return {};
+  return {
+    ...(type.percussion===percussion?{instrumentType:type.id}:{}),
+    ...(type.tuning?{tuning:[...type.tuning]}:{}),
+    ...(type.writtenOctaveShift===undefined?{}:{writtenOctaveShift:0}),
+    ...(type.percussion&&type.id!=='drum-kit'?{defaultDrumPitch:type.defaultDrumPitch}:{}),
+  };
+}
+
+function musicXmlPart(info,id,name,storedType,composed){
+  const scoreInstrument=child(info,'score-instrument'),midiInstrument=child(info,'midi-instrument');
+  const encoded=numberAt(midiInstrument,'midi-program',0)-1;
+  const encodedProgram=Number.isInteger(encoded)&&encoded>=0&&encoded<=127?encoded:undefined;
+  const channelPercussion=numberAt(midiInstrument,'midi-channel')===10;
+  const type=storedType??notationInstrumentFromMusicXml({
+    instrumentName:textAt(scoreInstrument,'instrument-name'),partName:name,sound:textAt(scoreInstrument,'instrument-sound'),
+    program:encodedProgram,percussion:channelPercussion,
+  });
+  const percussion=channelPercussion||Boolean(type?.percussion),program=type?.program??encodedProgram;
+  return {id,name,instrument:percussion?'drums':type?.instrument??instrumentOf(name,program),notes:[],chords:[],
+    ...(composed?{composed:true}:{}),...(program===undefined?{}:{program}),
+    ...xmlTypeDefaults(type,percussion),
+    ...(percussion?{percussion:true,channel:9}:{}),
+  };
+}
+
+function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedScan, sourcePages, composedParts, storedTypes }) {
   const tempos = new Map(), warnings = new Set(), tempoReadings = [], barReadings = [], timelines = [];
   const expressionState=new WeakMap();
   const alignedIndexes=recognizedPdf?recognizedMeasureIndexes(partEntries):null;
@@ -550,18 +578,13 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
     if (!id || score.parts.some(part => part.id === id)) throw new Error('Elke MusicXML-partij moet een eigen naamcode hebben.');
     const info = catalog.find(candidate => attrs(candidate).id === id)?.['score-part'];
     const name = clean(textAt(info, 'part-name')) || `Partij ${score.parts.length + 1}`;
-    const encodedProgram = numberAt(child(info, 'midi-instrument'), 'midi-program', 0) - 1;
-    const program = Number.isInteger(encodedProgram) && encodedProgram >= 0 && encodedProgram <= 127 ? encodedProgram
-      : instrumentProgramFromName(textAt(child(info, 'score-instrument'), 'instrument-name')) ?? instrumentProgramFromName(name);
-    const percussion = numberAt(child(info, 'midi-instrument'), 'midi-channel') === 10;
-    const part = { id, name, instrument: instrumentOf(name, program, percussion), notes: [], chords: [],...(composedParts.includes(id)?{composed:true}:{}) };
-    if (Number.isInteger(program) && program >= 0 && program <= 127) part.program = program;
+    const part=musicXmlPart(info,id,name,storedTypes.get(id),composedParts.includes(id));
     const percussionKeys=new Map();
     for(const row of info??[])if(row['midi-instrument']){
       const value=numberAt(row['midi-instrument'],'midi-unpitched',NaN)-1;
       if(Number.isInteger(value)&&value>=0&&value<=127)percussionKeys.set(attrs(row).id,value);
     }
-    if(percussion||percussionKeys.size){part.percussion=true;part.channel=9;part.instrument='drums';}
+    if(percussionKeys.size){part.percussion=true;part.channel=9;part.instrument='drums';}
     score.parts.push(part);
     let meter = defaultMeter, divisions = 1, transposition = 0, activeVolta, activeEndingText,sourcePageIndex=0,sourceSystem;
     const transposeByStaff = new Map(),sourceNotation={version:1,display:'concert',transpositions:[],clefOctaves:[]};
@@ -757,7 +780,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
         const pitch = child(data, 'pitch'), unpitched = child(data, 'unpitched');
         const staff = textAt(data, 'staff') || '1';
         const instrumentId=attrs(data.find(row=>Object.hasOwn(row,'instrument'))).id;
-        const drumKey=instrumentId?percussionKeys.get(instrumentId):percussionKeys.size===1?[...percussionKeys.values()][0]:undefined;
+        const drumKey=(instrumentId?percussionKeys.get(instrumentId):percussionKeys.size===1?[...percussionKeys.values()][0]:undefined)??part.defaultDrumPitch;
         let midi = pitch ? xmlPitch(pitch, '') + (transposeByStaff.get(staff) ?? transposition) : drumKey??xmlPitch(unpitched, 'display-');
         if (Number.isFinite(midi) && !Number.isInteger(midi)) { midi = Math.round(midi); warnings.add('Een microtonale toon is afgerond naar de dichtstbijzijnde MIDI-noot.'); }
         if (!pitches(midi) || duration <= 0) throw new Error('Een MusicXML-noot heeft een onleesbare toonhoogte of duur.');
@@ -766,11 +789,10 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
         if(unpitched&&drumKey===undefined)warnings.add('Ongestemde bronnoten zonder GM-toewijzing behouden hun geschreven positie. Kies de slagwerkklank vóór afspelen of MIDI-export.');
         const stem=textAt(data,'stem');if(['up','down','none'].includes(stem))note.stem=stem;
         const sourceTranspose=transposeByStaff.get(staff)??transposition,alter=numberAt(pitch,'alter'),writtenOctave=numberAt(pitch,'octave',NaN),writtenStep=textAt(pitch,'step'),writtenAccidental=textAt(data,'accidental');
-        const declaredInterval=sourceNotation.transpositions.at(-1);
-        if(pitch&&part.composed&&writtenPresetEligible&&!declaredInterval?.staff&&declaredInterval?.octaveChange===0&&
-          (declaredInterval.chromatic===-2&&declaredInterval.diatonic===-1||declaredInterval.chromatic===-9&&declaredInterval.diatonic===-5)&&
+        const declaredInterval=writtenInterval(declaredWrittenPreset(sourceNotation.transpositions.at(-1)));
+        if(pitch&&part.composed&&writtenPresetEligible&&declaredInterval&&
           Number.isInteger(alter)&&Math.abs(alter)<=2&&Object.hasOwn(chromatic,writtenStep)&&Number.isInteger(writtenOctave)){
-          const moved=transposeSpelledPitch({letter:writtenStep,alter,octave:writtenOctave},{diatonic:declaredInterval.diatonic,semitones:declaredInterval.chromatic});
+          const moved=transposeSpelledPitch({letter:writtenStep,alter,octave:writtenOctave},declaredInterval);
           if(moved.midi===midi&&Math.abs(moved.alter)<=2){note.spelling={step:moved.letter,alter:moved.alter,octave:moved.octave};if(writtenAccidental)note.accidental=['flat-flat','flat','natural','sharp','double-sharp'][moved.alter+2];}
           else warnings.add('De bronspelling valt buiten de ondersteunde dubbele voortekens; de klinkende toon is behouden.');
         }
@@ -945,6 +967,20 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
   return score;
 }
 
+function storedMusicXmlTypes(identification,parts){
+  const fields=(child(identification,'miscellaneous')??[]).filter(row=>row['miscellaneous-field']&&attrs(row).name==='guitarist-companion-instrument-type');
+  const known=new Set(parts.map(part=>clean(attrs(part).id,160))), types=new Map();
+  for(const field of fields.slice(0,MAX_PARTS)){
+    try{
+      const raw=value(field['miscellaneous-field']);
+      if(raw.length>1024)continue;
+      const record=JSON.parse(raw),type=notationInstrument(record?.id);
+      if(record?.version===1&&known.has(record.partId)&&type&&!types.has(record.partId))types.set(record.partId,type);
+    }catch{}
+  }
+  return types;
+}
+
 export async function parseMusicXml(text, { name = 'Partituur.musicxml', recognizedPdf = false, recognizedScan = recognizedPdf, sourcePages = [] } = {}) {
   const tree = await xmlTree(String(text));
   const root = child(tree, 'score-partwise');
@@ -965,7 +1001,8 @@ export async function parseMusicXml(text, { name = 'Partituur.musicxml', recogni
     if(!Array.isArray(ids)||ids.length>MAX_PARTS||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!id.length||id.length>160||/[\u0000-\u001f\u007f]/.test(id)||!known.has(id)))throw Error('composed ids');
     composedParts=ids;
   }catch{badComposed=true;}
-  const result=musicXmlBars(parts, child(root, 'part-list') || [], score, { recognizedPdf, recognizedScan, sourcePages, composedParts });
+  const storedTypes=storedMusicXmlTypes(identification,parts);
+  const result=musicXmlBars(parts, child(root, 'part-list') || [], score, { recognizedPdf, recognizedScan, sourcePages, composedParts,storedTypes });
   const notationMetadata=(child(identification,'miscellaneous')||[]).filter(row=>row['miscellaneous-field']&&attrs(row).name==='guitarist-companion-source-notation');
   if(notationMetadata.length){try{
     const raw=value(notationMetadata[0]['miscellaneous-field']);if(notationMetadata.length!==1||raw.length>2*1024*1024)throw Error('source notation size');

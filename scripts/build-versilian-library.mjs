@@ -154,7 +154,7 @@ async function prepare(source,zone,material){
   const level=referenceRms(body,0,Math.min(body.length,Math.round(rate*.16)));
   const averageVelocity=(zone.velocityMin+zone.velocityMax)/2;
   const target=zone.velocityCurve===0?.105:(.055+.079*averageVelocity/127);
-  const gain=Math.min(target/level,.86/peak);
+  const gain=Math.min(target/level,.86/peak)*10**((zone.gainAdjustmentDb??0)/20);
   const fadeIn=Math.round(rate*.0009),fadeOut=Math.round(rate*.035);
   for(let i=0;i<body.length;i++)body[i]*=gain*Math.min(1,i/fadeIn,(body.length-1-i)/fadeOut);
   let loop;
@@ -229,7 +229,9 @@ async function build(item,source,licenseSha256){
     const sourcePath=path.posix.join(path.posix.dirname(item.patch),samplePath);
     const fineTune=zone.fineTune+(item.tuningCorrections?.[filename]??0);
     const root=item.rootCorrections?.[filename]??zone.root;
-    try{return await prepare(source,{...zone,root,sourcePath,fineTune},item);}
+    const gainAdjustmentDb=item.sampleGainDb?.[filename];
+    assert.ok(gainAdjustmentDb===undefined||Number.isFinite(gainAdjustmentDb)&&gainAdjustmentDb<=0,'Ongeldige bronverzwakking');
+    try{return await prepare(source,{...zone,root,sourcePath,fineTune,gainAdjustmentDb},item);}
     catch(error){throw Error(`${item.id}, ${sourcePath}`,{cause:error});}
   });
   const bank=new BasicSoundBank();
@@ -254,6 +256,7 @@ async function build(item,source,licenseSha256){
     sourcePath:take.sourcePath,sha256:take.sha256,attackTrimFrames:take.attackTrimFrames,frames:take.frames,
     ...(take.loop?{loopStart:take.loop[0],loopEnd:take.loop[1]}:{}),
     ...(take.fineTune?{tuningCents:take.fineTune}:{}),
+    ...(take.gainAdjustmentDb?{gainAdjustmentDb:take.gainAdjustmentDb}:{}),
   }));
   const result={
     id:item.id,name:item.name,family:item.family,category:item.category,excitation:item.excitation,
@@ -266,6 +269,7 @@ async function build(item,source,licenseSha256){
     ...(item.unpitched||keys.length!==range[1]-range[0]+1?{keys}:{}),
     ...(item.unpitched?{playbackKey:keys.includes(item.playbackKey)?item.playbackKey:keys[0]}:{}),
     ...(item.unpitchedKeys?{unpitchedKeys:item.unpitchedKeys}:{}),
+    ...(item.melodyRange?{melodyRange:item.melodyRange}:{}),
     ...(item.oneShot?{oneShot:true}:{}),
     ...(item.defaultFor===undefined?{}:{defaultFor:item.defaultFor}),
     ...(item.soundingShift?{sourceMappingShift:item.soundingShift}:{}),

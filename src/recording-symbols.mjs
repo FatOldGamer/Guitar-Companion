@@ -8,7 +8,19 @@ const categorySymbols={
   keys:'<rect x="2.5" y="7" width="27" height="18" rx="1.6"/><path d="M6.36 16.7V25m3.85-8.3V25m3.86-18v18m3.86-8.3V25m3.86-8.3V25m3.85-8.3V25"/><path fill="currentColor" stroke="none" d="M5.35 7h2v10h-2zm3.85 0h2v10h-2zm7.72 0h2v10h-2zm3.86 0h2v10h-2zm3.85 0h2v10h-2z"/>',
   percussion:'<ellipse cx="16" cy="16.4" rx="12.5" ry="4.2"/><path d="M3.5 16.4v7.1c0 2.3 5.6 4.2 12.5 4.2s12.5-1.9 12.5-4.2v-7.1M4.2 21c2.2 2 6.5 3 11.8 3s9.6-1 11.8-3M7.4 19.4v6.4m8.6-5v7m8.6-8.4v6.4M6.1 4.7l10.8 7.5m9-7.5-10.8 7.5"/><path d="M4.8 3.8l1.3.9m21.1-.9-1.3.9" stroke-width="2.6"/>',
   electronic:'<rect x="3" y="6" width="26" height="20" rx="2.5"/><rect x="6" y="9" width="20" height="11" rx="1"/><path d="M8.2 14.5h4l2.7-3.6 3.4 7.2 2.7-3.6h2.8M8 23h2m12 0h2"/>',
+  generic:'<rect x="3" y="5" width="26" height="22" rx="3"/><path d="M7 11h18M7 16h18M7 21h18"/><circle cx="11" cy="11" r="2" fill="var(--sheet-white,white)"/><circle cx="20" cy="16" r="2" fill="var(--sheet-white,white)"/><circle cx="14" cy="21" r="2" fill="var(--sheet-white,white)"/>',
   legacy:'<path d="M3.5 12.5h5.1l6.9-5.5v18l-6.9-5.5H3.5zM20 12.1a5.5 5.5 0 0 1 0 7.8m3.5-11a10 10 0 0 1 0 14.2"/>',
+};
+
+const genericTypes={
+  'piano-en-toetsen':['keys','piano'],'gestemd-slagwerk':['percussion','xylofoon'],
+  'orgel-en-accordeon':['keys','orgel'],'gitaar':['strings','gitaar'],bas:['strings','basgitaar'],
+  strijkers:['strings','viool'],'ensembles-en-stemmen':['strings','cello'],
+  koperblazers:['wind','trompet'],'saxofoon-en-houtblazers':['wind','saxofoon'],fluiten:['wind','dwarsfluit'],
+  synthsoloklanken:['electronic','fm-synthesizer'],synthachtergronden:['electronic',''],
+  klankeffecten:['legacy',''],'wereldinstrumenten':['strings','ukulele'],
+  slagwerkklanken:['percussion','bekken'],'omgeving-en-effecten':['electronic',''],
+  'drumstellen-en-slagwerk':['percussion','drumstel'],
 };
 
 const techniqueSymbols={
@@ -26,6 +38,10 @@ function instrumentSymbol(category,type,bank){
 export function recordingSymbolContent(level,category,type,bank){
   const family=categorySymbols[category]??categorySymbols.legacy;
   if(level==='category')return family;
+  if(category==='generic'&&genericTypes[type]){
+    const [instrumentFamily,representative]=genericTypes[type];
+    return instrumentSymbol(instrumentFamily,representative) || categorySymbols[instrumentFamily];
+  }
   const base=instrumentSymbol(category,type);
   const exact=bank&&instrumentSymbol(category,type,bank);
   if(exact&&exact!==base)return exact;

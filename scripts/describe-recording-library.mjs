@@ -16,6 +16,8 @@ const lines=[
   '',
   'Kies in de mixer achtereenvolgens een categorie, instrument en opname. De instrumenttekening toont het model en waar mogelijk de speelwijze. **Speelwijze en opname** toont hoe de klank ontstaat en welk klinkend bereik de opnamebank ondersteunt. Bij slagwerk gelden de geregistreerde MIDI-toetsen. Een partij buiten het opnamebereik krijgt een melding. Iedere bank blijft aan dezelfde fysieke bron gebonden.',
   '',
+  'De instrumentkeuze bij een nieuw blad toont welke eigen opname bij de partij hoort. Een partij zonder eigen opname kan worden geschreven en geëxporteerd. De mixer meldt welke partij geen opname heeft. De andere partijen en de metronoom blijven spelen. Via **MS Basic · algemene klanken** kun je een algemene MIDI-klank instellen.',
+  '',
   'Geef een nieuw instrumenttype een eigen silhouet in `src/recording-symbols-melodic.mjs` of `src/recording-symbols-percussion.mjs`. Gebruik voor een opname het silhouet van het model en voeg zichtbare verschillen toe, bijvoorbeeld ventielen, kastvorm of strijkstok. Techniekvarianten kunnen de tekening van hun basisopname erven via `techniqueOf`. Tekeningen met dezelfde vorm en speelwijze krijgen in de opnamekolom een volgnummer.',
   '',
   '## Klankopbouw',
@@ -37,6 +39,8 @@ const lines=[
   '',
   'De Conn-baritonsaxofoon gebruikt de opgenomen zachte en luide solonoten uit Bear Sax. De Kala-concertukulele gebruikt per toon één opname van François W. Nel, met voorrang voor de laagste fretpositie. Bouw deze varianten met `node scripts/build-open-variants.mjs baritone-sax-eb ukulele-concert-kala`.',
   '',
+  'De vier Fender FSBS-klanken komen van één elektrische gitaar. De schone, jazz- en twee distortionklanken behouden hun versterkerketen. Bij de doedelzak in G staan de twee bourdonpijpen op eigen MIDI-toetsen. Bouw deze vijf banken met `node scripts/build-freepats-library.mjs`. De zessnarige SX-gitaarbanjo heeft zijn eigen opnamebank en wordt gebouwd met `node scripts/build-guitar-banjo.mjs`.',
+  '',
   'Voor de C-trompet gebruikt de builder de originele, ongedempte IRCAM-noten uit TinySOL v1. Plaats `TinySOL.zip` en `TinySOL_metadata.csv` uit [de gepinde publicatie](https://zenodo.org/records/3632193) onder `.local/tinysol/`. Voer `node scripts/build-tinysol-trumpet.mjs` uit. De builder controleert de gepubliceerde archief- en metadatacontrolesommen en slaat uitsluitend de geselecteerde originele noten in de opnamebank op.',
   '',
 ];
@@ -50,4 +54,4 @@ for(const [category,heading] of Object.entries(RECORDING_CATEGORIES)){
   }
   lines.push('');
 }
-await writeFile(path.join(root,'docs/instrumentenbibliotheek.md'),lines.join('\n')+'\n');
+await writeFile(path.join(root,'docs/instrumentenbibliotheek.md'),lines.join('\n').trimEnd()+'\n');

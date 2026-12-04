@@ -831,10 +831,15 @@ export class PracticeSession {
 
   changeInstrument(program){
     playbackPreset(program);
-    if(this.active){
-      this.active.instrumentProgram=program;
-      return this.active.instrument?.setProgram?.(program);
-    }
+    const run=this.active;
+    if(!run)return;
+    const previous=run.instrumentProgram;
+    run.instrumentProgram=program;
+    const changed=run.instrument?.setProgram?.(program);
+    return changed?.catch?.(error=>{
+      if(this.active===run&&run.instrumentProgram===program)run.instrumentProgram=previous;
+      throw error;
+    })??changed;
   }
 
   changePartMix(partId,settings) {
@@ -917,7 +922,7 @@ export class PracticeSession {
     if(current.context.state!=='closed')current.context.close().catch(()=>{});
   }
 
-  async start(plan,{listen=false,click=true,liveMetronome=false,backing=true,repeat=false,headphones=false,instrumentProgram=plan.instrumentPreset??plan.instrumentProgram??24,mix={},capture,onMicrophone,onLoadProgress,onRangeNotice,onTick,onComplete,onError}={}) {
+  async start(plan,{listen=false,click=true,liveMetronome=false,backing=true,repeat=false,headphones=false,instrumentProgram=plan.instrumentPreset??plan.instrumentProgram??24,mix={},capture,onMicrophone,onLoadProgress,onRangeNotice,onRecordingNotice,onTick,onComplete,onError}={}) {
     this.stop();
     const AudioContext=globalThis.AudioContext||globalThis.webkitAudioContext;
     if(!AudioContext)throw new Error('Audio afspelen is hier niet beschikbaar.');
@@ -960,14 +965,22 @@ export class PracticeSession {
       const notes=backing?(plan.playbackNotes??plan.notes):[];
       if(notes.length){
         const loading=onLoadProgress?value=>{if(this.active===run)onLoadProgress(value);}:undefined;
+        const sounding=plan.tracks?new Set(notes.map(note=>note.partId)):undefined;
+        const recordingNotice=unavailable=>{
+          if(this.active!==run)return;
+          if(sounding){
+            const silent=[...unavailable.keys()].filter(partId=>sounding.has(partId)).length;
+            run.ensembleMix.gain.value=1/Math.sqrt(Math.max(1,sounding.size-silent));
+          }
+          onRecordingNotice?.(unavailable);
+        };
         if(plan.tracks){
-          const sounding=new Set(notes.map(note=>note.partId));
           const tracks=plan.tracks.filter(track=>sounding.has(track.id)||track.id===plan.partId);
           run.ensembleMix=context.createGain();
           run.ensembleMix.gain.value=1/Math.sqrt(sounding.size);
           run.ensembleMix.connect(run.master);
-          run.instrument=await this.instrumentFactory(context,run.ensembleMix,instrumentProgram,{tracks,activePartId:plan.partId,notes,mix:run.mix,onLoadProgress:loading});
-        }else run.instrument=await this.instrumentFactory(context,run.master,instrumentProgram,{activePartId:plan.partId,notes,mix:run.mix,onLoadProgress:loading});
+          run.instrument=await this.instrumentFactory(context,run.ensembleMix,instrumentProgram,{tracks,activePartId:plan.partId,notes,mix:run.mix,onLoadProgress:loading,onRecordingNotice:recordingNotice});
+        }else run.instrument=await this.instrumentFactory(context,run.master,instrumentProgram,{activePartId:plan.partId,notes,mix:run.mix,onLoadProgress:loading,onRecordingNotice:recordingNotice});
         if(this.active!==run){run.instrument.stop();return false;}
         for(let chosen=instrumentProgram;chosen!==run.instrumentProgram;){
           chosen=run.instrumentProgram;

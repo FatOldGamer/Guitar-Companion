@@ -104,7 +104,10 @@ export const notationCommands = [
   {
     ids: ['entry-drum-assign'],
     run: ({ runNoteOperation, state }) => {
-      runNoteOperation({ type: 'set-note-pitch', midi: state.settings.entryDrumPitch ?? 38 });
+      runNoteOperation({
+        type: 'set-note-pitch',
+        midi: state.settings.entryDrumPitch ?? state.edited.part.defaultDrumPitch ?? 38,
+      });
     },
   },
   {

@@ -109,4 +109,23 @@ export const versilianInstruments = [
     ['quinto','Quinto','Conga',116,'De kleinere, hoog gestemde congavariant reageert scherp op vingerslagen. Iedere slag gebruikt de opname van de quinto.',{...struck(63),filter:/^Conga[/\\]Quinto_/,mapKey:{62:62,63:63},techniques:['Open · MIDI 63','Gedempt · MIDI 62']}],
     ['tumba','Tumba','Conga',116,'De grotere, laag gestemde congavariant krijgt zijn donkere toon door het brede gespannen vel en de diepe klankkast.',{...struck(64),filter:/^Conga[/\\]Tumba_/,mapKey:{64:62,65:64},techniques:['Open · MIDI 64','Gedempt · MIDI 62']}],
   ]),
+  ...from('Struck Idiophones','Hand- en orkestslagwerk','idiophone',[
+    ['hand-claps','Handgeklap','Claps',116,'Handpalmen raken elkaar met een korte, brede transiënt. De opgenomen aanslagen bevatten verschillende sterktes.',{...struck(39),mapKey:{60:39,61:40},aliases:['handclap','claps','hand claps']}],
+    ['finger-cymbals','Vingerbekkens','Finger Cymbals',112,'Twee kleine metalen bekkens raken elkaar. De toon klinkt lang uit wanneer de vingers de randen vrijlaten.',{...struck(),tail:6,aliases:['finger cymbals','zills','zils']}],
+    ['slapstick','Zweepplank','Slapstick',115,'Twee houten latten slaan tegen elkaar en geven een korte zweepslag.',{...struck(),aliases:['slapstick','whip','Frusta']}],
+    ['sleigh-bells','Sleebellen','Sleigh Bells',112,'Bij iedere schudbeweging bewegen de metalen kogeltjes langs de schellen. De inzet bestaat uit een reeks korte belslagen.',{...struck(),aliases:['sleigh bells','jingle bells','schellenkrans']}],
+    ['vibraslap','Vibraslap','Vibraslap',58,'Een tik op de houten kogel zet een veer en metalen pennen in beweging. De klankkast versterkt de ratelende uitklank.',{...struck(58),mapKey:{60:58},aliases:['vibra-slap']}],
+    ['bell-tree','Bellenboom','Bell Tree - Stroke',112,'Een stok strijkt langs een reeks metalen bellen. De korte aanslagen overlappen terwijl de bellen uitklinken.',{...struck(),tail:6,aliases:['bell tree','bell-tree sweep']}],
+    ['anvil','Aambeeld','Anvil',112,'Een hamer slaat op een metalen aambeeld. De klank begint scherp en heeft een metaalachtige resonantie.',{...struck(),aliases:['anvil','incudine']}],
+    ['ratchet','Ratel','Ratchet',115,'Een veer raakt na elkaar de tanden van een draaiend wiel. De snelheid van de beweging bepaalt het ritme van de klikken.',{...struck(),aliases:['ratchet','rattle','raganella']}],
+    ['flexatone','Flexatone','Flexatone',112,'Twee balletjes slaan tegen een buigzame metalen plaat. Duimdruk versnelt of vertraagt de toonhoogtebeweging in de opname.',{...struck(),aliases:['flexaton','flexitone']}],
+    ['slit-drum','Spleettrommel','Slit Drum',116,'Een stok slaat op de lippen van een uitgeholde houten kast. De lengte van de lip bepaalt de toon van de aanslag.',{...struck(),aliases:['slit drum','log drum','spleettrom']}],
+    ['shaker-large','Shaker · groot','Shaker, Large',69,'De korrels bewegen over een grotere schaal. De beweging van de hand bepaalt de aanzet en de uitklank.',{...struck(),aliases:['large shaker']}],
+  ]),
+  ...from('Other Membranophones','Velslagwerk','membranophone',[
+    ['ocean-drum','Oceaantrommel','Ocean Drum',116,'Bij kantelen rollen korrels over het trommelvel en zwelt de golvende ruis aan.',{...struck(),tail:9,aliases:['ocean drum','wave drum','zeetrommel']}],
+  ]),
+  ...from('Friction Idiophones','Gestemd slagwerk','idiophone',[
+    ['wine-glasses','Glasharp · wijnglazen','Wine Glasses - Fast',92,'Een vochtige vinger wrijft over de rand van een glas. De hoeveelheid water bepaalt de resonante toonhoogte.',{...gliss,tail:6,aliases:['glass harp','musical glasses','wine glasses','glazenharp']}],
+  ]),
 ].map((item, patchProgram)=>({...item,patch:item.patch.replace('TX81Z/../',''),patchProgram}));

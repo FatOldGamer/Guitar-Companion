@@ -1,5 +1,6 @@
 import {GUITAR_TUNINGS} from './arrangement.mjs';
-import {INSTRUMENTS,INSTRUMENT_FAMILIES} from './instruments.mjs';
+import {NOTATION_INSTRUMENTS,notationInstrument,notationInstrumentFromName,instrumentPlaybackPreset} from './instruments.mjs';
+import {recordingBank} from './recording-library.mjs';
 import {scaleFamily} from './harmony-theory.mjs';
 import {getIconGenre,uiIcon} from './ui-icons.mjs';
 import {asciiPitchText,genreKeyChoices,genrePitchText} from './project-genre.mjs';
@@ -7,8 +8,6 @@ import {asciiPitchText,genreKeyChoices,genrePitchText} from './project-genre.mjs
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const notes=['C','C#','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B','Cb'];
 const minorNotes=['C','C#','D','D#','Eb','E','F','F#','G','G#','Ab','A','A#','Bb','B'];
-const familyLabels=['Drums en ongestemd slagwerk',...INSTRUMENT_FAMILIES];
-const instruments=[{program:-1,name:'Drumstel / ongestemd slagwerk',family:familyLabels[0]},...INSTRUMENTS];
 const favoritesKey='gc.instrument-favorites.v1';
 const tuningLabels={standard:'Standaard · E A D G B E','drop-d':'Drop D · D A D G B E',dadgad:'DADGAD · D A D G A D','open-g':'Open G · D G D G B D'};
 
@@ -23,21 +22,36 @@ export function scoreKeyOptions(current){
   return (current&&!known?`<option value="${escape(current)}" selected>${escape(genrePitchText(current,genre))}</option>`:'')+options;
 }
 
+const pickerValue=row=>row.id.startsWith('gm:')?row.id.slice(3):row.id==='drum-kit'?'-1':row.id;
+const instrumentText=value=>asciiPitchText(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLocaleLowerCase('nl');
+export function pickerInstrument(value){
+  const id=String(value);
+  return notationInstrument(id==='-1'?'drum-kit':/^\d+$/.test(id)?`gm:${id}`:id)??notationInstrument('gm:24');
+}
 export function matchingInstruments({query='',family='',favorites=[]}={}){
-  const normalized=asciiPitchText(query).trim().toLocaleLowerCase('nl');
-  return instruments.filter(row=>(family==='favorites'?favorites.includes(row.program):!family||row.family===family)&&asciiPitchText(row.name).toLocaleLowerCase('nl').includes(normalized));
+  const normalized=instrumentText(query);
+  const saved=new Set(favorites.map(String));
+  const rows=NOTATION_INSTRUMENTS.filter(row=>family==='favorites'?saved.has(pickerValue(row)):!family||row.family===family);
+  if(!normalized)return rows;
+  const preferred=notationInstrumentFromName(query)?.id;
+  const matches=rows.filter(row=>[row.name,...(row.aliases??[]),...(recordingBank(row.presetId)?.aliases??[])]
+    .some(label=>instrumentText(label).includes(normalized)));
+  const rank=row=>row.id===preferred?2:Number(instrumentText(row.name)===normalized);
+  return matches.toSorted((a,b)=>rank(b)-rank(a));
 }
 
 export function instrumentPickerFields(program){
+  const instruments=NOTATION_INSTRUMENTS,familyLabels=[...new Set(instruments.map(row=>row.family))];
   return `<div class="gc-instrument-filters"><label class="field"><span>Zoek instrument</span><input type="search" name="partInstrumentSearch" placeholder="Bijvoorbeeld altviool" autocomplete="off"></label>
     <label class="field"><span>Categorie</span><select name="partInstrumentFamily"><option value="">Alle categorieën</option><option value="favorites">Favorieten</option>${familyLabels.map(family=>`<option>${escape(family)}</option>`).join('')}</select></label></div>
-    <div class="part-identity gc-instrument-picker"><label class="field"><span>Instrument</span><select name="partProgram" aria-describedby="gc-instrument-match">${instrumentOptions(instruments,program)}</select></label><div data-part-visual></div>
-      <button type="button" class="button icon-button" data-instrument-favorite aria-label="Instrument als favoriet" aria-pressed="false"></button></div><p id="gc-instrument-match" class="gc-instrument-match" role="status"></p>`;
+    <div class="part-identity gc-instrument-picker"><label class="field"><span>Instrument</span><select name="partProgram" aria-describedby="gc-instrument-match gc-instrument-recording">${instrumentOptions(instruments,pickerValue(pickerInstrument(program)))}</select></label><div data-part-visual></div>
+      <button type="button" class="button icon-button" data-instrument-favorite aria-label="Instrument als favoriet" aria-pressed="false"></button></div><p id="gc-instrument-match" class="gc-instrument-match" role="status"></p>
+      <p id="gc-instrument-recording" class="gc-instrument-match" aria-live="polite"></p>`;
 }
 
 function instrumentOptions(visible,current){
   const groups=Map.groupBy(visible,row=>row.family);
-  return [...groups].map(([group,rows])=>`<optgroup label="${escape(group)}">${rows.map(row=>`<option value="${row.program}" ${row.program===current?'selected':''}>${escape(row.name)}</option>`).join('')}</optgroup>`).join('');
+  return [...groups].map(([group,rows])=>`<optgroup label="${escape(group)}">${rows.map(row=>`<option value="${escape(pickerValue(row))}" ${pickerValue(row)===current?'selected':''}>${escape(row.name)}</option>`).join('')}</optgroup>`).join('');
 }
 
 export function bindInstrumentPicker(form,updateSuggestion){
@@ -46,10 +60,10 @@ export function bindInstrumentPicker(form,updateSuggestion){
   let favorites=[];
   try{
     const saved=JSON.parse(localStorage.getItem(favoritesKey));
-    if(Array.isArray(saved))favorites=saved.filter(value=>Number.isInteger(value)&&value>=-1&&value<=127);
+    if(Array.isArray(saved))favorites=saved.map(String).filter(value=>NOTATION_INSTRUMENTS.some(row=>pickerValue(row)===value));
   }catch{}
   const update=()=>{
-    const active=favorites.includes(Number(program.value));
+    const active=favorites.includes(program.value);
     favorite.textContent=active?'★':'☆';
     favorite.setAttribute('aria-pressed',String(active));
     favorite.setAttribute('aria-label',active?'Instrument uit favorieten verwijderen':'Instrument als favoriet');
@@ -57,11 +71,11 @@ export function bindInstrumentPicker(form,updateSuggestion){
     updateSuggestion();
   };
   const filter=()=>{
-    const selection=Number(program.value),previous=instruments.find(row=>row.program===selection);
+    const selection=program.value,previous=pickerInstrument(selection);
     const matches=matchingInstruments({query:search.value,family:family.value,favorites});
-    const keep=matches.some(row=>row.program===selection);
-    const result=matches.length===1||family.value&&matches.length&&!keep?matches[0].program:selection;
-    program.innerHTML=instrumentOptions(matches.some(row=>row.program===result)?matches:[...(previous?[{...previous,family:'Huidige keuze'}]:[]),...matches],result);
+    const keep=matches.some(row=>pickerValue(row)===selection);
+    const result=matches.length===1||(family.value||search.value.trim())&&matches.length&&!keep?pickerValue(matches[0]):selection;
+    program.innerHTML=instrumentOptions(matches.some(row=>pickerValue(row)===result)?matches:[{...previous,family:'Huidige keuze'},...matches],result);
     status.textContent=matches.length?'':family.value==='favorites'&&!favorites.length?'Voeg een instrument toe met de ster.':'Geen instrumenten met dit filter.';
     status.hidden=Boolean(matches.length);
     update();
@@ -71,7 +85,7 @@ export function bindInstrumentPicker(form,updateSuggestion){
   family.addEventListener('change',filter);
   program.addEventListener('change',update);
   favorite.addEventListener('click',()=>{
-    const value=Number(program.value);
+    const value=program.value;
     favorites=favorites.includes(value)?favorites.filter(program=>program!==value):[...favorites,value];
     try{localStorage.setItem(favoritesKey,JSON.stringify(favorites));}catch{}
     if(family.value==='favorites')filter();else update();
@@ -110,9 +124,26 @@ export function bindNewScoreLimits(form){
 
 export function newScoreTuning(value){return GUITAR_TUNINGS[value];}
 
+function auditionPitches(part,score,bar){
+  const bank=recordingBank(instrumentPlaybackPreset(part));
+  if(part.percussion){
+    const keys=bank?.isDrum?[38,42]:[bank?.playbackKey??part.defaultDrumPitch??38];
+    return Array.from({length:bar.numerator},(_,i)=>keys[Math.min(i,keys.length-1)]);
+  }
+  const scale=scaleFamily(score.key,score.mode).notes.map(note=>note.midi);
+  const pitches=[...scale,scale[0]+12],range=bank?.melodyRange??bank?.range;
+  if(!range)return pitches;
+  const [min,max]=range, keys=bank.keys&&new Set(bank.keys), fixedKeys=new Set(bank.unpitchedKeys);
+  const fits=pitch=>pitch>=min&&pitch<=max&&(!keys||keys.has(pitch))&&!fixedKeys.has(pitch);
+  const options=Array.from({length:21},(_,i)=>pitches.map(pitch=>pitch+12*(i-10)))
+    .map(candidate=>candidate.filter(fits));
+  const best=options.toSorted((a,b)=>b.length-a.length||Math.abs((a[0]??min)-pitches[0])-Math.abs((b[0]??min)-pitches[0]))[0];
+  return best.length?best:[bank.keys?.find(fits)??min];
+}
+
 export function newScoreAudition(score){
-  const part=score.parts[0],bar=score.measures[0],scale=part.percussion?[]:scaleFamily(score.key,score.mode).notes.map(note=>note.midi);
-  const groups=[part.percussion?Array.from({length:bar.numerator},(_,i)=>i===0?38:42):[...scale,scale[0]+12]];
+  const part=score.parts[0],bar=score.measures[0];
+  const groups=[auditionPitches(part,score,bar)];
   if(part.instrument==='guitar'&&part.tuning)groups.push(part.tuning);
   const measures=groups.map((_,i)=>({...bar,start:i*bar.length,label:String(i+1)}));
   const notes=groups.flatMap((pitches,i)=>{

@@ -8,7 +8,10 @@ import { harmonyAuditionScore } from '../harmony-session.mjs';
 import { partDisplayNames, partSymbol } from '../workspace-shell.mjs';
 import { uiIcon } from '../ui-icons.mjs';
 
-function recordingDetails(recording, escape) {
+function recordingDetails(preset, escape) {
+  const recording = recordingBank(preset);
+  if (preset.generic) return '<p class="hint">Algemene klank uit MS Basic.</p>';
+  if (!recording) return `<p class="hint">Voor ${escape(preset.label)} is geen opname beschikbaar.</p>`;
   const noteName = (midi) =>
     `${['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'][midi % 12]}${Math.floor(midi / 12) - 1}`;
   return recording?.source
@@ -16,52 +19,85 @@ function recordingDetails(recording, escape) {
     : '';
 }
 
+function sampleScore(preset, bank) {
+  const unpitched = bank?.pitch === 'unpitched' || preset.isDrum;
+  const pitch = unpitched
+    ? (bank?.playbackKey ?? bank?.keys?.[0] ?? 38)
+    : Math.min(bank?.range[1] ?? 127, Math.max(bank?.range[0] ?? 0, 60));
+  const notes =
+    preset.generic && unpitched
+      ? [38, 42, 49, 81].map((midi, index) => ({ midi, beat: index * 0.5, duration: 0.5 }))
+      : [{ midi: pitch, beat: 0, duration: 1.2 }];
+  const score = harmonyAuditionScore(notes, { tempo: 100 });
+  if (unpitched) Object.assign(score.parts[0], { instrument: 'drums', percussion: true, channel: 9 });
+  return score;
+}
+
 function bindSamplePreview({ state, escape }, modal) {
   const samplePlayer = new PracticeSession(),
     sampleStatus = modal.querySelector('[data-sample-status]'),
     sampleButton = modal.querySelector('[data-sample-play]');
-  const showSampleState = (playing, message = '') => {
+  const selectedPreset = () =>
+    playbackPreset(modal.querySelector('[data-recording-selector] [name="instrumentPreset"]').value);
+  let version = 0;
+  const showSampleState = (playing, message = '', preset = selectedPreset()) => {
+    const label = playing
+      ? 'Luistervoorbeeld stoppen'
+      : preset.generic
+        ? 'Beluister de geselecteerde klank'
+        : 'Beluister de geselecteerde opname';
     sampleButton.setAttribute('aria-pressed', String(playing));
-    sampleButton.setAttribute('aria-label', playing ? 'Luistervoorbeeld stoppen' : 'Beluister de geselecteerde opname');
+    sampleButton.setAttribute('aria-label', label);
+    sampleButton.title = label;
+    sampleButton.disabled = state.playing || (!preset.generic && !recordingBank(preset));
     sampleButton.innerHTML = uiIcon(playing ? 'stop' : 'volume');
     sampleStatus.textContent = message;
   };
   showSampleState(false);
   bindRecordingSelector(modal, {
     onPresetChange: (id) => {
+      version++;
       samplePlayer.stop();
-      showSampleState(false);
-      modal.querySelector('[data-sample-details]').innerHTML = recordingDetails(recordingBank(id), escape);
+      const preset = playbackPreset(id);
+      showSampleState(false, '', preset);
+      modal.querySelector('[data-sample-details]').innerHTML = recordingDetails(preset, escape);
     },
   });
   sampleButton.addEventListener('click', async () => {
-    if (state.playing) return;
+    if (state.playing || sampleButton.disabled) return;
+    const request = ++version;
     if (samplePlayer.active) {
       samplePlayer.stop();
       showSampleState(false);
       return;
     }
-    const id = modal.querySelector('[data-recording-selector] [name="instrumentPreset"]').value,
-      bank = recordingBank(id);
-    const unpitched = bank?.pitch === 'unpitched',
-      pitch = unpitched
-        ? (bank.playbackKey ?? bank.keys?.[0] ?? 38)
-        : Math.min(bank?.range[1] ?? 127, Math.max(bank?.range[0] ?? 0, 60));
-    const score = harmonyAuditionScore([{ midi: pitch, beat: 0, duration: 1.2 }], { tempo: 100 });
-    if (unpitched) Object.assign(score.parts[0], { instrument: 'drums', percussion: true, channel: 9 });
-    showSampleState(true, bank?.name ?? playbackPreset(id).name);
+    const preset = selectedPreset(),
+      bank = recordingBank(preset);
+    const score = sampleScore(preset, bank);
+    showSampleState(true, bank?.name ?? preset.label, preset);
+    const finish = (message) => {
+      if (version === request && modal.open) showSampleState(false, message, preset);
+    };
     try {
       await samplePlayer.start(planPractice(score), {
         click: false,
-        instrumentProgram: id,
-        onComplete: () => showSampleState(false),
-        onError: (error) => showSampleState(false, error.message),
+        instrumentProgram: preset.id,
+        onComplete: () => finish(''),
+        onError: (error) => finish(error.message),
+        onRecordingNotice: (unavailable) => {
+          if (!unavailable.size) return;
+          samplePlayer.stop();
+          finish([...unavailable.values()][0]);
+        },
       });
     } catch (error) {
-      if (modal.open && sampleButton.getAttribute('aria-pressed') === 'true') showSampleState(false, error.message);
+      finish(error.message);
     }
   });
-  return () => samplePlayer.stop();
+  return () => {
+    version++;
+    samplePlayer.stop();
+  };
 }
 
 function mixerPractice(services, partId) {
@@ -100,10 +136,12 @@ function mixerView(services) {
       const id = escape(encodeURIComponent(part.id)),
         name = escape(names[index]),
         preset = mixerPreset(services, part);
-      const sample = escape(recordingBank(preset)?.name ?? preset.name);
+      const bank = recordingBank(preset),
+        kind = preset.generic ? 'generic' : bank ? 'recording' : 'unavailable';
+      const sample = escape(bank?.name ?? (preset.generic ? preset.label : 'Geen opname'));
       const { volume, pan, muted } = practiceMix(mixerPractice(services, part.id)?.mix);
       const { solo, suppressed } = monitor.get(part.id);
-      return `<section class="mixer-row" data-mixer-row="${id}" ${muted || suppressed ? 'data-muted' : ''} ${part.id === state.partId ? 'data-active-part' : ''}>
+      return `<section class="mixer-row" data-mixer-row="${id}" data-mixer-tone-kind="${kind}" ${muted || suppressed ? 'data-muted' : ''} ${part.id === state.partId ? 'data-active-part' : ''}>
       <div class="mixer-row-heading">${partSymbol(part)}<div><strong title="${name}">${name}</strong><small title="${sample}">${sample}</small></div>
         ${iconAction('mix-mute:' + id, `Dempen · ${names[index]}`, muted || suppressed ? 'mute' : 'volume', `aria-pressed="${muted}"`)}
         <button type="button" class="button" data-action="mix-solo:${id}" aria-pressed="${solo}" aria-label="Solo · ${name}" title="Solo · ${name}">S</button>
@@ -182,7 +220,7 @@ async function mixerProperties(services, partId) {
     mix = practiceMix(mixerPractice(services, partId)?.mix);
   const waiting = dialog({
     title: `Klank · ${partDisplayNames(state.score.parts)[index]}`,
-    body: `<div data-mixer-properties>${recordingSelector(current.id, { details: recordingDetails(recordingBank(current), escape) })}<div class="sample-preview"><button type="button" class="button icon-button" data-sample-play aria-label="Beluister de geselecteerde opname" title="Beluister opname" ${state.playing ? 'disabled' : ''}>${uiIcon('volume')}</button><span data-sample-status role="status"></span></div><details class="eq-disclosure" data-eq-disclosure><summary><span data-eq-miniature>${practiceEqSummary(mix)}</span>Equalizer</summary>${practiceEqView(mix)}</details></div>`,
+    body: `<div data-mixer-properties>${recordingSelector(current.id, { details: recordingDetails(current, escape) })}<div class="sample-preview"><button type="button" class="button icon-button" data-sample-play aria-label="Beluister de geselecteerde opname" title="Beluister opname" ${state.playing ? 'disabled' : ''}>${uiIcon('volume')}</button><span data-sample-status role="status"></span></div><details class="eq-disclosure" data-eq-disclosure><summary><span data-eq-miniature>${practiceEqSummary(mix)}</span>Equalizer</summary>${practiceEqView(mix)}</details></div>`,
     buttons: [
       ['cancel', 'Annuleren'],
       ['apply', 'Toepassen', true],
@@ -224,7 +262,7 @@ async function mixerProperties(services, partId) {
     const p = mixerPractice(services, partId);
     if (!p) return;
     p.instrumentPreset = preset.id;
-    p.instrumentProgram = preset.program;
+    if (Number.isInteger(preset.program)) p.instrumentProgram = preset.program;
     if (partId === state.partId) delete services.practiceDraft.instrumentPreset;
   }
   updatePartMix(services, partId, patch);

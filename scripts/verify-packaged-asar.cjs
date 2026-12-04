@@ -14,6 +14,8 @@ async function verifyArchive(file){
   for(const name of ['package.json','desktop/main.cjs','desktop/preload.cjs','assets/mark.png']){
     requireFile(name);
   }
+  requireFile('dist/soundfonts/MS Basic.sf3');
+  requireFile('dist/soundfonts/MS Basic_License.md');
   for(const page of ['dist/index.html','dist/tool-window.html']){
     requireFile(page);
     const markup=(await archive.readFile(page)).toString('utf8');

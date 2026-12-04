@@ -147,9 +147,10 @@ test('unmapped percussion staff positions are preserved for review and never gue
 });
 
 test('an explicit guitar derivative bakes the selected edition once while its original instrument remains untouched',()=>{
-  let w=switchWorkspacePart(createPartsWorkspace(fixture()),'v');w=storeActivePart(w,{settings:{...w.settings,noteOverrides:[{id:'source:0',shift:2}]}});
+  const score=fixture();score.parts.find(p=>p.id==='v').instrumentType='gm:41';
+  let w=switchWorkspacePart(createPartsWorkspace(score),'v');w=storeActivePart(w,{settings:{...w.settings,noteOverrides:[{id:'source:0',shift:2}]}});
   const before=structuredClone(w),derived=deriveGuitarWorkspacePart(w,'v'),rendered=arrangedWorkspacePart(derived);
-  assert.equal(rendered.part.instrument,'guitar');assert.deepEqual(rendered.part.notes.map(n=>n.midi),[62,67]);assert.ok(rendered.part.notes.every(n=>Number.isInteger(n.string)&&Number.isInteger(n.fret)));
+  assert.equal(rendered.part.instrument,'guitar');assert.equal(rendered.part.instrumentType,'gm:24');assert.deepEqual(rendered.part.notes.map(n=>n.midi),[62,67]);assert.ok(rendered.part.notes.every(n=>Number.isInteger(n.string)&&Number.isInteger(n.fret)));
   assert.equal(derived.settings.noteOverrides.length,0);assert.deepEqual(derived.score.parts.find(p=>p.id==='v'),w.score.parts.find(p=>p.id==='v'));assert.deepEqual(w,before);assert.deepEqual(arrangedWorkspacePart(reopen(derived)).part.notes.map(n=>n.midi),[62,67]);
   assert.throws(()=>deriveGuitarWorkspacePart(w,'d'),/GM-klanken/);
 });

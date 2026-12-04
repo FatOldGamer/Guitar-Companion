@@ -1,0 +1,110 @@
+{
+  "id": "slit-drum",
+  "name": "Spleettrommel",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Een stok slaat op de lippen van een uitgeholde houten kast. De lengte van de lip bepaalt de toon van de aanslag.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Slit%20Drum.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "ca4731c7f8b90592201d9e55efb66de9534dea9e34bc740e629ee0f44853d976"
+  },
+  "file": "slit-drum.sf3",
+  "bytes": 96280,
+  "sha256": "dbcef5322be32c5f30fabd42b8930e2ce73879510b01a00676a11845f234a5ea",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 79,
+  "range": [
+    60,
+    61
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "slit drum",
+    "log drum",
+    "spleettrom"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v1_rr1_Sum.wav",
+      "sha256": "6ca70964e7d1dd80daf6c67cff226db6e0cadbff3234944de9055c3ef1d7f4eb",
+      "attackTrimFrames": 0,
+      "frames": 65601
+    },
+    {
+      "root": 60,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v2_rr1_Sum.wav",
+      "sha256": "8c4f61b36a13a8559f1777845ee9795bec52e07d2e86f05d50097bee6abd08b0",
+      "attackTrimFrames": 0,
+      "frames": 68145
+    },
+    {
+      "root": 60,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Slit Drum/LogDrumHi_MedM_v3_rr1_Sum.wav",
+      "sha256": "e56b10659b821bbf4eeb3cc371f42ea60414adcbd66ad0ead9e7a62cdd11fe3f",
+      "attackTrimFrames": 0,
+      "frames": 66970
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 65,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v1_rr1_Sum.wav",
+      "sha256": "cb77b9a6e7fc560d03b45102632ee0be5d08158cb03f59d63dd6fd2c4443ba4f",
+      "attackTrimFrames": 0,
+      "frames": 49645
+    },
+    {
+      "root": 61,
+      "velocityMin": 66,
+      "velocityMax": 99,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v2_rr1_Sum.wav",
+      "sha256": "609a9ae5441a007371e0dc3120d7e6d4ad5d23073f5f4fb3f16d0dc08823dfc4",
+      "attackTrimFrames": 0,
+      "frames": 62284
+    },
+    {
+      "root": 61,
+      "velocityMin": 100,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Slit Drum/LogDrumLo_MedM_v3_rr1_Sum.wav",
+      "sha256": "1428c9b05398c3b08aac4c36c5c5f57c52bca3c89627d693f3ecc00759c43fea",
+      "attackTrimFrames": 0,
+      "frames": 55190
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

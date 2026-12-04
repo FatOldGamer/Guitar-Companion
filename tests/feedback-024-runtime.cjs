@@ -6197,6 +6197,9 @@ function arrayOf(value2, test) {
   }
   return true;
 }
+function validInstrumentTypeId(value2) {
+  return value2 === void 0 || typeof value2 === "string" && /^[a-z0-9][a-z0-9:-]{0,80}$/.test(value2);
+}
 function validatePartShape(input, ids, boundary) {
   if (!isDataRecord(input) || !text(input.id) || ids.has(input.id) || !text(input.name) || !Array.isArray(input.notes) || !Array.isArray(input.chords)) {
     throw new Error("De bron bevat een ongeldige partij.");
@@ -6213,6 +6216,9 @@ function validatePartShape(input, ids, boundary) {
   }
   if (input.sourceId !== void 0 && !text(input.sourceId)) {
     throw new Error("De bronverwijzing van een partij ontbreekt.");
+  }
+  if (!validInstrumentTypeId(input.instrumentType)) {
+    throw new Error("Het instrumenttype van de partij is ongeldig.");
   }
   if (input.measures != null) validateMeasureGridShape(input.measures);
   if (Object.hasOwn(input, "tempoMap") && !arrayOf(input.tempoMap, validTempoMark)) {
@@ -9550,6 +9556,136 @@ var recording_catalog_default = [
     onsetToleranceMs: 65
   },
   {
+    id: "anvil",
+    name: "Aambeeld",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Een hamer slaat op een metalen aambeeld. De klank begint scherp en heeft een metaalachtige resonantie.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Anvil.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "056bc110f54794f858cb5f2c17d8dea96171d4dc31cccaabc1e06923543b59b5"
+    },
+    file: "anvil.sf3",
+    bytes: 186660,
+    sha256: "9759f4f8e6f2e3d2e0d093cadb793e74f69756ebc6c1293a21a599b4af2cfc21",
+    program: 112,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 76,
+    range: [
+      60,
+      62
+    ],
+    aliases: [
+      "anvil",
+      "incudine"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61,
+      62
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
+    id: "bagpipe-g",
+    name: "Doedelzak in G \xB7 Dubois\u2013Geris",
+    family: "Houtblazers",
+    category: "aerophone",
+    excitation: "De zak voert gelijkmatig lucht naar het dubbelriet van de melodiepijp. Twee apart opgenomen bourdonpijpen geven de lage doorlopende tonen.",
+    source: {
+      name: "FreePats \xB7 Doedelzak in G",
+      url: "https://github.com/freepats/bagpipe/blob/496f2f6e82f226d650e270c0f0ad5febbebec249/Bagpipe%2020260806.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/FreePats-bagpipe-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/LICENSE.txt",
+      revision: "496f2f6e82f226d650e270c0f0ad5febbebec249",
+      patchSha256: "e83006bad23f09d3294393fe66f9942cc91392e1fdea6daaf9721b2d723b152f"
+    },
+    file: "bagpipe-g.sf3",
+    bytes: 1337278,
+    sha256: "e5402e4c5268de77100ffdb6b7c94ba0b816ab47c21572a94b734ab5c033fccb",
+    program: 109,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 113,
+    range: [
+      36,
+      81
+    ],
+    melodyRange: [
+      64,
+      81
+    ],
+    defaultFor: 109,
+    aliases: [
+      "bagpipe in G",
+      "doedelzak in G",
+      "Gilles Sadowski",
+      "bourdon"
+    ],
+    techniques: [
+      "Melodiepijp",
+      "Lage bourdon \xB7 G2",
+      "Hoge bourdon \xB7 G3"
+    ],
+    pitch: "pitched",
+    keys: [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81
+    ],
+    onsetToleranceMs: 30
+  },
+  {
     id: "balafon",
     name: "Balafoon",
     family: "Gestemd slagwerk",
@@ -9801,6 +9937,48 @@ var recording_catalog_default = [
     ],
     pitch: "pitched",
     onsetToleranceMs: 65
+  },
+  {
+    id: "bell-tree",
+    name: "Bellenboom",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Een stok strijkt langs een reeks metalen bellen. De korte aanslagen overlappen terwijl de bellen uitklinken.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Bell%20Tree%20-%20Stroke.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "6a685d011b6f1524caeae404606f507aa8c1caf2024c79fdf3f3db648441e1e2"
+    },
+    file: "bell-tree.sf3",
+    bytes: 347450,
+    sha256: "f087c9bfeede397c44260471b20b298e9e0318bb212570279ebc0addde083d37",
+    program: 112,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 75,
+    range: [
+      60,
+      64
+    ],
+    aliases: [
+      "bell tree",
+      "bell-tree sweep"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    oneShot: true,
+    playbackKey: 60
   },
   {
     id: "bongos",
@@ -10737,6 +10915,241 @@ var recording_catalog_default = [
     onsetToleranceMs: 35
   },
   {
+    id: "electric-guitar-fsbs-clean",
+    name: "Elektrische gitaar \xB7 Fender FSBS clean",
+    family: "Gitaar",
+    category: "chordophone",
+    excitation: "Een snaaraanslag brengt de stalen snaren in trilling. Het brugelement vangt de snaartrilling op en een versterker bewaart de heldere, schone klank.",
+    source: {
+      name: "FreePats \xB7 FSBS elektrisch clean",
+      url: "https://github.com/freepats/electric-guitar-FSBS-clean/blob/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/EGuitarFSBS-clean%20bridge%2020260807.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/FreePats-electric-guitar-FSBS-clean-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/LICENSE.txt",
+      revision: "192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91",
+      patchSha256: "d1c5f7bdb688a4968aa8861b21dec9115f2ce37a8399b414222c4a732df0557b"
+    },
+    file: "electric-guitar-fsbs-clean.sf3",
+    bytes: 987248,
+    sha256: "bf1d87fa58b1b378f433aeec75cd0747424be4008ca179c0ab4a47539ff2e7eb",
+    program: 27,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 109,
+    range: [
+      35,
+      86
+    ],
+    defaultFor: 27,
+    aliases: [
+      "clean electric guitar",
+      "schone elektrische gitaar",
+      "bridge pickup"
+    ],
+    techniques: [
+      "Normale snaaraanslag \xB7 twee dynamieklagen"
+    ],
+    pitch: "pitched"
+  },
+  {
+    id: "electric-guitar-fsbs-distortion-1",
+    name: "Elektrische gitaar \xB7 Fender FSBS distortion 1",
+    family: "Gitaar",
+    category: "chordophone",
+    excitation: "Het brugelement vangt de trillende stalen snaar op. De eerste versterker- en effectketen van FreePats vervormt de golfvorm en verandert de boventonen.",
+    source: {
+      name: "FreePats \xB7 FSBS elektrisch distortion 1",
+      url: "https://github.com/freepats/electric-guitar-FSBS-dist1/blob/bbae17f0ad16f5edd7ec22178d181f3e3f6696fa/EGuitarFSBS-dist1%20bridge%2020220911.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/FreePats-electric-guitar-FSBS-dist1-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-dist1/bbae17f0ad16f5edd7ec22178d181f3e3f6696fa/LICENSE.txt",
+      revision: "bbae17f0ad16f5edd7ec22178d181f3e3f6696fa",
+      patchSha256: "a3b2c45b6d80c5add4e6a9cd1895056e8bdf6adb820e908b974444dc676ab305"
+    },
+    file: "electric-guitar-fsbs-distortion-1.sf3",
+    bytes: 2056162,
+    sha256: "3ffed7ec97693ebbae5ad3c9944317922ec9bd507fd46768daee6e65d4710857",
+    program: 30,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 111,
+    range: [
+      35,
+      86
+    ],
+    aliases: [
+      "distorted electric guitar",
+      "distortion 1",
+      "rockgitaar"
+    ],
+    techniques: [
+      "Normale snaaraanslag \xB7 twee dynamieklagen"
+    ],
+    pitch: "pitched"
+  },
+  {
+    id: "electric-guitar-fsbs-distortion-2",
+    name: "Elektrische gitaar \xB7 Fender FSBS distortion 2",
+    family: "Gitaar",
+    category: "chordophone",
+    excitation: "De tweede versterker- en effectketen van FreePats verandert de elektrische golfvorm uit het brugelement. Zo blijven de andere vervorming en uitklank behouden.",
+    source: {
+      name: "FreePats \xB7 FSBS elektrisch distortion 2",
+      url: "https://github.com/freepats/electric-guitar-FSBS-dist2/blob/21261b8bcb02d1cbf52dc02f1b1636df52d4a947/EGuitarFSBS-dist2%20bridge%2020220911.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/FreePats-electric-guitar-FSBS-dist2-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-dist2/21261b8bcb02d1cbf52dc02f1b1636df52d4a947/LICENSE.txt",
+      revision: "21261b8bcb02d1cbf52dc02f1b1636df52d4a947",
+      patchSha256: "746b36690f1d4a0e8d4dcc3ab8c7880998b313fa46d060e12671d208e639c754"
+    },
+    file: "electric-guitar-fsbs-distortion-2.sf3",
+    bytes: 2427854,
+    sha256: "96a415663aaef4288ad2798026e99bea490c7f7099734ff884a95e71beb66e34",
+    program: 30,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 112,
+    range: [
+      35,
+      86
+    ],
+    defaultFor: 30,
+    aliases: [
+      "distortion guitar",
+      "distortion 2",
+      "distortiongitaar"
+    ],
+    techniques: [
+      "Normale snaaraanslag \xB7 twee dynamieklagen"
+    ],
+    pitch: "pitched"
+  },
+  {
+    id: "electric-guitar-fsbs-jazz",
+    name: "Elektrische gitaar \xB7 Fender FSBS jazz",
+    family: "Gitaar",
+    category: "chordophone",
+    excitation: "De elektrisch versterkte snaartrilling komt uit het brugelement. De door FreePats vastgelegde jazzversterkerklank heeft een rondere aanzet en uitklank.",
+    source: {
+      name: "FreePats \xB7 FSBS elektrisch jazz",
+      url: "https://github.com/freepats/electric-guitar-FSBS-jazz/blob/9a5430a220725ee26f272f62de1381de8da982ed/EGuitarFSBS-jazz%20bridge%2020260807.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/FreePats-electric-guitar-FSBS-jazz-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-jazz/9a5430a220725ee26f272f62de1381de8da982ed/LICENSE.txt",
+      revision: "9a5430a220725ee26f272f62de1381de8da982ed",
+      patchSha256: "c044148c0fbd89c6a9fb9efa4a83f94c4f026721f7910993d2684a056f092e2e"
+    },
+    file: "electric-guitar-fsbs-jazz.sf3",
+    bytes: 1077906,
+    sha256: "64e97ba4779694bd7b559b7ee6913e4c1d1d8217e8bf493a65bae3f4e4e6f2c2",
+    program: 26,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 110,
+    range: [
+      35,
+      86
+    ],
+    defaultFor: 26,
+    aliases: [
+      "jazz electric guitar",
+      "jazzgitaar",
+      "elektrische jazzgitaar"
+    ],
+    techniques: [
+      "Normale snaaraanslag \xB7 twee dynamieklagen"
+    ],
+    pitch: "pitched"
+  },
+  {
+    id: "finger-cymbals",
+    name: "Vingerbekkens",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Twee kleine metalen bekkens raken elkaar. De toon klinkt lang uit wanneer de vingers de randen vrijlaten.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Finger%20Cymbals.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "438389800d64d86acd8ef7052f2b5b0c94540f9bc5e38609df68e6a67e2c7e10"
+    },
+    file: "finger-cymbals.sf3",
+    bytes: 79334,
+    sha256: "e36f7de71b695e8f7db44b3a8b4739c690512463cc7186c4a015339a901e615e",
+    program: 112,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 71,
+    range: [
+      60,
+      60
+    ],
+    aliases: [
+      "finger cymbals",
+      "zills",
+      "zils"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
+    id: "flexatone",
+    name: "Flexatone",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Twee balletjes slaan tegen een buigzame metalen plaat. Duimdruk versnelt of vertraagt de toonhoogtebeweging in de opname.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Flexatone.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "5b05d35566ba11aa0ef5b01937df99802529abae9ab7919d84e7a467203f5450"
+    },
+    file: "flexatone.sf3",
+    bytes: 547692,
+    sha256: "fe1edb94e923175e6e45db06068536b3acbf7091f12f445734b25b8cace45d88",
+    program: 112,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 78,
+    range: [
+      60,
+      67
+    ],
+    aliases: [
+      "flexaton",
+      "flexitone"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
     id: "flute-c-vibrato",
     name: "Dwarsfluit in C \xB7 vibrato",
     family: "Houtblazers",
@@ -11157,6 +11570,46 @@ var recording_catalog_default = [
     playbackKey: 60
   },
   {
+    id: "guitar-banjo-sx",
+    name: "Gitaarbanjo \xB7 SX zessnarig",
+    family: "Tokkelinstrumenten",
+    category: "chordophone",
+    excitation: "Zes snaren brengen via de kam een gespannen banjovel in trilling. De tokkel geeft een korte, heldere aanslag en het vel versterkt de uitklank.",
+    source: {
+      name: "itsclipping \xB7 Ganjo",
+      url: "https://github.com/sfzinstruments/ganjo/blob/ccff5cd5cd3b513873a48994c07724d9d3c39e1c/ganjo.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Itsclipping-Ganjo-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sfzinstruments/ganjo/ccff5cd5cd3b513873a48994c07724d9d3c39e1c/LICENSE.md",
+      recording: "SX zessnarige gitaarbanjo",
+      revision: "ccff5cd5cd3b513873a48994c07724d9d3c39e1c",
+      patchSha256: "9717cacbd1f12c55233b5edc85d10fad02229b231b7bd3188c4e7bf5227f3214"
+    },
+    file: "guitar-banjo-sx.sf3",
+    bytes: 385002,
+    sha256: "6be1f8eca820b6ecca8244d1cdd723f38e10225a0cfea72a2ed5a8f403714aa7",
+    program: 105,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 114,
+    range: [
+      38,
+      72
+    ],
+    aliases: [
+      "guitar banjo",
+      "guitjo",
+      "ganjo",
+      "six-string banjo",
+      "banjogitaar"
+    ],
+    techniques: [
+      "Losse getokkelde aanslagen"
+    ],
+    pitch: "pitched"
+  },
+  {
     id: "hand-chimes",
     name: "Handchimes",
     family: "Gestemd slagwerk",
@@ -11188,6 +11641,46 @@ var recording_catalog_default = [
     ],
     pitch: "pitched",
     oneShot: true
+  },
+  {
+    id: "hand-claps",
+    name: "Handgeklap",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Handpalmen raken elkaar met een korte, brede transi\xEBnt. De opgenomen aanslagen bevatten verschillende sterktes.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Claps.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "d06bed8168a4960d5482a0a14eafa6814c1cb695908ed7859ebea6aeb031cc67"
+    },
+    file: "hand-claps.sf3",
+    bytes: 47720,
+    sha256: "42ca92250ff849f0ae0917a90ead4da94dc3a6b776657bc8194b0085ff8182f2",
+    program: 116,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 70,
+    range: [
+      39,
+      40
+    ],
+    aliases: [
+      "handclap",
+      "claps",
+      "hand claps"
+    ],
+    pitch: "unpitched",
+    keys: [
+      39,
+      40
+    ],
+    oneShot: true,
+    playbackKey: 39
   },
   {
     id: "harmonica-chromatic",
@@ -11824,6 +12317,47 @@ var recording_catalog_default = [
     onsetToleranceMs: 26
   },
   {
+    id: "ocean-drum",
+    name: "Oceaantrommel",
+    family: "Velslagwerk",
+    category: "membranophone",
+    excitation: "Bij kantelen rollen korrels over het trommelvel en zwelt de golvende ruis aan.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Other%20Membranophones/Ocean%20Drum.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "cd85e4fb1e40adeaea8c1feec53985ef10fc8057549b1a3fc49c89313a3e03dd"
+    },
+    file: "ocean-drum.sf3",
+    bytes: 374066,
+    sha256: "eb29ba114edf25df9d7ed5eb2c35b2dd0303a9c34a4e9cd2fed7597fa85b71c7",
+    program: 116,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 81,
+    range: [
+      60,
+      62
+    ],
+    aliases: [
+      "ocean drum",
+      "wave drum",
+      "zeetrommel"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61,
+      62
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
     id: "piccolo-c-staccato",
     name: "Piccolo in C \xB7 staccato",
     family: "Houtblazers",
@@ -12036,6 +12570,50 @@ var recording_catalog_default = [
     playbackKey: 63
   },
   {
+    id: "ratchet",
+    name: "Ratel",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Een veer raakt na elkaar de tanden van een draaiend wiel. De snelheid van de beweging bepaalt het ritme van de klikken.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Ratchet.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "ac35695a52cc6733106d7c6f08151a74ac7d4fddc3b9a48fe0d8892c4fb450d0"
+    },
+    file: "ratchet.sf3",
+    bytes: 459562,
+    sha256: "a5fd62656dd2e66532454bf523a9ae7b029fd358639dafec7227d322c2474620",
+    program: 115,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 77,
+    range: [
+      60,
+      65
+    ],
+    aliases: [
+      "ratchet",
+      "rattle",
+      "raganella"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
     id: "recorder-alto",
     name: "Altblokfluit in F",
     family: "Houtblazers",
@@ -12245,6 +12823,45 @@ var recording_catalog_default = [
     onsetToleranceMs: 26
   },
   {
+    id: "shaker-large",
+    name: "Shaker \xB7 groot",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "De korrels bewegen over een grotere schaal. De beweging van de hand bepaalt de aanzet en de uitklank.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Shaker%2C%20Large.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "a3a0c5be2a03e3881e0d72ff5f9ff72f1b0429fe06cbd6e28d52a0a794105a81"
+    },
+    file: "shaker-large.sf3",
+    bytes: 56924,
+    sha256: "b744b3d3ecbb586bf4cb00835af08576bf8a9644c1d64eda6d68d7f7562f738d",
+    program: 69,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 80,
+    range: [
+      60,
+      62
+    ],
+    aliases: [
+      "large shaker"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61,
+      62
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
     id: "shaker-small",
     name: "Shaker \xB7 klein",
     family: "Hand- en orkestslagwerk",
@@ -12281,6 +12898,129 @@ var recording_catalog_default = [
       65,
       66,
       67
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
+    id: "slapstick",
+    name: "Zweepplank",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Twee houten latten slaan tegen elkaar en geven een korte zweepslag.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Slapstick.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "f4182cbb362dda7f1f66ad4bed8e6c0a6cc57215d0a6f955e9e07509b3d0958e"
+    },
+    file: "slapstick.sf3",
+    bytes: 18774,
+    sha256: "423b1c1d69f5d4c73911433f18dbb2c3731b8502afa10785d61e8f6199cf7fdd",
+    program: 115,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 72,
+    range: [
+      60,
+      61
+    ],
+    aliases: [
+      "slapstick",
+      "whip",
+      "Frusta"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
+    id: "sleigh-bells",
+    name: "Sleebellen",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Bij iedere schudbeweging bewegen de metalen kogeltjes langs de schellen. De inzet bestaat uit een reeks korte belslagen.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Sleigh%20Bells.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "36e8c48f96f06a2e6b8c5f8e08f916fe165779c7a31c1eb02af4f1d564c71a98"
+    },
+    file: "sleigh-bells.sf3",
+    bytes: 243560,
+    sha256: "491244adfb537d6f07c0b441289663e5a3c0421cf14707ee7a2ad5910c651128",
+    program: 112,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 73,
+    range: [
+      60,
+      64
+    ],
+    aliases: [
+      "sleigh bells",
+      "jingle bells",
+      "schellenkrans"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    oneShot: true,
+    playbackKey: 60
+  },
+  {
+    id: "slit-drum",
+    name: "Spleettrommel",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Een stok slaat op de lippen van een uitgeholde houten kast. De lengte van de lip bepaalt de toon van de aanslag.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Slit%20Drum.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "ca4731c7f8b90592201d9e55efb66de9534dea9e34bc740e629ee0f44853d976"
+    },
+    file: "slit-drum.sf3",
+    bytes: 96280,
+    sha256: "dbcef5322be32c5f30fabd42b8930e2ce73879510b01a00676a11845f234a5ea",
+    program: 116,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 79,
+    range: [
+      60,
+      61
+    ],
+    aliases: [
+      "slit drum",
+      "log drum",
+      "spleettrom"
+    ],
+    pitch: "unpitched",
+    keys: [
+      60,
+      61
     ],
     oneShot: true,
     playbackKey: 60
@@ -13044,6 +13784,10 @@ var recording_catalog_default = [
       84,
       85,
       86
+    ],
+    unpitchedKeys: [
+      47,
+      48
     ]
   },
   {
@@ -13179,6 +13923,43 @@ var recording_catalog_default = [
     ],
     pitch: "pitched",
     oneShot: true
+  },
+  {
+    id: "vibraslap",
+    name: "Vibraslap",
+    family: "Hand- en orkestslagwerk",
+    category: "idiophone",
+    excitation: "Een tik op de houten kogel zet een veer en metalen pennen in beweging. De klankkast versterkt de ratelende uitklank.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Vibraslap.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "3e72504b1ecff7e29dc75701db8f7c764950cceb81602528cfce9346322839ea"
+    },
+    file: "vibraslap.sf3",
+    bytes: 58908,
+    sha256: "f3ade58bf3ade4bb36406448ebbf060cb465ae5043416151c7f18b81dcf1d422",
+    program: 58,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 74,
+    range: [
+      58,
+      58
+    ],
+    aliases: [
+      "vibra-slap"
+    ],
+    pitch: "unpitched",
+    keys: [
+      58
+    ],
+    oneShot: true,
+    playbackKey: 58
   },
   {
     id: "viola-pizzicato",
@@ -13323,6 +14104,42 @@ var recording_catalog_default = [
     ],
     pitch: "pitched",
     onsetToleranceMs: 90
+  },
+  {
+    id: "wine-glasses",
+    name: "Glasharp \xB7 wijnglazen",
+    family: "Gestemd slagwerk",
+    category: "idiophone",
+    excitation: "Een vochtige vinger wrijft over de rand van een glas. De hoeveelheid water bepaalt de resonante toonhoogte.",
+    source: {
+      name: "Versilian Studios \xB7 VCSL 1.2.2",
+      url: "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Friction%20Idiophones/Wine%20Glasses%20-%20Fast.sfz",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Versilian-VCSL-CC0.txt",
+      licenseSha256: "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      licenseUrl: "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      revision: "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      patchSha256: "ecea2c621561e1cad54392a83126f85dc83b0b6a0e1708c9d3934b72b35d6d80"
+    },
+    file: "wine-glasses.sf3",
+    bytes: 257448,
+    sha256: "12bdd7ad615c7340624dad260991f70cb3e98787109af7e3ca090c66a3397e11",
+    program: 92,
+    bankMSB: 112,
+    bankLSB: 0,
+    patchProgram: 82,
+    range: [
+      74,
+      87
+    ],
+    aliases: [
+      "glass harp",
+      "musical glasses",
+      "wine glasses",
+      "glazenharp"
+    ],
+    pitch: "pitched",
+    onsetToleranceMs: 26
   },
   {
     id: "woodblock",
@@ -13506,6 +14323,191 @@ for (const bank of RECORDING_BANKS) {
   }
 }
 
+// src/notation-instrument-data.mjs
+var gcea = Object.freeze([67, 60, 64, 69]);
+var melodicNotationTypes = [
+  ["trumpet-bb", "Trompet in Bes", 56, ["trumpet", "trompet", "tpt", "bb trumpet", "trumpet bb", "trumpet in bb", "bes-trompet", "trompette en si b\xE9mol"], { notationTransposition: "b-flat" }],
+  ["trumpet-c", "Trompet in C", 56, ["c trumpet", "trumpet c", "trumpet in c", "c-trompet", "trompette en ut"]],
+  ["cornet-bb", "Kornet in Bes", 56, ["cornet", "kornet", "bb cornet", "cornet in bb"], { notationTransposition: "b-flat" }],
+  ["flugelhorn-bb", "Bugel in Bes", 56, ["bugel", "flugelhorn", "fl\xFCgelhorn", "flugel horn"], { notationTransposition: "b-flat" }],
+  ["tenor-trombone", "Tenortrombone", 57, ["trombone", "tbn", "tenor trombone", "trombone t\xE9nor"]],
+  ["bass-trombone", "Bastrombone", 57, ["bass trombone", "bas trombone", "trombone basse", "b tbn", "b trombone"]],
+  ["euphonium", "Euphonium", 58, ["euphonium", "tenortuba", "baritonhoorn"]],
+  ["contrabass-tuba-c", "Contrabastuba in C", 58, ["contrabass tuba in c", "contrabas tuba", "cc tuba", "c tuba"]],
+  ["french-horn-f", "Hoorn in F", 60, ["french horn", "hoorn", "horn in f", "walthoorn", "cor en fa"], { notationTransposition: "f" }],
+  ["soprano-sax-bb", "Sopraansaxofoon in Bes", 64, ["soprano saxophone", "soprano sax", "sopraansaxofoon", "sopraansax", "soprano saxophone in bb"], { notationTransposition: "b-flat" }],
+  ["alto-sax-eb", "Altsaxofoon in Es", 65, ["alto saxophone", "alto sax", "altsaxofoon", "altsax", "eb alto saxophone", "alto saxophone in eb"], { notationTransposition: "e-flat" }],
+  ["tenor-sax-bb", "Tenorsaxofoon in Bes", 66, ["tenor saxophone", "tenor sax", "tenorsaxofoon", "tenorsax", "bb tenor saxophone", "tenor saxophone in bb"], { notationTransposition: "b-flat-low" }],
+  ["baritone-sax-eb", "Baritonsaxofoon in Es", 67, ["baritone saxophone", "baritone sax", "baritonsaxofoon", "baritonsax", "eb baritone saxophone", "baritone saxophone in eb"], { notationTransposition: "e-flat-low" }],
+  ["saxello-bb", "Saxello in Bes", 64, ["saxello", "saxello in bb"], { notationTransposition: "b-flat" }],
+  ["clarinet-bb", "Klarinet in Bes", 71, ["klarinet", "clarinet", "bb clarinet", "clarinet bb", "clarinet in bb", "clarinette en si b\xE9mol"], { notationTransposition: "b-flat" }],
+  ["clarinet-eb", "Klarinet in Es", 71, ["eb clarinet", "clarinet eb", "clarinet in eb", "e-flat clarinet"], { notationTransposition: "e-flat-high" }],
+  ["clarinet-a", "Klarinet in A", 71, ["a clarinet", "clarinet a", "clarinet in a", "clarinette en la"], { notationTransposition: "a" }],
+  ["bass-clarinet-bb", "Basklarinet in Bes", 71, ["basklarinet", "bass clarinet", "bass clarinet in bb", "clarinette basse"], { notationTransposition: "b-flat-low" }],
+  ["alto-flute-g", "Altfluit in G", 73, ["altfluit", "alto flute", "alto flute in g", "g alto flute"], { notationTransposition: "g" }],
+  ["bass-flute-c", "Basfluit in C", 73, ["basfluit", "bass flute", "bass flute in c"], { writtenOctaveShift: 12 }],
+  ["english-horn", "Althobo", 69, ["english horn", "cor anglais", "corno inglese"], { notationTransposition: "f" }],
+  ["contrabassoon", "Contrafagot", 70, ["contrabassoon", "double bassoon", "contrafagotto"], { writtenOctaveShift: 12 }],
+  ["piccolo-c", "Piccolo in C", 72, ["piccolo", "kleine dwarsfluit"], { writtenOctaveShift: -12 }],
+  ["recorder-contrabass", "Contrabasblokfluit", 74, ["contrabass recorder", "great bass recorder"], { clef: "bass" }],
+  ["recorder-bass", "Basblokfluit in F", 74, ["bass recorder", "basblokfluit"], { clef: "bass" }],
+  ["recorder-alto", "Altblokfluit in F", 74, ["alto recorder", "treble recorder", "altblokfluit"]],
+  ["recorder-tenor", "Tenorblokfluit in C", 74, ["tenor recorder", "tenorblokfluit"]],
+  ["ukulele-concert-kala", "Concertukulele", 24, ["concert ukulele", "concertukelele", "ukulele concert"], { tuning: gcea, instrument: "other", family: "Tokkelinstrumenten" }],
+  ["ukulele-tenor", "Tenorukulele", 24, ["ukulele", "ukelele", "tenor ukulele", "tenor uke", "tenorukelele"], { tuning: gcea, instrument: "other", family: "Tokkelinstrumenten" }],
+  ["classical-nylon-guitar", "Klassieke gitaar", 24, ["nylongitaar", "classical guitar", "nylon guitar"]],
+  ["acoustic-steel-string-guitar", "Staalsnarige akoestische gitaar", 25, ["steel string guitar", "western gitaar"]],
+  ["electric-guitar-fsbs-distortion-1", "Elektrische gitaar \xB7 Distortion 1", 30, ["electric guitar distortion 1"]],
+  ["upright-piano-yamaha", "Staande piano", 1, ["upright piano", "pianino"], { staves: 2 }],
+  [
+    "guitar-banjo-sx",
+    "Zessnarige gitaarbanjo",
+    105,
+    ["guitar banjo", "guitar-banjo", "ganjo", "banjitar", "6-string banjo"],
+    { instrument: "guitar", family: "Tokkelinstrumenten" }
+  ],
+  ["mandolin", "Mandoline", 25, ["mandolin", "mandolino"], { instrument: "other", family: "Tokkelinstrumenten", tuning: [55, 62, 69, 76] }],
+  ["lute", "Luit", 24, ["lute", "renaissance lute", "luth"], { instrument: "other", family: "Tokkelinstrumenten" }],
+  ["bagpipe-g", "Doedelzak in G \xB7 Dubois\u2013Geris", 109, ["bagpipe in g", "doedelzak in g", "dubois geris"]],
+  ["highland-bagpipe", "Schotse Highlanddoedelzak", 109, ["scottish bagpipe", "great highland bagpipe", "highland bagpipe", "highland pipes"]],
+  ["lever-harp", "Keltische haakharp", 46, ["folk harp", "celtic harp", "lever harp", "keltische harp"]],
+  ["dan-tranh", "\u0110\xE0n tranh", 107, ["vietnamese citer", "vietnamese zither"]],
+  ["strumstick", "Strumstick", 25, [], { instrument: "other", family: "Tokkelinstrumenten" }],
+  ["psaltery-plucked", "Getokkeld psalterium", 15, ["plucked psaltery", "getokkeld psalterium"], { family: "Tokkelinstrumenten" }],
+  ["psaltery-bowed", "Gestreken psalterium", 110, ["bowed psaltery", "gestreken psalterium"], { family: "Strijkers" }],
+  ["didgeridoo", "Didgeridoo", 109, ["didjeridu"], { family: "Houtblazers" }],
+  ["balafon", "Balafoon", 12, ["balafon"]],
+  ["hand-chimes", "Handchimes", 14, ["hand chimes", "handklokken"]],
+  ["wine-glasses", "Glasharp", 92, ["wine glasses", "musical glasses", "glass harp", "zingende wijnglazen"], { family: "Gestemd slagwerk" }],
+  ["mbira-dzavadzimu", "Mbira dzavadzimu", 108, ["mbira", "nyamaropa"]],
+  ["mbira-mavembe", "Mbira mavembe", 108, ["gandanga"]],
+  ["nyunga-nyunga", "Nyunga nyunga", 108, ["nyunga-nyunga"]],
+  ["harmonica-diatonic-c", "Diatonische mondharmonica in C", 22, ["bluesharp c", "diatonic harmonica in c"]],
+  ["harmonica-diatonic-f", "Diatonische mondharmonica in F", 22, ["bluesharp f", "diatonic harmonica in f"]]
+];
+var notationMusicXmlSounds = {
+  "gm:6": "keyboard.harpsichord",
+  "gm:40": "strings.violin",
+  "gm:41": "strings.viola",
+  "gm:42": "strings.cello",
+  "gm:43": "strings.contrabass",
+  "gm:46": "pluck.harp",
+  "gm:47": "drum.timpani",
+  "gm:68": "wind.reed.oboe",
+  "gm:70": "wind.reed.bassoon",
+  "gm:73": "wind.flutes.flute",
+  "gm:74": "wind.flutes.recorder",
+  "gm:9": "pitched-percussion.glockenspiel",
+  "gm:11": "pitched-percussion.vibraphone",
+  "gm:12": "pitched-percussion.marimba",
+  "gm:13": "pitched-percussion.xylophone",
+  "gm:14": "pitched-percussion.tubular-bells",
+  "gm:109": "wind.pipes.bagpipes",
+  "drum-kit": "drum.group.set",
+  "bass-drum-orchestral": "drum.bass-drum",
+  "snare-drum": "drum.snare-drum",
+  bongos: "drum.bongo",
+  conga: "drum.conga",
+  cajon: "drum.cajon",
+  darbuka: "drum.darabuka",
+  "frame-drum": "drum.frame-drum",
+  "hi-hat": "metal.hi-hat",
+  gong: "metal.gong",
+  triangle: "metal.triangle",
+  flexatone: "metal.flexatone",
+  cabasa: "rattle.cabasa",
+  vibraslap: "rattle.vibraslap",
+  ratchet: "rattle.ratchet",
+  "shaker-large": "rattle.shaker",
+  tambourine: "drum.tambourine",
+  "slit-drum": "drum.slit-drum",
+  claves: "wood.claves",
+  guiro: "wood.guiro",
+  slapstick: "wood.slapstick",
+  woodblock: "wood.wood-block",
+  balafon: "pitched-percussion.balafon",
+  "hand-chimes": "pitched-percussion.handchimes",
+  "wine-glasses": "pitched-percussion.crystal-glasses",
+  "trumpet-bb": "brass.trumpet.bflat",
+  "trumpet-c": "brass.trumpet.c",
+  "cornet-bb": "brass.cornet",
+  "flugelhorn-bb": "brass.flugelhorn",
+  "tenor-trombone": "brass.trombone.tenor",
+  "bass-trombone": "brass.trombone.bass",
+  euphonium: "brass.euphonium",
+  "french-horn-f": "brass.french-horn",
+  "contrabass-tuba-c": "brass.tuba",
+  didgeridoo: "brass.didgeridoo",
+  "soprano-sax-bb": "wind.reed.saxophone.soprano",
+  "alto-sax-eb": "wind.reed.saxophone.alto",
+  "tenor-sax-bb": "wind.reed.saxophone.tenor",
+  "baritone-sax-eb": "wind.reed.saxophone.baritone",
+  "clarinet-bb": "wind.reed.clarinet.bflat",
+  "clarinet-eb": "wind.reed.clarinet.eflat",
+  "clarinet-a": "wind.reed.clarinet.a",
+  "bass-clarinet-bb": "wind.reed.clarinet.bass",
+  "english-horn": "wind.reed.english-horn",
+  contrabassoon: "wind.reed.contrabassoon",
+  "alto-flute-g": "wind.flutes.flute.alto",
+  "bass-flute-c": "wind.flutes.flute.bass",
+  "piccolo-c": "wind.flutes.flute.piccolo",
+  "recorder-contrabass": "wind.flutes.recorder.contrabass",
+  "recorder-bass": "wind.flutes.recorder.bass",
+  "recorder-alto": "wind.flutes.recorder.alto",
+  "recorder-tenor": "wind.flutes.recorder.tenor",
+  "ukulele-tenor": "pluck.ukulele",
+  "ukulele-concert-kala": "pluck.ukulele",
+  "lever-harp": "pluck.celtic-harp",
+  "classical-nylon-guitar": "pluck.guitar.nylon-string",
+  "acoustic-steel-string-guitar": "pluck.guitar.steel-string",
+  "guitar-banjo-sx": "pluck.guitjo",
+  mandolin: "pluck.mandolin",
+  lute: "pluck.lute",
+  "bagpipe-g": "wind.pipes.bagpipes",
+  "highland-bagpipe": "wind.pipes.highland",
+  "dan-tranh": "pluck.dan-tranh",
+  "psaltery-plucked": "pluck.psaltery"
+};
+var percussionNotationTypes = [
+  ["bass-drum-orchestral", "Grote trom", 36, ["bass drum", "concert bass drum", "orkestbasdrum", "bassdrum", "gran cassa"]],
+  ["snare-drum", "Kleine trom", 38, ["snare", "snare drum", "snaredrum", "side drum", "caisse claire"]],
+  ["rope-tension-snare", "Touwgespannen snaredrum", 38, ["rope tension snare", "rope tension snare drum"]],
+  ["hand-claps", "Handklap", 39, ["hand clap", "handclap", "hand claps", "handklappen"]],
+  ["hi-hat", "Hi-hat", 42, ["hihat", "closed hi hat"]],
+  ["tom-low", "Lage tom", 45, ["low tom", "floor tom", "tom laag"]],
+  ["tom-high", "Hoge tom", 50, ["high tom", "rack tom", "tom hoog"]],
+  ["clash-cymbals", "Handbekkens", 49, ["crash cymbals", "clash cymbals", "orkestbekkens", "paar bekkens"]],
+  ["suspended-cymbal", "Hangend bekken", 49, ["suspended cymbal"]],
+  ["tambourine", "Tamboerijn", 54, ["tambourine", "tambourin"]],
+  ["cowbell", "Koebel", 56, ["cowbell", "cow bell"]],
+  ["vibraslap", "Vibraslap", 58, ["vibra slap"]],
+  ["bongos", "Bongo\u2019s", 60, ["bongo", "bongos"]],
+  ["conga", "Conga", 63, ["congas"]],
+  ["quinto", "Quinto", 62, ["quinto conga"]],
+  ["tumba", "Tumba", 64, ["tumbadora", "tumba conga"]],
+  ["agogo", "Agog\xF4", 67, ["agog\xF4 bel", "double agogo"]],
+  ["cabasa", "Cabasa", 69, []],
+  ["guiro", "G\xFCiro", 73, ["scraper"]],
+  ["claves", "Claves", 75, ["clave"]],
+  ["woodblock", "Woodblock", 76, ["wood block", "houtblok"]],
+  ["triangle", "Triangel", 81, ["triangle", "open triangle", "traingel"]],
+  ["shaker-small", "Kleine shaker", 82, ["small shaker"]],
+  ["shaker-large", "Grote shaker", 82, ["shaker", "large shaker"]],
+  ["sleigh-bells", "Sleebellen", 83, ["sleigh bells", "jingle bells"]],
+  ["bell-tree", "Bell tree", 84, ["bellenboom"]],
+  ["gong", "Gong", 52, ["tam tam", "tamtam"]],
+  ["finger-cymbals", "Vingerbekkens", 81, ["finger cymbals", "zills", "zils"]],
+  ["slapstick", "Slagzweep", 76, ["slapstick", "whip"]],
+  ["anvil", "Aambeeld", 76, ["anvil"]],
+  ["ratchet", "Ratel", 73, ["ratchet", "rattle"]],
+  ["flexatone", "Flexaton", 58, ["flexatone"]],
+  ["slit-drum", "Spleettrommel", 76, ["slit drum", "log drum"]],
+  ["ocean-drum", "Oceaantrommel", 82, ["ocean drum"]],
+  ["cajon", "Caj\xF3n", 38, ["caj\xF3n drum"]],
+  ["darbuka", "Darbuka", 63, ["darbouka", "doumbek", "doumbec"]],
+  ["frame-drum", "Lijsttrom", 64, ["frame drum"]]
+];
+
 // src/instruments.mjs
 var families = [
   ["Piano en toetsen", ["Akoestische piano", "Heldere piano", "Elektrische vleugel", "Honky-tonkpiano", "Elektrische piano", "Elektrische piano 2", "Klavecimbel", "Clavinet"]],
@@ -13531,42 +14533,149 @@ function playbackInstrument(program = 24) {
   if (!Number.isInteger(program) || program < 0 || program > 127) throw Error("Kies een instrument uit de klankenbibliotheek.");
   return INSTRUMENTS[program];
 }
-var importInstrumentNames = /* @__PURE__ */ new Map([
-  [8, /^(celesta)$/],
-  [9, /^(glockenspiel|klokkenspel)$/],
-  [11, /^(vibraphone|vibrafoon)$/],
-  [12, /^marimba$/],
-  [13, /^(xylophone|xylofoon)$/],
-  [40, /^(violin|viool)$/],
-  [41, /^(viola|altviool)$/],
-  [42, /^(cello|violoncello)$/],
-  [43, /^(double bass|string bass|contrabass|contrabas|upright bass)$/],
-  [46, /^(harp|orkestharp)$/],
-  [47, /^(timpani|pauken|kettledrum)$/],
-  [56, /^(?:(?:c|bb|bes) )?(?:trumpet|trompet|tpt)(?: in (?:c|bb|bes))?$/],
-  [57, /^(?:(?:tenor|bass|bas|b) )?(?:trombone|tbn)$/],
-  [58, /^tuba$/],
-  [60, /^(french horn|hoorn|horn in (?:f|eb|es))$/],
-  [64, /^(soprano saxophone|sopraansaxofoon)$/],
-  [65, /^(alto saxophone|alto sax|altsaxofoon|altsax)$/],
-  [66, /^(tenor saxophone|tenor sax|tenorsaxofoon|tenorsax)$/],
-  [67, /^(baritone saxophone|baritone sax|baritonsaxofoon|baritonsax)$/],
-  [68, /^(oboe|hobo)$/],
-  [69, /^(english horn|cor anglais|althobo)$/],
-  [70, /^(bassoon|fagot)$/],
-  [71, /^(?:bass )?(?:clarinet|klarinet)(?: in (?:a|bb|bes))?$/],
-  [72, /^piccolo$/],
-  [73, /^(flute|dwarsfluit)$/],
-  [74, /^(recorder|blokfluit)$/]
-]);
-function instrumentProgramFromName(name) {
-  const label = String(name ?? "").toLowerCase().replaceAll("\u266D", "b").replace(/\([^)]*\)\s*$/, "").replace(/[.]/g, " ").replace(/^\s*\d+(?:st|nd|rd|th)?\s+/, "").replace(/\s+\d+\s*$/, "").replace(/\s+/g, " ").trim();
-  for (const [program, pattern] of importInstrumentNames) if (pattern.test(label)) return program;
-}
 var CLEFS = Object.freeze(["treble", "bass", "alto", "tenor", "percussion"]);
 var DEFAULT_GUITAR_TUNING = Object.freeze([40, 45, 50, 55, 59, 64]);
 var DEFAULT_BASS_TUNING = Object.freeze([28, 33, 38, 43]);
 var defaultClef = (program) => program === 41 ? "alto" : [32, 33, 34, 35, 36, 37, 38, 39, 42, 43, 47, 57, 58, 70].includes(program) ? "bass" : "treble";
+var defaultKind = (program) => program >= 24 && program <= 31 ? "guitar" : program >= 32 && program <= 39 ? "bass" : "other";
+var banksById = new Map(RECORDING_BANKS.map((bank) => [bank.id, bank]));
+var defaultBanks = new Map(RECORDING_BANKS.filter((bank) => bank.defaultFor !== void 0).map((bank) => [bank.defaultFor, bank]));
+var pizzicatoBass = banksById.get("double-bass-pizzicato");
+if (pizzicatoBass && !defaultBanks.has(32)) defaultBanks.set(32, pizzicatoBass);
+var gmAliases = {
+  0: ["piano", "grand piano", "vleugel", "concert grand", "pianoforte"],
+  1: ["upright piano", "staande piano"],
+  2: ["electric grand piano", "cp80"],
+  3: ["honky tonk piano"],
+  4: ["electric piano", "rhodes", "wurlitzer", "e piano"],
+  5: ["fm piano", "dx piano"],
+  6: ["harpsichord", "cembalo"],
+  7: ["clavinet"],
+  8: ["celesta", "celeste"],
+  9: ["glockenspiel", "orchestral bells", "bells"],
+  10: ["music box"],
+  11: ["vibraphone", "vibes"],
+  13: ["xylophone"],
+  14: ["tubular bells", "orchestral chimes"],
+  15: ["dulcimer"],
+  16: ["drawbar organ", "hammond"],
+  19: ["pipe organ", "church organ"],
+  21: ["accordion", "accord\xE9on"],
+  22: ["harmonica", "mouth organ"],
+  23: ["bandoneon"],
+  24: ["guitar", "gitaar", "guitare", "gitarre", "guitarra"],
+  25: ["steel guitar", "steel string acoustic", "acoustic guitar", "akoestische gitaar"],
+  26: ["jazz electric guitar", "jazz guitar", "elektrische jazzgitaar"],
+  27: ["electric guitar", "clean electric guitar", "elektrische gitaar", "clean guitar"],
+  28: ["muted electric guitar", "muted guitar"],
+  29: ["overdriven guitar", "overdrive guitar", "overdriven electric guitar", "overdrive gitaar"],
+  30: ["distortion guitar", "distorted guitar", "distorted electric guitar"],
+  31: ["guitar harmonics"],
+  32: ["acoustic bass", "pizzicato bass", "contrabas pizz"],
+  33: ["electric bass", "bass guitar", "basgitaar", "electric bass finger", "fingered bass"],
+  34: ["electric bass pick", "picked bass"],
+  35: ["fretless bass"],
+  36: ["slap bass"],
+  40: ["violin", "violino", "violon"],
+  41: ["viola", "bratsche"],
+  42: ["violoncello", "violoncelle"],
+  43: ["double bass", "string bass", "contrabass", "contrabas", "upright bass", "contrebasse", "kontrabass", "contrabasso"],
+  46: ["harp", "concert harp", "pedal harp", "pedaalharp"],
+  47: ["timpani", "kettledrum", "keteltrom"],
+  59: ["muted trumpet", "trumpet muted", "sourdine trumpet"],
+  60: ["horn in eb", "horn in es"],
+  61: ["brass section"],
+  68: ["oboe", "haubois", "hautbois"],
+  70: ["bassoon", "basson", "fagott"],
+  73: ["flute", "fluit", "flute in c", "concert flute"],
+  74: ["recorder", "soprano recorder", "sopraanblokfluit"],
+  75: ["pan flute", "panpipes"],
+  105: ["banjo"],
+  109: ["bagpipes", "bagpipe", "doedelzak"],
+  114: ["steel drum", "steel pan", "steelpan"],
+  115: ["woodblock effect"],
+  116: ["taiko drum"]
+};
+function notationType(id, name, program, aliases, options = {}) {
+  const { percussion = false, ...rest } = options, bank = banksById.get(id) ?? (id.startsWith("gm:") ? defaultBanks.get(program) : void 0);
+  return Object.freeze({
+    id,
+    name,
+    program,
+    percussion,
+    family: percussion ? "Ongestemd slagwerk" : INSTRUMENTS[program].family,
+    instrument: percussion ? "drums" : defaultKind(program),
+    clef: percussion ? "percussion" : defaultClef(program),
+    recorded: Boolean(bank),
+    ...bank ? { presetId: "gc:" + bank.id } : {},
+    ...rest,
+    aliases: Object.freeze(aliases)
+  });
+}
+var NOTATION_INSTRUMENTS = Object.freeze([
+  ...INSTRUMENTS.map(({ name, program }) => notationType(
+    "gm:" + program,
+    name,
+    program,
+    gmAliases[program] ?? [],
+    program === 0 ? { staves: 2 } : program === 43 ? { writtenOctaveShift: 12 } : {}
+  )),
+  notationType(
+    "drum-kit",
+    "Drumstel",
+    0,
+    ["drums", "drumkit", "drum set", "drum kit", "drumset", "percussion", "batterie", "slagwerk"],
+    { percussion: true, defaultDrumPitch: 38, presetId: "0:0:0:1", recorded: true }
+  ),
+  ...melodicNotationTypes.map(([id, name, program, aliases, options]) => notationType(id, name, program, aliases, options)),
+  ...percussionNotationTypes.map(([id, name, defaultDrumPitch, aliases]) => notationType(
+    id,
+    name,
+    0,
+    aliases,
+    { percussion: true, defaultDrumPitch }
+  ))
+]);
+var notationById = new Map(NOTATION_INSTRUMENTS.map((type) => [type.id, type]));
+var notationInstrument = (id) => notationById.get(id);
+var notationInstrumentSound = (id) => Object.hasOwn(notationMusicXmlSounds, id) ? notationMusicXmlSounds[id] : void 0;
+function nameKey(name) {
+  return String(name ?? "").toLowerCase().normalize("NFKD").replace(new RegExp("\\p{Diacritic}", "gu"), "").replaceAll("\u0111", "d").replaceAll("\u266D", "b").replaceAll("\u266F", "#").replace(/['’]/g, "").replace(/[^a-z0-9#]+/g, " ").trim().replace(/^\d+(?:st|nd|rd|th)?\s+/, "").replace(/\s+\d+\s*$/, "");
+}
+var notationByName = /* @__PURE__ */ new Map();
+for (const type of NOTATION_INSTRUMENTS) for (const name of [type.name, ...type.aliases]) notationByName.set(nameKey(name), type);
+for (const type of NOTATION_INSTRUMENTS) for (const alias of banksById.get(type.id)?.aliases ?? []) {
+  const key2 = nameKey(alias);
+  if (!notationByName.has(key2)) notationByName.set(key2, type);
+}
+function notationInstrumentFromName(name) {
+  const key2 = nameKey(name).replace(/\b([a-g]) flat\b/g, "$1b").replace(/\b([a-g]) sharp\b/g, "$1#");
+  return notationByName.get(key2) ?? notationByName.get(key2.replace(/\s+([a-g]b?)$/, " in $1")) ?? notationByName.get(nameKey(String(name ?? "").replace(/\([^)]*\)\s*$/, "")));
+}
+function instrumentProgramFromName(name) {
+  return notationInstrumentFromName(name)?.program;
+}
+var notationBySound = new Map(Object.entries(notationMusicXmlSounds).map(([id, sound]) => [sound, notationInstrument(id)]));
+notationBySound.set("pluck.ukulele", notationInstrument("ukulele-tenor"));
+notationBySound.set("brass.trumpet", notationInstrument("trumpet-bb"));
+notationBySound.set("brass.trombone", notationInstrument("tenor-trombone"));
+notationBySound.set("wind.reed.clarinet", notationInstrument("clarinet-bb"));
+notationBySound.set("wind.pipes.bagpipes", notationInstrument("gm:109"));
+var genericInstrumentLabels = /* @__PURE__ */ new Set(["trumpet", "trompet", "tpt", "trombone", "tbn", "clarinet", "klarinet"]);
+function instrumentNameChoice(instrumentName, partName) {
+  const listed = notationInstrumentFromName(instrumentName), part = notationInstrumentFromName(partName);
+  if (!listed) return part;
+  const sameProgram = part?.program === listed.program && part?.percussion === listed.percussion;
+  return sameProgram && (listed.id.startsWith("gm:") || genericInstrumentLabels.has(nameKey(instrumentName))) ? part : listed;
+}
+function notationInstrumentFromMusicXml({ instrumentName, partName, sound, program, percussion = false }) {
+  const named = instrumentNameChoice(instrumentName, partName);
+  const described = notationBySound.get(sound?.toLowerCase().trim());
+  if (described && (!percussion || described.percussion)) {
+    return named && (notationInstrumentSound(named.id) === notationInstrumentSound(described.id) || described.id.startsWith("gm:") && described.program === named.program) ? named : described;
+  }
+  if (named && (!percussion || named.percussion) && (program === void 0 || named.program === program || named.percussion && percussion)) return named;
+}
 function normalizeClef(value2, { line, percussion = false, program = 0 } = {}) {
   if (percussion) return "percussion";
   if (CLEFS.includes(value2)) return value2;
@@ -13576,18 +14685,20 @@ function normalizeClef(value2, { line, percussion = false, program = 0 } = {}) {
   return defaultClef(program);
 }
 function instrumentDefinition(part = {}, settings = {}) {
-  const percussion = part.instrument === "drums" || part.percussion === true || part.channel === 9;
-  const program = part.program ?? part.midiProgram ?? (part.instrument === "guitar" ? 24 : part.instrument === "bass" ? 33 : instrumentProgramFromName(part.name) ?? 0);
+  const type = notationInstrument(part.instrumentType);
+  const percussion = part.instrument === "drums" || part.percussion === true || part.channel === 9 || Boolean(type?.percussion);
+  const program = part.program ?? part.midiProgram ?? type?.program ?? (part.instrument === "guitar" ? 24 : part.instrument === "bass" ? 33 : instrumentProgramFromName(part.name) ?? 0);
   if (!Number.isInteger(program) || program < 0 || program > 127) throw Error("Kies een GM-instrument van 0 tot en met 127.");
-  const tuning = Array.isArray(part.tuning) ? [...part.tuning] : part.instrument === "guitar" ? [...DEFAULT_GUITAR_TUNING] : part.instrument === "bass" ? [...DEFAULT_BASS_TUNING] : [];
-  const guitarCapable = !percussion && part.instrument === "guitar" && tuning.length === 6;
+  const kind = type?.instrument ?? part.instrument ?? "other", preferredTuning = Array.isArray(part.tuning) ? part.tuning : type?.tuning;
+  const tuning = preferredTuning ? [...preferredTuning] : kind === "guitar" ? [...DEFAULT_GUITAR_TUNING] : kind === "bass" ? [...DEFAULT_BASS_TUNING] : [];
+  const guitarCapable = !percussion && kind === "guitar" && tuning.length === 6;
   const tabCapable = !percussion && tuning.length >= 1 && tuning.length <= 12 && tuning.every((n) => Number.isInteger(n) && n >= 0 && n <= 127);
-  const clef = normalizeClef(settings.clef ?? part.clef, { line: settings.clefLine ?? part.clefLine, percussion, program });
+  const clef = normalizeClef(settings.clef ?? part.clef ?? type?.clef, { line: settings.clefLine ?? part.clefLine, percussion, program });
   const [clefSign, clefLine] = { treble: ["G", 2], bass: ["F", 4], alto: ["C", 3], tenor: ["C", 4], percussion: ["percussion", 2] }[clef];
-  const writtenOctaveShift = percussion ? 0 : settings.writtenOctaveShift ?? part.writtenOctaveShift ?? (part.instrument === "guitar" ? 12 : 0);
+  const writtenOctaveShift = percussion ? 0 : settings.writtenOctaveShift ?? part.writtenOctaveShift ?? type?.writtenOctaveShift ?? (kind === "guitar" ? 12 : 0);
   if (!Number.isInteger(writtenOctaveShift) || writtenOctaveShift % 12 || Math.abs(writtenOctaveShift) > 24) throw Error("Kies een geschreven octaafverschuiving van -24, -12, 0, 12 of 24.");
   return {
-    instrument: percussion ? "drums" : part.instrument ?? "other",
+    instrument: percussion ? "drums" : kind,
     program,
     percussion,
     channel: percussion ? 9 : 0,
@@ -13599,11 +14710,14 @@ function instrumentDefinition(part = {}, settings = {}) {
     tuning,
     tabCapable,
     guitarCapable,
-    name: part.name || playbackInstrument(program).name
+    name: part.name || type?.name || playbackInstrument(program).name,
+    ...type ? { instrumentType: type.id, recordingPreset: type.presetId, defaultDrumPitch: part.defaultDrumPitch ?? type.defaultDrumPitch } : {}
   };
 }
 function instrumentPlaybackPreset(part = {}) {
   const definition = instrumentDefinition(part);
+  if (definition.recordingPreset) return definition.recordingPreset;
+  if (definition.instrumentType && !definition.instrumentType.startsWith("gm:")) return "gc:" + definition.instrumentType;
   return definition.percussion ? PLAYBACK_PRESETS.find((p) => p.isDrum)?.id ?? "128:0:0:1" : definition.program;
 }
 var PLAYBACK_PRESETS = Object.freeze(sound_presets_default.map((preset) => Object.freeze({
@@ -13627,8 +14741,16 @@ for (const preset of RECORDED_PRESETS) presetsById.set(preset.id, preset);
 function playbackPreset(value2 = 24) {
   const id = Number.isInteger(value2) ? `0:0:${playbackInstrument(value2).program}:0` : value2;
   const preset = presetsById.get(id === "gc:trumpet:harmon" ? "0:0:59:0" : id);
-  if (!preset) throw Error("Kies een bestaande instrumentklank uit de bibliotheek.");
-  return preset;
+  if (preset) return preset;
+  if (typeof id === "string" && id.startsWith("ms-basic:")) {
+    const generic = presetsById.get(id.slice("ms-basic:".length));
+    if (generic && !generic.recorded) return { ...generic, id, generic: true, label: `${generic.label} \xB7 MS Basic` };
+  }
+  if (typeof id === "string" && /^gc:[a-z0-9][a-z0-9-]{0,99}$/.test(id)) {
+    const name = id.slice(3).replaceAll("-", " ");
+    return { id, name, label: name, unavailable: true };
+  }
+  throw Error("Kies een bestaande instrumentklank uit de bibliotheek.");
 }
 var SOUND_LIBRARY = Object.freeze({
   name: "MS Basic",
@@ -13649,6 +14771,8 @@ var recording_gain_default = {
   "alto-flute-g": -0.5,
   "alto-sax-eb-vibrato": -0.3,
   "alto-sax-eb": -0.2,
+  anvil: 0.5,
+  "bagpipe-g": 2.8,
   balafon: 2.8,
   "baritone-sax-eb": -0.8,
   "bass-clarinet-bb": -0.5,
@@ -13656,6 +14780,7 @@ var recording_gain_default = {
   "bass-flute-c": -0.2,
   "bass-trombone": 0.5,
   bassoon: 0.2,
+  "bell-tree": -1,
   bongos: 4.5,
   "button-accordion-hohner": -0.8,
   cabasa: 3.6,
@@ -13681,6 +14806,12 @@ var recording_gain_default = {
   "electric-bass-jazz": 7.5,
   "electric-bass-rbx-pick": 5.7,
   "electric-bass-rbx": 6.1,
+  "electric-guitar-fsbs-clean": 1.7,
+  "electric-guitar-fsbs-distortion-1": 2.9,
+  "electric-guitar-fsbs-distortion-2": 0.2,
+  "electric-guitar-fsbs-jazz": 2.5,
+  "finger-cymbals": 0.4,
+  flexatone: 1.9,
   "flute-c-vibrato": -1.1,
   "flute-c": -1,
   "fm-clavisynth": 0.9,
@@ -13693,7 +14824,9 @@ var recording_gain_default = {
   "grand-piano-kawai": 1.5,
   "grand-piano-steinway-b": 2.1,
   guiro: 2.5,
+  "guitar-banjo-sx": 5.1,
   "hand-chimes": 1.6,
+  "hand-claps": 6.8,
   "harmonica-chromatic": -2.8,
   "harmonica-diatonic-c": -3.9,
   "harmonica-diatonic-f": -4.8,
@@ -13713,19 +14846,25 @@ var recording_gain_default = {
   oboe: -2.2,
   "ocarina-alto": 0.2,
   "ocarina-small": -1.1,
+  "ocean-drum": 9.1,
   "piccolo-c-staccato": 3.3,
   "piccolo-c": -1.9,
   "pipe-organ": -9.5,
   "psaltery-bowed": -1.1,
   "psaltery-plucked": 1.4,
   quinto: 4.6,
+  ratchet: -0.7,
   "recorder-alto": -0.2,
   "recorder-bass": 0.2,
   "recorder-soprano": 0.4,
   "recorder-tenor": 0.3,
   "rope-tension-snare": 4.7,
   "saxello-bb": -1.9,
+  "shaker-large": 1.8,
   "shaker-small": 4.5,
+  slapstick: 8.5,
+  "sleigh-bells": -1.3,
+  "slit-drum": 4.6,
   "snare-drum": 3.7,
   "soprano-sax-bb-vibrato": -1.1,
   "soprano-sax-bb": -1.1,
@@ -13749,10 +14888,12 @@ var recording_gain_default = {
   "upright-piano-yamaha": 2.4,
   "vibraphone-bowed": 7,
   vibraphone: -0.7,
+  vibraslap: 0.1,
   "viola-pizzicato": 7.5,
   viola: -0.1,
   "violin-pizzicato": 7,
   violin: -1,
+  "wine-glasses": -1.7,
   woodblock: 2.8,
   "wurlitzer-ep200": -5.4,
   xylophone: 0.2,
@@ -14015,6 +15156,7 @@ function validPracticeMix(value2) {
 
 // src/instrument-audio.mjs
 var cacheLimit = 64 * 1024 * 1024;
+var msBasic = Object.freeze({ id: "ms-basic", name: "MS Basic", file: "MS Basic.sf3", bytes: 51278610 });
 
 // src/harmony-theory.mjs
 var mod12 = (n) => (n % 12 + 12) % 12;
@@ -16334,6 +17476,21 @@ function validateCompositionEdits(input) {
   return input;
 }
 
+// src/written-part.mjs
+var intervals = Object.freeze({
+  "b-flat": Object.freeze({ name: "Bes", diatonic: -1, semitones: -2 }),
+  "e-flat": Object.freeze({ name: "Es", diatonic: -5, semitones: -9 }),
+  "b-flat-low": Object.freeze({ name: "Bes \xB7 laag", diatonic: -8, semitones: -14 }),
+  "e-flat-low": Object.freeze({ name: "Es \xB7 laag", diatonic: -12, semitones: -21 }),
+  "e-flat-high": Object.freeze({ name: "Es \xB7 hoog", diatonic: 2, semitones: 3 }),
+  a: Object.freeze({ name: "A", diatonic: -2, semitones: -3 }),
+  f: Object.freeze({ name: "F", diatonic: -4, semitones: -7 }),
+  g: Object.freeze({ name: "G", diatonic: -3, semitones: -5 })
+});
+var isWrittenTransposition = (value2) => Object.hasOwn(intervals, value2);
+var writtenInterval = (value2) => isWrittenTransposition(value2) ? intervals[value2] : null;
+var notationTranspositionForInterval = (diatonic, semitones) => Object.entries(intervals).find(([, interval]) => interval.diatonic === diatonic && interval.semitones === semitones)?.[0] ?? null;
+
 // src/source-notation.mjs
 var integer2 = (value2, min, max) => Number.isInteger(value2) && value2 >= min && value2 <= max;
 var object = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
@@ -16343,8 +17500,13 @@ function validSourceNotation(value2) {
 }
 function sourceWrittenPreset(metadata) {
   const rows2 = metadata?.transpositions, first = rows2?.[0];
-  if (!first || first.measure !== 0 || first.beat !== 0 || metadata.clefOctaves.length || rows2.some((row) => row.staff || row.octaveChange !== 0 || row.chromatic !== first.chromatic || row.diatonic !== first.diatonic)) return null;
-  return first.chromatic === -2 && first.diatonic === -1 ? "b-flat" : first.chromatic === -9 && first.diatonic === -5 ? "e-flat" : null;
+  if (!first || first.measure !== 0 || first.beat !== 0 || metadata.clefOctaves.length) return null;
+  const preset = declaredWrittenPreset(first);
+  return preset && rows2.every((row) => declaredWrittenPreset(row) === preset) ? preset : null;
+}
+function declaredWrittenPreset(row) {
+  if (!row || row.staff || !Number.isInteger(row.diatonic)) return null;
+  return notationTranspositionForInterval(row.diatonic + 7 * row.octaveChange, row.chromatic + 12 * row.octaveChange);
 }
 function retainSourceNotation(part, metadata, warnings = [], { allowWrittenPreset = false } = {}) {
   if (!validSourceNotation(metadata)) throw Error("De brongegevens van de instrumentnotatie zijn ongeldig.");
@@ -16410,13 +17572,6 @@ function validStaffClefEdits(edits, part, measures, { requireOnGrid = true } = {
   }
   return true;
 }
-
-// src/written-part.mjs
-var intervals = Object.freeze({
-  "b-flat": Object.freeze({ name: "Bes", diatonic: -1, semitones: -2 }),
-  "e-flat": Object.freeze({ name: "Es", diatonic: -5, semitones: -9 })
-});
-var isWrittenTransposition = (value2) => Object.hasOwn(intervals, value2);
 
 // src/sheet-sizes.mjs
 var sheetSizeGroups = [
@@ -27362,7 +28517,41 @@ function markRecognitionMeasures(part, score, timeline, { aligned, singlePart })
   if (singlePart && !part.measures) score.measures = marked;
   else part.measures = marked;
 }
-function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedScan, sourcePages, composedParts }) {
+function xmlTypeDefaults(type, percussion) {
+  if (!type) return {};
+  return {
+    ...type.percussion === percussion ? { instrumentType: type.id } : {},
+    ...type.tuning ? { tuning: [...type.tuning] } : {},
+    ...type.writtenOctaveShift === void 0 ? {} : { writtenOctaveShift: 0 },
+    ...type.percussion && type.id !== "drum-kit" ? { defaultDrumPitch: type.defaultDrumPitch } : {}
+  };
+}
+function musicXmlPart(info, id, name, storedType, composed) {
+  const scoreInstrument = child(info, "score-instrument"), midiInstrument = child(info, "midi-instrument");
+  const encoded = numberAt(midiInstrument, "midi-program", 0) - 1;
+  const encodedProgram = Number.isInteger(encoded) && encoded >= 0 && encoded <= 127 ? encoded : void 0;
+  const channelPercussion = numberAt(midiInstrument, "midi-channel") === 10;
+  const type = storedType ?? notationInstrumentFromMusicXml({
+    instrumentName: textAt(scoreInstrument, "instrument-name"),
+    partName: name,
+    sound: textAt(scoreInstrument, "instrument-sound"),
+    program: encodedProgram,
+    percussion: channelPercussion
+  });
+  const percussion = channelPercussion || Boolean(type?.percussion), program = type?.program ?? encodedProgram;
+  return {
+    id,
+    name,
+    instrument: percussion ? "drums" : type?.instrument ?? instrumentOf(name, program),
+    notes: [],
+    chords: [],
+    ...composed ? { composed: true } : {},
+    ...program === void 0 ? {} : { program },
+    ...xmlTypeDefaults(type, percussion),
+    ...percussion ? { percussion: true, channel: 9 } : {}
+  };
+}
+function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedScan, sourcePages, composedParts, storedTypes }) {
   const tempos = /* @__PURE__ */ new Map(), warnings = /* @__PURE__ */ new Set(), tempoReadings = [], barReadings = [], timelines = [];
   const expressionState = /* @__PURE__ */ new WeakMap();
   const alignedIndexes = recognizedPdf ? recognizedMeasureIndexes(partEntries) : null;
@@ -27373,17 +28562,13 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
     if (!id || score.parts.some((part2) => part2.id === id)) throw new Error("Elke MusicXML-partij moet een eigen naamcode hebben.");
     const info = catalog.find((candidate) => attrs(candidate).id === id)?.["score-part"];
     const name = clean(textAt(info, "part-name")) || `Partij ${score.parts.length + 1}`;
-    const encodedProgram = numberAt(child(info, "midi-instrument"), "midi-program", 0) - 1;
-    const program = Number.isInteger(encodedProgram) && encodedProgram >= 0 && encodedProgram <= 127 ? encodedProgram : instrumentProgramFromName(textAt(child(info, "score-instrument"), "instrument-name")) ?? instrumentProgramFromName(name);
-    const percussion = numberAt(child(info, "midi-instrument"), "midi-channel") === 10;
-    const part = { id, name, instrument: instrumentOf(name, program, percussion), notes: [], chords: [], ...composedParts.includes(id) ? { composed: true } : {} };
-    if (Number.isInteger(program) && program >= 0 && program <= 127) part.program = program;
+    const part = musicXmlPart(info, id, name, storedTypes.get(id), composedParts.includes(id));
     const percussionKeys = /* @__PURE__ */ new Map();
     for (const row of info ?? []) if (row["midi-instrument"]) {
       const value2 = numberAt(row["midi-instrument"], "midi-unpitched", NaN) - 1;
       if (Number.isInteger(value2) && value2 >= 0 && value2 <= 127) percussionKeys.set(attrs(row).id, value2);
     }
-    if (percussion || percussionKeys.size) {
+    if (percussionKeys.size) {
       part.percussion = true;
       part.channel = 9;
       part.instrument = "drums";
@@ -27598,7 +28783,7 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
         const pitch2 = child(data, "pitch"), unpitched = child(data, "unpitched");
         const staff = textAt(data, "staff") || "1";
         const instrumentId = attrs(data.find((row) => Object.hasOwn(row, "instrument"))).id;
-        const drumKey = instrumentId ? percussionKeys.get(instrumentId) : percussionKeys.size === 1 ? [...percussionKeys.values()][0] : void 0;
+        const drumKey = (instrumentId ? percussionKeys.get(instrumentId) : percussionKeys.size === 1 ? [...percussionKeys.values()][0] : void 0) ?? part.defaultDrumPitch;
         let midi = pitch2 ? xmlPitch(pitch2, "") + (transposeByStaff.get(staff) ?? transposition) : drumKey ?? xmlPitch(unpitched, "display-");
         if (Number.isFinite(midi) && !Number.isInteger(midi)) {
           midi = Math.round(midi);
@@ -27611,9 +28796,9 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
         const stem = textAt(data, "stem");
         if (["up", "down", "none"].includes(stem)) note.stem = stem;
         const sourceTranspose = transposeByStaff.get(staff) ?? transposition, alter = numberAt(pitch2, "alter"), writtenOctave = numberAt(pitch2, "octave", NaN), writtenStep = textAt(pitch2, "step"), writtenAccidental = textAt(data, "accidental");
-        const declaredInterval = sourceNotation.transpositions.at(-1);
-        if (pitch2 && part.composed && writtenPresetEligible && !declaredInterval?.staff && declaredInterval?.octaveChange === 0 && (declaredInterval.chromatic === -2 && declaredInterval.diatonic === -1 || declaredInterval.chromatic === -9 && declaredInterval.diatonic === -5) && Number.isInteger(alter) && Math.abs(alter) <= 2 && Object.hasOwn(chromatic, writtenStep) && Number.isInteger(writtenOctave)) {
-          const moved = transposeSpelledPitch({ letter: writtenStep, alter, octave: writtenOctave }, { diatonic: declaredInterval.diatonic, semitones: declaredInterval.chromatic });
+        const declaredInterval = writtenInterval(declaredWrittenPreset(sourceNotation.transpositions.at(-1)));
+        if (pitch2 && part.composed && writtenPresetEligible && declaredInterval && Number.isInteger(alter) && Math.abs(alter) <= 2 && Object.hasOwn(chromatic, writtenStep) && Number.isInteger(writtenOctave)) {
+          const moved = transposeSpelledPitch({ letter: writtenStep, alter, octave: writtenOctave }, declaredInterval);
           if (moved.midi === midi && Math.abs(moved.alter) <= 2) {
             note.spelling = { step: moved.letter, alter: moved.alter, octave: moved.octave };
             if (writtenAccidental) note.accidental = ["flat-flat", "flat", "natural", "sharp", "double-sharp"][moved.alter + 2];
@@ -27812,6 +28997,20 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
   score.warnings.push(...warnings);
   return score;
 }
+function storedMusicXmlTypes(identification, parts) {
+  const fields2 = (child(identification, "miscellaneous") ?? []).filter((row) => row["miscellaneous-field"] && attrs(row).name === "guitarist-companion-instrument-type");
+  const known = new Set(parts.map((part) => clean(attrs(part).id, 160))), types = /* @__PURE__ */ new Map();
+  for (const field of fields2.slice(0, MAX_PARTS)) {
+    try {
+      const raw = value(field["miscellaneous-field"]);
+      if (raw.length > 1024) continue;
+      const record = JSON.parse(raw), type = notationInstrument(record?.id);
+      if (record?.version === 1 && known.has(record.partId) && type && !types.has(record.partId)) types.set(record.partId, type);
+    } catch {
+    }
+  }
+  return types;
+}
 async function parseMusicXml(text4, { name = "Partituur.musicxml", recognizedPdf = false, recognizedScan = recognizedPdf, sourcePages = [] } = {}) {
   const tree = await xmlTree(String(text4));
   const root = child(tree, "score-partwise");
@@ -27835,7 +29034,8 @@ async function parseMusicXml(text4, { name = "Partituur.musicxml", recognizedPdf
   } catch {
     badComposed = true;
   }
-  const result = musicXmlBars(parts, child(root, "part-list") || [], score, { recognizedPdf, recognizedScan, sourcePages, composedParts });
+  const storedTypes = storedMusicXmlTypes(identification, parts);
+  const result = musicXmlBars(parts, child(root, "part-list") || [], score, { recognizedPdf, recognizedScan, sourcePages, composedParts, storedTypes });
   const notationMetadata = (child(identification, "miscellaneous") || []).filter((row) => row["miscellaneous-field"] && attrs(row).name === "guitarist-companion-source-notation");
   if (notationMetadata.length) {
     try {

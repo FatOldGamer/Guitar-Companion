@@ -1,0 +1,99 @@
+{
+  "id": "hand-claps",
+  "name": "Handgeklap",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Handpalmen raken elkaar met een korte, brede transiënt. De opgenomen aanslagen bevatten verschillende sterktes.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Claps.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "d06bed8168a4960d5482a0a14eafa6814c1cb695908ed7859ebea6aeb031cc67"
+  },
+  "file": "hand-claps.sf3",
+  "bytes": 47720,
+  "sha256": "42ca92250ff849f0ae0917a90ead4da94dc3a6b776657bc8194b0085ff8182f2",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 70,
+  "range": [
+    39,
+    40
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    39,
+    40
+  ],
+  "playbackKey": 39,
+  "oneShot": true,
+  "aliases": [
+    "handclap",
+    "claps",
+    "hand claps"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 39,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 39,
+      "keyMax": 39,
+      "sourcePath": "Idiophones/Struck Idiophones/Claps/Clap_rr5.wav",
+      "sha256": "7117311949d6640fb0d016bfe780fe3351924c49f48e876433893f4287f692ba",
+      "attackTrimFrames": 0,
+      "frames": 29033
+    },
+    {
+      "root": 40,
+      "velocityMin": 1,
+      "velocityMax": 54,
+      "keyMin": 40,
+      "keyMax": 40,
+      "sourcePath": "Idiophones/Struck Idiophones/Claps/SoloClap_vl1.wav",
+      "sha256": "2a16d804adcb2fa3ed20a12579ca30aa3628a9b876a87476a9259a419cd3fd12",
+      "attackTrimFrames": 1261,
+      "frames": 12267
+    },
+    {
+      "root": 40,
+      "velocityMin": 55,
+      "velocityMax": 83,
+      "keyMin": 40,
+      "keyMax": 40,
+      "sourcePath": "Idiophones/Struck Idiophones/Claps/SoloClap_vl2.wav",
+      "sha256": "f8afd95a16e8846f1c0c831c15482af65765107cab267fa262a218a10b0297db",
+      "attackTrimFrames": 2234,
+      "frames": 13681
+    },
+    {
+      "root": 40,
+      "velocityMin": 84,
+      "velocityMax": 106,
+      "keyMin": 40,
+      "keyMax": 40,
+      "sourcePath": "Idiophones/Struck Idiophones/Claps/SoloClap_vl3.wav",
+      "sha256": "03dc4fa78deabcbfa0972accf45e538b25b69526e69fad6a81b48ca508caeb63",
+      "attackTrimFrames": 1618,
+      "frames": 26234
+    },
+    {
+      "root": 40,
+      "velocityMin": 107,
+      "velocityMax": 127,
+      "keyMin": 40,
+      "keyMax": 40,
+      "sourcePath": "Idiophones/Struck Idiophones/Claps/SoloClap_vl4.wav",
+      "sha256": "6611570b169578e3f6be2c253c4148420396e4f8ec1ef3fc3c2df158484ce769",
+      "attackTrimFrames": 1905,
+      "frames": 17988
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

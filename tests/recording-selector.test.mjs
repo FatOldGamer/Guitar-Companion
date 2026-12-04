@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {RECORDING_BANKS} from '../src/recording-library.mjs';
+import {PLAYBACK_PRESETS,playbackPreset} from '../src/instruments.mjs';
+import {RECORDING_BANKS,recordingBank} from '../src/recording-library.mjs';
 import {chooseRecording,recordingChoices,recordingSelection,recordingSelector} from '../src/recording-selector.mjs';
 import {recordingSymbolContent} from '../src/recording-symbols.mjs';
 
 test('every named recording has one category, familiar instrument type and unchanged recording name',()=>{
-  const menu=recordingChoices('gc:classical-nylon-guitar').categories;
+  const menu=recordingChoices('gc:classical-nylon-guitar').categories.filter(row=>row.id!=='generic');
   assert.deepEqual(menu.map(row=>row.label),['Snaarinstrumenten','Blaasinstrumenten','Toetsinstrumenten','Slagwerk','Elektronische instrumenten']);
   const included=menu.flatMap(category=>category.types.flatMap(type=>type.recordings.map(row=>({category:category.id,type:type.id,...row}))));
   assert.deepEqual(included.map(row=>row.id).sort(),RECORDING_BANKS.map(bank=>`gc:${bank.id}`).sort());
@@ -63,6 +64,7 @@ test('every instrument type has its own silhouette and sibling recordings have d
   const familyIcons=categories.map(category=>recordingSymbolContent('category',category.id));
   assert.equal(new Set(familyIcons).size,categories.length);
   for(const [index,category] of categories.entries()){
+    if(category.id==='generic')continue;
     const icons=category.types.map(type=>recordingSymbolContent('type',category.id,type.id));
     assert.ok(!icons.includes(familyIcons[index]),category.label);
     assert.equal(new Set(icons).size,category.types.length,category.label);
@@ -76,4 +78,30 @@ test('every instrument type has its own silhouette and sibling recordings have d
   assert.ok(newTake.startsWith(`${nylon}<g`));
   assert.match(recordingSymbolContent('recording','strings','gitaar',{id:'twelve-string-guitar'}),/>12<\/text>/);
   assert.notEqual(recordingSymbolContent('type','strings','luit'),nylon);
+});
+
+test('all MS Basic patches are an explicit general sound choice, separate from recordings and from missing sound',()=>{
+  const missing='gc:opname-uit-oud-project';
+  const {selected,categories}=recordingChoices(missing);
+  assert.equal(selected.category,'legacy');
+  assert.match(recordingSelector(missing),/data-recording-kind="unavailable"/);
+  assert.match(categories.at(-1).types[0].recordings[0].label,/geen opname/);
+  const basic=categories.find(row=>row.id==='generic');
+  const tones=basic.types.flatMap(type=>type.recordings);
+  assert.equal(tones.length,PLAYBACK_PRESETS.length);
+  for(const [index,preset] of PLAYBACK_PRESETS.entries()){
+    const id=`ms-basic:${preset.id}`;
+    const explicit=playbackPreset(id);
+    assert.deepEqual([explicit.bankMSB,explicit.bankLSB,explicit.program,explicit.isDrum],
+      [preset.bankMSB,preset.bankLSB,preset.program,preset.isDrum],`MS Basic patch ${index}`);
+    assert.equal(explicit.generic,true);
+    assert.ok(tones.some(row=>row.id===id));
+    assert.equal(recordingBank(explicit),undefined);
+  }
+  const guitar=recordingChoices('gc:classical-nylon-guitar');
+  const generic=chooseRecording(guitar.categories,guitar.selected,'category','generic');
+  assert.equal(generic.presetId,'ms-basic:0:0:24:0');
+  assert.match(recordingSelector(generic.presetId),/data-recording-kind="generic"/);
+  assert.match(recordingSelector(generic.presetId),/aria-label="Klank"/);
+  assert.equal(recordingSelection('0:0:24:0').bank.id,'classical-nylon-guitar');
 });

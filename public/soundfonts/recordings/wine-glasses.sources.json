@@ -1,0 +1,96 @@
+{
+  "id": "wine-glasses",
+  "name": "Glasharp · wijnglazen",
+  "family": "Gestemd slagwerk",
+  "category": "idiophone",
+  "excitation": "Een vochtige vinger wrijft over de rand van een glas. De hoeveelheid water bepaalt de resonante toonhoogte.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Friction%20Idiophones/Wine%20Glasses%20-%20Fast.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "ecea2c621561e1cad54392a83126f85dc83b0b6a0e1708c9d3934b72b35d6d80"
+  },
+  "file": "wine-glasses.sf3",
+  "bytes": 257448,
+  "sha256": "12bdd7ad615c7340624dad260991f70cb3e98787109af7e3ca090c66a3397e11",
+  "program": 92,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 82,
+  "range": [
+    74,
+    87
+  ],
+  "pitch": "pitched",
+  "aliases": [
+    "glass harp",
+    "musical glasses",
+    "wine glasses",
+    "glazenharp"
+  ],
+  "onsetToleranceMs": 26,
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 75,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 74,
+      "keyMax": 76,
+      "sourcePath": "Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass1_D#4_Fast_1_main.wav",
+      "sha256": "689b0794c3ea57825e51ddac092ccfa087814c142f88ec20764681b5997a1ba3",
+      "attackTrimFrames": 0,
+      "frames": 264600,
+      "loopStart": 92610,
+      "loopEnd": 190583,
+      "tuningCents": -32
+    },
+    {
+      "root": 78,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 77,
+      "keyMax": 80,
+      "sourcePath": "Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass2_F#4_Fast_1_Main.wav",
+      "sha256": "560c2ec792a26a329bf29b17114f41cd7663b2b4a75db6f4d2a9fd145a087638",
+      "attackTrimFrames": 0,
+      "frames": 264600,
+      "loopStart": 92610,
+      "loopEnd": 190452,
+      "tuningCents": 7
+    },
+    {
+      "root": 82,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 81,
+      "keyMax": 84,
+      "sourcePath": "Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass3_A#4_Fast_1_Main.wav",
+      "sha256": "1294cd4c0a5095a3845f344069b8781bf80fcf8b2c6647f65af3b262cf8cb17e",
+      "attackTrimFrames": 0,
+      "frames": 264600,
+      "loopStart": 92610,
+      "loopEnd": 190536,
+      "tuningCents": -54
+    },
+    {
+      "root": 86,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 85,
+      "keyMax": 87,
+      "sourcePath": "Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass4_D5_Fast_1_Main.wav",
+      "sha256": "1404d10e7ff4ced99db9af3d95f2aa99edca3aee4163f7a88580f438d8ea6bb0",
+      "attackTrimFrames": 0,
+      "frames": 264600,
+      "loopStart": 92610,
+      "loopEnd": 190481,
+      "tuningCents": -5
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

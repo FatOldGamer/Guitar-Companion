@@ -71,6 +71,7 @@ import {blankWorkspaceScore,partTabsMarkup,fileRibbonControls,ribbonTaskMarkup,p
 import {WORKSPACE_RIBBONS,workspaceTasks} from './neutral-navigation.mjs';
 import { createPartsWorkspace, storeActivePart, appendWorkspaceScore, attachWorkspaceSource, getWorkspacePartSource } from './parts-workspace.mjs';
 import {createNoteEntryController,entryCursorMatches} from './note-entry.mjs';
+import {percussionInstrumentVoices} from './note-entry-pitches.mjs';
 import {createNoteInsertionMenu} from './renderer/note-insertion.mjs';
 import {withEditedMeasureRhythm} from './renderer/note-edit-rhythm.mjs';
 import {copyMeasurePassage,pasteMeasurePassage} from './measure-clipboard.mjs';
@@ -2870,7 +2871,10 @@ function workspaceTools({tab=state.ribbonTab,commandIndex=false}={}){
     add('notes-duration','Nootwaarde kiezen','duration',notes,'Selecteer eerst een noot.'),
   ];
   if(definition.percussion){
-    explicit.push(['control:entryDrumPitch',select('Stem','entryDrumPitch',state.settings.entryDrumPitch??selectedPart.defaultDrumPitch??38,[[36,'Bassdrum'],[38,'Snare'],[42,'Gesloten hi-hat'],[46,'Open hi-hat'],[45,'Tom'],[51,'Ride'],[80,'Gedempte triangel'],[81,'Open triangel']])],
+    const voices=percussionInstrumentVoices(selectedPart);
+    const selected=state.settings.entryDrumPitch??selectedPart.defaultDrumPitch??38;
+    const drumVoice=voices.some(([key])=>key===selected)?selected:voices[0][0];
+    explicit.push(['control:entryDrumPitch',select('Stem','entryDrumPitch',drumVoice,voices)],
       add('entry-drum-assign','Geselecteerde noten aan deze slagwerkstem toewijzen','check',notes,'Selecteer eerst een slagwerknoot.'));
   }
   if(state.score.parts.length>1)explicit.push(['ensemble-view',iconAction('ensemble-view','Alle partijen onder elkaar tonen','parts',`aria-pressed="${state.sheetView==='ensemble'}"`)]);
@@ -4290,6 +4294,13 @@ async function startPractice() {
       },
       onLoadProgress({completed,total}){
         showPlayPosition(`Klanken laden · ${completed} van ${total}`);
+      },
+      onRecordingNotice(unavailable){
+        if(run!==practiceRun||!unavailable.size)return;
+        const names=partDisplayNames(state.score.parts);
+        const details=state.score.parts.flatMap((part,index)=>unavailable.has(part.id)?
+          [`${names[index]} · ${unavailable.get(part.id)}`]:[]);
+        if(details.length)notify(details.join(' '));
       },
       onRangeNotice(outside) {
         const counts=[...outside].map(([name,count])=>`${name} (${count})`);

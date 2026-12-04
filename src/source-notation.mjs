@@ -1,5 +1,6 @@
 // Source notation is provenance. All musical pitches, chord roots and keys in
 // the score remain concert pitches; GM programs never infer a transposition.
+import {notationTranspositionForInterval} from './written-part.mjs';
 const integer=(value,min,max)=>Number.isInteger(value)&&value>=min&&value<=max;
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const atSource=row=>object(row)&&integer(row.measure,0,1499)&&Number.isFinite(row.beat)&&row.beat>=0&&row.beat<=256&&
@@ -11,8 +12,13 @@ export function validSourceNotation(value){
 }
 export function sourceWrittenPreset(metadata){
  const rows=metadata?.transpositions,first=rows?.[0];
- if(!first||first.measure!==0||first.beat!==0||metadata.clefOctaves.length||rows.some(row=>row.staff||row.octaveChange!==0||row.chromatic!==first.chromatic||row.diatonic!==first.diatonic))return null;
- return first.chromatic===-2&&first.diatonic===-1?'b-flat':first.chromatic===-9&&first.diatonic===-5?'e-flat':null;
+ if(!first||first.measure!==0||first.beat!==0||metadata.clefOctaves.length)return null;
+ const preset=declaredWrittenPreset(first);
+ return preset&&rows.every(row=>declaredWrittenPreset(row)===preset)?preset:null;
+}
+export function declaredWrittenPreset(row){
+ if(!row||row.staff||!Number.isInteger(row.diatonic))return null;
+ return notationTranspositionForInterval(row.diatonic+7*row.octaveChange,row.chromatic+12*row.octaveChange);
 }
 export function retainSourceNotation(part,metadata,warnings=[],{allowWrittenPreset=false}={}){
  if(!validSourceNotation(metadata))throw Error('De brongegevens van de instrumentnotatie zijn ongeldig.');

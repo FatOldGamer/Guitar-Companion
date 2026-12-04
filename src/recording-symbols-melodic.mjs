@@ -16,6 +16,9 @@ const nylon=path('M13.2 13.5C10 13 7.6 14.8 7.6 17c0 2.1 1.4 2.6 1.4 4.1C9 22.7 
 const steelBody=path('M13.5 13.6c-4-.1-7.2 1.4-7.2 4.3 0 1.5.9 2.3.9 3.8 0 1.4-2.6 2.3-2.6 5 0 2 2 3.5 5 3.5h10.8c3 0 5-1.5 5-3.5 0-2.7-2.6-3.6-2.6-5 0-1.5.9-2.3.9-3.8 0-2.9-3.2-4.4-7.2-4.3M13.5 8.2v10h3v-10M11.2 26.5h7.6M18.9 19.8c2.3 1.1 3.2 2.5 2.5 3.9-.7 1.1-2.5 1.1-3.2.4');
 const steelHead=path('M12 8.2l-.6-5.9L13 1.7h4l1.6.6-.6 5.9ZM11.6 3.4H9.9m1.9 3H9.9m8.5-3h1.7m-1.9 3h1.9');
 const guitarSteel=steelBody+steelHead+circle(15,21.5,1.9);
+const electricGuitar=path('M13.5 15c-2.2 1.8-3.1-3.8-5.8-3.6-2.2.1-.6 3.8-1 6.1-.4 2.3-3.2 3.5-3.2 6.8 0 3.2 3.6 5.3 8.6 5.3h5.4c5.1 0 8.8-2.1 8.8-5.3 0-3.4-2.8-4.9-3.6-6.5-.8-1.6.1-4.1-1.5-4.7-1.6-.6-2.4 3.1-4.7 2.7M13.5 7v11h3V6.4l2.4-1.2V2.1H12v5zM10.6 2.8H12m-1.4 2H12m5.2 16.4 4.5 2m-5.4 2.4h-5.7')+rect(11.25,19.5,7.5,1.5,.4)+rect(11.25,23,7.5,1.5,.4)+dot(21.3,25.9);
+const guitarBanjo=circle(15.7,23.1,7.6)+circle(15.7,23.1,6.1)+path('M14.2 16V7.5h3V16m-4.6-8.5V3h6v4.5Zm-.1-3.7H11m1.5 2.5H11m7.6-2.5h1.7m-1.7 2.5h1.7M12.7 24.9h6m-3-7.8v10m-3 1h6');
+const bagpipe=path('M7.4 17.5c2.8-4.7 7.7-6.1 12.6-3 3.8 2.4 5 7.4 2.4 10.1C19.7 27.5 8.8 28 5.7 24c-1.5-2-.5-4.6 1.7-6.5Zm3-3.6L8.6 4l2.5-.5 2.2 9.5m2.8-.4V4.3h2.5l-1 8.5m2.5.8L23.7 7l2 1.2-3.8 7.4M8 16.8 4 11l-2 1.5L6 19m15 6 6.2 4.8 1.4-2-5.2-4.6');
 const twelveStringGuitar=steelBody+path('M12.1 8.2 11.2 1.7h7.6l-.9 6.5Zm-.6-5.7H9.3m2.6 2.1H9.3m2.8 2.1H9.3m9.2-4.2h2.2m-2.6 2.1h2.6m-2.8 2.1h2.8')+circle(15,21.5,1.9)
   +'<text x="22.2" y="12" font-size="7" font-weight="700" fill="currentColor" stroke="none">12</text>';
 const ukulele=path('M13.5 15.5c-2.7-.5-4.5 1.3-4.5 3 0 1.6.9 1.9.9 3.1 0 1.5-2.2 2.2-2.2 4.4 0 2.7 3.6 4 7.3 4s7.3-1.3 7.3-4c0-2.2-2.2-2.9-2.2-4.4 0-1.2.9-1.5.9-3.1 0-1.7-1.8-3.5-4.5-3M13.5 10.5v9.3h3v-9.3M12.1 10.5V6l1.3-1h3.2l1.3 1v4.5Zm0-4.3h-1.6m1.6 2.9h-1.6m7.4-2.9h1.6m-1.6 2.9h1.6M12.2 26h5.6')+circle(15,22.5,1.7);
@@ -222,6 +225,8 @@ const typeSymbols=new Map(Object.entries({
   'strings:contrabas':contrabass,
   'strings:dan-tranh':zither+zitherBridges,
   'strings:gitaar':nylon,
+  'strings:elektrische-gitaar':electricGuitar,
+  'strings:gitaarbanjo':guitarBanjo,
   'strings:harp':concertHarp,
   'strings:luit':lute,
   'strings:lute':lute,
@@ -234,6 +239,7 @@ const typeSymbols=new Map(Object.entries({
   'wind:accordeon':accordion,
   'wind:blokfluit':recorder(),
   'wind:didgeridoo':didgeridoo,
+  'wind:doedelzak':bagpipe,
   'wind:dwarsfluit':concertFlute,
   'wind:fagot':bassoon,
   'wind:hobo':oboe,
@@ -265,6 +271,10 @@ const recordingSymbols=new Map(Object.entries({
   'steel-12-string-guitar':twelveStringGuitar,
   'twelve-string-guitar':twelveStringGuitar,
   'classical-nylon-guitar-pick':nylon+marker(plectrum,23,4),
+  'electric-guitar-fsbs-clean':electricGuitar,
+  'electric-guitar-fsbs-jazz':electricGuitar+path('M22.7 7.5h6m-6 2.5h6m-6 2.5h6'),
+  'electric-guitar-fsbs-distortion-1':electricGuitar+path('m22 11 2.8-4.5v2.8h3.6L25.4 14v-2.9z'),
+  'electric-guitar-fsbs-distortion-2':electricGuitar+path('m22 10 2.8-4.5v2.8h2.8l-2.2 3.5m1.3.2 2-1.8v1.7h1.8l-1.8 2.8'),
   'lever-harp':leverHarp,
   'psaltery-bowed':psaltery+group(bow,'translate(23 4) scale(.62 .84)'),
   'psaltery-plucked':psaltery+marker(plectrum,23,5),

@@ -90,8 +90,8 @@ export function deriveGuitarWorkspacePart(workspace,partId=workspace.partId,{nam
   const copy=duplicateWorkspacePart(selected,partId,{name:name??original.name+' · gitaar',activate:true}),id=copy.partId,part=copy.score.parts.find(p=>p.id===id),partName=part.name;
   Object.assign(part,clone(played.part),{id,name:partName,independent:true,rhythmUnknown:played.part.rhythmUnknown??played.score.rhythmUnknown??false,measures:clone(played.score.measures),tempo:played.score.tempo,tempoMap:clone(played.score.tempoMap)});
   if(played.score.performanceOrder)part.performanceOrder=clone(played.score.performanceOrder);else delete part.performanceOrder;
-  Object.assign(part,{instrument:'guitar',program:24,percussion:false,channel:0,clef:'treble',clefLine:2,writtenOctaveShift:12,tuning:[40,45,50,55,59,64],capo:0});
-  delete part.notationTransposition;delete part.staves;delete part.staffClefEdits;
+  Object.assign(part,{instrument:'guitar',instrumentType:'gm:24',program:24,percussion:false,channel:0,clef:'treble',clefLine:2,writtenOctaveShift:12,tuning:[40,45,50,55,59,64],capo:0});
+  delete part.notationTransposition;delete part.staves;delete part.staffClefEdits;delete part.defaultDrumPitch;
   for(const bar of part.measures)delete bar.staffClefs;
   part.notes=part.notes.map(n=>{const note={...n};for(const key of ['string','str','fret','physicalFret','unplayable','staff'])delete note[key];return note;});
   copy.settings={...copy.settings,mode:'original',notation:'both',clef:'treble',clefLine:2,writtenOctaveShift:12,tuning:'source',capo:0,targetKey:played.score.key,tempo:played.score.tempo,

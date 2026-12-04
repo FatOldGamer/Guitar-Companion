@@ -101,3 +101,11 @@ test('exact melodic and drum preset identities persist in practice preferences w
   }
   assert.deepEqual(score,before);
 });
+
+test('an explicit generic sound and a removed custom recording both survive saving without substituting a preset',()=>{
+  const score=fixture();
+  for(const id of ['ms-basic:8:0:24:0','ms-basic:0:0:8:1','gc:niet-meer-beschikbare-opname']){
+    const saved=parseProject(projectBytes(score,'g',{}, {instrumentPreset:id,mode:'score',backing:true}));
+    assert.equal(saved.practice.instrumentPreset,id);
+  }
+});

@@ -7,7 +7,7 @@ import {endingKey,endingNumbers,hasEnding,validateEndingText} from './ending-dat
 import {validateNoteExpression,noteExpressionLabels,noteExpressionBendTarget} from './note-expression.mjs';
 import {scoreTempoPoints,expandTempoMap} from './tempo-model.mjs';
 import {parseHarmonyChord,parseSpelledPitch} from './harmony-theory.mjs';
-import {instrumentDefinition} from './instruments.mjs';
+import {instrumentDefinition,notationInstrument,notationInstrumentSound} from './instruments.mjs';
 import {validSourceNotation} from './source-notation.mjs';
 import {scoreInWrittenPitch,writtenInterval} from './written-part.mjs';
 import {defaultStaffClef,staffCount,validStaffClef,withStaffClefEdits} from './staff-clefs.mjs';
@@ -315,6 +315,22 @@ function xmlBarline(location,style,ending,repeat){
 
 const xmlBarlineStyles={ single:'regular', double:'light-light', none:'none' };
 
+function xmlInstrumentTranspose(interval,octaveShift){
+  if(!interval)return octaveShift?'<transpose><chromatic>0</chromatic><octave-change>'+(-octaveShift/12)+'</octave-change></transpose>':'';
+  const octaves=Math.trunc(interval.semitones/12);
+  return `<transpose><diatonic>${interval.diatonic-7*octaves}</diatonic><chromatic>${interval.semitones-12*octaves}</chromatic>${octaves?`<octave-change>${octaves}</octave-change>`:''}</transpose>`;
+}
+
+function xmlInstrumentMetadata(part,definition){
+  const type=notationInstrument(part.instrumentType), name=esc(type?.name??definition.name),program=definition.program+1;
+  const sound=notationInstrumentSound(type?.id),taxonomy=sound?`<instrument-sound>${esc(sound)}</instrument-sound>`:'';
+  if(!definition.percussion)return `<score-instrument id="P1-I1"><instrument-name>${name}</instrument-name>${taxonomy}</score-instrument><midi-instrument id="P1-I1"><midi-program>${program}</midi-program></midi-instrument>`;
+  const drumKeys=[...new Set(part.notes.filter(note=>!note.percussionKeyUnknown).map(note=>note.midi))].sort((a,b)=>a-b);
+  if(!drumKeys.length&&Number.isInteger(part.defaultDrumPitch))drumKeys.push(part.defaultDrumPitch);
+  return drumKeys.map(midi=>`<score-instrument id="P1-D${midi}"><instrument-name>${name} · GM ${midi}</instrument-name>${taxonomy}</score-instrument>`).join('')+
+    drumKeys.map(midi=>`<midi-instrument id="P1-D${midi}"><midi-channel>10</midi-channel><midi-program>${program}</midi-program><midi-unpitched>${midi+1}</midi-unpitched></midi-instrument>`).join('');
+}
+
 export function scoreToXml(score){
   score=scoreInWrittenPitch(score);
   const data=measureData(score),grid=data.grid,definition=instrumentDefinition(data.part),part=definition.percussion?{...data.part,notes:data.part.notes.map(n=>({...n,unpitched:true}))}:data.part,{groups}=allocateVoices(part,grid),staves=staffCount(part,grid);
@@ -326,8 +342,7 @@ export function scoreToXml(score){
   const navigationPresent=grid.some(navigationCommand);
   const octaveShift=(part.notes??[]).every(note=>[note.midi,...(note.expression?.grace?[note.expression.grace.midi]:[])].every(p=>p+definition.writtenOctaveShift<=127&&p+definition.writtenOctaveShift>=0))?definition.writtenOctaveShift:0;
   const interval=writtenInterval(part.notationTransposition);
-  const transposeTag=interval?`<transpose><diatonic>${interval.diatonic}</diatonic><chromatic>${interval.semitones}</chromatic></transpose>`
-    :octaveShift?`<transpose><chromatic>0</chromatic><octave-change>${-octaveShift/12}</octave-change></transpose>`:'';
+  const transposeTag=xmlInstrumentTranspose(interval,octaveShift);
   const notesInBars=distribute(groups,grid,row=>row.start,row=>row.end);
   const directions=tempoData(score).map(({at,bpm,visible})=>({at,xml:offset=>`<direction><direction-type><metronome${visible?'':' print-object="no"'}><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type>${offset?`<offset>${offset}</offset>`:''}<sound tempo="${bpm}"/></direction>`}));
   const originalTempoPoints=scoreTempoPoints({...score,tempo:score.tempo??90});
@@ -415,9 +430,7 @@ export function scoreToXml(score){
     return contents.join('')+'</measure>';
   });
   const creator=(type,name)=>name?`<creator type="${type}">${esc(name)}</creator>`:'';
-  const instrument=definition.name,program=definition.program+1;
-  const drumKeys=[...new Set(part.notes.filter(n=>!n.percussionKeyUnknown).map(n=>n.midi))].sort((a,b)=>a-b);
-  const instrumentXml=definition.percussion?drumKeys.map(midi=>`<score-instrument id="P1-D${midi}"><instrument-name>${esc(instrument)} · GM ${midi}</instrument-name></score-instrument>`).join('')+drumKeys.map(midi=>`<midi-instrument id="P1-D${midi}"><midi-channel>10</midi-channel><midi-program>${program}</midi-program><midi-unpitched>${midi+1}</midi-unpitched></midi-instrument>`).join(''):`<score-instrument id="P1-I1"><instrument-name>${esc(instrument)}</instrument-name></score-instrument><midi-instrument id="P1-I1"><midi-program>${program}</midi-program></midi-instrument>`;
+  const instrumentXml=xmlInstrumentMetadata(part,definition);
   // MusicXML restricts repeat/@after-jump and @times to repeats outside endings.
   // Keep explicit editor policies in standard, non-printing miscellaneous metadata.
   const endingRepeats=grid.flatMap((bar,index)=>{
@@ -432,6 +445,7 @@ export function scoreToXml(score){
   const emptyEndingLabels=grid.flatMap((bar,index)=>Object.hasOwn(bar,'endingText')&&
     (bar.endingText===''||bar.endingText!==bar.endingText.trim())?[{measure:index+1,text:bar.endingText}]:[]);
   const fields=[part.sourceNotation?`<miscellaneous-field name="guitarist-companion-source-notation">${esc(JSON.stringify({version:1,partId:'P1',notation:part.sourceNotation}))}</miscellaneous-field>`:'',part.composed===true?`<miscellaneous-field name="guitarist-companion-composed-parts">${esc(JSON.stringify(['P1']))}</miscellaneous-field>`:'',emptyEndingLabels.length?`<miscellaneous-field name="guitarist-companion-ending-labels">${esc(JSON.stringify({version:1,measures:emptyEndingLabels}))}</miscellaneous-field>`:'',
+    notationInstrument(part.instrumentType)?`<miscellaneous-field name="guitarist-companion-instrument-type">${esc(JSON.stringify({version:1,partId:'P1',id:part.instrumentType}))}</miscellaneous-field>`:'',
     endingRepeats.length?`<miscellaneous-field name="guitarist-companion-ending-repeats">${esc(JSON.stringify({version:1,measures:endingRepeats}))}</miscellaneous-field>`:'',
     score.performanceOrder?`<miscellaneous-field name="guitarist-companion-performance-order">${esc(JSON.stringify({version:1,measures:score.performanceOrder}))}</miscellaneous-field>`:'',
     score.tempoMap?.some(point=>point.transition==='linear'||point.beforeBpm!==undefined)?`<miscellaneous-field name="guitarist-companion-tempo-map">${esc(JSON.stringify({version:1,tempo:score.tempo,points:score.tempoMap}))}</miscellaneous-field>`:''].join('');

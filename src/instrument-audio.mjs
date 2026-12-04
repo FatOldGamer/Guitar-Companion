@@ -7,6 +7,14 @@ import {PRACTICE_EQ_FREQUENCIES,practiceMix} from './practice-mix.mjs';
 
 const recentRecordings = new Map();
 const cacheLimit = 64 * 1024 * 1024;
+const msBasic = Object.freeze({id:'ms-basic',name:'MS Basic',file:'MS Basic.sf3',bytes:51278610});
+
+function playbackBank(preset) {
+  if (!preset.generic) return recordingBank(preset);
+  return {...preset,name:preset.label,sourceBank:msBasic,range:[0,127],pitch:preset.isDrum?'unpitched':'pitched'};
+}
+
+const loadSource = bank => bank.sourceBank ?? bank;
 
 async function recordingData(bank) {
   let cached = recentRecordings.get(bank.id);
@@ -64,20 +72,27 @@ export function recordingNoteVelocity(note,bank) {
 }
 
 /** Sample playback shares its clock and note boundaries with the metronome. */
-export async function createInstrumentPlayer(context,destination,program=24,{tracks,activePartId,notes=[],mix={},onLoadProgress}={}) {
+export async function createInstrumentPlayer(context,destination,program=24,{tracks,activePartId,notes=[],mix={},onLoadProgress,onRecordingNotice}={}) {
   const settingsOf=id=>Object.hasOwn(mix,id)?mix[id]:{};
   let instrument = playbackPreset(program);
   const parts = tracks?tracks.map(track=>({id:track.id,name:track.name,
     preset:track.id===activePartId?instrument:playbackPreset(track.instrumentPreset)})):[{id:undefined,preset:instrument}];
   const activeId = tracks?activePartId:undefined;
-  const noteGroups = Map.groupBy(notes,note=>note.partId);
+  const noteGroups = Map.groupBy(notes,note=>tracks?note.partId:undefined);
   const toneEffects=practiceToneEffects(notes), lanesByNote=new WeakMap();
-  const routes = new Map(parts.map(({id,preset},channel)=>[id,{channel,preset,bank:recordingBank(preset),
+  const routes = new Map(parts.map(({id,preset},channel)=>[id,{channel,preset,bank:playbackBank(preset),
     mix:practiceMix(settingsOf(tracks?id:activePartId)),techniques:new Map(),effects:new Map(),switchVersion:0}]));
+  const unavailable = new Map();
+  function setAvailability(id,message) {
+    const partId = id ?? activePartId;
+    if(message)unavailable.set(partId,message);
+    else unavailable.delete(partId);
+  }
+  const reportAvailability = () => onRecordingNotice?.(new Map(unavailable));
   let requiredChannels = parts.length;
   for (const [id,route] of routes) {
     if (!route.bank && noteGroups.has(id)) {
-      throw Error(`Voor ${route.preset.name} ontbreekt een opname. Kies een beschikbare klank bij Oefenen.`);
+      setAvailability(id,`Geen opname voor ${route.preset.label}.`);
     }
     for (const note of noteGroups.get(id)??[]) {
       const marks=marksFor(note).filter(mark=>RECORDED_TECHNIQUES.includes(mark));
@@ -100,15 +115,16 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
     }
   }
   const needed = new Set(),bankGroups=[];
-  for (const {bank,techniques} of routes.values()) {
-    if(!bank)continue;
-    const group=new Set([bank]);
+  for (const [id,route] of routes) {
+    const {bank,techniques}=route;
+    if(!bank||!noteGroups.has(id))continue;
+    const sources=new Set([loadSource(bank)]);
     for (const technique of techniques.keys()) {
       const variant = recordingTechnique(bank,technique);
-      if (variant) group.add(variant);
+      if (variant) sources.add(variant);
     }
-    bankGroups.push(group);
-    for(const member of group)needed.add(member);
+    bankGroups.push({id,route,sources:[...sources]});
+    for(const source of sources)needed.add(source);
   }
   const initial = new Map([...needed].map(bank=>[bank,recordingData(bank).catch(()=>null)]));
   const [{WorkletSynthesizer}] = await Promise.all([import('spessasynth_lib'),
@@ -126,7 +142,8 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
     synth.stopAll(true);
     synth.destroy();
   }
-  function load(bank) {
+  function load(presetBank) {
+    const bank=loadSource(presetBank);
     if (loaded.has(bank)) return Promise.resolve();
     if (loading.has(bank)) return loading.get(bank);
     const data = initial.get(bank)??recordingData(bank).catch(()=>null);
@@ -183,10 +200,11 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
   }
   const routeChannels = route => [route,...route.techniques.values(),...[...route.effects.values()].flat()];
   function prepareRoute(route) {
-    if (!route.bank) return;
+    if (!route.bank||!loaded.has(loadSource(route.bank))) return;
     assign(route.channel,route.bank,route);
     for (const [technique,variant] of route.techniques) {
-      variant.bank = recordingTechnique(route.bank,technique);
+      const recording=recordingTechnique(route.bank,technique);
+      variant.bank = loaded.has(recording)?recording:undefined;
       assign(variant.channel,variant.bank??route.bank,route);
     }
     for(const lanes of route.effects.values())for(const lane of lanes){
@@ -199,7 +217,7 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
     return routes.get(tracks?partId:partId===activePartId?undefined:partId);
   }
   function routeFor(note) {
-    const route = routes.get(note.partId);
+    const route = routes.get(tracks?note.partId:undefined);
     const lane=lanesByNote.get(note);
     if(lane)return lane;
     const technique = note.expression&&marksFor(note).findLast(mark=>route?.techniques.get(mark)?.bank);
@@ -213,8 +231,12 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
         await synth.isReady;
         let completed=0;
         onLoadProgress?.({completed,total:bankGroups.length});
-        await Promise.all(bankGroups.map(async group=>{
-          await Promise.all([...group].map(load));
+        await Promise.all(bankGroups.map(async ({id,route,sources})=>{
+          const [base] = await Promise.allSettled(sources.map(load));
+          if(base.status==='rejected'){
+            setAvailability(id,`De klank ${route.bank.name} kon niet worden geladen.`);
+            route.bank=undefined;
+          }
           if(!stopped&&context.state!=='closed')onLoadProgress?.({completed:++completed,total:bankGroups.length});
         }));
         const missing = requiredChannels-synth.midiChannels.length;
@@ -229,6 +251,7 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
     ]);
     if (context.state==='closed') throw Error('Afspelen is gestopt.');
     for(const route of routes.values()) prepareRoute(route);
+    if(unavailable.size)reportAvailability();
     const outsideRange=new Map();
     for(const note of notes){
       const bank=routeFor(note)?.bank;
@@ -249,16 +272,31 @@ export async function createInstrumentPlayer(context,destination,program=24,{tra
         const route=routeByPart(partId);
         if(stopped||!route)return false;
         const preset=playbackPreset(value),version=++route.switchVersion;
-        const bank=recordingBank(preset);
-        if(!bank)throw Error(`Voor ${preset.name} ontbreekt een opname.`);
+        const bank=playbackBank(preset);
+        const id=tracks?partId:undefined;
+        if(!bank){
+          for(const candidate of routeChannels(route)){
+            synth.controllerChange(candidate.channel,120,0);
+            synth.midiChannels[candidate.channel].setSystemParameter('gain',0);
+            candidate.bank=undefined;
+          }
+          route.preset=preset;
+          if(route===routes.get(activeId)) this.instrument=instrument=preset;
+          setAvailability(id,`Geen opname voor ${preset.label}.`);
+          reportAvailability();
+          return true;
+        }
         const variants=[...route.techniques.keys()].map(mark=>recordingTechnique(bank,mark)).filter(Boolean);
-        await Promise.all([bank,...variants].map(load));
+        await load(bank);
+        await Promise.allSettled(variants.map(load));
         if(stopped||version!==route.switchVersion)return false;
         for(const candidate of routeChannels(route))synth.controllerChange(candidate.channel,120,0);
         route.bank=bank;
         route.preset=preset;
         prepareRoute(route);
         if(route===routes.get(activeId)) this.instrument=instrument=preset;
+        setAvailability(id,null);
+        reportAvailability();
         return true;
       },
       schedule(note,onset,duration,scoreEnd,timeScale=1) {

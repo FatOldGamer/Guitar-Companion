@@ -38,6 +38,7 @@ export interface Part extends DataRecord {
   measures?: Measure[] | null;
   tempoMap?: TempoMark[];
   sourceId?: string;
+  instrumentType?: string;
 }
 
 export interface Score extends DataRecord {
@@ -167,6 +168,10 @@ function arrayOf<T>(value: unknown, test: (item: unknown) => item is T): value i
   return true;
 }
 
+function validInstrumentTypeId(value: unknown): boolean {
+  return value === undefined || (typeof value === 'string' && /^[a-z0-9][a-z0-9:-]{0,80}$/.test(value));
+}
+
 function validatePartShape(input: unknown, ids: Set<string>, boundary: Boundary): asserts input is Part {
   if (
     !isDataRecord(input) ||
@@ -190,6 +195,9 @@ function validatePartShape(input: unknown, ids: Set<string>, boundary: Boundary)
   }
   if (input.sourceId !== undefined && !text(input.sourceId)) {
     throw new Error('De bronverwijzing van een partij ontbreekt.');
+  }
+  if (!validInstrumentTypeId(input.instrumentType)) {
+    throw new Error('Het instrumenttype van de partij is ongeldig.');
   }
   if (input.measures != null) validateMeasureGridShape(input.measures);
   if (Object.hasOwn(input, 'tempoMap') && !arrayOf(input.tempoMap, validTempoMark)) {

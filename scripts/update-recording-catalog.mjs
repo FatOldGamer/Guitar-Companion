@@ -14,7 +14,7 @@ const categories = ['aerophone','chordophone','idiophone','membranophone','elect
 const midi = value => Number.isInteger(value) && value >= 0 && value <= 127;
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const fields = ['id','name','family','category','excitation','source','file','bytes','sha256','program','bankMSB',
-  'bankLSB','patchProgram','range','defaultFor','aliases','techniques','pitch','keys','oneShot','isDrum','onsetToleranceMs','techniqueOf','technique','playbackKey'];
+  'bankLSB','patchProgram','range','melodyRange','defaultFor','aliases','techniques','pitch','keys','unpitchedKeys','oneShot','isDrum','onsetToleranceMs','techniqueOf','technique','playbackKey'];
 const addresses = new Set(), defaults = new Set(), labels = new Set(), assets = new Set();
 const entries = [];
 const files = (await readdir(directory).catch(error => {
@@ -36,6 +36,8 @@ for (const filename of files.filter(file => file.endsWith('.sources.json'))) {
   assert.ok(!addresses.has(address), describe('Dubbele SoundFont-bank en patch'));
   addresses.add(address);
   assert.ok(item.range?.length === 2 && item.range.every(midi) && item.range[0] <= item.range[1], describe('Speelbereik'));
+  if (item.melodyRange !== undefined) assert.ok(item.melodyRange?.length===2 && item.melodyRange.every(midi) &&
+    item.melodyRange[0]>=item.range[0] && item.melodyRange[0]<=item.melodyRange[1] && item.melodyRange[1]<=item.range[1], describe('Melodiebereik'));
   for (const key of ['aliases','techniques']) if (item[key] !== undefined) {
     assert.ok(Array.isArray(item[key]) && item[key].every(nonempty), describe(key));
   }
@@ -47,6 +49,8 @@ for (const filename of files.filter(file => file.endsWith('.sources.json'))) {
   if (item.keys !== undefined) {
     assert.ok(Array.isArray(item.keys) && item.keys.length && item.keys.every(key=>midi(key)&&key>=item.range[0]&&key<=item.range[1]), describe('Slagwerktoetsen'));
   }
+  if (item.unpitchedKeys !== undefined) assert.ok(Array.isArray(item.unpitchedKeys) &&
+    item.unpitchedKeys.every(key=>midi(key)&&key>=item.range[0]&&key<=item.range[1]&&(!item.keys||item.keys.includes(key))), describe('Toetsen met vaste toonhoogte'));
   if (item.playbackKey !== undefined) assert.ok(midi(item.playbackKey) && (!item.keys || item.keys.includes(item.playbackKey)), describe('Slagwerktoets'));
   const source = item.source;
   assert.ok(nonempty(source?.name) && nonempty(source.license) && new URL(source.url).protocol === 'https:'

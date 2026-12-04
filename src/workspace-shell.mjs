@@ -18,8 +18,8 @@ export function blankWorkspaceScore({title='Naamloos',bars=4,tempo=90,key='C',mo
 }
 
 export function partSymbol(part){
-  if(part.instrument==='guitar')return `<span class="part-symbol" aria-hidden="true">${uiIcon('part-guitar')}</span>`;
   const voice=recordingSelection(instrumentPlaybackPreset(part));
+  if(part.instrument==='guitar'&&!['elektrische-gitaar','gitaarbanjo'].includes(voice.type))return `<span class="part-symbol" aria-hidden="true">${uiIcon('part-guitar')}</span>`;
   return `<span class="part-symbol" aria-hidden="true">${voice.bank
     ?recordingSymbol(recordingSymbolContent('type',voice.category,voice.type))
     :uiIcon(part.percussion?'metronome':'notes')}</span>`;

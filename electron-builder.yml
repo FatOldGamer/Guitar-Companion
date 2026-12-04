@@ -4,7 +4,6 @@ directories:
   output: release
 files:
   - dist/**/*
-  - '!dist/soundfonts/MS*'
   - '!dist/soundfonts/GC *'
   - '!dist/soundfonts/Acoustic Ensemble*'
   - '!dist/soundfonts/upstream-files.json'
@@ -42,6 +41,7 @@ files:
   - tests/audit-d38-editor.cjs
   - tests/audit-note-insertion.cjs
   - tests/audit-music-clipboard.cjs
+  - tests/audit-recording-expansion.cjs
   - tests/audit-paganini.cjs
   - tests/d36-painted-contrast.cjs
   - tests/audit-d36-cascade.cjs
@@ -120,7 +120,7 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.22-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.23-Portable.${ext}
   unpackDirName: true
   useZip: true
   splashImage: assets/portable-splash.bmp

@@ -1,4 +1,10 @@
-import { INSTRUMENTS, createInstrumentPart, instrumentDefinition, instrumentPlaybackPreset } from '../instruments.mjs';
+import {
+  createInstrumentPart,
+  instrumentDefinition,
+  instrumentPlaybackPreset,
+  instrumentTypeForPart,
+} from '../instruments.mjs';
+import { recordingBank } from '../recording-library.mjs';
 import { blankWorkspaceScore, clefDiagram, partDisplayNames, partSymbol } from '../workspace-shell.mjs';
 import {
   addWorkspacePart,
@@ -16,29 +22,42 @@ import {
   newScoreFields,
   newScoreSettings,
   newScoreTuning,
+  pickerInstrument,
 } from '../new-score-ui.mjs';
 import { projectBytes } from '../project.mjs';
 import { uiIcon } from '../ui-icons.mjs';
 
-function bindPartForm(form, { clefs, suggestedName, existing, definition, newScore }) {
+function bindPartForm(form, { clefs, suggestedName, existing, existingType, newScore }) {
   const { partProgram, partClef, partName, newScoreTuning: tuningField } = form.elements;
   let chosenClef = partClef.value;
   const updateSuggestion = () => {
-    const program = Number(partProgram.value),
-      percussion = program === -1;
-    const suggested = instrumentDefinition({ program: percussion ? 0 : program, percussion }).clef;
+    const type = pickerInstrument(partProgram.value),
+      percussion = Boolean(type.percussion);
+    const sample = recordingBank(
+      instrumentPlaybackPreset({ instrumentType: type.id, program: type.program, percussion }),
+    );
+    const suggested = type.clef;
     partClef.options[0].textContent = `Volgens instrument · ${clefs.get(suggested)}`;
     for (const option of partClef.options)
       option.disabled = percussion && option.value !== '' && option.value !== 'percussion';
     partClef.value = percussion && chosenClef !== 'percussion' ? '' : chosenClef;
-    partName.placeholder = suggestedName(program);
+    partName.placeholder = suggestedName(type);
     const clef = partClef.value || suggested,
       preview = form.querySelector('[data-clef-visual]');
     preview.innerHTML = clefDiagram(clef);
     preview.setAttribute('aria-label', clefs.get(clef));
-    form.querySelector('[data-part-visual]').innerHTML = partSymbol({ program: percussion ? 0 : program, percussion });
+    form.querySelector('[data-part-visual]').innerHTML = partSymbol({
+      instrumentType: type.id,
+      program: type.program,
+      percussion,
+    });
+    form.querySelector('#gc-instrument-recording').textContent = sample
+      ? `Opname · ${sample.name}`
+      : 'Geen eigen opname';
+    const listen = form.querySelector('[data-new-score-listen]');
+    if (listen) listen.disabled = !sample;
     if (tuningField) {
-      tuningField.disabled = percussion || program < 24 || program > 31;
+      tuningField.disabled = type.instrument !== 'guitar' || Boolean(type.tuning);
       tuningField.closest('[data-gc-tuning]').hidden = tuningField.disabled;
     }
   };
@@ -48,30 +67,27 @@ function bindPartForm(form, { clefs, suggestedName, existing, definition, newSco
   });
   bindInstrumentPicker(form, updateSuggestion);
   return (fields) => {
-    const selectedProgram = Number(fields.get('partProgram')),
-      percussion = selectedProgram === -1,
-      p = percussion ? 0 : selectedProgram;
-    const name = String(fields.get('partName') || '').trim() || suggestedName(selectedProgram);
-    const kind = percussion
-        ? 'drums'
-        : p >= 24 && p <= 31
-          ? 'guitar'
-          : (p >= 32 && p <= 39) || p === 43
-            ? 'bass'
-            : 'other',
-      sameKind = existing?.instrument === kind;
+    const type = pickerInstrument(fields.get('partProgram'));
+    const sameType = existingType?.id === type.id;
+    const name = String(fields.get('partName') || '').trim() || suggestedName(type);
+    const writtenOctaveShift = sameType ? instrumentDefinition(existing).writtenOctaveShift : type.writtenOctaveShift;
+    const notationTransposition = sameType
+      ? (existing.notationTransposition ?? type.notationTransposition)
+      : type.notationTransposition;
     return {
       name,
-      program: p,
-      percussion,
-      instrument: kind,
+      instrumentType: type.id,
+      program: type.program,
+      percussion: Boolean(type.percussion),
+      instrument: type.instrument,
       clef: fields.get('partClef') || undefined,
-      tuning: sameKind
+      tuning: sameType
         ? existing.tuning
-        : kind === 'guitar' && newScore
+        : type.instrument === 'guitar' && newScore && !type.tuning
           ? newScoreTuning(fields.get('newScoreTuning'))
-          : undefined,
-      writtenOctaveShift: sameKind ? definition.writtenOctaveShift : kind === 'guitar' ? 12 : 0,
+          : type.tuning,
+      ...(notationTransposition === undefined ? {} : { notationTransposition }),
+      ...(writtenOctaveShift === undefined ? {} : { writtenOctaveShift }),
     };
   };
 }
@@ -81,7 +97,8 @@ async function chooseInstrumentPart(
   { bindDialogAudition, dialog, field, select },
 ) {
   const definition = existing ? instrumentDefinition(existing) : null;
-  const program = definition?.percussion ? -1 : (definition?.program ?? 24);
+  const existingType = existing ? instrumentTypeForPart(existing) : null;
+  const program = existingType?.id ?? 24;
   const clefs = new Map([
     ['treble', 'G-sleutel'],
     ['bass', 'F-sleutel'],
@@ -89,15 +106,7 @@ async function chooseInstrumentPart(
     ['tenor', 'C-sleutel · tenor'],
     ['percussion', 'Slagwerksleutel'],
   ]);
-  const suggestedName = (program) => {
-    const percussion = program === -1;
-    const base = percussion ? 'Drums' : program >= 24 && program <= 31 ? 'Gitaar' : INSTRUMENTS[program].name;
-    const count = parts.filter((part) => {
-      const instrument = instrumentDefinition(part);
-      return instrument.percussion === percussion && (percussion || instrument.program === program);
-    }).length;
-    return `${base} ${count + 1}`;
-  };
+  const suggestedName = (type) => suggestedPartName(parts, type);
   const waiting = dialog({
     title,
     body: `<fieldset class="gc-part-fields"><legend>Partij</legend>${instrumentPickerFields(program)}<div class="gc-instrument-filters"><div class="part-identity">${select('Sleutel', 'partClef', definition?.clef || '', [['', 'Volgens instrument'], ...clefs])}<div data-clef-visual role="img"></div></div>${field('Naam van de partij', 'partName', existing?.name || '', 'text', 'maxlength="100"')}</div></fieldset>${newScore ? newScoreFields() : ''}`,
@@ -107,7 +116,7 @@ async function chooseInstrumentPart(
     ],
   });
   const form = document.querySelector('dialog.modal:last-of-type form');
-  const readPart = bindPartForm(form, { clefs, suggestedName, existing, definition, newScore });
+  const readPart = bindPartForm(form, { clefs, suggestedName, existing, existingType, newScore });
   const listen = form.querySelector('[data-new-score-listen]'),
     status = form.querySelector('[data-new-score-listen-status]');
   if (newScore) bindNewScoreLimits(form);
@@ -132,6 +141,12 @@ async function chooseInstrumentPart(
   return { ...readPart(result.fields), ...(newScore ? { music: newScoreSettings(result.fields) } : {}) };
 }
 
+function suggestedPartName(parts, type) {
+  const base = type.id === 'drum-kit' ? 'Drums' : type.id === 'gm:24' ? 'Gitaar' : type.name;
+  const matching = parts.filter((part) => instrumentTypeForPart(part)?.id === type.id);
+  return `${base} ${matching.length + 1}`;
+}
+
 async function configurePart(partId, services) {
   const { getPartContext, adoptPartsWorkspace, workspaceDocument, sourceReviewOpen } = services;
   const { score } = getPartContext();
@@ -153,20 +168,29 @@ async function configurePart(partId, services) {
     adoptPartsWorkspace(next, { label: 'Instrumentpartij toevoegen', preserveReview });
     return;
   }
+  const changedType = instrumentTypeForPart(existing)?.id !== config.instrumentType;
+  const inherited = { ...existing };
+  if (changedType) {
+    delete inherited.defaultDrumPitch;
+    delete inherited.notationTransposition;
+    delete inherited.writtenOctaveShift;
+  }
   const next = workspaceDocument(),
     index = next.score.parts.findIndex((part) => part.id === partId),
-    replacement = createInstrumentPart({ ...existing, ...config, measures: existing.measures || next.score.measures });
+    replacement = createInstrumentPart({ ...inherited, ...config, measures: existing.measures || next.score.measures });
   if (kind !== 'other') delete replacement.notationTransposition;
   next.score = structuredClone(next.score);
   next.score.parts[index] = replacement;
   const old = next.partStates[partId],
     sound = instrumentPlaybackPreset(replacement);
+  const notationSettings = { ...old.settings };
+  if (changedType) delete notationSettings.entryDrumPitch;
   next.partStates = {
     ...next.partStates,
     [partId]: {
       ...old,
       settings: {
-        ...old.settings,
+        ...notationSettings,
         clef: instrumentDefinition(replacement).clef,
         writtenOctaveShift: instrumentDefinition(replacement).writtenOctaveShift,
         ...(!instrumentDefinition(replacement).tabCapable ? { notation: 'staff', mode: 'original' } : {}),

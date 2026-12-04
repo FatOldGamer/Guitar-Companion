@@ -1,0 +1,78 @@
+{
+  "id": "ocean-drum",
+  "name": "Oceaantrommel",
+  "family": "Velslagwerk",
+  "category": "membranophone",
+  "excitation": "Bij kantelen rollen korrels over het trommelvel en zwelt de golvende ruis aan.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Other%20Membranophones/Ocean%20Drum.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "cd85e4fb1e40adeaea8c1feec53985ef10fc8057549b1a3fc49c89313a3e03dd"
+  },
+  "file": "ocean-drum.sf3",
+  "bytes": 374066,
+  "sha256": "eb29ba114edf25df9d7ed5eb2c35b2dd0303a9c34a4e9cd2fed7597fa85b71c7",
+  "program": 116,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 81,
+  "range": [
+    60,
+    62
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "ocean drum",
+    "wave drum",
+    "zeetrommel"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_1_Mid.wav",
+      "sha256": "ecb2134b5a34c2d7f064cc7c81e7f76e829ef981bd6ece53816536e352dcda2b",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_2_Mid.wav",
+      "sha256": "6642dbaeef3f4feb94765ecdbd3d0411c623b3a6b3078110201bddd722948d9d",
+      "attackTrimFrames": 3429,
+      "frames": 396900
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Membranophones/Other Membranophones/Ocean Drum/OceanDrum_Sus_3_Mid.wav",
+      "sha256": "a9a6aba622103ab937dd7f813e56bc40b6734cafa89264daf21e0b3a72db255d",
+      "attackTrimFrames": 0,
+      "frames": 396900
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

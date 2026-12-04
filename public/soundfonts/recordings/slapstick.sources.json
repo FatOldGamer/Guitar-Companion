@@ -1,0 +1,66 @@
+{
+  "id": "slapstick",
+  "name": "Zweepplank",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Twee houten latten slaan tegen elkaar en geven een korte zweepslag.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Slapstick.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "f4182cbb362dda7f1f66ad4bed8e6c0a6cc57215d0a6f955e9e07509b3d0958e"
+  },
+  "file": "slapstick.sf3",
+  "bytes": 18774,
+  "sha256": "423b1c1d69f5d4c73911433f18dbb2c3731b8502afa10785d61e8f6199cf7fdd",
+  "program": 115,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 72,
+  "range": [
+    60,
+    61
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "slapstick",
+    "whip",
+    "Frusta"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Slapstick/slapstick_rr3.wav",
+      "sha256": "ff174981835a265ad48c922d5bd5914d1a1a45c8d13e0f4ad979f8b7e1335731",
+      "attackTrimFrames": 777,
+      "frames": 28987
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Slapstick/slapstick_quiet_rr1.wav",
+      "sha256": "e183168c1b9085ba2ab922e9e93eecbfc8f37a43803634827f37826cbe773325",
+      "attackTrimFrames": 249,
+      "frames": 8910
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

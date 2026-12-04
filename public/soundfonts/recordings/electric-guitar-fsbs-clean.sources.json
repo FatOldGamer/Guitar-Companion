@@ -1,0 +1,372 @@
+{
+  "id": "electric-guitar-fsbs-clean",
+  "name": "Elektrische gitaar · Fender FSBS clean",
+  "family": "Gitaar",
+  "category": "chordophone",
+  "excitation": "Een snaaraanslag brengt de stalen snaren in trilling. Het brugelement vangt de snaartrilling op en een versterker bewaart de heldere, schone klank.",
+  "source": {
+    "name": "FreePats · FSBS elektrisch clean",
+    "url": "https://github.com/freepats/electric-guitar-FSBS-clean/blob/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/EGuitarFSBS-clean%20bridge%2020260807.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/FreePats-electric-guitar-FSBS-clean-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/LICENSE.txt",
+    "revision": "192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91",
+    "patchSha256": "d1c5f7bdb688a4968aa8861b21dec9115f2ce37a8399b414222c4a732df0557b"
+  },
+  "file": "electric-guitar-fsbs-clean.sf3",
+  "bytes": 987248,
+  "sha256": "bf1d87fa58b1b378f433aeec75cd0747424be4008ca179c0ab4a47539ff2e7eb",
+  "program": 27,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 109,
+  "range": [
+    35,
+    86
+  ],
+  "pitch": "pitched",
+  "defaultFor": 27,
+  "aliases": [
+    "clean electric guitar",
+    "schone elektrische gitaar",
+    "bridge pickup"
+  ],
+  "techniques": [
+    "Normale snaaraanslag · twee dynamieklagen"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 36,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 35,
+      "keyMax": 38,
+      "sourcePath": "samples/bridge/C2_s1_soft_01.flac",
+      "sha256": "604a52baef87af2c53b2649ef36a80a91f230b792e18eacc2598b2c06228a486",
+      "attackTrimFrames": 270,
+      "frames": 308430
+    },
+    {
+      "root": 36,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 35,
+      "keyMax": 38,
+      "sourcePath": "samples/bridge/C2_s1_01.flac",
+      "sha256": "560492df7e2a9c9b4ad035f13b3498ad84c43aad1a6e28aca90bf89ccd939ee6",
+      "attackTrimFrames": 360,
+      "frames": 308340
+    },
+    {
+      "root": 40,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 39,
+      "keyMax": 40,
+      "sourcePath": "samples/bridge/E2_s1_soft_01.flac",
+      "sha256": "3092810e64297e65e9b85958ce66509a4b4c80f80d113b5ef9bd546dca1192f5",
+      "attackTrimFrames": 1035,
+      "frames": 307665
+    },
+    {
+      "root": 40,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 39,
+      "keyMax": 40,
+      "sourcePath": "samples/bridge/E2_s1_01.flac",
+      "sha256": "0b354f559b0e8065830d2c5f02c4fed33edab67d928adf5e6bc458a9dc1d97cf",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 41,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 41,
+      "keyMax": 42,
+      "sourcePath": "samples/bridge/F2_s1_soft_01.flac",
+      "sha256": "512a382324f3197f377c5578325640304bceedeac5d9483076e02b461db966ac",
+      "attackTrimFrames": 720,
+      "frames": 307980
+    },
+    {
+      "root": 41,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 41,
+      "keyMax": 42,
+      "sourcePath": "samples/bridge/F2_s1_01.flac",
+      "sha256": "b00fd39749f8b819ff2552f134925c26a2b8caa3302e62515afc5df37bb488cc",
+      "attackTrimFrames": 405,
+      "frames": 308295
+    },
+    {
+      "root": 45,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 43,
+      "keyMax": 46,
+      "sourcePath": "samples/bridge/A2_s2_soft_01.flac",
+      "sha256": "d5a13a6ebf8b9c3ac1e2f7b7381a3513032b3b4a46b1d9622578b1f72518c8b3",
+      "attackTrimFrames": 2025,
+      "frames": 306675
+    },
+    {
+      "root": 45,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 43,
+      "keyMax": 46,
+      "sourcePath": "samples/bridge/A2_s2_01.flac",
+      "sha256": "c8daba82351b3ab772e76c9e22f9a980ac80ff599492790a7732245ccac7574e",
+      "attackTrimFrames": 45,
+      "frames": 308655
+    },
+    {
+      "root": 48,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 47,
+      "keyMax": 49,
+      "sourcePath": "samples/bridge/C3_s2_soft_01.flac",
+      "sha256": "4cfc56c4855d10022189dac14ae75c2411fc3f6a7722cdc71dd7f0e738c8c627",
+      "attackTrimFrames": 900,
+      "frames": 307800
+    },
+    {
+      "root": 48,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 47,
+      "keyMax": 49,
+      "sourcePath": "samples/bridge/C3_s2_01.flac",
+      "sha256": "24b1923cba7bc1d3905a0e486ea1143486a4325206c6e9aa90698b91c8df1b6f",
+      "attackTrimFrames": 765,
+      "frames": 307935
+    },
+    {
+      "root": 50,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 50,
+      "keyMax": 51,
+      "sourcePath": "samples/bridge/D3_s3_soft_01.flac",
+      "sha256": "8fe87a61c6ca112da3f9887778465706f09e4f8f41b8ce8266f89e420d383d40",
+      "attackTrimFrames": 1125,
+      "frames": 307575
+    },
+    {
+      "root": 50,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 50,
+      "keyMax": 51,
+      "sourcePath": "samples/bridge/D3_s3_01.flac",
+      "sha256": "f0acdcabb29151675b13e75f7df6694a7353f423fed6a13c78e2b043bc4b4c3b",
+      "attackTrimFrames": 405,
+      "frames": 308295
+    },
+    {
+      "root": 52,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 52,
+      "keyMax": 53,
+      "sourcePath": "samples/bridge/E3_s3_soft_01.flac",
+      "sha256": "1aac54539404791163836aa7ef41e66cb2bc0394980c31368db88eb5da682ad1",
+      "attackTrimFrames": 360,
+      "frames": 308340
+    },
+    {
+      "root": 52,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 52,
+      "keyMax": 53,
+      "sourcePath": "samples/bridge/E3_s3_01.flac",
+      "sha256": "9e5faff6c9502df5a32a63c4ed5f08eca0c058b4e6456c8f2867b95680850915",
+      "attackTrimFrames": 2115,
+      "frames": 306585
+    },
+    {
+      "root": 55,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 54,
+      "keyMax": 56,
+      "sourcePath": "samples/bridge/G3_s4_soft_01.flac",
+      "sha256": "47334e55a4bdf42d0304312d0f642225e825295883b0f9333d52bd5c36e666d4",
+      "attackTrimFrames": 1215,
+      "frames": 307485
+    },
+    {
+      "root": 55,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 54,
+      "keyMax": 56,
+      "sourcePath": "samples/bridge/G3_s4_01.flac",
+      "sha256": "2d9f6edeb90387b2ada70009c7b83c04cd2c03b464d6e1a6826577891d1be4b3",
+      "attackTrimFrames": 720,
+      "frames": 307980
+    },
+    {
+      "root": 59,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 57,
+      "keyMax": 59,
+      "sourcePath": "samples/bridge/B3_s5_soft_01.flac",
+      "sha256": "6cac717bc21af51918b863b670657cafa1a29c69bc119047739cd4119f4a6cf4",
+      "attackTrimFrames": 315,
+      "frames": 308385
+    },
+    {
+      "root": 59,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 57,
+      "keyMax": 59,
+      "sourcePath": "samples/bridge/B3_s5_01.flac",
+      "sha256": "047f86b03f6cdc6313299a77ac66ac3b36d41bcf89b6063203f86ae8dcef87da",
+      "attackTrimFrames": 945,
+      "frames": 307755
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 60,
+      "keyMax": 62,
+      "sourcePath": "samples/bridge/C#4_s5_soft_01.flac",
+      "sha256": "96e55dd1a1aa0e956052bcde7a2cee92246a32bbe98634131c2f86d89de849bd",
+      "attackTrimFrames": 90,
+      "frames": 308610
+    },
+    {
+      "root": 61,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 62,
+      "sourcePath": "samples/bridge/C#4_s5_01.flac",
+      "sha256": "20ee958866da33fa0e14d98505a46d9ae7f6626b5ecd8d7ba44b477978949e67",
+      "attackTrimFrames": 630,
+      "frames": 308070
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 92,
+      "keyMin": 63,
+      "keyMax": 65,
+      "sourcePath": "samples/bridge/E4_s6_soft_01.flac",
+      "sha256": "ad29c42900cf3fa5b5dcbca6253f55f4d9619cca557c7cff0d4d908775fd63bd",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 64,
+      "velocityMin": 93,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 65,
+      "sourcePath": "samples/bridge/E4_s6_01.flac",
+      "sha256": "113204726cc74223356e9d6773204a687e9ba57288057aa741f40ab719f54a86",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 69,
+      "sourcePath": "samples/bridge/G4_s6_01.flac",
+      "sha256": "a907b48090b4223b64f539b8a82d27940130a632705c72b4a548845a09fff946",
+      "attackTrimFrames": 225,
+      "frames": 308475
+    },
+    {
+      "root": 71,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 70,
+      "keyMax": 71,
+      "sourcePath": "samples/bridge/B4_s6_01.flac",
+      "sha256": "8750f1105ae3326024db1c8f7592f87722d564e7099a8a0c6ab3155bbfd6e4c2",
+      "attackTrimFrames": 0,
+      "frames": 308700
+    },
+    {
+      "root": 72,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 72,
+      "keyMax": 72,
+      "sourcePath": "samples/bridge/C5_s6_01.flac",
+      "sha256": "a0ba54246478a81f6c3d66f7149c6ff9d01be8ad88938689212cbfb855c672df",
+      "attackTrimFrames": 405,
+      "frames": 308295
+    },
+    {
+      "root": 74,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 73,
+      "keyMax": 75,
+      "sourcePath": "samples/bridge/D5_s6_01.flac",
+      "sha256": "1f640839e80a915e4c38a75d96cd0b9c6c756f9ecea626815dd335c17c0817bc",
+      "attackTrimFrames": 0,
+      "frames": 253216
+    },
+    {
+      "root": 77,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 76,
+      "keyMax": 78,
+      "sourcePath": "samples/bridge/F5_s6_01.flac",
+      "sha256": "f96ac3ae399b17e0e1418dd440c271f0ed886c46c178d5931acce80a44f006c3",
+      "attackTrimFrames": 0,
+      "frames": 256789
+    },
+    {
+      "root": 80,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 79,
+      "keyMax": 81,
+      "sourcePath": "samples/bridge/G#5_s6_01.flac",
+      "sha256": "925a65defc7683a2c3e282ee9f7be5e86c3e9fd457ce3c15822535b8de4e5d4f",
+      "attackTrimFrames": 135,
+      "frames": 308565
+    },
+    {
+      "root": 82,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 82,
+      "keyMax": 83,
+      "sourcePath": "samples/bridge/A#5_s6_01.flac",
+      "sha256": "cfb750f1ab513fbedabce383cd5f7cde6825e58126665ba839fcb8d1aa535e40",
+      "attackTrimFrames": 180,
+      "frames": 308520
+    },
+    {
+      "root": 85,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 84,
+      "keyMax": 86,
+      "sourcePath": "samples/bridge/C#6_s6_01.flac",
+      "sha256": "571f821beaa6ffd9897475c8344b28a94a56e3ebf893c664322b88b1d1a914b8",
+      "attackTrimFrames": 270,
+      "frames": 226231
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. The bridge-pickup sound is recorded from one Fender FSBS and processed by FreePats. The original clean, jazz or distortion chain stays specific to each bank. Both velocity layers and their SFZ key zones are retained, using the first take from each round-robin group."
+}

@@ -1,0 +1,114 @@
+{
+  "id": "ratchet",
+  "name": "Ratel",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Een veer raakt na elkaar de tanden van een draaiend wiel. De snelheid van de beweging bepaalt het ritme van de klikken.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Ratchet.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "ac35695a52cc6733106d7c6f08151a74ac7d4fddc3b9a48fe0d8892c4fb450d0"
+  },
+  "file": "ratchet.sf3",
+  "bytes": 459562,
+  "sha256": "a5fd62656dd2e66532454bf523a9ae7b029fd358639dafec7227d322c2474620",
+  "program": 115,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 77,
+  "range": [
+    60,
+    65
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "ratchet",
+    "rattle",
+    "raganella"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Ratchet/Ratchet1_Crank_rr1_Mid.wav",
+      "sha256": "40108f3c5e704635d7af039f3202463415228103c260f642e8f231b100b06bec",
+      "attackTrimFrames": 492,
+      "frames": 69177
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Ratchet/Ratchet1_Fast_rr1_Mid.wav",
+      "sha256": "476561b6d3185dd91946faf28b4ff50364842919b5e1ebd63444c40543925de4",
+      "attackTrimFrames": 314,
+      "frames": 220365
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Ratchet/Ratchet1_Slow_rr1_Mid.wav",
+      "sha256": "f3236309dbd3a1e3a00a48db7ec5a0c90a59d171512f4ec0a21f197014b16080",
+      "attackTrimFrames": 316,
+      "frames": 220365
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Ratchet/Ratchet2_Crank_v1_rr1_Mid.wav",
+      "sha256": "c6146f197b93a9b4cb3abf3a1a28a94836d3a0dfbd8ba087aa1eb3de4fa65e1c",
+      "attackTrimFrames": 315,
+      "frames": 63929
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Struck Idiophones/Ratchet/Ratchet2_Fast_rr1_Mid.wav",
+      "sha256": "f4b66db2382097bb0f44edb56ee368023999996ebaef4810384b54d6223bf1a9",
+      "attackTrimFrames": 342,
+      "frames": 220365
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Idiophones/Struck Idiophones/Ratchet/Ratchet2_Slow_rr1_Mid.wav",
+      "sha256": "6f5027872df97a9fb86549b9f1826fd6f0c75dbd74eef04c097e2fd5c2a0e7c8",
+      "attackTrimFrames": 321,
+      "frames": 220365
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

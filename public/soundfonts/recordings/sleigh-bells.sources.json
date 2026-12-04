@@ -1,0 +1,102 @@
+{
+  "id": "sleigh-bells",
+  "name": "Sleebellen",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Bij iedere schudbeweging bewegen de metalen kogeltjes langs de schellen. De inzet bestaat uit een reeks korte belslagen.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Sleigh%20Bells.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "36e8c48f96f06a2e6b8c5f8e08f916fe165779c7a31c1eb02af4f1d564c71a98"
+  },
+  "file": "sleigh-bells.sf3",
+  "bytes": 243560,
+  "sha256": "491244adfb537d6f07c0b441289663e5a3c0421cf14707ee7a2ad5910c651128",
+  "program": 112,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 73,
+  "range": [
+    60,
+    64
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "sleigh bells",
+    "jingle bells",
+    "schellenkrans"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Sleigh Bells/Sleighbells_Hit_rr1_Mid.wav",
+      "sha256": "cc424c298ac98a783ebf37ce6f2152a19b227ff89c5c20bc2462ddc8261fefc5",
+      "attackTrimFrames": 315,
+      "frames": 109935
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Sleigh Bells/sleighbell1_shake1.wav",
+      "sha256": "25aa6a5aa83b31835f4d6066d5cd0e5c06c7c3144d9b39ffa7854cb148a20786",
+      "attackTrimFrames": 0,
+      "frames": 220500
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Sleigh Bells/sleighbell2_hit_loud.wav",
+      "sha256": "356166c87916ef63bba6539a0d4eda1881d1ddb1ba8045668058e62b91fbcf17",
+      "attackTrimFrames": 2351,
+      "frames": 66305
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Sleigh Bells/sleighbell2_hit_2.wav",
+      "sha256": "7e872bb764f789697bf33850c3918cf6a5963d7a0de4ed14d77c843460086bb2",
+      "attackTrimFrames": 450,
+      "frames": 56504
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Struck Idiophones/Sleigh Bells/sleighbell2_shake1.wav",
+      "sha256": "e34644affa5dd56af5e2a93c8330b39f96c74b0671d69878815a5f14f6704b89",
+      "attackTrimFrames": 540,
+      "frames": 219960
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

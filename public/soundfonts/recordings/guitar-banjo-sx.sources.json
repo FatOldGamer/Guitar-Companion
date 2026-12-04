@@ -1,0 +1,341 @@
+{
+  "id": "guitar-banjo-sx",
+  "name": "Gitaarbanjo · SX zessnarig",
+  "family": "Tokkelinstrumenten",
+  "category": "chordophone",
+  "excitation": "Zes snaren brengen via de kam een gespannen banjovel in trilling. De tokkel geeft een korte, heldere aanslag en het vel versterkt de uitklank.",
+  "source": {
+    "name": "itsclipping · Ganjo",
+    "url": "https://github.com/sfzinstruments/ganjo/blob/ccff5cd5cd3b513873a48994c07724d9d3c39e1c/ganjo.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Itsclipping-Ganjo-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sfzinstruments/ganjo/ccff5cd5cd3b513873a48994c07724d9d3c39e1c/LICENSE.md",
+    "recording": "SX zessnarige gitaarbanjo",
+    "revision": "ccff5cd5cd3b513873a48994c07724d9d3c39e1c",
+    "patchSha256": "9717cacbd1f12c55233b5edc85d10fad02229b231b7bd3188c4e7bf5227f3214"
+  },
+  "file": "guitar-banjo-sx.sf3",
+  "bytes": 385002,
+  "sha256": "6be1f8eca820b6ecca8244d1cdd723f38e10225a0cfea72a2ed5a8f403714aa7",
+  "program": 105,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 114,
+  "range": [
+    38,
+    72
+  ],
+  "pitch": "pitched",
+  "aliases": [
+    "guitar banjo",
+    "guitjo",
+    "ganjo",
+    "six-string banjo",
+    "banjogitaar"
+  ],
+  "techniques": [
+    "Losse getokkelde aanslagen"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 39,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 38,
+      "keyMax": 39,
+      "sourcePath": "Common/Banjo_Common - D#3.wav",
+      "sha256": "c2448880433c4ef4cf3d0f4de6bfac5dda17e5b7eaeacb28e8c91322efccb186",
+      "attackTrimFrames": 405,
+      "frames": 63814
+    },
+    {
+      "root": 40,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 40,
+      "keyMax": 40,
+      "sourcePath": "Common/Banjo_Common - E3.wav",
+      "sha256": "f2f72ceca428b717b60af936d0616eec98d3cf1d838ab32f94a03dbf3ef35cb5",
+      "attackTrimFrames": 900,
+      "frames": 31997
+    },
+    {
+      "root": 41,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 41,
+      "keyMax": 41,
+      "sourcePath": "Common/Banjo_Common - F3.wav",
+      "sha256": "df45b5a48f908271526d811b6618edf9a887b8a32a8893625337b11345fbb6f7",
+      "attackTrimFrames": 360,
+      "frames": 41853
+    },
+    {
+      "root": 42,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 42,
+      "keyMax": 42,
+      "sourcePath": "Common/Banjo_Common - F#3.wav",
+      "sha256": "47e7795f2100e50fd9a0e2a633070502ebb7659ad911fada600b9c44678cc2dd",
+      "attackTrimFrames": 630,
+      "frames": 87892
+    },
+    {
+      "root": 43,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 43,
+      "keyMax": 43,
+      "sourcePath": "Common/Banjo_Common - G3.wav",
+      "sha256": "9a2ea983af8e54e970dc8e4577656ff978f3f927f87648d1fcd727b5c6560d2d",
+      "attackTrimFrames": 450,
+      "frames": 39618
+    },
+    {
+      "root": 44,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 44,
+      "keyMax": 44,
+      "sourcePath": "Common/Banjo_Common - G#3.wav",
+      "sha256": "7ccc5f2c77a46eb12fa49424108a45f4e7302cb11d97b25d172e725e27141124",
+      "attackTrimFrames": 855,
+      "frames": 53389
+    },
+    {
+      "root": 45,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 45,
+      "keyMax": 45,
+      "sourcePath": "Common/Banjo_Common - A3.wav",
+      "sha256": "4bf313ada6ac3dc5c447e2f8cc41f609c89147e360e24dba81b20b594c86ad25",
+      "attackTrimFrames": 450,
+      "frames": 54699
+    },
+    {
+      "root": 46,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 46,
+      "keyMax": 46,
+      "sourcePath": "Common/Banjo_Common - A#3.wav",
+      "sha256": "7060b2e293692c1128b7e788410f145610aeaba3bf079924b549fc59ebfe8c18",
+      "attackTrimFrames": 315,
+      "frames": 46945
+    },
+    {
+      "root": 47,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 47,
+      "keyMax": 47,
+      "sourcePath": "Common/Banjo_Common - B3.wav",
+      "sha256": "fddf1c9e1794a3582181976d83ec8ada29dae9ba08676e4e3553a83861df9c3e",
+      "attackTrimFrames": 270,
+      "frames": 47320
+    },
+    {
+      "root": 49,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 48,
+      "keyMax": 49,
+      "sourcePath": "Common/Banjo_Common - C#4.wav",
+      "sha256": "070cd8c909036d6dd48bdabeabb832ed8c640dfc10eab67f19a6d845e1613ec0",
+      "attackTrimFrames": 270,
+      "frames": 52245
+    },
+    {
+      "root": 50,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 50,
+      "keyMax": 50,
+      "sourcePath": "Common/Banjo_Common - D4.wav",
+      "sha256": "6a1dc3895786eb7a2ddd41664e28577bf6334f43de2ebd11f917b125dc89355e",
+      "attackTrimFrames": 45,
+      "frames": 57448
+    },
+    {
+      "root": 51,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 51,
+      "keyMax": 51,
+      "sourcePath": "Common/Banjo_Common - D#4.wav",
+      "sha256": "e7bb5ce87d2a74b7e7d5cd5e213beb22e31c5a3db73e1d7f153a9ecff9f0e293",
+      "attackTrimFrames": 495,
+      "frames": 54769
+    },
+    {
+      "root": 52,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 52,
+      "keyMax": 52,
+      "sourcePath": "Common/Banjo_Common - E4.wav",
+      "sha256": "c5d755bd77593b58f1b0eb7c4eb6a73ffa3a1015ff6b1a35cd99ae4b99f60c94",
+      "attackTrimFrames": 495,
+      "frames": 37672
+    },
+    {
+      "root": 53,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 53,
+      "keyMax": 53,
+      "sourcePath": "Common/Banjo_Common - F4.wav",
+      "sha256": "6a6923e3fa830210b9ebe109c85b9671a387e49576c72725d2a985d0059a55f6",
+      "attackTrimFrames": 0,
+      "frames": 51437
+    },
+    {
+      "root": 54,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 54,
+      "keyMax": 54,
+      "sourcePath": "Common/Banjo_Common - F#4_2.wav",
+      "sha256": "25eec6703d4727a0781f16a857b1b6b50e9af4f51e893d3cb9691218399fcdd7",
+      "attackTrimFrames": 270,
+      "frames": 71866
+    },
+    {
+      "root": 55,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 55,
+      "keyMax": 55,
+      "sourcePath": "Common/Banjo_Common - G4.wav",
+      "sha256": "548f5ad1d45cd4243cee1acc511ffe258db990eebe52f2bfc41fa1e8438a18cd",
+      "attackTrimFrames": 360,
+      "frames": 42257
+    },
+    {
+      "root": 56,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 56,
+      "keyMax": 56,
+      "sourcePath": "Common/Banjo_Common - G#4.wav",
+      "sha256": "f9854ef58ca223f7b7e978af70c2ac2475d72e1ddf074f8f2cdddbbe6a1c7b3b",
+      "attackTrimFrames": 270,
+      "frames": 42093
+    },
+    {
+      "root": 57,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 57,
+      "keyMax": 57,
+      "sourcePath": "Common/Banjo_Common - A4.wav",
+      "sha256": "fd31432fb20652fe9a21516ff0a552c2c32752e36a0e3d33b83b05a512f09de4",
+      "attackTrimFrames": 270,
+      "frames": 28853
+    },
+    {
+      "root": 58,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 58,
+      "keyMax": 58,
+      "sourcePath": "Common/Banjo_Common - A#4.wav",
+      "sha256": "58eb20472e647f731ce77167a1dfb7eb1f2a207fbb7b7e6413f7d06f5f66b641",
+      "attackTrimFrames": 225,
+      "frames": 40902
+    },
+    {
+      "root": 59,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 59,
+      "keyMax": 59,
+      "sourcePath": "Common/Banjo_Common - B4.wav",
+      "sha256": "61888e9e14dbd4a678e118e094393bb419b8e9dbd8e766c95f72e8be7d149f2b",
+      "attackTrimFrames": 270,
+      "frames": 28432
+    },
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Common/Banjo_Common - C5.wav",
+      "sha256": "3d877d95e205f06eb8b81e7d1bef0158a61417e13e140ed9e7c0781018fbc795",
+      "attackTrimFrames": 315,
+      "frames": 21210
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 62,
+      "sourcePath": "Common/Banjo_Common - C#5.wav",
+      "sha256": "22a2168943ac0224b9a27f2574cb7825c1d2d6795a57e666f3eeaa6bafe8e321",
+      "attackTrimFrames": 225,
+      "frames": 30932
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 65,
+      "sourcePath": "Common/Banjo_Common - D#5_2.wav",
+      "sha256": "c3a5b0dc0d8c373afb5bd4c4c4690da8734cb4a998b71a43f94a1407c98bbdfe",
+      "attackTrimFrames": 225,
+      "frames": 77410
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 67,
+      "sourcePath": "Common/Banjo_Common - G5.wav",
+      "sha256": "0d10f756de3e96f692a485719b434c65626608bdd8de0a2432adec094eb8bbe2",
+      "attackTrimFrames": 225,
+      "frames": 25515
+    },
+    {
+      "root": 68,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 68,
+      "keyMax": 69,
+      "sourcePath": "Common/Banjo_Common - G#5.wav",
+      "sha256": "766d45c05afb1fcbac3ca899384eaa852ee0b8a58fe99dfd8dedcdabdca76f15",
+      "attackTrimFrames": 450,
+      "frames": 28161
+    },
+    {
+      "root": 70,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 70,
+      "keyMax": 70,
+      "sourcePath": "Common/Banjo_Common - A#5.wav",
+      "sha256": "2af149184e943a66b0913950946170db0ce7af0d8f9efafdbbfd820b2bd3ba93",
+      "attackTrimFrames": 135,
+      "frames": 66686
+    },
+    {
+      "root": 71,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 71,
+      "keyMax": 72,
+      "sourcePath": "Common/Banjo_Common - B5.wav",
+      "sha256": "45f1f6755c1d892786bde903c789b0051ffafc167dbf282cf1b87eb2a12e76ae",
+      "attackTrimFrames": 180,
+      "frames": 39494
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}

@@ -243,6 +243,136 @@
     "onsetToleranceMs": 65
   },
   {
+    "id": "anvil",
+    "name": "Aambeeld",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een hamer slaat op een metalen aambeeld. De klank begint scherp en heeft een metaalachtige resonantie.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Anvil.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "056bc110f54794f858cb5f2c17d8dea96171d4dc31cccaabc1e06923543b59b5"
+    },
+    "file": "anvil.sf3",
+    "bytes": 186660,
+    "sha256": "9759f4f8e6f2e3d2e0d093cadb793e74f69756ebc6c1293a21a599b4af2cfc21",
+    "program": 112,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 76,
+    "range": [
+      60,
+      62
+    ],
+    "aliases": [
+      "anvil",
+      "incudine"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "bagpipe-g",
+    "name": "Doedelzak in G · Dubois–Geris",
+    "family": "Houtblazers",
+    "category": "aerophone",
+    "excitation": "De zak voert gelijkmatig lucht naar het dubbelriet van de melodiepijp. Twee apart opgenomen bourdonpijpen geven de lage doorlopende tonen.",
+    "source": {
+      "name": "FreePats · Doedelzak in G",
+      "url": "https://github.com/freepats/bagpipe/blob/496f2f6e82f226d650e270c0f0ad5febbebec249/Bagpipe%2020260806.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-bagpipe-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/freepats/bagpipe/496f2f6e82f226d650e270c0f0ad5febbebec249/LICENSE.txt",
+      "revision": "496f2f6e82f226d650e270c0f0ad5febbebec249",
+      "patchSha256": "e83006bad23f09d3294393fe66f9942cc91392e1fdea6daaf9721b2d723b152f"
+    },
+    "file": "bagpipe-g.sf3",
+    "bytes": 1337278,
+    "sha256": "e5402e4c5268de77100ffdb6b7c94ba0b816ab47c21572a94b734ab5c033fccb",
+    "program": 109,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 113,
+    "range": [
+      36,
+      81
+    ],
+    "melodyRange": [
+      64,
+      81
+    ],
+    "defaultFor": 109,
+    "aliases": [
+      "bagpipe in G",
+      "doedelzak in G",
+      "Gilles Sadowski",
+      "bourdon"
+    ],
+    "techniques": [
+      "Melodiepijp",
+      "Lage bourdon · G2",
+      "Hoge bourdon · G3"
+    ],
+    "pitch": "pitched",
+    "keys": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81
+    ],
+    "onsetToleranceMs": 30
+  },
+  {
     "id": "balafon",
     "name": "Balafoon",
     "family": "Gestemd slagwerk",
@@ -494,6 +624,48 @@
     ],
     "pitch": "pitched",
     "onsetToleranceMs": 65
+  },
+  {
+    "id": "bell-tree",
+    "name": "Bellenboom",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een stok strijkt langs een reeks metalen bellen. De korte aanslagen overlappen terwijl de bellen uitklinken.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Bell%20Tree%20-%20Stroke.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "6a685d011b6f1524caeae404606f507aa8c1caf2024c79fdf3f3db648441e1e2"
+    },
+    "file": "bell-tree.sf3",
+    "bytes": 347450,
+    "sha256": "f087c9bfeede397c44260471b20b298e9e0318bb212570279ebc0addde083d37",
+    "program": 112,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 75,
+    "range": [
+      60,
+      64
+    ],
+    "aliases": [
+      "bell tree",
+      "bell-tree sweep"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    "oneShot": true,
+    "playbackKey": 60
   },
   {
     "id": "bongos",
@@ -1430,6 +1602,241 @@
     "onsetToleranceMs": 35
   },
   {
+    "id": "electric-guitar-fsbs-clean",
+    "name": "Elektrische gitaar · Fender FSBS clean",
+    "family": "Gitaar",
+    "category": "chordophone",
+    "excitation": "Een snaaraanslag brengt de stalen snaren in trilling. Het brugelement vangt de snaartrilling op en een versterker bewaart de heldere, schone klank.",
+    "source": {
+      "name": "FreePats · FSBS elektrisch clean",
+      "url": "https://github.com/freepats/electric-guitar-FSBS-clean/blob/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/EGuitarFSBS-clean%20bridge%2020260807.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-electric-guitar-FSBS-clean-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-clean/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/LICENSE.txt",
+      "revision": "192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91",
+      "patchSha256": "d1c5f7bdb688a4968aa8861b21dec9115f2ce37a8399b414222c4a732df0557b"
+    },
+    "file": "electric-guitar-fsbs-clean.sf3",
+    "bytes": 987248,
+    "sha256": "bf1d87fa58b1b378f433aeec75cd0747424be4008ca179c0ab4a47539ff2e7eb",
+    "program": 27,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 109,
+    "range": [
+      35,
+      86
+    ],
+    "defaultFor": 27,
+    "aliases": [
+      "clean electric guitar",
+      "schone elektrische gitaar",
+      "bridge pickup"
+    ],
+    "techniques": [
+      "Normale snaaraanslag · twee dynamieklagen"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "electric-guitar-fsbs-distortion-1",
+    "name": "Elektrische gitaar · Fender FSBS distortion 1",
+    "family": "Gitaar",
+    "category": "chordophone",
+    "excitation": "Het brugelement vangt de trillende stalen snaar op. De eerste versterker- en effectketen van FreePats vervormt de golfvorm en verandert de boventonen.",
+    "source": {
+      "name": "FreePats · FSBS elektrisch distortion 1",
+      "url": "https://github.com/freepats/electric-guitar-FSBS-dist1/blob/bbae17f0ad16f5edd7ec22178d181f3e3f6696fa/EGuitarFSBS-dist1%20bridge%2020220911.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-electric-guitar-FSBS-dist1-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-dist1/bbae17f0ad16f5edd7ec22178d181f3e3f6696fa/LICENSE.txt",
+      "revision": "bbae17f0ad16f5edd7ec22178d181f3e3f6696fa",
+      "patchSha256": "a3b2c45b6d80c5add4e6a9cd1895056e8bdf6adb820e908b974444dc676ab305"
+    },
+    "file": "electric-guitar-fsbs-distortion-1.sf3",
+    "bytes": 2056162,
+    "sha256": "3ffed7ec97693ebbae5ad3c9944317922ec9bd507fd46768daee6e65d4710857",
+    "program": 30,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 111,
+    "range": [
+      35,
+      86
+    ],
+    "aliases": [
+      "distorted electric guitar",
+      "distortion 1",
+      "rockgitaar"
+    ],
+    "techniques": [
+      "Normale snaaraanslag · twee dynamieklagen"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "electric-guitar-fsbs-distortion-2",
+    "name": "Elektrische gitaar · Fender FSBS distortion 2",
+    "family": "Gitaar",
+    "category": "chordophone",
+    "excitation": "De tweede versterker- en effectketen van FreePats verandert de elektrische golfvorm uit het brugelement. Zo blijven de andere vervorming en uitklank behouden.",
+    "source": {
+      "name": "FreePats · FSBS elektrisch distortion 2",
+      "url": "https://github.com/freepats/electric-guitar-FSBS-dist2/blob/21261b8bcb02d1cbf52dc02f1b1636df52d4a947/EGuitarFSBS-dist2%20bridge%2020220911.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-electric-guitar-FSBS-dist2-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-dist2/21261b8bcb02d1cbf52dc02f1b1636df52d4a947/LICENSE.txt",
+      "revision": "21261b8bcb02d1cbf52dc02f1b1636df52d4a947",
+      "patchSha256": "746b36690f1d4a0e8d4dcc3ab8c7880998b313fa46d060e12671d208e639c754"
+    },
+    "file": "electric-guitar-fsbs-distortion-2.sf3",
+    "bytes": 2427854,
+    "sha256": "96a415663aaef4288ad2798026e99bea490c7f7099734ff884a95e71beb66e34",
+    "program": 30,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 112,
+    "range": [
+      35,
+      86
+    ],
+    "defaultFor": 30,
+    "aliases": [
+      "distortion guitar",
+      "distortion 2",
+      "distortiongitaar"
+    ],
+    "techniques": [
+      "Normale snaaraanslag · twee dynamieklagen"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "electric-guitar-fsbs-jazz",
+    "name": "Elektrische gitaar · Fender FSBS jazz",
+    "family": "Gitaar",
+    "category": "chordophone",
+    "excitation": "De elektrisch versterkte snaartrilling komt uit het brugelement. De door FreePats vastgelegde jazzversterkerklank heeft een rondere aanzet en uitklank.",
+    "source": {
+      "name": "FreePats · FSBS elektrisch jazz",
+      "url": "https://github.com/freepats/electric-guitar-FSBS-jazz/blob/9a5430a220725ee26f272f62de1381de8da982ed/EGuitarFSBS-jazz%20bridge%2020260807.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/FreePats-electric-guitar-FSBS-jazz-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-jazz/9a5430a220725ee26f272f62de1381de8da982ed/LICENSE.txt",
+      "revision": "9a5430a220725ee26f272f62de1381de8da982ed",
+      "patchSha256": "c044148c0fbd89c6a9fb9efa4a83f94c4f026721f7910993d2684a056f092e2e"
+    },
+    "file": "electric-guitar-fsbs-jazz.sf3",
+    "bytes": 1077906,
+    "sha256": "64e97ba4779694bd7b559b7ee6913e4c1d1d8217e8bf493a65bae3f4e4e6f2c2",
+    "program": 26,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 110,
+    "range": [
+      35,
+      86
+    ],
+    "defaultFor": 26,
+    "aliases": [
+      "jazz electric guitar",
+      "jazzgitaar",
+      "elektrische jazzgitaar"
+    ],
+    "techniques": [
+      "Normale snaaraanslag · twee dynamieklagen"
+    ],
+    "pitch": "pitched"
+  },
+  {
+    "id": "finger-cymbals",
+    "name": "Vingerbekkens",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Twee kleine metalen bekkens raken elkaar. De toon klinkt lang uit wanneer de vingers de randen vrijlaten.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Finger%20Cymbals.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "438389800d64d86acd8ef7052f2b5b0c94540f9bc5e38609df68e6a67e2c7e10"
+    },
+    "file": "finger-cymbals.sf3",
+    "bytes": 79334,
+    "sha256": "e36f7de71b695e8f7db44b3a8b4739c690512463cc7186c4a015339a901e615e",
+    "program": 112,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 71,
+    "range": [
+      60,
+      60
+    ],
+    "aliases": [
+      "finger cymbals",
+      "zills",
+      "zils"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "flexatone",
+    "name": "Flexatone",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Twee balletjes slaan tegen een buigzame metalen plaat. Duimdruk versnelt of vertraagt de toonhoogtebeweging in de opname.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Flexatone.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "5b05d35566ba11aa0ef5b01937df99802529abae9ab7919d84e7a467203f5450"
+    },
+    "file": "flexatone.sf3",
+    "bytes": 547692,
+    "sha256": "fe1edb94e923175e6e45db06068536b3acbf7091f12f445734b25b8cace45d88",
+    "program": 112,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 78,
+    "range": [
+      60,
+      67
+    ],
+    "aliases": [
+      "flexaton",
+      "flexitone"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
     "id": "flute-c-vibrato",
     "name": "Dwarsfluit in C · vibrato",
     "family": "Houtblazers",
@@ -1850,6 +2257,46 @@
     "playbackKey": 60
   },
   {
+    "id": "guitar-banjo-sx",
+    "name": "Gitaarbanjo · SX zessnarig",
+    "family": "Tokkelinstrumenten",
+    "category": "chordophone",
+    "excitation": "Zes snaren brengen via de kam een gespannen banjovel in trilling. De tokkel geeft een korte, heldere aanslag en het vel versterkt de uitklank.",
+    "source": {
+      "name": "itsclipping · Ganjo",
+      "url": "https://github.com/sfzinstruments/ganjo/blob/ccff5cd5cd3b513873a48994c07724d9d3c39e1c/ganjo.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Itsclipping-Ganjo-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sfzinstruments/ganjo/ccff5cd5cd3b513873a48994c07724d9d3c39e1c/LICENSE.md",
+      "recording": "SX zessnarige gitaarbanjo",
+      "revision": "ccff5cd5cd3b513873a48994c07724d9d3c39e1c",
+      "patchSha256": "9717cacbd1f12c55233b5edc85d10fad02229b231b7bd3188c4e7bf5227f3214"
+    },
+    "file": "guitar-banjo-sx.sf3",
+    "bytes": 385002,
+    "sha256": "6be1f8eca820b6ecca8244d1cdd723f38e10225a0cfea72a2ed5a8f403714aa7",
+    "program": 105,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 114,
+    "range": [
+      38,
+      72
+    ],
+    "aliases": [
+      "guitar banjo",
+      "guitjo",
+      "ganjo",
+      "six-string banjo",
+      "banjogitaar"
+    ],
+    "techniques": [
+      "Losse getokkelde aanslagen"
+    ],
+    "pitch": "pitched"
+  },
+  {
     "id": "hand-chimes",
     "name": "Handchimes",
     "family": "Gestemd slagwerk",
@@ -1881,6 +2328,46 @@
     ],
     "pitch": "pitched",
     "oneShot": true
+  },
+  {
+    "id": "hand-claps",
+    "name": "Handgeklap",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Handpalmen raken elkaar met een korte, brede transiënt. De opgenomen aanslagen bevatten verschillende sterktes.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Claps.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "d06bed8168a4960d5482a0a14eafa6814c1cb695908ed7859ebea6aeb031cc67"
+    },
+    "file": "hand-claps.sf3",
+    "bytes": 47720,
+    "sha256": "42ca92250ff849f0ae0917a90ead4da94dc3a6b776657bc8194b0085ff8182f2",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 70,
+    "range": [
+      39,
+      40
+    ],
+    "aliases": [
+      "handclap",
+      "claps",
+      "hand claps"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      39,
+      40
+    ],
+    "oneShot": true,
+    "playbackKey": 39
   },
   {
     "id": "harmonica-chromatic",
@@ -2517,6 +3004,47 @@
     "onsetToleranceMs": 26
   },
   {
+    "id": "ocean-drum",
+    "name": "Oceaantrommel",
+    "family": "Velslagwerk",
+    "category": "membranophone",
+    "excitation": "Bij kantelen rollen korrels over het trommelvel en zwelt de golvende ruis aan.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Membranophones/Other%20Membranophones/Ocean%20Drum.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "cd85e4fb1e40adeaea8c1feec53985ef10fc8057549b1a3fc49c89313a3e03dd"
+    },
+    "file": "ocean-drum.sf3",
+    "bytes": 374066,
+    "sha256": "eb29ba114edf25df9d7ed5eb2c35b2dd0303a9c34a4e9cd2fed7597fa85b71c7",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 81,
+    "range": [
+      60,
+      62
+    ],
+    "aliases": [
+      "ocean drum",
+      "wave drum",
+      "zeetrommel"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
     "id": "piccolo-c-staccato",
     "name": "Piccolo in C · staccato",
     "family": "Houtblazers",
@@ -2729,6 +3257,50 @@
     "playbackKey": 63
   },
   {
+    "id": "ratchet",
+    "name": "Ratel",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een veer raakt na elkaar de tanden van een draaiend wiel. De snelheid van de beweging bepaalt het ritme van de klikken.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Ratchet.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "ac35695a52cc6733106d7c6f08151a74ac7d4fddc3b9a48fe0d8892c4fb450d0"
+    },
+    "file": "ratchet.sf3",
+    "bytes": 459562,
+    "sha256": "a5fd62656dd2e66532454bf523a9ae7b029fd358639dafec7227d322c2474620",
+    "program": 115,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 77,
+    "range": [
+      60,
+      65
+    ],
+    "aliases": [
+      "ratchet",
+      "rattle",
+      "raganella"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
     "id": "recorder-alto",
     "name": "Altblokfluit in F",
     "family": "Houtblazers",
@@ -2938,6 +3510,45 @@
     "onsetToleranceMs": 26
   },
   {
+    "id": "shaker-large",
+    "name": "Shaker · groot",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "De korrels bewegen over een grotere schaal. De beweging van de hand bepaalt de aanzet en de uitklank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Shaker%2C%20Large.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "a3a0c5be2a03e3881e0d72ff5f9ff72f1b0429fe06cbd6e28d52a0a794105a81"
+    },
+    "file": "shaker-large.sf3",
+    "bytes": 56924,
+    "sha256": "b744b3d3ecbb586bf4cb00835af08576bf8a9644c1d64eda6d68d7f7562f738d",
+    "program": 69,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 80,
+    "range": [
+      60,
+      62
+    ],
+    "aliases": [
+      "large shaker"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
     "id": "shaker-small",
     "name": "Shaker · klein",
     "family": "Hand- en orkestslagwerk",
@@ -2974,6 +3585,129 @@
       65,
       66,
       67
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "slapstick",
+    "name": "Zweepplank",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Twee houten latten slaan tegen elkaar en geven een korte zweepslag.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Slapstick.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "f4182cbb362dda7f1f66ad4bed8e6c0a6cc57215d0a6f955e9e07509b3d0958e"
+    },
+    "file": "slapstick.sf3",
+    "bytes": 18774,
+    "sha256": "423b1c1d69f5d4c73911433f18dbb2c3731b8502afa10785d61e8f6199cf7fdd",
+    "program": 115,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 72,
+    "range": [
+      60,
+      61
+    ],
+    "aliases": [
+      "slapstick",
+      "whip",
+      "Frusta"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "sleigh-bells",
+    "name": "Sleebellen",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Bij iedere schudbeweging bewegen de metalen kogeltjes langs de schellen. De inzet bestaat uit een reeks korte belslagen.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Sleigh%20Bells.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "36e8c48f96f06a2e6b8c5f8e08f916fe165779c7a31c1eb02af4f1d564c71a98"
+    },
+    "file": "sleigh-bells.sf3",
+    "bytes": 243560,
+    "sha256": "491244adfb537d6f07c0b441289663e5a3c0421cf14707ee7a2ad5910c651128",
+    "program": 112,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 73,
+    "range": [
+      60,
+      64
+    ],
+    "aliases": [
+      "sleigh bells",
+      "jingle bells",
+      "schellenkrans"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61,
+      62,
+      63,
+      64
+    ],
+    "oneShot": true,
+    "playbackKey": 60
+  },
+  {
+    "id": "slit-drum",
+    "name": "Spleettrommel",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een stok slaat op de lippen van een uitgeholde houten kast. De lengte van de lip bepaalt de toon van de aanslag.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Slit%20Drum.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "ca4731c7f8b90592201d9e55efb66de9534dea9e34bc740e629ee0f44853d976"
+    },
+    "file": "slit-drum.sf3",
+    "bytes": 96280,
+    "sha256": "dbcef5322be32c5f30fabd42b8930e2ce73879510b01a00676a11845f234a5ea",
+    "program": 116,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 79,
+    "range": [
+      60,
+      61
+    ],
+    "aliases": [
+      "slit drum",
+      "log drum",
+      "spleettrom"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      60,
+      61
     ],
     "oneShot": true,
     "playbackKey": 60
@@ -3737,6 +4471,10 @@
       84,
       85,
       86
+    ],
+    "unpitchedKeys": [
+      47,
+      48
     ]
   },
   {
@@ -3872,6 +4610,43 @@
     ],
     "pitch": "pitched",
     "oneShot": true
+  },
+  {
+    "id": "vibraslap",
+    "name": "Vibraslap",
+    "family": "Hand- en orkestslagwerk",
+    "category": "idiophone",
+    "excitation": "Een tik op de houten kogel zet een veer en metalen pennen in beweging. De klankkast versterkt de ratelende uitklank.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Vibraslap.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "3e72504b1ecff7e29dc75701db8f7c764950cceb81602528cfce9346322839ea"
+    },
+    "file": "vibraslap.sf3",
+    "bytes": 58908,
+    "sha256": "f3ade58bf3ade4bb36406448ebbf060cb465ae5043416151c7f18b81dcf1d422",
+    "program": 58,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 74,
+    "range": [
+      58,
+      58
+    ],
+    "aliases": [
+      "vibra-slap"
+    ],
+    "pitch": "unpitched",
+    "keys": [
+      58
+    ],
+    "oneShot": true,
+    "playbackKey": 58
   },
   {
     "id": "viola-pizzicato",
@@ -4016,6 +4791,42 @@
     ],
     "pitch": "pitched",
     "onsetToleranceMs": 90
+  },
+  {
+    "id": "wine-glasses",
+    "name": "Glasharp · wijnglazen",
+    "family": "Gestemd slagwerk",
+    "category": "idiophone",
+    "excitation": "Een vochtige vinger wrijft over de rand van een glas. De hoeveelheid water bepaalt de resonante toonhoogte.",
+    "source": {
+      "name": "Versilian Studios · VCSL 1.2.2",
+      "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Friction%20Idiophones/Wine%20Glasses%20-%20Fast.sfz",
+      "license": "CC0-1.0",
+      "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+      "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+      "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+      "patchSha256": "ecea2c621561e1cad54392a83126f85dc83b0b6a0e1708c9d3934b72b35d6d80"
+    },
+    "file": "wine-glasses.sf3",
+    "bytes": 257448,
+    "sha256": "12bdd7ad615c7340624dad260991f70cb3e98787109af7e3ca090c66a3397e11",
+    "program": 92,
+    "bankMSB": 112,
+    "bankLSB": 0,
+    "patchProgram": 82,
+    "range": [
+      74,
+      87
+    ],
+    "aliases": [
+      "glass harp",
+      "musical glasses",
+      "wine glasses",
+      "glazenharp"
+    ],
+    "pitch": "pitched",
+    "onsetToleranceMs": 26
   },
   {
     "id": "woodblock",

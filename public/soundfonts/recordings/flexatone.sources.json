@@ -1,0 +1,137 @@
+{
+  "id": "flexatone",
+  "name": "Flexatone",
+  "family": "Hand- en orkestslagwerk",
+  "category": "idiophone",
+  "excitation": "Twee balletjes slaan tegen een buigzame metalen plaat. Duimdruk versnelt of vertraagt de toonhoogtebeweging in de opname.",
+  "source": {
+    "name": "Versilian Studios · VCSL 1.2.2",
+    "url": "https://github.com/sgossner/VCSL/blob/b6e6ac82d22248edee98a0bde185eb9ef6d439ad/Idiophones/Struck%20Idiophones/Flexatone.sfz",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Versilian-VCSL-CC0.txt",
+    "licenseSha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "licenseUrl": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE",
+    "revision": "b6e6ac82d22248edee98a0bde185eb9ef6d439ad",
+    "patchSha256": "5b05d35566ba11aa0ef5b01937df99802529abae9ab7919d84e7a467203f5450"
+  },
+  "file": "flexatone.sf3",
+  "bytes": 547692,
+  "sha256": "fe1edb94e923175e6e45db06068536b3acbf7091f12f445734b25b8cace45d88",
+  "program": 112,
+  "bankMSB": 112,
+  "bankLSB": 0,
+  "patchProgram": 78,
+  "range": [
+    60,
+    67
+  ],
+  "pitch": "unpitched",
+  "keys": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+  ],
+  "playbackKey": 60,
+  "oneShot": true,
+  "aliases": [
+    "flexaton",
+    "flexitone"
+  ],
+  "sampleRate": 44100,
+  "samples": [
+    {
+      "root": 60,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 60,
+      "keyMax": 60,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone_extralong.wav",
+      "sha256": "76398b74b23a86eb750f60c257d3876531ac3daabaaf97090f6a32aa1ea50a33",
+      "attackTrimFrames": 2470,
+      "frames": 220500
+    },
+    {
+      "root": 61,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 61,
+      "keyMax": 61,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone_fast.wav",
+      "sha256": "e7ed4d1b90b1f1fb1b369ee9b497ed16ebab9eb43290e8e95d2c62ad8a2229db",
+      "attackTrimFrames": 0,
+      "frames": 190570
+    },
+    {
+      "root": 62,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 62,
+      "keyMax": 62,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone_long.wav",
+      "sha256": "bba6f7dbd16377a286d10ff55b19ce6be3244094b2f41e93804a64d019205c63",
+      "attackTrimFrames": 696,
+      "frames": 220410
+    },
+    {
+      "root": 63,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 63,
+      "keyMax": 63,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone_long2.wav",
+      "sha256": "e79a093bbbecced9b745f9e33029b66ab9fcbe2429abc56085364ec85987ced3",
+      "attackTrimFrames": 3983,
+      "frames": 220410
+    },
+    {
+      "root": 64,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 64,
+      "keyMax": 64,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone_slap1.wav",
+      "sha256": "77f07de7f2257ab08e586545d495e25ce715f13ba8584ba39f9ddc4a376d3c75",
+      "attackTrimFrames": 1195,
+      "frames": 43194
+    },
+    {
+      "root": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 65,
+      "keyMax": 65,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone_slap2.wav",
+      "sha256": "4c94251ab738f462af3c301922014ad6259907597c71c93255862698bf8169b0",
+      "attackTrimFrames": 1372,
+      "frames": 56239
+    },
+    {
+      "root": 66,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 66,
+      "keyMax": 66,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone1.wav",
+      "sha256": "043e96282afcb2079f7460cd49dbf78b200b584292d62fae4c6ae5eb898bdac6",
+      "attackTrimFrames": 1572,
+      "frames": 166045
+    },
+    {
+      "root": 67,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "keyMin": 67,
+      "keyMax": 67,
+      "sourcePath": "Idiophones/Struck Idiophones/Flexatone/flexatone2.wav",
+      "sha256": "eaafe38ba50df33dc0fadd9fd93127addd5a3f17868d62fc1a24ab06be57bca2",
+      "attackTrimFrames": 1544,
+      "frames": 155397
+    }
+  ],
+  "processing": "44.1 kHz mono Vorbis. Attack offsets, MIDI maps and recorded dynamics derive from the original SFZ. Closest velocity layer and first round robin only. Sustain loops preserve the source loop where available."
+}
