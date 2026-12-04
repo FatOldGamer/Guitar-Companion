@@ -53,7 +53,7 @@ function inheritedContext(score,part){
  * independent active part, then restore the unchanged container and siblings.
  * For a shared-score edit, independent siblings retain their original context.
  */
-export function finalizePartMaterialization(source,result,partId,renderedScore,{explicitIndependentOnly=false,authoredMetadata=false,preserveEquivalentContext=false}={}){
+export function finalizePartMaterialization(source,result,partId,renderedScore,{explicitIndependentOnly=false,authoredMetadata=false,preserveEquivalentContext=false,preserveSharedContext=false}={}){
   const original=source.parts.find(p=>p.id===partId),active=result.parts.find(p=>p.id===partId);
   if(!original||!active)throw Error('De bewerkte partij bestaat niet meer.');
   const independent=part=>explicitIndependentOnly?part?.independent===true:hasOwnPartContext(part);
@@ -71,7 +71,7 @@ export function finalizePartMaterialization(source,result,partId,renderedScore,{
     if(contextual.recognition===undefined)delete active.recognition;
     restoreContext(source,result);
     result.parts=source.parts.map(p=>p.id===partId?active:clone(p));
-  }else if(preserveEquivalentContext&&equivalentContext(source,result)){
+  }else if(preserveSharedContext||preserveEquivalentContext&&equivalentContext(source,result)){
     restoreContext(source,result);
     result.parts=source.parts.map(p=>p.id===partId?active:clone(p));
   }else{

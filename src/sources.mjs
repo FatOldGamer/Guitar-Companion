@@ -22,7 +22,7 @@ import {instrumentProgramFromName} from './instruments.mjs';
 import { validSourceRectangle } from './source-review.mjs';
 import { asciiPitchText } from './project-genre.mjs';
 import { applyKnownPdfLayout } from './pdf-layout-review.mjs';
-import { mayContainKnownPdfLayout } from './pdf-known-layouts.mjs';
+import { identityForPdfBytes, pdfLayoutPart } from './pdf-known-layouts.mjs';
 import { reviewedPaganiniScore } from './paganini-transcription.mjs';
 
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -1348,7 +1348,6 @@ async function parseRecognizedScan(output, { name, ext, pageSelection, sourceSha
       restorePrintedChords(score, output.pdfChords);
       retainPdfPositions(score, output.pdfMeasurePositions);
       score = joinRecognizedMeasures(score, output.pdfMeasureJoins, output.pdfFirstMeasureLabel);
-      if(!multiple)score = verifiedPdfTranscription(score, sourceSha256, pageSelection);
       applyPdfHeader(score, output.pdfHeader, sourcePages);
       reviewRecognizedPdfChords(score, output);
       applyKnownPdfLayout(score, sourceSha256, sourcePages, { checkMeasures:!multiple });
@@ -1356,28 +1355,32 @@ async function parseRecognizedScan(output, { name, ext, pageSelection, sourceSha
     return checkScore(score);
 }
 
-async function importKnownPdfScore(name, ext, bytes, pages, signal, onStatus) {
-  if(ext!=='pdf'||!mayContainKnownPdfLayout(bytes.byteLength))return {};
-  const knownHash=await fileHash(bytes);
-  const reviewed=await reviewedPaganiniScore(name,knownHash,pages);
+async function openPdfLibrary(name, bytes, pages, signal, onStatus) {
+  const identity=await identityForPdfBytes(bytes);
+  const part=pdfLayoutPart(identity?.layout,pages);
+  if(!part?.library)throw Error('Voor deze pagina’s is geen bibliotheektranscriptie beschikbaar. Kies Noten herkennen.');
+  onStatus?.('Opent de bibliotheektranscriptie…');
+  const sourceSha256=await fileHash(bytes);
+  const reviewed=await reviewedPaganiniScore(name,identity.sha,pages)??verifiedPdfTranscription({},identity.sha,pages);
   aborted(signal);
-  if(!reviewed)return {knownHash};
-  onStatus?.('Leest de viooltranscriptie van de PDF…');
-  const score=checkScore(reviewed);
+  if(!reviewed.recognition)throw Error('De bibliotheektranscriptie voor deze pagina’s is onvolledig. Kies Noten herkennen.');
+  const origin={filename:name,format:'PDF',sourceSha256};
+  const recognition={...reviewed.recognition,engine:'bibliotheektranscriptie',method:'library',pages,sourcePages:pages,sourceSha256,
+    ...(sourceSha256!==identity.sha&&!reviewed.recognition.referenceSourceSha256?{referenceSourceSha256:identity.sha}:{})};
+  const score=checkScore({...reviewed,origin,recognition});
   sourceDocuments.set(score,{name,bytes:bytes.slice()});
-  return {knownHash,score};
+  return score;
 }
 
-async function importScan(name, ext, bytes, { recognize, pages, signal, onStatus }) {
+async function importScan(name, ext, bytes, { recognize, pages, signal, onStatus, pdfMode }) {
   const pageSelection=recognitionPages(pages);
-  const {knownHash,score}=await importKnownPdfScore(name,ext,bytes,pageSelection,signal,onStatus);
-  if(score)return score;
+  if(ext==='pdf'&&pdfMode==='library')return openPdfLibrary(name,bytes,pageSelection,signal,onStatus);
   if (typeof recognize !== 'function') throw new Error('Voor deze PDF of afbeelding is lokale notenherkenning nodig.');
   onStatus?.('Herkent de noten lokaal…');
   const output=await recognize({ name, bytes, pages:pageSelection });
   aborted(signal);
   if(!output||output.canceled)return null;
-  const sourceSha256=knownHash??await fileHash(bytes),more=output.additionalScores??[];
+  const sourceSha256=await fileHash(bytes),more=output.additionalScores??[];
   if(!Array.isArray(more)||more.length>=MAX_PDF_PAGES)throw Error('De herkenner leverde een ongeldig aantal scoreonderdelen.');
   const document=ext==='pdf'?{name,bytes:bytes.slice()}:null;
   if(!more.length){

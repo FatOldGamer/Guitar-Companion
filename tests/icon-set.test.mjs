@@ -24,13 +24,13 @@ test('the renderer and genre CSS tokens are deterministic products of the editab
   execFileSync(process.execPath, ['scripts/generate-ui-icons.mjs', '--check'], { cwd:new URL('../', import.meta.url) });
 });
 
-test('all 2.274 icon/genre entries are bounded XML units drawn without fonts or fixed paint', () => {
+test('all 2.286 icon/genre entries are bounded XML units drawn without fonts or fixed paint', () => {
   assert.equal(ICON_GENRES.length, 6);
-  assert.equal(UI_ICON_NAMES.length, 379);
+  assert.equal(UI_ICON_NAMES.length, 381);
   assert.equal(Object.keys(data.ALIAS).length,62);
   assert.equal(Object.values(data.FIT).flatMap(Object.keys).length,56);
   const actualMin = UI_ICON_NAMES.map(iconMinSize);
-  assert.deepEqual([16,20,24].map(size=>actualMin.filter(value=>value===size).length),[182,92,105]);
+  assert.deepEqual([16,20,24].map(size=>actualMin.filter(value=>value===size).length),[184,92,105]);
   for (const genre of ICON_GENRES) {
     const set = iconSet(genre);
     assert.deepEqual(Object.keys(set), UI_ICON_NAMES);

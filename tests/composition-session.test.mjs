@@ -19,6 +19,23 @@ const music=notes=>notes.map(note=>({beat:note.beat,duration:note.duration,midi:
 const ids=arranged=>arranged.part.notes.map(note=>note.editId);
 const parseSaved=(result,practice={})=>parseProject(projectBytes(result.score,result.partId,result.settings,practice));
 
+test('clearing a shared measure retains only the active part’s local notation and tempo edits',()=>{
+  const score=fixture();
+  const options={targetKey:'D',tempo:96,tempoOverrides:[{measure:2,bpm:80}],measureOverrides:[{measure:1,text:'Break'}]};
+  const state=workspace(score,options);
+  const result=edit(score,'g',state.arranged,state.settings,{measureIndices:[1]},{type:'clear-measures'});
+  const edited=workspace(result.score,result.settings);
+  assert.equal(edited.arranged.part.notes.some(note=>note.beat>=4&&note.beat<8),false);
+  assert.equal(edited.arranged.part.chords.some(chord=>chord.beat>=4&&chord.beat<8),false);
+  assert.equal(edited.arranged.score.measures[1].text,'Break');
+  assert.equal(edited.arranged.score.key,'D');
+  assert.deepEqual(edited.arranged.score.tempoMap,state.arranged.score.tempoMap);
+  assert.deepEqual(result.score.parts[1],score.parts[1]);
+  assert.deepEqual(result.score.measures,score.measures);
+  assert.deepEqual(result.score.tempoMap,score.tempoMap);
+  assert.deepEqual(parseSaved(result).score,result.score);
+});
+
 test('root session materializes exactly the played source/generated notes once and never mutates the source',async()=>{
   const score=fixture(),before=structuredClone(score),state=workspace(score,{mode:'combined',targetKey:'D',tuning:'drop-d',capo:2,
     noteOverrides:[{id:'source:0',shift:1},{id:'accompaniment:4:0',shift:1}],expressionOverrides:[{id:'source:0',expression:{duration:.5,dynamic:'p'}},{id:'accompaniment:4:0',expression:{duration:.5,dynamic:'f'}}]});

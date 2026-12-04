@@ -115,7 +115,9 @@ export const SHORTCUTS = Object.freeze([
   selection(43, 'keyboard-paste', 'Control+V', 'Noten plakken', 'paste'),
   tool(44, 'duplicate-notes', 'Control+D'),
   tool(45, 'insert-measure', 'Control+B', { aliases: ['compose-add-measure'] }),
+  tool(45, 'insert-measure-before', 'Control+Shift+B', { aliases: ['compose-add-measure-before'] }),
   tool(46, 'delete-measures', 'Control+Delete', { aliases: ['compose-delete-measures'] }),
+  tool(46, 'clear-measure-content', 'Shift+Delete', { aliases: ['compose-clear-measure-content'] }),
   global(47, 'keyboard-play-pause', 'Space', 'Afspelen of pauzeren', 'play', {
     aliases: ['transport-play', 'practice-pause'],
     preserveActivation: true,

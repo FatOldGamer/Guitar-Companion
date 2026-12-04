@@ -34,16 +34,19 @@ test('all command catalogue entries have exactly one task in their work area',()
   assert.match([...commands.get('composition-tool:cards')][0],/^chords:kaarten-en-schema:/);
 });
 
-test('the independent design gives all 689 controls one primary destination',()=>{
+test('the 689 inventoried controls and new measure commands have one primary destination each',()=>{
   const workbars=WORKSPACE_AREAS.flatMap(area=>area.tasks.flatMap(task=>task.groups.flatMap(group=>group.items.map(item=>item.number))));
   const windows=NEUTRAL_CONTEXTS.flatMap(context=>context.items);
   const actual=[...workbars,...windows,...Object.keys(NEUTRAL_GLOBAL_ACTIONS)];
   const expected=Array.from({length:689},(_,index)=>'K'+String(index+1).padStart(3,'0'));
+  expected.push('K901','K902');
   assert.deepEqual(actual.sort(),expected);
   for(const number of expected)assert(neutralDestination(number),number);
   assert.deepEqual(neutralDestination('K558'),{area:'measures',task:'maat-toonsoort-en-tempo',group:'sleutel',action:'composition-tool:staff-clef'});
   assert.equal(neutralDestination('K254').context,'eigen-greep');
   assert.equal(neutralDestination('K470').action,'undo');
+  assert.equal(neutralDestination('K901').action,'composition-tool:insert-measure-before');
+  assert.equal(neutralDestination('K902').action,'composition-tool:clear-measure-content');
 });
 
 test('task disclosures default to open with a text label and named visual groups',()=>{

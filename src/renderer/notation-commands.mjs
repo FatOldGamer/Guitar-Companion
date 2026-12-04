@@ -163,10 +163,14 @@ export const notationCommands = [
     },
   },
   {
-    ids: ['compose-add-measure'],
-    run: ({ insertSelectedMeasure }) => {
-      insertSelectedMeasure();
+    ids: ['compose-add-measure', 'compose-add-measure-before'],
+    run: ({ insertSelectedMeasure }, name) => {
+      insertSelectedMeasure({ before: name === 'compose-add-measure-before' });
     },
+  },
+  {
+    ids: ['compose-clear-measure-content'],
+    run: ({ clearSelectedMeasureContent }) => clearSelectedMeasureContent(),
   },
   {
     prefixes: ['note-step:'],

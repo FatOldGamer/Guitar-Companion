@@ -154,7 +154,7 @@ function reviewDetails(model, source) {
   if (source.recognition?.reviewScope) warnings.unshift(source.recognition.reviewScope);
   if (!warnings.length && !model.confirmed.length) return '';
   const notes = warnings.length
-    ? `<details class="d5-source-details"><summary>Herkenningsdetails</summary>${warnings.map((line) => `<p>${escape(line)}</p>`).join('')}</details>`
+    ? `<details class="d5-source-details"><summary>${model.library ? 'Transcriptiedetails' : 'Herkenningsdetails'}</summary>${warnings.map((line) => `<p>${escape(line)}</p>`).join('')}</details>`
     : '';
   const checked = model.confirmed.length
     ? `<details class="d5-source-details"><summary>Bekeken ${model.confirmed.length}</summary><div class="d5-source-actions">${model.confirmed
@@ -185,12 +185,13 @@ function rightPanel(model, context) {
   const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
     <header class="ui-panel-head"><h2>${title}</h2>${model.recognized ? `<span>${model.openCount} open · ${model.laterCount} voor later</span>` : ''}</header>
+    ${model.library ? '<p class="d5-source-limit" data-source-library>Bekende uitgave · bibliotheektranscriptie</p>' : ''}
     ${model.stage === 1 ? action('part-import', 'Kies een bronbestand', 'open', 'primary btn btn-primary') : ''}
     ${model.stage === 4 ? action('station:write', 'Gebruik deze partij', 'check', 'primary btn btn-primary') : ''}
     ${model.measureMismatch ? `<p class="d5-source-limit" data-d5-source-measure-count>De PDF telt ${model.measureMismatch.printed} maten. De herkenning telt ${model.measureMismatch.recognized} maten.</p>` : ''}
     ${partOverview(sourcePartReviewCounts(context, model))}
-    ${model.issues.length ? `<p class="d5-source-limit">Gebaseerd op signalen uit de herkenning. Vergelijk ook toonhoogte en ritme met het origineel.</p><ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
-    ${model.recognized && !model.verified && !model.issues.length && model.confirmed.length < model.grid.length ? '<p>De herkenning gaf geen openstaande aanwijzingen per maat. Vergelijk de overige maten met het origineel.</p>' : ''}
+    ${model.issues.length ? `<p class="d5-source-limit">${model.library ? 'Deze lezingen van de bron vragen controle.' : 'Gebaseerd op signalen uit de herkenning. Vergelijk ook toonhoogte en ritme met het origineel.'}</p><ol class="d5-source-issues">${issueRows(model)}</ol>` : ''}
+    ${model.recognized && !model.library && !model.verified && !model.issues.length && model.confirmed.length < model.grid.length ? '<p>De herkenning gaf geen openstaande aanwijzingen per maat. Vergelijk de overige maten met het origineel.</p>' : ''}
     ${reviewActions(model)}${reviewDetails(model, source)}
     ${compare ? `<div class="d5-source-actions">${compare}</div>` : ''}
     ${model.filename ? `<details class="d5-source-details"><summary>Andere bron openen</summary>${sourceActions()}</details>` : sourceActions()}
@@ -211,22 +212,28 @@ function previewInput(context, model, identity, manualPositions) {
   };
 }
 
-function paintLater(root, context) {
+function paintReview(root, context) {
   if (!root) return;
   const { score, partId, review } = context;
   const grid = score.parts.find((part) => part.id === partId)?.measures ?? score.measures;
   const statuses = review ? sourceReviewStatuses(grid, review, sourceReviewKey(context)) : new Map();
-  for (const bar of root.querySelectorAll('[data-d5-source-later]')) {
-    if (statuses.get(Number(bar.dataset.measureIndex)) === 'later') continue;
-    delete bar.dataset.d5SourceLater;
-    bar.querySelector('.bar-index')?.removeAttribute('aria-description');
+  for (const bar of root.querySelectorAll('[data-d5-source-later],[data-d5-source-confirmed]')) {
+    const status = statuses.get(Number(bar.dataset.measureIndex));
+    if (status !== 'confirmed') delete bar.dataset.d5SourceConfirmed;
+    if (status !== 'later' && bar.hasAttribute('data-d5-source-later')) {
+      delete bar.dataset.d5SourceLater;
+      bar.querySelector('.bar-index')?.removeAttribute('aria-description');
+    }
   }
   for (const [index, status] of statuses) {
-    if (status !== 'later') continue;
     const bar = root.querySelector(`.music-bar[data-measure-index="${index}"]`);
     if (!bar) continue;
-    bar.dataset.d5SourceLater = '';
-    bar.querySelector('.bar-index')?.setAttribute('aria-description', 'Gemarkeerd voor later');
+    if (status === 'later') {
+      bar.dataset.d5SourceLater = '';
+      bar.querySelector('.bar-index')?.setAttribute('aria-description', 'Gemarkeerd voor later');
+    } else {
+      bar.dataset.d5SourceConfirmed = '';
+    }
   }
 }
 
@@ -291,7 +298,7 @@ export function createSourceWorkspace() {
       ))
         target.dataset.d5SourceSelected = '';
     },
-    paintLater,
+    paintReview,
     changeReview(index, status) {
       if (!active?.model.recognized || !Number.isInteger(index)) return undefined;
       return changeSourceReview(active.model.grid, active.review, active.model.reviewKey, index, status);

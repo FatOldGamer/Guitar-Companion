@@ -111,7 +111,7 @@ function measureProperties(services) {
       'Bewerken',
       (cursor ? action('entry-add', 'Noot invoegen', '', 'note-add') : '') +
         action('sheet-dialog:measures', 'Tekst en markeringen', '', 'edit') +
-        action('compose-add-measure', 'Maat toevoegen', '', 'plus') +
+        tools(['insert-measure-before', 'insert-measure', 'clear-measure-content', 'delete-measures'], draw) +
         action('c-search-all', 'Alle opdrachten', '', 'search'),
     )}`;
 }

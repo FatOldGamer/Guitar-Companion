@@ -1,5 +1,5 @@
 import {fileByteArray} from './file-bytes.mjs';
-import {layoutForPdfBytes} from './pdf-known-layouts.mjs';
+import {layoutForPdfBytes,pdfLayoutPart} from './pdf-known-layouts.mjs';
 import {MAX_PDF_BYTES,MAX_PDF_MB,MAX_PDF_PAGES} from './pdf-limits.mjs';
 
 const MAX_PIXELS=16_000_000,MAX_SIDE=8192;
@@ -129,7 +129,7 @@ function showPartChoices(container, layout){
 }
 
 /** Preview is opt-in and has no recognition side effects; Escape always returns null. */
-export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=readPdf,initialPages=''}={}){
+export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=readPdf,initialPages='',recognitionAvailable=true}={}){
   const modal=document.createElement('dialog');modal.className='modal scan-preview';modal.setAttribute('aria-labelledby','scan-preview-title');
   modal.innerHTML=`<form method="dialog">
     <header class="scan-preview-header"><div><h2 id="scan-preview-title">PDF bekijken</h2><p data-scan-filename data-file-name></p></div><button type="button" class="button text-button" data-scan-close aria-label="PDF-voorbeeld sluiten">×</button></header>
@@ -152,13 +152,13 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
         <details class="scan-metadata"><summary>Bestandsinfo</summary><dl><dt>Titel</dt><dd data-scan-title>Wordt gelezen…</dd><dt>Auteur</dt><dd data-scan-author>Wordt gelezen…</dd><dt>Pagina’s</dt><dd data-scan-count>…</dd></dl></details>
       </aside>
     </div>
-    <footer class="scan-preview-footer"><p role="status" data-scan-status>Voorbeeld voorbereiden…</p><div class="tool-actions"><button class="button" type="submit" value="cancel" formnovalidate>Annuleren</button><button class="button primary" type="submit" value="scan" disabled>Noten herkennen →</button></div></footer>
+    <footer class="scan-preview-footer"><p role="status" data-scan-status>Voorbeeld voorbereiden…</p><div class="tool-actions"><button class="button" type="submit" value="cancel" formnovalidate>Annuleren</button><button class="button primary" type="submit" value="library" hidden disabled>Bibliotheektranscriptie openen</button><button class="button primary" type="submit" value="scan" disabled>Noten herkennen →</button></div></footer>
   </form>`;
   document.body.append(modal);modal.showModal();
   const form=modal.querySelector('form'),status=modal.querySelector('[data-scan-status]'),canvas=modal.querySelector('canvas');
   const jump=modal.querySelector('[data-scan-page]'),previous=modal.querySelector('[data-scan-previous]'),next=modal.querySelector('[data-scan-next]');
   const {pages,notationOnly}=form.elements,tabHelp=modal.querySelector('#scan-tab-help');
-  const confirm=form.querySelector('[value="scan"]'),loading=modal.querySelector('[data-scan-loading]');
+  const confirm=form.querySelector('[value="scan"]'),library=form.querySelector('[value="library"]'),loading=modal.querySelector('[data-scan-loading]');
   const selectionStatus=modal.querySelector('[data-scan-selection]'),thumbnails=modal.querySelector('[data-scan-thumbnails]');
   const groupNav=modal.querySelector('[data-scan-thumbnails-nav]'),groupPrev=modal.querySelector('[data-scan-thumbnails-prev]'),groupNext=modal.querySelector('[data-scan-thumbnails-next]');
   const selectAll=modal.querySelector('[data-scan-select-all]'),selectNone=modal.querySelector('[data-scan-select-none]');
@@ -176,10 +176,18 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
   };
   let resolveResult;
   const result=new Promise(resolve=>{resolveResult=resolve;});
+  const showSubmission=()=>{
+    const stored=pdfLayoutPart(partLayout,[...selected])?.library===true&&!selectionError;
+    confirm.disabled=!recognitionAvailable||!ready||emptySelection||submitBusy;
+    confirm.classList.toggle('primary',!stored);
+    library.hidden=!stored;
+    library.disabled=!ready||!stored||submitBusy;
+    return stored;
+  };
   const showSelection=()=>{
     const count=selected.size;
     const estimate=scanDurationEstimate(count);
-    confirm.disabled=!ready||emptySelection||submitBusy;
+    const stored=showSubmission();
     notationOnly.disabled=count>MAX_TAB_PAGES||!count;
     const recommended=!notationOnly.disabled&&tabRecommendation(selected,pageLayouts);
     notationOnly.checked=!notationOnly.disabled&&(tabPreference??recommended);
@@ -187,7 +195,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
     tabHelp.textContent=count>MAX_TAB_PAGES?'Selecteer maximaal acht pagina’s om TAB apart te houden.':
       'Alleen herkenbare TAB onder een notenbalk wordt overgeslagen. In de originele PDF blijft de TAB staan.';
     const text=count===pdf.numPages?`Alle ${count} pagina’s geselecteerd`:count===0?'Kies minstens één pagina':`${count} van ${pdf.numPages} geselecteerd`;
-    selectionStatus.textContent=selectionError||(estimate?`${text}. ${estimate}`:text);
+    selectionStatus.textContent=selectionError||(stored?`${text}. Bekende uitgave met bibliotheektranscriptie.`:estimate?`${text}. ${estimate}`:text);
     for(const button of partChoices.querySelectorAll('[data-scan-part]')){
       const {pages:partPages}=partLayout.parts.find(part=>part.id===button.dataset.scanPart);
       button.setAttribute('aria-pressed',String(!selectionError&&partPages.length===count&&partPages.every(page=>selected.has(page))));
@@ -239,7 +247,7 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
     showSelection();void drawThumbnails(first,last,ticket);
   };
   const setNavigation=()=>{jump.value=pageIndex+1;previous.disabled=!pdf||pageIndex===0;next.disabled=!pdf||pageIndex>=pdf.numPages-1;};
-  const fail=error=>{if(closed)return;ready=false;confirm.disabled=true;canvas.hidden=true;loading.hidden=false;loading.textContent='Het PDF-voorbeeld kon niet worden getoond.';status.textContent=clean(error?.message)||'Deze PDF kan niet worden bekeken. Kies een ander bestand.';status.setAttribute('role','alert');};
+  const fail=error=>{if(closed)return;ready=false;confirm.disabled=true;library.disabled=true;canvas.hidden=true;loading.hidden=false;loading.textContent='Het PDF-voorbeeld kon niet worden getoond.';status.textContent=clean(error?.message)||'Deze PDF kan niet worden bekeken. Kies een ander bestand.';status.setAttribute('role','alert');};
   const previewUnavailable=()=>{
     canvas.hidden=true;loading.hidden=false;loading.textContent=`Voorbeeld van pagina ${pageIndex+1} niet beschikbaar.`;
     status.textContent='Je kunt de gekozen pagina’s laten herkennen.';
@@ -297,11 +305,15 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
     showSelection();
   });
   notationOnly.addEventListener('change',()=>{tabPreference=notationOnly.checked;showSelection();});
-  pages.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(ready)form.requestSubmit(confirm);}});
+  pages.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(ready)form.requestSubmit(library.hidden?confirm:library);}});
   modal.querySelector('[data-scan-close]').addEventListener('click',()=>modal.close('cancel'));
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(event.submitter?.value==='cancel'){modal.close('cancel');return;}
+    if(event.submitter?.value==='library'){
+      if(!library.disabled)modal.close('library');
+      return;
+    }
     if(!ready||confirm.disabled)return;
     try{
       if(emptySelection&&!pages.value.trim())throw Error('Kies minstens één pagina voor herkenning.');
@@ -327,7 +339,8 @@ export async function previewScan(file,{inspectPdf,cancelPdfLayout,pdfLoader=rea
     closed=true;++sequence;++thumbnailTicket;controller.abort();renderTask?.cancel();thumbnailTask?.cancel();void destroy(pdf);
     void Promise.resolve(cancelPdfLayout?.()).catch(()=>{});
     const confirmedRange=pages.value.trim()||(partLayout?`1-${partLayout.pageCount}`:'');
-    const answer=modal.returnValue==='scan'?{pages:confirmedRange,...(notationOnly.checked?{notationOnly:true}:{})}:null;
+    const answer=modal.returnValue==='library'?{pages:confirmedRange,pdfMode:'library'}:
+      modal.returnValue==='scan'?{pages:confirmedRange,...(notationOnly.checked?{notationOnly:true}:{})}:null;
     canvas.width=canvas.height=1;modal.remove();resolveResult(answer);
   },{once:true});
   void(async()=>{

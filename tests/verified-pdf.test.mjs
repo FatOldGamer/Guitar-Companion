@@ -181,7 +181,7 @@ test('Big Butter page selection accepts only the original page and leaves unknow
 });
 
 const sourcePdf='C:/Users/willi/Music/Gumbo Jazzband/A4/Big butter and egg man C.pdf';
-test('the normal PDF-import entry point corrects the exact file regardless of filename and preserves recognition fallback',{
+test('opening the library and running recognition are separate routes for a known PDF',{
   skip:!existsSync(sourcePdf),
 },async()=>{
   const bytes=new Uint8Array(readFileSync(sourcePdf));
@@ -191,8 +191,8 @@ test('the normal PDF-import entry point corrects the exact file regardless of fi
     calls.push(input.pages);
     return {name:'concept.musicxml',bytes:xml,recognition:{partial:true}};
   };
-  for(const [name,pages,wanted] of [['Big butter and egg man C.pdf',undefined,[]],['Andere naam.pdf','1',[1]]]){
-    const score=await importMusic({name,bytes},{pages,recognize});
+  for(const name of ['Big butter and egg man C.pdf','Andere naam.pdf']){
+    const score=await importMusic({name,bytes},{pages:'1',recognize,pdfMode:'library'});
     assert.equal(score.measures.length,36);
     assert.equal(score.parts[0].notes.length,133);
     assert.equal(score.parts[0].chords.length,28);
@@ -203,7 +203,8 @@ test('the normal PDF-import entry point corrects the exact file regardless of fi
     assert.equal(score.measures[31].finalBarline,undefined);
     assert.equal(score.measures[35].finalBarline,true);
     assert.deepEqual(score.parts[0].notes.slice(0,3).map(note=>[note.beat,note.duration,note.midi]),[[0,2,57],[2,2,52],[4,1,52]]);
-    assert.deepEqual(score.recognition.pages,wanted);
+    assert.deepEqual(score.recognition.pages,[1]);
+    assert.equal(score.recognition.method,'library');
     assert.equal(score.recognition.sourceSha256,bigButterFingerprint);
     assert.equal(score.recognition.partial,false);
     assert.equal(score.recognition.reviewRequired,false);
@@ -217,5 +218,5 @@ test('the normal PDF-import entry point corrects the exact file regardless of fi
   assert.equal(differentFile.title,'Onjuist concept');
   assert.equal(differentFile.measures.length,1);
   assert.equal(differentFile.recognition.reviewRequired,true);
-  assert.deepEqual(calls,[[],[1],[2],[]]);
+  assert.deepEqual(calls,[[2],[]]);
 });

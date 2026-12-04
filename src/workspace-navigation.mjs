@@ -44,6 +44,7 @@ const compositionGroups={
   cards:'cards',
   'insert-note':'note-edits','delete-notes':'note-edits','duplicate-notes':'note-edits',
   'insert-measure':'measure-edits','duplicate-measures':'measure-edits','delete-measures':'measure-edits',
+  'insert-measure-before':'measure-edits','clear-measure-content':'measure-edits',
   'select-notes':'selection','select-measures':'selection','select-all':'selection','clear-selection':'selection',
   'sharp-spelling':'spelling','flat-spelling':'spelling','cycle-spelling':'spelling',
   'interval-third':'melody','interval-fifth':'melody','mirror-pitches':'melody','reverse-pitches':'melody',

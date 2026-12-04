@@ -17,8 +17,10 @@ export const COMPOSITION_GROUPS=Object.freeze([
     action('cards','Geselecteerde passage als akkoordkaarten bewerken','chords','range','progression:cards',{quick:true}),
     action('insert-note','Een noot of rust invoegen','note-add','range','compose-insert-note',{quick:true}),
     action('insert-measure','Maat invoegen na de selectie','measure-add','range','compose-add-measure',{quick:true}),
+    action('insert-measure-before','Maat invoegen vóór de selectie','measure-insert-before','range','compose-add-measure-before'),
     action('duplicate-measures','Geselecteerde maten met hun muziek kopiëren','duplicate','range','compose-duplicate-measures'),
     action('delete-measures','Geselecteerde maten verwijderen','measure-delete','range','compose-delete-measures'),
+    action('clear-measure-content','Maatinhoud wissen','measure-clear','range','compose-clear-measure-content'),
     operation('delete-notes','Geselecteerde noten vervangen door rusten','rest',{type:'delete-notes'},{quick:true}),
     operation('duplicate-notes','Geselecteerde noten achter de passage kopiëren','duplicate',{type:'duplicate-notes'}),
     action('select-notes','Noten selecteren','select','none','selection-mode:auto'),
@@ -200,6 +202,7 @@ export function compositionToolAvailability(toolOrId,{notes=[],hasRange=false,se
   if(entry.id==='transpose-custom'&&unpitched)return disabled('Slagwerknoten zijn klanken, geen toonhoogten. Kies expliciet een slagwerkstem.');
   if(entry.requires==='notes'&&!notes.length)return disabled('Selecteer eerst één of meer noten.');
   if(entry.requires==='range'&&!hasRange)return disabled('Selecteer eerst een maat of passage.');
+  if(entry.id==='clear-measure-content'&&(!measureIndices.length||!measureKinds.has(selectionKind)))return disabled('Selecteer hele maten om de inhoud te wissen.');
   if(measureEdits.has(entry.id)&&selectionKind!==undefined&&!measureKinds.has(selectionKind))return disabled('Selecteer hele maten om ze te kopiëren of te verwijderen.');
   if(entry.id==='delete-measures'&&measures.length&&measureIndices.length>=measures.length)return disabled('Bewaar minstens één maat.');
   if(entry.id==='duplicate-measures'){

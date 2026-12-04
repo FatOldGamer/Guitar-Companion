@@ -6177,7 +6177,7 @@ function validNote(value2) {
   return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && finite(value2.duration, 1e-5, 5e3) && integer(value2.midi, 0, 127);
 }
 function validChord(value2) {
-  return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && text(value2.symbol);
+  return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && text(value2.symbol) && (value2.printedSourceChange === void 0 || typeof value2.printedSourceChange === "boolean");
 }
 function validTempoMark(value2) {
   return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && finite(value2.bpm, 15, 1e3) && (!Object.hasOwn(value2, "transition") || value2.transition === "step" || value2.transition === "linear") && (!Object.hasOwn(value2, "beforeBpm") || value2.transition === "linear" && finite(value2.beforeBpm, 15, 1e3));
@@ -15904,7 +15904,7 @@ function withoutAuthoredRhythmAccompaniment(notes, spans) {
     return result;
   });
 }
-function buildHarmony(chords, end, setup, settings, melody, candidates, choices, warnings, authored) {
+function buildHarmony(chords, end, setup, settings, melody2, candidates, choices, warnings, authored) {
   const entries = /* @__PURE__ */ new Map();
   const globalPreferences = effectiveChordPreferences(settings, {}, []), hasLocalRules = Boolean(settings.harmonyOverrides?.length);
   let previous = [], previousGlobal = [], reduced = 0, melodyOffset = 0;
@@ -15917,9 +15917,9 @@ function buildHarmony(chords, end, setup, settings, melody, candidates, choices,
       continue;
     }
     if (!parseChord(chord.symbol)) continue;
-    while (melodyOffset < melody.length && melody[melodyOffset].beat + melody[melodyOffset].duration <= chord.beat + EPS6) melodyOffset++;
+    while (melodyOffset < melody2.length && melody2[melodyOffset].beat + melody2[melodyOffset].duration <= chord.beat + EPS6) melodyOffset++;
     const active = [];
-    for (let i = melodyOffset; i < melody.length && melody[i].beat < stop - EPS6; i++) if (melody[i].beat + melody[i].duration > chord.beat + EPS6) active.push(melody[i]);
+    for (let i = melodyOffset; i < melody2.length && melody2[i].beat < stop - EPS6; i++) if (melody2[i].beat + melody2[i].duration > chord.beat + EPS6) active.push(melody2[i]);
     const fixed = active.filter((note) => note.string).map((note) => ({ str: note.string, midi: note.midi, fret: note.fret }));
     const constrained = [...new Map(fixed.map((position) => [position.str, position])).values()];
     const lowestPitch = active.reduce((pitch2, note) => Math.min(pitch2, note.midi), Infinity);
@@ -16734,6 +16734,7 @@ var labels = {
 labels["set-note-pitch"] = "Noot en snaarpositie wijzigen";
 labels["set-staff-clef"] = "Sleutel plaatsen";
 labels["paste-notes"] = "Noten plakken";
+labels["clear-measures"] = "Maatinhoud gewist";
 var COMPOSITION_OPERATION_TYPES = Object.freeze(Object.keys(labels));
 var TONAL_COMPOSITION_OPERATIONS = Object.freeze(["transpose", "diatonic", "enharmonic", "pitch-mirror", "reverse-pitches", "add-interval"]);
 
@@ -16750,8 +16751,10 @@ var COMPOSITION_GROUPS = Object.freeze([
     action("cards", "Geselecteerde passage als akkoordkaarten bewerken", "chords", "range", "progression:cards", { quick: true }),
     action("insert-note", "Een noot of rust invoegen", "note-add", "range", "compose-insert-note", { quick: true }),
     action("insert-measure", "Maat invoegen na de selectie", "measure-add", "range", "compose-add-measure", { quick: true }),
+    action("insert-measure-before", "Maat invoegen v\xF3\xF3r de selectie", "measure-insert-before", "range", "compose-add-measure-before"),
     action("duplicate-measures", "Geselecteerde maten met hun muziek kopi\xEBren", "duplicate", "range", "compose-duplicate-measures"),
     action("delete-measures", "Geselecteerde maten verwijderen", "measure-delete", "range", "compose-delete-measures"),
+    action("clear-measure-content", "Maatinhoud wissen", "measure-clear", "range", "compose-clear-measure-content"),
     operation("delete-notes", "Geselecteerde noten vervangen door rusten", "rest", { type: "delete-notes" }, { quick: true }),
     operation("duplicate-notes", "Geselecteerde noten achter de passage kopi\xEBren", "duplicate", { type: "duplicate-notes" }),
     action("select-notes", "Noten selecteren", "select", "none", "selection-mode:auto"),
@@ -26857,7 +26860,7 @@ var reviewedCopies = /* @__PURE__ */ new Map([
 ]);
 
 // src/pdf-known-layouts.mjs
-function printedPart({ id, name, label, firstPage, measureCounts, program, key: key2 }) {
+function printedPart({ id, name, label, firstPage, measureCounts, program, key: key2, library = false }) {
   const pages = Array.from({ length: measureCounts.length }, (_, index) => firstPage + index);
   return Object.freeze({
     id,
@@ -26868,7 +26871,8 @@ function printedPart({ id, name, label, firstPage, measureCounts, program, key: 
     measureCounts: Object.freeze(measureCounts),
     writtenMeasures: measureCounts.reduce((total, count2) => total + count2, 0),
     program,
-    key: key2
+    key: key2,
+    library
   });
 }
 var carnival = Object.freeze({
@@ -26888,7 +26892,8 @@ var carnival = Object.freeze({
       firstPage: 5,
       measureCounts: [51, 37, 31, 21, 30, 23, 28, 34, 34, 26, 25, 27],
       program: 40,
-      key: "A"
+      key: "A",
+      library: true
     }),
     printedPart({
       id: "piano-2",
@@ -26910,10 +26915,15 @@ var carnival = Object.freeze({
     })
   ])
 });
-var layouts = /* @__PURE__ */ new Map([
-  ["a37756b8880998f727a126d024ab42fc0bc9b68b0437f7fbc5834e24deb3bcce", carnival]
-]);
-var knownSizes = new Set([...layouts.values()].map(({ byteLength }) => byteLength));
+var melody = (title, measureCounts) => ({
+  title,
+  pageCount: measureCounts.length,
+  defaultPartId: "melody",
+  description: title,
+  parts: [printedPart({ id: "melody", name: "Melodie", label: "Melodie", firstPage: 1, measureCounts, library: true })]
+});
+var baby = melody("Baby Brown", [41, 40]);
+var bigButter = melody("Big Butter and Egg Man", [36]);
 
 // src/sources.mjs
 var MAX_BYTES = 20 * 1024 * 1024;

@@ -32,6 +32,8 @@
     "rock": "Thema: bliksemschicht. Massieve elektrische gitaar, powerchords, gedempte slagen, V → IV. Pen: zware lijn (×1,3), vierkante einden, scherpe hoeken, 12° gekanteld. Alleen kruisen; de mol staat alleen op flat en nt-flat."
   },
   "BASE": {
+    "measure-insert-before": "<path d=\"M11 5v14m9-14v14m-9-11h9m-9 4h9m-9 4h9M3 12h5m-2.5-2.5v5\"/>",
+    "measure-clear": "<path d=\"M3 5v14m18-14v14M3 7h18M3 17h18\"/><path d=\"M9 10.5h6v2H9z\" fill=\"currentColor\"/>",
     "score-file": "<path d=\"M5.5 2.5H13.5L18.5 7.5V21.5H5.5Z\"/><path d=\"M13.5 2.5V7.5H18.5\"/><ellipse cx=\"10.8\" cy=\"17.4\" rx=\"2.25\" ry=\"1.55\" transform=\"rotate(-22 10.8 17.4)\" fill=\"currentColor\"/><path d=\"M13.85 17.4L13.85 11.2\"/>",
     "project-folder": "<path d=\"M2.5 6.5v13h19V8.5H12L10 6.5Z\"/><path d=\"M7 13h10M7 16.5h6\"/>",
     "score-preview": "<path d=\"M5.5 2.5H13.5L18.5 7.5V21.5H5.5Z\"/><path d=\"M13.5 2.5V7.5H18.5\"/><path d=\"M8 15.2c2-3 6-3 8 0-2 3-6 3-8 0Z\"/><circle cx=\"12\" cy=\"15.2\" r=\"0.4\" fill=\"currentColor\"/>",

@@ -15,6 +15,7 @@ import {defaultNoteEntryPitch,percussionEntryDisplay} from './note-entry.mjs';
 import {scoreInWrittenPitch,writtenInterval} from './written-part.mjs';
 import {sheetSizeRatio} from './sheet-sizes.mjs';
 import {chordChangesOnlyEnabled,chordReminderScope,indexChordDisplay} from './chord-display.mjs';
+import {usesLibraryTranscription} from './pdf-known-layouts.mjs';
 import {defaultStaffClef,legacyMeasureClef,staffClefAnnotation,staffClefType,staffCount,staffMiddlePitch,showStaffClef,withStaffClefEdits} from './staff-clefs.mjs';
 
 const EPS = 1e-6;
@@ -78,6 +79,7 @@ export function scoreProvenance(score,settings={}) {
   const derived=score.compositionEdits?.kind==='derived-composition'||Boolean(score.noteCompositionEdits)||Boolean(score.structureCompositionEdits);
   const edited=derived||[settings.noteOverrides,settings.chordSymbolOverrides,settings.chordRootOverrides,
     settings.measureOverrides,settings.expressionOverrides,settings.voicingOverrides,settings.tempoOverrides].some(changes=>changes?.length);
+  if(usesLibraryTranscription(score))return {edited,label:edited?'Bibliotheektranscriptie · bewerkt':'Bibliotheektranscriptie'};
   const label=score.recognition?.sourceVerified
     ? edited?'Bron gecontroleerd · bewerking controleren':'Melodie gecontroleerd aan de bron'
     : score.recognition?.reviewRequired?'Herkenningsconcept':'';
@@ -994,7 +996,7 @@ export function formatChordLabel(symbol, style = 'standard') {
 export function chordChanges(chords) {
   const identities=new Map();
   let previous;
-  return chords.filter(({symbol})=>{
+  return chords.filter(({symbol,printedSourceChange})=>{
     if(!identities.has(symbol)){
       const chord=parseChord(symbol);
       const identity=chord
@@ -1005,7 +1007,7 @@ export function chordChanges(chords) {
     const identity=identities.get(symbol);
     const changed=identity!==previous;
     previous=identity;
-    return changed;
+    return changed || printedSourceChange === true;
   });
 }
 

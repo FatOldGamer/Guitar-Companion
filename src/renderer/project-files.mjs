@@ -39,13 +39,14 @@ async function chooseScan(services, file, initialPages = '') {
   const name = typeof file === 'string' ? file : file.name;
   const pdf = /\.pdf$/i.test(name);
   const info = await api?.info();
-  if (!info?.omr) throw new Error('Lokale notenherkenning is in deze uitvoering niet beschikbaar.');
   if (pdf && typeof file === 'object') {
     const result = await previewScan(file, {
-      inspectPdf: (data) => api.inspectPdf(data),
-      cancelPdfLayout: () => api.cancelPdfLayout?.(),
+      inspectPdf: api?.inspectPdf ? (data) => api.inspectPdf(data) : undefined,
+      cancelPdfLayout: () => api?.cancelPdfLayout?.(),
       initialPages,
+      recognitionAvailable: Boolean(info?.omr),
     });
+    if (result?.pdfMode === 'library') return result;
     return result
       ? {
           recognize: (data) => api.recognize(result.notationOnly ? { ...data, notationOnly: true } : data),
@@ -53,6 +54,7 @@ async function chooseScan(services, file, initialPages = '') {
         }
       : null;
   }
+  if (!info?.omr) throw new Error('Lokale notenherkenning is in deze uitvoering niet beschikbaar.');
   const decision = await dialog({
     title: 'Een partituur herkennen',
     body: `<p>${escape(name)} wordt lokaal gelezen. Controleer de herkende noten aan het origineel.</p>${pdf ? field('Pagina’s (leeg betekent allemaal)', 'pages', initialPages, 'text', 'placeholder="1-3, 5"') : ''}`,
@@ -138,10 +140,10 @@ async function openLocal(services, file, { previousPages = '', mode = services.s
           ? 'Muziek ingelezen. Kies je partij.'
           : 'Muziek ingelezen. Kies je partij of druk op Spelen.';
       },
-      isScan ? 'Noten herkennen…' : 'Muziek inladen…',
+      scan.pdfMode === 'library' ? 'Bibliotheektranscriptie openen…' : isScan ? 'Noten herkennen…' : 'Muziek inladen…',
       true,
       {
-        recognizing: isScan,
+        recognizing: isScan && scan.pdfMode !== 'library',
         importName: file.name,
         pageRange: /\.pdf$/i.test(file.name) ? scan.pages || 'Alle pagina’s' : undefined,
       },

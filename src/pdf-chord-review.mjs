@@ -34,26 +34,25 @@ function chordConflict(symbol, lanes) {
   return null;
 }
 
-function suppressedChange(mark, bar, grid, part, chords) {
-  const prior = mark.previousChange;
-  if (!prior || chords.has(attackKey(grid[prior.measureIndex].start))) return '';
-  const current = bar.start + mark.offset;
-  return part.chords.findLast((chord) => attackKey(chord.beat) < attackKey(current))?.symbol === mark.symbol
-    ? `Bij alleen akkoordwisselingen kan ${mark.symbol} wegvallen zolang ${prior.symbol} in maat ${grid[prior.measureIndex].label} ontbreekt.`
-    : '';
+function retainPrintedReturn(mark, bar, part, chords) {
+  const position = attackKey(bar.start + mark.offset);
+  const recognized = chords.get(position);
+  if (
+    mark.checkChange &&
+    recognized?.symbol === mark.symbol &&
+    part.chords.findLast((chord) => attackKey(chord.beat) < position)?.symbol === mark.symbol
+  ) {
+    recognized.printedSourceChange = true;
+  }
 }
 
-function reviewReasons(mark, bar, { grid, part, chords, attacks, numbered }) {
+function reviewReasons(mark, bar, { chords, attacks, numbered }) {
   const { offset, symbol } = mark;
   const position = attackKey(bar.start + offset);
   const conflict = chordConflict(symbol, attacks.get(position));
   const label = numbered ? `Gedrukte maat ${bar.label} heeft ${symbol}` : `De PDF vermeldt ${symbol}`;
   const reasons = [];
   if (mark.checkChange && !chords.has(position)) reasons.push(`${label}. Op deze tel ontbreekt een akkoord in de herkenning.`);
-  if (mark.checkChange && chords.get(position) === symbol) {
-    const hidden = suppressedChange(mark, bar, grid, part, chords);
-    if (hidden) reasons.push(`${label} en het akkoord is herkend. ${hidden}`);
-  }
   if (conflict) reasons.push(`${label}. Op deze plek klinkt in de herkenning ${conflict}. Vergelijk het akkoord en de maatindeling met de PDF.`);
   return reasons;
 }
@@ -69,13 +68,14 @@ export function reviewPrintedChordAttacks(score, part, marks, { numbered = false
     return;
   const grid = part.measures ?? score.measures;
   const attacks = notesAtAttacks(part.notes);
-  const chords = new Map(part.chords.map((chord) => [attackKey(chord.beat), chord.symbol]));
-  const context = { grid, part, attacks, chords, numbered };
+  const chords = new Map(part.chords.map((chord) => [attackKey(chord.beat), chord]));
+  const context = { attacks, chords, numbered };
   const reviewed = new Map();
   for (const mark of marks) {
     const { measureIndex, offset } = mark;
     const bar = grid[measureIndex];
     if (!bar || !Number.isFinite(offset) || offset < 0 || offset >= bar.length) continue;
+    retainPrintedReturn(mark, bar, part, chords);
     const additions = reviewReasons(mark, bar, context);
     if (additions.length) reviewed.set(measureIndex, new Set([...(reviewed.get(measureIndex) ?? []), ...additions]));
   }
@@ -103,13 +103,9 @@ function reviewKnownEdition(score) {
     );
     return true;
   }
-  let previousChange;
-  const marks = symbols.map((symbol, measureIndex) => {
-    const checkChange = symbol !== symbols[measureIndex - 1];
-    const row = { symbol, measureIndex, offset: 0, checkChange, previousChange };
-    if (checkChange) previousChange = { symbol, measureIndex };
-    return row;
-  });
+  const marks = symbols.map((symbol, measureIndex) => ({
+    symbol, measureIndex, offset: 0, checkChange: symbol !== symbols[measureIndex - 1],
+  }));
   reviewPrintedChordAttacks(score, part, marks, { numbered: true });
   return true;
 }

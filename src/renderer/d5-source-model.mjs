@@ -1,6 +1,7 @@
 import { sourcePageForMeasure, sourceReviewIssues } from '../source-review.mjs';
 import { sourceReviewMeasureKey, sourceReviewStatuses } from '../source-review-marks.mjs';
 import { MAX_PDF_PAGES } from '../pdf-limits.mjs';
+import { usesLibraryTranscription } from '../pdf-known-layouts.mjs';
 import { partDisplayNames } from '../workspace-shell.mjs';
 
 function documentKind(filename, mime) {
@@ -49,6 +50,7 @@ export function sourceWorkspaceSnapshot(context) {
   const issues = groupIssues(flagged, statuses, grid.length);
   const confirmed = [...statuses].flatMap(([index, status]) => (status === 'confirmed' ? [index] : []));
   const verified = recognition?.sourceVerified === true;
+  const library = usesLibraryTranscription(source);
   const printedCount = recognition?.printedMeasureCount;
   const measureMismatch =
     Number.isInteger(printedCount) && printedCount > 0 && printedCount !== grid.length
@@ -62,6 +64,7 @@ export function sourceWorkspaceSnapshot(context) {
     kind,
     recognized: Boolean(recognition),
     verified,
+    library,
     stage,
     selected,
     grid,
@@ -82,7 +85,7 @@ export function sourceWorkspaceSnapshot(context) {
       return [
         partName ?? part?.name ?? 'Partij',
         `Maat ${bar?.label ?? index + 1}`,
-        ...(system ? [`herkende regel ${system}`] : []),
+        ...(system ? [`${library ? 'regel' : 'herkende regel'} ${system}`] : []),
         ...(page ? [`bronpagina ${page}`] : []),
       ].join(' · ');
     },

@@ -170,9 +170,11 @@ export const WORKSPACE_AREAS=Object.freeze([
     task('maten','Maten','meter',[
       group('invoegen',"Invoegen",'A',[
         [368,'composition-tool:insert-measure'],
+        [901,'composition-tool:insert-measure-before'],
         [281,'composition-tool:duplicate-measures'],
       ]),
       group('verwijderen',"Verwijderen",'A',[
+        [902,'composition-tool:clear-measure-content'],
         [282,'composition-tool:delete-measures'],
       ]),
     ]),

@@ -10,6 +10,7 @@ import {editStaffClef} from './staff-clefs.mjs';
 import {keySignatureFifths,rockExplicitKey} from './score-tonality.mjs';
 import {stepNoteEntryPitch} from './note-entry.mjs';
 import {writtenKeyName} from './written-part.mjs';
+import {clearSpans,clearMeasureEvents} from './composition-clear.mjs';
 
 const EPS=1e-7,clone=value=>structuredClone(value);
 const natural={C:0,D:2,E:4,F:5,G:7,A:9,B:11},letters=Object.keys(natural);
@@ -18,17 +19,13 @@ const near=(left,right)=>Math.abs(left-right)<EPS;
 const finite=(value,min,max)=>Number.isFinite(value)&&value>=min&&value<=max;
 const lane=note=>`${note.staff??1}:${note.voice??'1'}`;
 const endOf=note=>note.beat+note.duration;
-function matchesClearLane(note,operation){
-  return (operation.staff===undefined||(note.staff??1)===operation.staff)&&
-    (operation.voice===undefined||String(note.voice??1)===String(operation.voice))&&
-    (operation.string===undefined||note.string===operation.string);
-}
 const ordered=rows=>[...rows].sort((a,b)=>a.note.beat-b.note.beat||a.note.midi-b.note.midi||a.order-b.order);
 const labels={transpose:'Transponeren',diatonic:'Diatonisch verplaatsen',enharmonic:'Enharmonisch herschrijven','pitch-mirror':'Melodie spiegelen','reverse-pitches':'Toonvolgorde omkeren',retrograde:'Passage achterstevoren',
   'set-duration':'Nootwaarde wijzigen','scale-duration':'Nootwaarden schalen',dot:'Punt toevoegen',undot:'Punt verwijderen',shift:'Noten verschuiven',quantize:'Ritme uitlijnen',split:'Noten splitsen',join:'Noten samenvoegen',tie:'Overbinden',untie:'Overbinding verwijderen',slur:'Fraseboog toevoegen',unslur:'Fraseboog verwijderen',beam:'Waardestrepen verbinden',unbeam:'Waardestrepen losmaken','reset-beams':'Waardestrepen automatisch',stem:'Stokrichting wijzigen',voice:'Stem wijzigen',tuplet:'Antimetrische figuur maken','remove-tuplet':'Antimetrische figuur opheffen','delete-notes':'Noten in rusten veranderen','clear-range':'Passage in rusten veranderen','insert-note':'Noot invoegen','duplicate-notes':'Noten kopiëren','add-interval':'Interval toevoegen'};
 labels['set-note-pitch']='Noot en snaarpositie wijzigen';
 labels['set-staff-clef']='Sleutel plaatsen';
 labels['paste-notes']='Noten plakken';
+labels['clear-measures']='Maatinhoud gewist';
 export const COMPOSITION_OPERATION_TYPES=Object.freeze(Object.keys(labels));
 export const TONAL_COMPOSITION_OPERATIONS=Object.freeze(['transpose','diatonic','enharmonic','pitch-mirror','reverse-pitches','add-interval']);
 
@@ -89,7 +86,9 @@ export function compositionOperationAvailability(score,partId,selection,operatio
     }
     const ctx=context(score,partId,selection,{copy:false,validate:false}),chosen=ordered(ctx.rows.filter(row=>row.selected));
     if(TONAL_COMPOSITION_OPERATIONS.includes(operation.type)&&(instrumentDefinition(ctx.part).percussion||chosen.some(row=>row.note.unpitched)))throw Error('Slagwerknoten zijn klanken, geen toonhoogten. Kies expliciet een slagwerkstem om de klank te wijzigen.');
-    if(['insert-note','clear-range','paste-notes'].includes(operation.type)){
+    if(operation.type==='clear-measures'){
+      if(!ctx.measureIndices.length)throw Error('Selecteer hele maten om de inhoud te wissen.');
+    }else if(['insert-note','clear-range','paste-notes'].includes(operation.type)){
       if(!ctx.measureIndices.length&&!chosen.length&&!Number.isFinite(operation.beat??operation.startBeat))throw Error('Selecteer een maat of een bestaande noot.');
     }else if(!chosen.length)throw Error('Selecteer eerst noten.');
     if(operation.type==='tie')tiePairs(ctx.rows);
@@ -311,7 +310,8 @@ export function applyCompositionOperation(score,partId,selection={},operation={}
   const originalRows=ctx.part.notes.map((note,index)=>({note,order:index,origins:[index]}));
   const protectedSlurs=new Set(slurPairs(originalRows).unmatched.flatMap(({row,mark})=>row.origins.map(index=>`${index}:${lane(row.note)}:${mark.number}:${mark.type}`)));
   const originalTies=tieIndex(originalRows),protectedTies=new Set(originalRows.flatMap((row,index)=>[...(row.note.tieStart&&!originalTies.after(row.note).length?[`${index}:tieStart`]:[]),...(row.note.tieEnd&&!originalTies.before(row.note).length?[`${index}:tieEnd`]:[])]));
-  let rows=ctx.rows,selected=()=>ordered(rows.filter(row=>row.selected));
+  let rows=ctx.rows,sourceChordToEdited=ctx.part.chords.map((_,index)=>[index]);
+  const selected=()=>ordered(rows.filter(row=>row.selected));
   const type=operation.type;
   if(['transpose','diatonic','pitch-mirror','enharmonic','set-note-pitch'].includes(type))expandTies(rows);
   const chosen=selected(),first=chosen[0]?.note.beat??ctx.grid[ctx.measureIndices[0]??0].start,last=chosen.length?Math.max(...chosen.map(row=>endOf(row.note))):first;
@@ -371,7 +371,12 @@ export function applyCompositionOperation(score,partId,selection={},operation={}
   else if(type==='clear-range'){
     const spans=operation.startBeat!==undefined||operation.endBeat!==undefined?[{start:operation.startBeat,end:operation.endBeat}]:ctx.measureIndices.length?ctx.measureIndices.map(index=>({start:ctx.grid[index].start,end:ctx.grid[index].start+ctx.grid[index].length})):[{start:first,end:last}];
     if(spans.some(span=>!finite(span.start,0,ctx.end)||!finite(span.end,0,ctx.end)||span.end<=span.start))throw Error('Kies een bestaande passage om in rusten te veranderen.');
-    for(const span of spans)rows=rows.flatMap(row=>{const n=row.note;if(endOf(n)<=span.start+EPS||n.beat>=span.end-EPS||!matchesClearLane(n,operation))return[row];const pieces=[];if(n.beat<span.start-EPS){const piece=create({...n,duration:span.start-n.beat},row.origins);delete piece.note.tieStart;sanitizeRhythm(piece.note);retainAttackExpression(piece.note,n,true);pieces.push(piece);}if(endOf(n)>span.end+EPS){const piece=create({...n,beat:span.end,duration:endOf(n)-span.end},row.origins);delete piece.note.tieEnd;sanitizeRhythm(piece.note);retainAttackExpression(piece.note,n,false);pieces.push(piece);}return pieces;});
+    rows=clearSpans(rows,spans,operation,{create,sanitizeRhythm,retainAttackExpression});
+  }else if(type==='clear-measures'){
+    const spans=ctx.measureIndices.map(index=>({start:ctx.grid[index].start,end:ctx.grid[index].start+ctx.grid[index].length}));
+    rows=clearSpans(rows,spans,{},{create,sanitizeRhythm,retainAttackExpression});
+    for(const row of rows)row.selected=false;
+    sourceChordToEdited=clearMeasureEvents(target,spans);
   }else if(type==='insert-note'){
     const beat=operation.beat??(ctx.measureIndices.length?ctx.grid[ctx.measureIndices[0]].start:last),note={beat,duration:operation.duration??1,midi:operation.midi??64,voice:String(operation.voice??'1'),staff:operation.staff??1};
     if(!Number.isInteger(note.midi)||!finite(note.midi,0,127)||!finite(note.duration,1/1024,5000)||!['1','2','3','4'].includes(note.voice)||!Number.isInteger(note.staff)||!finite(note.staff,1,8))throw Error('Kies een geldige toonhoogte, nootwaarde, stem en notenbalk.');
@@ -400,7 +405,7 @@ export function applyCompositionOperation(score,partId,selection={},operation={}
   const changed=JSON.stringify(next)!==JSON.stringify(score),noteIndices=rows.flatMap((row,index)=>row.selected?[index]:[]);
   const mapping={partId,sourceLength:ctx.end,editedLength:ctx.end,sourceMeasureToEdited:ctx.grid.map((_,index)=>index),editedMeasureToSource:ctx.grid.map((_,index)=>index),deletedMeasures:[],insertedMeasures:[],
     mapBeat:beat=>Number.isFinite(beat)?beat:null,mapMeasure:(index,{oneBased=false}={})=>Number.isInteger(index)&&index>=(oneBased?1:0)&&index<ctx.grid.length+(oneBased?1:0)?index:null,
-    parts:Object.fromEntries(score.parts.map(part=>[part.id,part.id===partId?{sourceNoteToEdited,sourceChordToEdited:ctx.part.chords.map((_,index)=>[index]),deletedNotes:sourceNoteToEdited.flatMap((rows,index)=>rows.length?[]:[index]),deletedChords:[],editedNoteDurations:target.notes.map(note=>note.duration)}:{sourceNoteToEdited:part.notes.map((_,index)=>[index]),sourceChordToEdited:part.chords.map((_,index)=>[index]),deletedNotes:[],deletedChords:[],editedNoteDurations:part.notes.map(note=>note.duration)}]))};
+    parts:Object.fromEntries(score.parts.map(part=>[part.id,part.id===partId?{sourceNoteToEdited,sourceChordToEdited,deletedNotes:sourceNoteToEdited.flatMap((rows,index)=>rows.length?[]:[index]),deletedChords:sourceChordToEdited.flatMap((rows,index)=>rows.length?[]:[index]),editedNoteDurations:target.notes.map(note=>note.duration)}:{sourceNoteToEdited:part.notes.map((_,index)=>[index]),sourceChordToEdited:part.chords.map((_,index)=>[index]),deletedNotes:[],deletedChords:[],editedNoteDurations:part.notes.map(note=>note.duration)}]))};
   return {score:next,partId,changed,label:labels[type],noteIndices,noteIds:noteIndices.map(index=>`source:${index}`),archivedNotes:ctx.part.notes.flatMap((note,index)=>sourceNoteToEdited[index].length===1&&JSON.stringify(note)===JSON.stringify(target.notes[sourceNoteToEdited[index][0]])?[]:[{sourceIndex:index,event:clone(note)}]),mapping};
 }
 

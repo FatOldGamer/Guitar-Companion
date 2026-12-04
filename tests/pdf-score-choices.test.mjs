@@ -41,6 +41,16 @@ test('an unreadable score fragment cannot hide another valid export or inherit i
   assert.match(issues[0], /^Deel 1:/);
 });
 
+test('unidentified PDF fragments are listed in page order with page information next to the choice', async () => {
+  const score=await importMusic(pdf,{recognize:async()=>({
+    ...output('Voice','C',[9]),additionalScores:[output('Voice','E',[5]),output('Voice','F',[])],
+  })});
+  const picker=scanPartChoices(getRecognizedScoreChoices(score),{playablePart:part=>part.notes.length});
+  assert.deepEqual(picker.choices.map(part=>part.sourceName),['Deel 2 · p. 5 · 1 maat','Deel 1 · p. 9 · 1 maat','Deel 3 · 1 maat']);
+  assert.deepEqual(picker.choices.map(part=>part.name),['Partij uit deel 2','Partij uit deel 1','Partij uit deel 3']);
+  assert.equal(picker.title,'Boek');
+});
+
 test('the verified single violin staff restores its instrument and keeps both fragments on the original timeline', () => {
   const measures = [0, 4].map(start => ({ start, length: 4, sourcePage: 5 }));
   const score = {

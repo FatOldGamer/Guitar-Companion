@@ -21,6 +21,26 @@ async function waitFor(c, expression, label, seconds = 30) {
   throw Error(`${label}. ${await c.read('document.querySelector("#notice,#busy-status")?.textContent??""')}`);
 }
 
+async function openLibraryEdition(c, dialog, input, title, range) {
+  dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [input] });
+  await c.click(c.actions('d5-project-menu'));
+  await c.click('dialog[open] [value=open-project]');
+  await waitFor(c, `!${c.get('.scan-preview [value=library]')}?.hidden && !${c.get('.scan-preview [value=library]')}?.disabled`,
+    'De bibliotheektranscriptie is beschikbaar', 90);
+  const field = c.get('.scan-preview [name=pages]');
+  if(range)assert.equal(await c.read(`${field}.value`),range);
+  await c.screenshot(`${title}-bibliotheekkeuze`);
+  await c.click('.scan-preview [value=library]');
+  const heading = c.get('.workspace-title h1');
+  const discardButton='dialog[open]:not(.scan-preview) button[value=open]';
+  const discard=c.get(discardButton);
+  const opened=`${heading}?.textContent?.toLowerCase().includes(${JSON.stringify(title.toLowerCase())}) && Boolean(${c.get('#sheet [data-entry-note-id]')})`;
+  await waitFor(c, `Boolean(${discard})||(${opened})`,'De bibliotheekkeuze is bevestigd',90);
+  if(await c.read(`Boolean(${discard})`))await c.click(discardButton);
+  await waitFor(c, opened,
+    'De bewerkbare bibliotheekpartij is geopend', 90);
+}
+
 async function runAuditPaganini({ app, win, dialog, output }) {
   const input = process.argv.find(item => item.startsWith('--paganini-pdf='))?.slice(15);
   const c = controls(win, output);
@@ -51,13 +71,15 @@ async function runAuditPaganini({ app, win, dialog, output }) {
     await c.click('.scan-preview [data-scan-part="violin"]');
     assert.equal(await c.read(`${field}.value`), '5-16');
     await c.screenshot('origineel-en-partijkeuze');
-    await c.click('.scan-preview [value=scan]');
+    assert.ok(await c.read(`!${c.get('.scan-preview [value=scan]')}.disabled`));
+    await c.click('.scan-preview [value=library]');
     const started = Date.now();
     await waitFor(c, `${c.get('#workspace')}?.dataset.station==='sources' && !${c.get('#busy-strip')} && Boolean(${c.get('#sheet [data-entry-note-id]')})`,
       'De viool opent direct bij de broncontrole', 90);
     await waitFor(c, `Boolean(${c.get('[data-d5-original-rendered]')}) && ${c.get('[data-d5-source-page]')}?.textContent.includes('Pagina ')`,
       'Originele bronpagina staat naast de transcriptie', 60);
     assert.ok(!await c.read('window.paganiniEvents.some(event=>event.phase==="recognize")'));
+    assert.match(await c.read(`${c.get('[data-source-library]')}.textContent`), /bibliotheektranscriptie/);
     await c.screenshot('viool-broncontrole');
     await c.click(c.actions('save-project'));
     await waitFor(c, `${c.get('#project-state')}?.textContent.trim()==='Opgeslagen'`, 'Het vioolproject is opgeslagen');
@@ -79,7 +101,7 @@ async function runAuditPaganini({ app, win, dialog, output }) {
       [[0,.5,76],[.5,1,78],[1.5,.5,76],[2,1,74],[3,.5,73]]);
     assert.ok(violin.notes.some(note => note.sourceOctaveUp));
     assert.ok(violin.notes.some(note => note.sourceGraces?.length > 1));
-    assert.equal(score.recognition.engine,'transcriptie van de druk');
+    assert.equal(score.recognition.method,'library');
     await c.click(c.actions('station:output'));
     await c.click('#tool-panel [data-action="export-dialog:pdf"]');
     await c.click('#output-dialog[open] [data-output-save]:not(:disabled)');
@@ -97,6 +119,24 @@ async function runAuditPaganini({ app, win, dialog, output }) {
     assert.equal(pdf?.subarray(0, 5).toString(), '%PDF-');
     assert.ok(pdf.subarray(-32).includes('%%EOF'), 'De PDF is volledig geschreven');
     assert.equal(sha(await fs.readFile(input)), sourceHash);
+    const babyPath=process.env.GC_D38_BABY_PDF;
+    if(babyPath){
+      await openLibraryEdition(c,dialog,babyPath,'Baby Brown');
+      await c.click(c.actions('station:sources'));
+      await waitFor(c,`Boolean(${c.get('[data-source-library]')})`,'Baby Brown toont zijn bibliotheekherkomst');
+      assert.match(await c.read(`${c.get('#tool-panel')}.textContent`),/bibliotheektranscriptie/);
+      report.babyBrownLibrary=true;
+    }
+    const copyPath=process.env.GC_D38_PAGANINI_COPY;
+    if(copyPath){
+      const copy=await fs.readFile(copyPath);
+      assert.notEqual(sha(copy),sourceHash);
+      assert.equal(sha(copy.subarray(0,3_355_616)),sourceHash);
+      await openLibraryEdition(c,dialog,copyPath,'Il carnevale di Venezia','5-16');
+      await waitFor(c,`Boolean(${c.get('[data-source-library]')})`,'De controlekopie toont de bibliotheekherkomst');
+      report.commentCopySha256=sha(copy);
+    }
+    assert.ok(!await c.read('window.paganiniEvents.some(event=>event.phase==="recognize")'));
     Object.assign(report, { status: 'passed', sourceHash, editionButtons, measures: measures.length, writtenMeasures: 367,
       sourcePageCounts: counts, notes: violin.notes.length, review: measures.filter(bar=>bar.reviewRequired).length,
       seconds: (Date.now() - started)/1000, pdfBytes: pdf.length, pdfSha256: sha(pdf) });

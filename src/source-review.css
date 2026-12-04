@@ -143,4 +143,9 @@
     .source-review-columns{grid-template-columns:1fr}
   }
 }
+@media screen {
+  #workspace[data-station="sources"] [data-d5-source-confirmed] .source-review-warning {
+    visibility: hidden;
+  }
+}
 @media print{}

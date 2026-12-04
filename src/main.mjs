@@ -2068,7 +2068,7 @@ function renderD5Stage(station){
   slot.hidden=!original;
   region.classList.toggle('d5-source-split',Boolean(original));
   updateChrome(slot,original);
-  $('#music-sheet').setAttribute('aria-label',desk?.recognized?'Herkende partij':'Partituur');
+  $('#music-sheet').setAttribute('aria-label',desk?.library?'Bibliotheektranscriptie':desk?.recognized?'Herkende partij':'Partituur');
   if(desk)void sourceDesk.mount(slot.querySelector('[data-d5-source-original]'),desk);
   return desk;
 }
@@ -2433,7 +2433,7 @@ function compositionPressed(entry,notes=selectedNotes()){
 }
 function compositionToolButton(entry,context){
   const available=compositionAvailability(entry,context),pressed=compositionPressed(entry,context.notes);
-  const allPartEdits=['insert-measure','duplicate-measures','delete-measures'];
+  const allPartEdits=['insert-measure','insert-measure-before','duplicate-measures','delete-measures'];
   const effect=allPartEdits.includes(entry.id)?` · Alle ${state.score.parts.length} ${state.score.parts.length===1?'partij':'partijen'}`:entry.id==='repeat-end'?' · Standaard twee speelronden':'';
   const description=entry.label+effect+(available.enabled?'':' · '+available.reason);
   return `<button type="button" class="button composition-tool-button" data-action="${entry.action}" data-composition-tool="${entry.id}" ${shortcutAttributes(entry.action,description,true)} aria-label="${escape(description)}" ${available.enabled?'':'disabled'} ${pressed===null?'':`aria-pressed="${Boolean(pressed)}"`}>${uiIcon(notationIconFor(entry.id,entry.icon))}<span>${escape(entry.label)}</span></button>`;
@@ -2550,7 +2550,7 @@ function runNoteOperation(operation){
   const originalMeasure=state.measure;
   const selection={noteIds:selectedNoteIds(),measureIndices:state.activeSelection?Array.from({length:state.activeSelection.last-state.activeSelection.first+1},(_,i)=>state.activeSelection.first+i):[]};
   const result=applyArrangedCompositionOperation(state.score,state.partId,state.edited,state.settings,selection,operation);
-  if(!result.changed){notify('De selectie heeft deze instelling al.');return;}
+  if(!result.changed){notify(operation.type==='clear-measures'?'De geselecteerde maten zijn al leeg.':'De selectie heeft deze instelling al.');return;}
   commitComposition(result.score,result.settings,state.practice,result.label,{preserveWorkspace:true});
   const ids=new Set(result.noteIds);
   const notes=state.edited.part.notes.filter(note=>ids.has(note.editId)||note.pitchEditIds?.some(id=>ids.has(id)));
@@ -2558,7 +2558,11 @@ function runNoteOperation(operation){
   else if(originalKind==='note')useSelection(null,{inspector:'measure'});
   else render();
   scrollToMeasure(Math.min(originalMeasure,state.edited.score.measures.length-1));
-  notify(result.label);
+  if(operation.type==='clear-measures')notify(result.label,false,{actions:[['undo','Ongedaan maken']]});
+  else notify(result.label);
+}
+function clearSelectedMeasureContent(){
+  if(compositionAvailability(getCompositionTool('clear-measure-content')).enabled)runNoteOperation({type:'clear-measures'});
 }
 async function runCompositionTool(id){
   const entry=getCompositionTool(id);if(!entry)return;
@@ -3057,11 +3061,15 @@ function parseAlternateEndings(raw){
   if(values.some(value=>!Number.isInteger(value)||value<1||value>16))throw new Error('Gebruik slotnummers van 1 tot en met 16, gescheiden door komma’s.');
   return [...new Set(values)].sort((a,b)=>a-b);
 }
-function insertSelectedMeasure(){
-  const {last}=selectionSummary();
-  if(last===null)return;
-  const basis=compositionBasis(),model=builderFromScore(basis,state.partId),index=last+1;
-  const material=composerMaterial(initializeComposer(insertBuilderBar(model,index),{fromWorkspace:true,basis}));
+function insertSelectedMeasure({before=false}={}){
+  if(!hasPart())return;
+  const {first,last}=selectionSummary();
+  if(before&&first===null)return;
+  const basis=compositionBasis(),model=builderFromScore(basis,state.partId);
+  const neighbor=before?first:(last??state.measure);
+  const index=before?neighbor:neighbor+1,meter=model.bars[neighbor].meter;
+  const bar={meter,chords:[{symbol:'N.C.',duration:[meter[0]*4,meter[1]],sourcePlaceholder:true}]};
+  const material=composerMaterial(initializeComposer(insertBuilderBar(model,index,bar),{fromWorkspace:true,basis}));
   commitComposition(material.score,material.settings,material.practice,'Maat aan alle partijen toevoegen',{partStates:material.partStates});
   useSelection({kind:'measure',first:index,last:index,anchor:index},{inspector:'measure',scroll:true});
 }
@@ -3776,8 +3784,8 @@ function render({fresh = false, keepPanel = false, restoreFocus = true} = {}) {
     if(!state.playing)revealChordSystem(paperView,d5ChordSystem());
     if(desk?.initialMeasure!==undefined)scrollToMeasure(desk.initialMeasure);
     sourceDesk.paintMeasure(desk?.selected);
-    if(state.settings.sourceReview||sheet.querySelector('[data-d5-source-later]'))
-      sourceDesk.paintLater(sheet,activeSourceReviewContext());
+    if(state.settings.sourceReview||sheet.querySelector('[data-d5-source-later],[data-d5-source-confirmed]'))
+      sourceDesk.paintReview(sheet,activeSourceReviewContext());
     syncPageNumber(paperView);
     if(playbackFrame)paintPlaybackFrame(playbackFrame,{force:true});
     syncD5NoteTools();
@@ -4954,7 +4962,7 @@ const commandRegistry = createCommandRegistry({
     }),
     ...bindCommandContext(notationCommands, {
       $, changeNotePitch, closeCompositionInput, commitComposition, compositionDialog,
-      deleteSelectedMeasures, editMeasureField, editSelectedMeter, insertSelectedMeasure, markMeasures,
+      clearSelectedMeasureContent, deleteSelectedMeasures, editMeasureField, editSelectedMeter, insertSelectedMeasure, markMeasures,
       noteChoices, noteEntry, notify, openManualNotes, openStaffClefEditor, resetSheetItem,
       runCompositionTool, runNoteOperation, selectScoreNotes, selectedNoteIds, selectedNotes,
       selectedSheetItem, setOptions, state, updateMeasureSpan, useSelection,

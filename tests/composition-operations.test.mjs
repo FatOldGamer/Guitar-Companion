@@ -15,6 +15,28 @@ const selection=(...noteIndices)=>({noteIndices});
 const pitches=result=>result.score.parts[0].notes.map(note=>note.midi);
 const notes=result=>result.score.parts[0].notes;
 
+test('clearing whole measures removes active notes, harmony and grace notes while keeping the grid and sibling parts',()=>{
+  const score=fixture();
+  score.measures[1].text='Break';
+  score.measures[1].repeatEnd=true;
+  const active=score.parts[0];
+  active.notes=[{beat:3,duration:6,midi:64},{beat:6,duration:1,midi:67}];
+  active.chords=[{beat:0,duration:4,symbol:'C'},{beat:4,duration:4,symbol:'F'},{beat:8,duration:4,symbol:'G'}];
+  active.graceNotes=[{beat:4,midi:65},{beat:8,midi:67}];
+  const before=structuredClone(score),result=apply(score,'g',{measureIndices:[1]},{type:'clear-measures'});
+  assert.deepEqual(score,before);
+  assert.deepEqual(result.score.measures,before.measures);
+  assert.deepEqual(result.score.tempoMap,before.tempoMap);
+  assert.deepEqual(result.score.parts[1],before.parts[1]);
+  assert.deepEqual(notes(result),[{beat:3,duration:1,midi:64},{beat:8,duration:1,midi:64}]);
+  assert.deepEqual(result.score.parts[0].chords,[active.chords[0],active.chords[2]]);
+  assert.deepEqual(result.score.parts[0].graceNotes,[active.graceNotes[1]]);
+  assert.deepEqual(result.mapping.parts.g.sourceChordToEdited,[[0],[],[1]]);
+  assert.deepEqual(result.mapping.parts.g.deletedChords,[1]);
+  assert.deepEqual(result.noteIds,[]);
+  assert.equal(available(score,'g',selection(0),{type:'clear-measures'}).enabled,false);
+});
+
 test('chromatic edits resolve real nonenumerable IDs, expand ties, retain other parts and leave inputs immutable',()=>{
   const score=fixture();Object.defineProperty(score.parts[0].notes[0],'editId',{value:'accompaniment:0:0'});
   const original=structuredClone(score),result=apply(score,'g',{noteIds:['accompaniment:0:0']},{type:'transpose',semitones:12});

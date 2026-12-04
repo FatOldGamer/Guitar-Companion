@@ -6,6 +6,10 @@ import { parseProject, projectBytes } from '../src/project.mjs';
 import { arrangeScore } from '../src/arrangement.mjs';
 import { sourceReviewIssues } from '../src/source-review.mjs';
 import { measureSegments } from '../src/notation.mjs';
+import { getSourceDocument, importMusic } from '../src/sources.mjs';
+import { identityForPdfBytes } from '../src/pdf-known-layouts.mjs';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 
 const pages=Array.from({ length: 12 }, (_, i) => i+5), name='Paganini.pdf';
 const lengths=[51,37,31,21,30,23,28,34,34,26,25,27];
@@ -25,6 +29,10 @@ test('all 367 printed violin bars use the inventoried page grid and continuous w
   }
   assert.deepEqual(score.measures.filter(bar=>bar.length>3+1e-6).map(bar=>[bar.label,bar.sourcePage,bar.reviewRequired]),
     [['207',11,true],['211',11,true]]);
+  const bar343=score.measures[342];
+  const notes343=score.parts[0].notes.filter(note=>note.beat>=bar343.start&&note.beat<bar343.start+bar343.length);
+  assert.deepEqual(notes343.slice(0,4).map(note=>note.midi),[82,85,83,88]);
+  assert.ok(notes343.some(note=>note.sourceOctaveUp&&note.midi===100));
   assert.equal(score.measures.length,367);
   assert.ok(sum(score.measures)>1000);
 });
@@ -59,4 +67,27 @@ test('a different edition or a piano selection continues through the normal reco
   assert.equal(single.measures.length,34);
   assert.equal(single.measures[0].start,0);
   assert.equal(single.measures[0].label,'222');
+});
+
+test('review text is in Dutch and describes the uncertain rest rather than establishing a source duration',()=>{
+  const alerts=edition.measures.filter(bar=>bar.reviewReason);
+  assert.equal(alerts.length,40);
+  for(const {reviewReason} of alerts)assert.doesNotMatch(reviewReason,/\b(?:the|keeps|printed|uncertain|verify|source|measure|pitch|rest|triplet|spacing|staff|check)\b/i);
+  for(const number of [207,211])assert.match(edition.measures[number-1].reviewReason,/lijkt.*Breitkopf/i);
+});
+
+test('a trailing comment keeps the same edition while preserving the attached input bytes',async t=>{
+  const source=path.join(process.env.USERPROFILE??'', 'Music/Bladmuziek/PMLP27296-Paganini_Carnevale_di_Venezia.pdf');
+  const original=await readFile(source).catch(error=>{if(error.code!=='ENOENT')throw error;return null;});
+  if(!original){t.skip('Originele Ricordi-pdf niet lokaal aanwezig.');return;}
+  const commented=Buffer.concat([original,Buffer.from('\n% D38 ongewijzigde pagina’s\n')]);
+  const appendedContent=Buffer.concat([commented,Buffer.from('42 0 obj\n<<>>\nendobj\n')]);
+  assert.equal((await identityForPdfBytes(commented))?.sha,edition.sha256);
+  assert.equal(await identityForPdfBytes(appendedContent),undefined);
+  const score=await importMusic({name:'Kopie.pdf',bytes:commented},{pdfMode:'library',pages:'5-16'});
+  assert.equal(score.measures.length,367);
+  assert.equal(score.recognition.method,'library');
+  assert.notEqual(score.origin.sourceSha256,edition.sha256);
+  assert.equal(score.recognition.referenceSourceSha256,edition.sha256);
+  assert.deepEqual(Buffer.from(getSourceDocument(score).bytes),commented);
 });

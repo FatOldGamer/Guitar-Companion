@@ -10,6 +10,7 @@ export interface Note extends DataRecord {
 export interface Chord extends DataRecord {
   beat: number;
   symbol: string;
+  printedSourceChange?: boolean;
 }
 
 export interface Measure extends DataRecord {
@@ -123,7 +124,12 @@ function validNote(value: unknown): value is Note {
 }
 
 function validChord(value: unknown): value is Chord {
-  return isDataRecord(value) && finite(value.beat, 0, maxBeat) && text(value.symbol);
+  return (
+    isDataRecord(value) &&
+    finite(value.beat, 0, maxBeat) &&
+    text(value.symbol) &&
+    (value.printedSourceChange === undefined || typeof value.printedSourceChange === 'boolean')
+  );
 }
 
 function validTempoMark(value: unknown): value is TempoMark {

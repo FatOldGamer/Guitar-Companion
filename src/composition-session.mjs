@@ -31,13 +31,15 @@ function arrangedEdit(source,partId,arranged,settings,selection,operation,practi
   const structuralBasis=operation.type==='duplicate-measures'?{...basis,parts:basis.parts.filter(p=>p.id===partId||!hasOwnPartContext(original)&&!hasOwnPartContext(source.parts.find(row=>row.id===p.id)))}:basis;
   const result=operation.type==='duplicate-measures'?duplicateCompositionMeasures(structuralBasis,partId,{first:selection.measureIndices[0],last:selection.measureIndices.at(-1)}):applyCompositionOperation(basis,partId,{noteIndices,measureIndices:selection.measureIndices||[]},operation);
   if(!result.changed)return {...result,settings,score:source};
-  finalizePartMaterialization(source,result.score,partId,arranged.score);
+  const clearSharedMeasures=operation.type==='clear-measures'&&!hasOwnPartContext(original);
+  finalizePartMaterialization(source,result.score,partId,arranged.score,{preserveSharedContext:clearSharedMeasures});
   const previous=source.noteCompositionEdits;
   const originals=[...(previous?.originalParts||[]),...(previous?.originalPart?[previous.originalPart]:[])];
   const firstOriginal=originals.find(part=>part.id===partId)||original;
   result.score.noteCompositionEdits={version:1,partId,originalPart:clone(firstOriginal),originalParts:clone(originals.filter(part=>part.id!==partId)),operations:[...(previous?.operations||[]),{type:operation.type,partId,parameters:clone(operation),notes:noteIndices.length,measures:[...(selection.measureIndices||[])]}].slice(-200)};
   const authored=result.score.parts.find(p=>p.id===partId);
   result.settings={...settings,mode:'original',targetKey:authored.key??result.score.key,tempo:authored.tempo??result.score.tempo,tuning:'source',noteOverrides:[],expressionOverrides:[],chordSymbolOverrides:[],chordRootOverrides:[],measureOverrides:[],harmonyOverrides:[],voicingOverrides:[],tempoOverrides:[],walkdownChoices:[]};
+  if(clearSharedMeasures)Object.assign(result.settings,{tempo:settings.tempo,measureOverrides:settings.measureOverrides,tempoOverrides:settings.tempoOverrides});
   if(operation.type==='duplicate-measures'){const remapped=remapArrangementState({settings:result.settings,practice},result.mapping).state;result.settings=remapped.settings;result.practice=remapped.practice;}
   return result;
 }

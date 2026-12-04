@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { reviewPrintedChordAttacks, reviewRecognizedPdfChords } from '../src/pdf-chord-review.mjs';
 import { sourceReviewIssues } from '../src/source-review.mjs';
+import { arrangeScore } from '../src/arrangement.mjs';
+import { chordChanges } from '../src/notation.mjs';
+import { parseProject, projectBytes } from '../src/project.mjs';
 import edition from '../src/transcriptions/amazing-grace-printed-chords.json' with { type: 'json' };
 
 function document(chords, measureCount = chords.length) {
@@ -10,7 +13,7 @@ function document(chords, measureCount = chords.length) {
   }));
   const notes = chords.flatMap((pitches, index) => pitches.map((midi) => ({ beat: index * 3, duration: 3, midi })));
   const part = { id: 'voice', name: 'Voice', notes, chords: [] };
-  return { measures, parts: [part], recognition: {}, warnings: [] };
+  return { title: 'Bronproef', tempo: 84, key: 'G', measures, parts: [part], recognition: {}, warnings: [] };
 }
 
 test('printed chord comparison respects shell voicings, monophony and differing transposition', () => {
@@ -62,18 +65,22 @@ test('automatic vector chord comparison requires verified location and unambiguo
   assert.deepEqual(sourceReviewIssues(score, 'voice').map(row => row.measure), [0]);
 });
 
-test('marks missing C and G and the visually suppressed G return on the aligned Amazing Grace part', () => {
+test('marks missing chords and prints the recognized G return on the aligned Amazing Grace part', () => {
   const pitches = { G: [55,59,62], D7: [62,66,72], C: [60,64,67] };
   const score = document(edition.symbols.map((symbol) => pitches[symbol]));
   score.recognition = { sourceSha256: edition.sha256, sourcePages: [1,2] };
   const part = score.parts[0];
-  part.chords = [1,3,4,6,7,10,12].map((number) => ({ beat: (number - 1) * 3, symbol: edition.symbols[number-1] }));
+  part.chords = [1,2,3,4,6,7,10,12].map((number) => ({ beat: (number - 1) * 3, symbol: edition.symbols[number-1] }));
   const previous = structuredClone(part.chords);
   reviewRecognizedPdfChords(score, {});
   const issues = sourceReviewIssues(score, part.id);
-  assert.deepEqual(issues.map((row) => row.measure + 1), [9,10,13]);
+  assert.deepEqual(issues.map((row) => row.measure + 1), [9,13]);
   assert.match(issues[0].reason, /maat 9 heeft C.*ontbreekt/i);
-  assert.match(issues[1].reason, /maat 10 heeft G.*akkoord is herkend.*C in maat 9 ontbreekt/i);
-  assert.match(issues[2].reason, /maat 13 heeft G.*ontbreekt/i);
-  assert.deepEqual(part.chords, previous);
+  assert.match(issues[1].reason, /maat 13 heeft G.*ontbreekt/i);
+  assert.deepEqual(part.chords.filter(chord=>chord.printedSourceChange).map(chord=>chord.beat), [27]);
+  assert.deepEqual(part.chords.map(({ beat, symbol }) => ({ beat, symbol })), previous);
+  const saved = parseProject(projectBytes(score, part.id, {}));
+  const printable = arrangeScore(saved.score, part.id, { targetKey: 'A' }).part.chords;
+  assert.deepEqual(chordChanges(printable).map(chord=>chord.beat), [0,6,9,15,18,27,33]);
+  assert.equal(printable.find(chord=>chord.beat===27)?.symbol, 'A');
 });
