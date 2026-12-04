@@ -50,7 +50,7 @@ import { CHORD_DURATIONS, validateChordBuilder, builderFromText, builderToText, 
 import {tempoLine} from './tempo-line.mjs';
 import {composerChordDegree,composerHeader,composerView,durationChoices,durationGlyph} from './composer-ui.mjs';
 
-import { builderFromScore, compositionToText, mergeCompositionText } from './composition-model.mjs';
+import { builderFromScore, compositionToText, mergeCompositionText, remapArrangementState } from './composition-model.mjs';
 import {changeMeter,repartitionBuilderBars,chordDuration} from './chord-builder-model.mjs';
 import {updateNoteExpressionOverrides,expressionMarkActive,expressionMarkValues,NOTE_DYNAMICS,NOTE_ARTICULATIONS,NOTE_TECHNIQUES,NOTE_FINGERINGS,NOTE_ORNAMENTS,NOTE_EXPRESSION_LABELS} from './note-expression.mjs';
 import {suggestVoicings,scaleNotes,modulationPivots,buildChordSymbol,CHORD_QUALITIES,SCALE_TYPES} from './harmony-explorer.mjs';
@@ -71,6 +71,8 @@ import {blankWorkspaceScore,partTabsMarkup,fileRibbonControls,ribbonTaskMarkup,p
 import {WORKSPACE_RIBBONS,workspaceTasks} from './neutral-navigation.mjs';
 import { createPartsWorkspace, storeActivePart, appendWorkspaceScore, attachWorkspaceSource, getWorkspacePartSource } from './parts-workspace.mjs';
 import {createNoteEntryController,entryCursorMatches} from './note-entry.mjs';
+import {createNoteInsertionMenu} from './renderer/note-insertion.mjs';
+import {withEditedMeasureRhythm} from './renderer/note-edit-rhythm.mjs';
 import {openProgressionWorkbench} from './progression-workbench.mjs';
 import { chordWorkflowMarkup } from './chord-workflow.mjs';
 import {materializeProgressionProposal} from './progression-model.mjs';
@@ -1156,6 +1158,31 @@ function openProgression(initialCategory,{whole=false,showGrips=false,step}={}){
   return workbench;
 }
 
+function noteEditContext(){return {part:state.edited?.part,score:state.edited?.score,settings:state.settings,revision:state.edited?.score,selectedNoteIds:selectedNoteIds()};}
+function planNoteEdit(selection,operation){
+  const result=applyArrangedCompositionOperation(state.score,state.partId,state.edited,state.settings,selection,operation,state.practice);
+  return withEditedMeasureRhythm(state.score,state.partId,state.edited,result,selection,operation);
+}
+function commitInsertedNote(result){
+  const partStates={...state.partStates};
+  for(const [id,mapping] of result.partMappings??[]){
+    if(id!==state.partId&&partStates[id])partStates[id]=remapArrangementState(partStates[id],mapping).state;
+  }
+  commitComposition(result.score,result.settings,result.practice??state.practice,result.label,{partStates,preserveWorkspace:true});
+  const ids=new Set(result.noteIds);
+  const notes=state.edited.part.notes.filter(note=>ids.has(note.editId)||(note.pitchEditIds??[]).some(id=>ids.has(id)));
+  if(notes.length)selectScoreNotes(notes,{scroll:true});
+}
+const noteInsertion=createNoteInsertionMenu(document,{
+  context:noteEditContext,plan:operation=>planNoteEdit({noteIds:[],measureIndices:[]},operation),commit:commitInsertedNote,pitchLabel,
+  onError:error=>notify(error.message,true),
+});
+function openNoteInsertion(target,event){
+  if(!target||state.busy||!hasPart()||state.sheetView==='ensemble'||activeD5Station()!=='write'||state.selectionMode==='measures')return false;
+  event.preventDefault();
+  try{noteInsertion.open(target,event);}catch(error){noteInsertion.close();notify(error.message,true);}
+  return true;
+}
 function paintNoteEntryCursor({focus=false}={}){
   const cursor=noteEntry.cursor;if(!cursor||!hasPart())return;
   const nodes=[...document.querySelectorAll('#sheet [data-entry-kind]')];let active;
@@ -1163,9 +1190,9 @@ function paintNoteEntryCursor({focus=false}={}){
   if(focus&&active&&!document.querySelector('dialog[open]')){active.focus({preventScroll:true});active.scrollIntoView({block:'nearest',inline:'nearest'});}
 }
 const noteEntry=createNoteEntryController({
-  getContext:()=>({part:state.edited?.part,score:state.edited?.score,settings:state.settings,selectedNoteIds:selectedNoteIds()}),
+  getContext:noteEditContext,
   apply:({selection,operation,label,group})=>{
-    const result=applyArrangedCompositionOperation(state.score,state.partId,state.edited,state.settings,selection,operation);
+    const result=planNoteEdit(selection,operation);
     if(result.changed)commitComposition(result.score,result.settings,state.practice,label||result.label,{coalesceKey:group,preserveWorkspace:true});
     state.noteSelection=[...(result.noteIds||[])];return result;
   },
@@ -2549,7 +2576,7 @@ function runNoteOperation(operation){
   const originalKind=state.activeSelection?.kind;
   const originalMeasure=state.measure;
   const selection={noteIds:selectedNoteIds(),measureIndices:state.activeSelection?Array.from({length:state.activeSelection.last-state.activeSelection.first+1},(_,i)=>state.activeSelection.first+i):[]};
-  const result=applyArrangedCompositionOperation(state.score,state.partId,state.edited,state.settings,selection,operation);
+  const result=planNoteEdit(selection,operation);
   if(!result.changed){notify(operation.type==='clear-measures'?'De geselecteerde maten zijn al leeg.':'De selectie heeft deze instelling al.');return;}
   commitComposition(result.score,result.settings,state.practice,result.label,{preserveWorkspace:true});
   const ids=new Set(result.noteIds);
@@ -2628,7 +2655,7 @@ async function compositionDialog(name){
       const rest=form.elements.rest,sync=()=>{form.elements.midi.disabled=form.elements.voice.disabled=rest.checked;};
       rest.addEventListener('change',sync);sync();
     }});if(choice?.result!=='apply')return;
-    const data=choice.fields,beat=bar.start+(Number(data.get('beat'))-1)/unit,duration=Number(data.get('duration'));runNoteOperation(data.get('rest')==='on'?{type:'clear-range',startBeat:beat,endBeat:beat+duration}:{type:'insert-note',beat,duration,midi:Number(data.get('midi')),voice:data.get('voice')});return;
+    const data=choice.fields,beat=bar.start+(Number(data.get('beat'))-1)/unit,duration=Number(data.get('duration'));runNoteOperation(data.get('rest')==='on'?{type:'clear-range',startBeat:beat,endBeat:beat+duration,explicitRest:true}:{type:'insert-note',beat,duration,midi:Number(data.get('midi')),voice:data.get('voice')});return;
   }
   if(name==='compose-key'){
     await changeMeasureKey(index);
@@ -4368,6 +4395,7 @@ document.addEventListener('click', event => {
   if(clef){event.preventDefault();selectStaffClef(clef);return;}
   const text=event.target.closest('#sheet [data-select-text],#sheet-dialog[data-sheet-window="measures"] #editor-preview [data-select-text]');
   if(text){selectScoreText([Number(text.dataset.selectText)]);if(text.closest('#editor-preview'))refreshSheetDialog();return;}
+  if(!event.shiftKey&&openNoteInsertion(event.target.closest('#sheet [data-note-insert-before]'),event))return;
   if(!event.shiftKey&&!dragCompleted&&hasPart()&&state.selectionMode!=='measures'&&event.target.closest('#sheet')&&noteEntry.selectFromTarget(event.target,event)){event.preventDefault();return;}
   if(state.selectionMode==='measures'&&pickedBar&&!target?.dataset.action){event.preventDefault();const index=Number(pickedBar.dataset.measureIndex),anchor=event.shiftKey?(state.activeSelection?.anchor??index):index;useSelection({kind:'measure',first:Math.min(anchor,index),last:Math.max(anchor,index),anchor},{inspector:state.ribbonTab==='compose'?'measure':'practice'});return;}
   if(target){
@@ -4705,18 +4733,15 @@ function deleteKeyboardSelection(event,measureDialog) {
 
 function restKeyboardSelection() {
   const cursor=noteEntry.cursor;
-  if(state.activeSelection?.kind==='note'){runNoteOperation({type:'delete-notes'});return;}
+  if(state.activeSelection?.kind==='note'){runNoteOperation({type:'delete-notes',explicitRest:true});return;}
   if(cursor){
     const bar=state.edited.score.measures[measureAt(cursor.beat)];
     const endBeat=Math.min(bar.start+bar.length,cursor.beat+cursor.duration);
-    const alreadyResting=!state.edited.part.notes.some(note=>(note.staff??1)===cursor.staff&&
-      (cursor.kind!=='tab'||note.string===cursor.string)&&note.beat<endBeat&&note.beat+note.duration>cursor.beat);
-    if(alreadyResting){notify('Rust op de gekozen tel.');return;}
-    runNoteOperation({type:'clear-range',startBeat:cursor.beat,endBeat,staff:cursor.staff,
+    runNoteOperation({type:'clear-range',startBeat:cursor.beat,endBeat,staff:cursor.staff,explicitRest:true,
       ...(cursor.kind==='tab'?{string:cursor.string}:{voice:cursor.voice})});
     return;
   }
-  if(state.activeSelection&&!['chord','text','clef'].includes(state.activeSelection.kind)) runNoteOperation({type:'clear-range'});
+  if(state.activeSelection&&!['chord','text','clef'].includes(state.activeSelection.kind)) runNoteOperation({type:'clear-range',explicitRest:true});
 }
 
 function useKeyboardClipboard(mode) {
@@ -4789,6 +4814,10 @@ async function executeWorkspaceKey(name,event,{measureDialog=false}={}) {
   if(measureDialog)refreshSheetDialog();
 }
 
+document.addEventListener('keydown',event=>{
+  if(!event.ctrlKey&&!event.altKey&&!event.metaKey&&['Enter',' '].includes(event.key)&&
+    openNoteInsertion(event.target.closest?.('#sheet [data-note-insert-before]'),event))event.stopImmediatePropagation();
+},true);
 bindWorkspaceKeyboard(document,{
   read:()=>({busy:Boolean(state.busy),builder:state.builder,scoreOpen:hasPart(),ensemble:state.sheetView==='ensemble',
     selection:state.activeSelection,cursor:noteEntry.cursor,playing:state.playing,ribbonTab:state.ribbonTab,

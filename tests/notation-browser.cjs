@@ -257,6 +257,64 @@ const probe = String.raw`(() => {
       bar.querySelector('.harmony').compareDocumentPosition(bar.querySelector('.engraving.tab'))&Node.DOCUMENT_POSITION_FOLLOWING)};
 })()`;
 
+const insertionProbe = String.raw`(() => {
+  const sheet = document.createElement('div');
+  sheet.id = 'sheet';
+  sheet.className = 'sheet-root';
+  sheet.style.cssText = 'position:fixed;inset:0;z-index:10;overflow:auto;background:white';
+  document.body.append(sheet);
+  const measures = [
+    {start:0,length:5,numerator:4,denominator:4,label:1,rhythmDraftParts:['g']},
+    {start:5,length:4,numerator:4,denominator:4,label:2,rhythmDraftParts:['g'],sourceRests:[{offset:2,duration:1}]},
+    {start:9,length:5,numerator:4,denominator:4,label:3},
+  ];
+  const notes = [[50,4,0],[52,4,2],[53,4,3],[55,3,0],[57,3,2],[52,4,2]]
+    .map(([midi,string,fret],beat)=>({beat,duration:1,midi,string,fret,editId:'insert:'+beat}));
+  const score = {title:'Tussennoten',key:'C',tempo:90,measures,parts:[
+    {id:'g',name:'Gitaar',instrument:'guitar',tuning:[40,45,50,55,59,64],notes,chords:[]},
+  ]};
+  const settings = {notation:'both',measuresPerLine:3};
+  window.renderSheet(sheet,score,{...settings,editable:true});
+  const staff = sheet.querySelector('.engraving.staff');
+  const gap = staff.querySelector('[data-note-insert-before="2"]'), caret = gap.nextElementSibling;
+  const tabGap = sheet.querySelector('.engraving.tab [data-note-insert-before="2"]');
+  const bounds = gap.getBoundingClientRect();
+  const left = staff.querySelector('[data-note-id="insert:1"]').getBoundingClientRect();
+  const right = staff.querySelector('[data-note-id="insert:2"]').getBoundingClientRect();
+  const targetAtCenter = document.elementFromPoint(bounds.x+bounds.width/2,bounds.y+bounds.height/2) === gap;
+  const beforeFocus = getComputedStyle(caret).opacity;
+  gap.focus();
+  const duringFocus = getComputedStyle(caret).opacity;
+  const marks = [...sheet.querySelectorAll('.music-bar')].map(bar=>({
+    kind:bar.dataset.measureRhythm, amount:bar.dataset.measureRhythmAmount, title:bar.title,
+    description:bar.querySelector('.bar-index').getAttribute('aria-description'),
+    border:getComputedStyle(bar,'::before').borderColor,
+  }));
+  const editPositions = [...sheet.querySelectorAll('.engraving svg')].map(svg=>svg.dataset.rhythmicPositions);
+  window.renderSheet(sheet,score,{...settings,editable:false});
+  const readOnly = {targets:sheet.querySelectorAll('[data-note-insert-gap],[data-measure-rhythm]').length,
+    positions:[...sheet.querySelectorAll('.engraving svg')].map(svg=>svg.dataset.rhythmicPositions)};
+  sheet.remove();
+  return {staff:gap.dataset.noteInsertKind,staffNo:gap.dataset.noteInsertStaff,tab:tabGap?.dataset.noteInsertKind,
+    clef:gap.dataset.noteInsertClef,role:gap.getAttribute('role'),targetAtCenter,
+    between:bounds.x>=left.right&&bounds.right<=right.x,beforeFocus,duringFocus,marks,readOnly,editPositions};
+})()`;
+
+function assertInsertionLayout(insertion) {
+  assert.deepEqual([insertion.staff,insertion.staffNo,insertion.tab,insertion.clef,insertion.role],['staff','1','tab','treble','button']);
+  assert.ok(insertion.between&&insertion.targetAtCenter,'De tussenruimte is klikbaar en vangt de notenkoppen niet af');
+  assert.deepEqual([insertion.beforeFocus,insertion.duringFocus],['0','1'],'De invoerlijn verschijnt bij toetsenbordfocus');
+  assert.deepEqual(insertion.marks.map(mark=>[mark.kind,mark.amount,mark.title,mark.description]),[
+    ['over','1','1 kwarttel te veel','1 kwarttel te veel'],
+    ['under','2','2 kwarttellen te weinig','2 kwarttellen te weinig'],
+    [undefined,undefined,'',null],
+  ]);
+  assert.equal(insertion.marks[0].border,insertion.marks[1].border,'Beide maatwaarschuwingen gebruiken dezelfde rode rol');
+  assert.match(insertion.marks[0].border,/^rgb\(167, 57, 71\)$/);
+  assert.equal(insertion.readOnly.targets,0,'Lees- en exportweergaven krijgen geen invoerhulpen of maatwaarschuwingen');
+  assert.deepEqual(insertion.readOnly.positions,insertion.editPositions,'Invoerhulpen veranderen de ritmische plaatsing niet');
+}
+
 function projectProbe(project, fitPages) {
   const args = JSON.stringify({ project, fitPages });
   return `(({ project, fitPages }) => {
@@ -375,16 +433,25 @@ async function pdfMeasureRows(pdf, labels, pageNumber=1) {
 app.whenReady().then(async () => {
   await build({stdin:{ contents:source,resolveDir:base },bundle:true,platform:'browser',outfile:path.join(output,'probe.js')});
   fs.copyFileSync(path.join(base,'src','studio.css'),path.join(output,'studio.css'));
+  fs.copyFileSync(path.join(base,'src','workspace040.css'),path.join(output,'workspace040.css'));
+  fs.copyFileSync(path.join(base,'src','styles','colour-roles.css'),path.join(output,'colour-roles.css'));
   const index = path.join(output,'index.html');
-  fs.writeFileSync(index,'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><div class="sheet-root"></div><script src="probe.js"></script>');
+  fs.writeFileSync(index,'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="workspace040.css"><link rel="stylesheet" href="colour-roles.css"><div class="sheet-root"></div><script src="probe.js"></script>');
   const win = new BrowserWindow({show:false,width:1200,height:900,webPreferences:{sandbox:true,contextIsolation:true,offscreen:true}});
   win.webContents.on('console-message',event=>{
     if (event.level === 'error') console.error(event.message);
   });
   await win.loadFile(index);
-  let result;
   try {
-    result = await win.webContents.executeJavaScript(probe);
+    const insertion = await win.webContents.executeJavaScript(insertionProbe);
+    fs.writeFileSync(path.join(output,'insertion-layout.json'),JSON.stringify(insertion,null,2));
+    assertInsertionLayout(insertion);
+    if(process.argv.includes('--check-insertion-layout')){
+      console.log(output);
+      app.exit(0);
+      return;
+    }
+    const result = await win.webContents.executeJavaScript(probe);
     fs.writeFileSync(path.join(output,'report.json'),JSON.stringify(result,null,2));
     assert.equal(result.result.measures,12);
     assert.ok(result.result.pages>1);

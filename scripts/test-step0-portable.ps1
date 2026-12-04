@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme')]
     [string[]] $Case,
     [string] $ColourPlan,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
@@ -156,6 +156,7 @@ $routes = @{
     'd37-debussy' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('audit-debussy-preview.json') }
     'paganini' = @{ arguments = @('--accept-audit-paganini'); reports = @('audit-paganini.json') }
     'd38-editor' = @{ arguments = @('--accept-audit-d38-editor'); reports = @('audit-d38-editor.json') }
+    'invoegritme' = @{ arguments = @('--accept-audit-note-insertion'); reports = @('audit-note-insertion.json') }
 }
 
 if ($ColourPlan) {
@@ -182,6 +183,7 @@ $versions = @{
     'Guitarist-Companion-0.6d.18-Portable.exe' = @('0.6d.18','0.6.0-d.18')
     'Guitarist-Companion-0.6d.19-Portable.exe' = @('0.6d.19','0.6.0-d.19')
     'Guitarist-Companion-0.6d.20-Portable.exe' = @('0.6d.20','0.6.0-d.20')
+    'Guitarist-Companion-0.6d.21-Portable.exe' = @('0.6d.21','0.6.0-d.21')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
@@ -194,7 +196,7 @@ if (!$Case) {
 }
 if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.style.arguments += '--d31-fixed-viewport' }
 if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.'d32-chords'.arguments += '--d36-locks' }
-if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
+if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'

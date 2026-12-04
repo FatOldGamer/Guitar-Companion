@@ -6167,11 +6167,19 @@ function validateMeasureGridShape(values) {
   if (!Array.isArray(values) || !values.length || values.length > maxMeasures) throw new Error(error2);
   let end = 0;
   for (const bar of values) {
-    if (!isDataRecord(bar) || !finite(bar.start, 0, maxBeat) || !finite(bar.length, 0.01, 256) || !integer(bar.numerator, 1, 64) || !integer(bar.denominator, 1, 128) || !meters.includes(bar.denominator) || Math.abs(bar.start - end) >= 1e-7) {
+    if (!isDataRecord(bar) || !finite(bar.start, 0, maxBeat) || !finite(bar.length, 0.01, 256) || !integer(bar.numerator, 1, 64) || !integer(bar.denominator, 1, 128) || !meters.includes(bar.denominator) || !validAuthoredRhythm(bar) || Math.abs(bar.start - end) >= 1e-7) {
       throw new Error(error2);
     }
     end = bar.start + bar.length;
   }
+}
+function validAuthoredRhythm(bar) {
+  if (bar.rhythmDraft !== void 0 && typeof bar.rhythmDraft !== "boolean") return false;
+  if (bar.rhythmDraftParts !== void 0 && !arrayOf(bar.rhythmDraftParts, text)) return false;
+  if (bar.rhythmRests === void 0) return true;
+  return Array.isArray(bar.rhythmRests) && bar.rhythmRests.every(
+    (rest) => isDataRecord(rest) && finite(rest.offset, 0, 256) && finite(rest.duration, 1e-7, 256) && (rest.partId === void 0 || text(rest.partId))
+  );
 }
 function validNote(value2) {
   return isDataRecord(value2) && finite(value2.beat, 0, maxBeat) && finite(value2.duration, 1e-5, 5e3) && integer(value2.midi, 0, 127);
@@ -16755,7 +16763,7 @@ var COMPOSITION_GROUPS = Object.freeze([
     action("duplicate-measures", "Geselecteerde maten met hun muziek kopi\xEBren", "duplicate", "range", "compose-duplicate-measures"),
     action("delete-measures", "Geselecteerde maten verwijderen", "measure-delete", "range", "compose-delete-measures"),
     action("clear-measure-content", "Maatinhoud wissen", "measure-clear", "range", "compose-clear-measure-content"),
-    operation("delete-notes", "Geselecteerde noten vervangen door rusten", "rest", { type: "delete-notes" }, { quick: true }),
+    operation("delete-notes", "Geselecteerde noten vervangen door rusten", "rest", { type: "delete-notes", explicitRest: true }, { quick: true }),
     operation("duplicate-notes", "Geselecteerde noten achter de passage kopi\xEBren", "duplicate", { type: "duplicate-notes" }),
     action("select-notes", "Noten selecteren", "select", "none", "selection-mode:auto"),
     action("select-measures", "Maten selecteren", "parts", "none", "selection-mode:measures"),

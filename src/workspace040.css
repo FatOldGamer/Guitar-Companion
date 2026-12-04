@@ -22,6 +22,28 @@
   #sheet [data-entry-kind] {cursor:crosshair;}
   #sheet [data-entry-kind]:focus-visible {outline:2px solid var(--ui-colour-focus);outline-offset:3px;}
   #sheet [data-entry-kind]:not([data-entry-note-id]):is([data-entry-selected],:focus-visible) {outline-style:dashed;}
+  #sheet [data-note-insert-before] {cursor:crosshair;}
+  #sheet .note-insert-caret {
+    opacity:0;
+    stroke:var(--ui-colour-focus);
+    stroke-width:2;
+    vector-effect:non-scaling-stroke;
+  }
+  #sheet [data-note-insert-gap]:is(:hover,:focus-within) .note-insert-caret,
+  #sheet [data-note-insert-before]:is([data-note-insert-selected],[aria-expanded=true]) + .note-insert-caret {opacity:1;}
+  #sheet .music-bar:is([data-measure-rhythm],[data-note-insert-shift])::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    border:2px solid var(--ui-colour-focus);
+    border-radius:inherit;
+    pointer-events:none;
+  }
+  #sheet .music-bar[data-note-insert-shift]::before {border-style:dashed;}
+  #sheet .music-bar[data-measure-rhythm]::before {border-color:var(--ui-colour-danger-border);}
+  #sheet [data-measure-rhythm] .bar-index {color:var(--ui-colour-danger);font-weight:700;}
+  #sheet [data-note-insert-moving] :is(path,text),
+  #sheet :is(path,text)[data-note-insert-moving] {fill:var(--ui-colour-focus);}
   @media(width <= 970px){.workspace-part-tabs{padding-left:var(--space-8);padding-right:var(--space-8);}}
 }
 @media print {

@@ -21,7 +21,7 @@ export const COMPOSITION_GROUPS=Object.freeze([
     action('duplicate-measures','Geselecteerde maten met hun muziek kopiëren','duplicate','range','compose-duplicate-measures'),
     action('delete-measures','Geselecteerde maten verwijderen','measure-delete','range','compose-delete-measures'),
     action('clear-measure-content','Maatinhoud wissen','measure-clear','range','compose-clear-measure-content'),
-    operation('delete-notes','Geselecteerde noten vervangen door rusten','rest',{type:'delete-notes'},{quick:true}),
+    operation('delete-notes','Geselecteerde noten vervangen door rusten','rest',{type:'delete-notes',explicitRest:true},{quick:true}),
     operation('duplicate-notes','Geselecteerde noten achter de passage kopiëren','duplicate',{type:'duplicate-notes'}),
     action('select-notes','Noten selecteren','select','none','selection-mode:auto'),
     action('select-measures','Maten selecteren','parts','none','selection-mode:measures'),

@@ -12,6 +12,7 @@ import { noteExpressionLabels } from './note-expression.mjs';
 import { scoreTempoPoints } from './tempo-model.mjs';
 import {instrumentDefinition} from './instruments.mjs';
 import {defaultNoteEntryPitch,percussionEntryDisplay} from './note-entry.mjs';
+import {measureRhythmStatus} from './measure-rhythm.mjs';
 import {scoreInWrittenPitch,writtenInterval} from './written-part.mjs';
 import {sheetSizeRatio} from './sheet-sizes.mjs';
 import {chordChangesOnlyEnabled,chordReminderScope,indexChordDisplay} from './chord-display.mjs';
@@ -694,6 +695,40 @@ function markEntrySlots(svg,current,measure,width,height,entryContext,plan){
 }
 const nearBeat=(a,b)=>Math.abs(a-b)<EPS;
 
+function gapEdges(symbol){
+  const {glyphWidth,notePx,modLeftPx,modRightPx,leftDisplacedHeadPx,rightDisplacedHeadPx}=symbol.getMetrics();
+  const x=symbol.getAbsoluteX();
+  return {
+    left:x-Math.max(0,modLeftPx)-leftDisplacedHeadPx,
+    right:x+Math.max(glyphWidth,notePx)+Math.max(0,modRightPx)+rightDisplacedHeadPx,
+  };
+}
+
+function markInsertionGaps(svg,{stave,list,tab,lane},measure){
+  const kind=tab?'tab':'staff',lastLine=tab?lane.stringCount-1:4,space=stave.getSpacingBetweenLines();
+  const y=stave.getYForLine(0)-space*.65,bottom=stave.getYForLine(lastLine)+space*.65;
+  for(const [index,entry]of list.entries()){
+    const previous=list[index-1],onset=entry.notes.find(note=>nearBeat(note.beat,entry.beat));
+    if(!onset||!previous?.notes.length)continue;
+    const left=gapEdges(previous.symbol).right,right=gapEdges(entry.symbol).left;
+    const padding=2,hitWidth=Math.min(18,right-left-padding*2);
+    if(hitWidth<3)continue;
+    const x=(left+right)/2,tel=Number((1+(entry.beat-measure.start)*measure.denominator/4).toFixed(7));
+    const label=`Noot invoegen vóór tel ${tel}`;
+    const group=svgNode('g',{'data-note-insert-gap':'','data-screen-only':'true'});
+    group.append(
+      svgNode('rect',{
+        x:x-hitWidth/2,y,width:hitWidth,height:bottom-y,fill:'transparent',stroke:'none','pointer-events':'all',
+        role:'button',tabindex:'0','aria-label':label,'aria-expanded':'false',
+        'data-note-insert-before':entry.beat,'data-note-insert-staff':lane.staffNumber??1,
+        'data-note-insert-voice':onset.voice??'1','data-note-insert-kind':kind,'data-note-insert-clef':entry.clef,
+      }),
+      svgNode('line',{x1:x,x2:x,y1:y,y2:bottom,class:'note-insert-caret','aria-hidden':'true','pointer-events':'none'}),
+    );
+    svg.append(group);
+  }
+}
+
 function markEditableNotes(svg, list, tablature, editable) {
   for (const { notes, symbol,beat,end,clef } of list) {
     if (!notes.some(note => note.editId)) continue;
@@ -794,7 +829,10 @@ function engraveMeasureVoices(voices, measure, width, plan, opts) {
     for (const note of svg.querySelectorAll('.vf-stavenote')) note.dataset.size = 'noteSize';
     for (const digit of svg.querySelectorAll('.vf-tabnote > text')) digit.dataset.size = 'tabNumberSize';
     markEditableNotes(svg,list,current.tab,editable);
-    if(editable===true)markEntrySlots(svg,current,measure,logicalWidth,current.height,opts.entryContext,lane);
+    if(editable===true){
+      markEntrySlots(svg,current,measure,logicalWidth,current.height,opts.entryContext,lane);
+      markInsertionGaps(svg,current,measure);
+    }
   }
 }
 
@@ -1389,7 +1427,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const chordsWithDiagrams = showChordLegend ? chordEvents : [...new Set([
     ...chordsToPrint,...(reminderScope.page ? chordBuckets.flatMap(({reminder})=>reminder ? [reminder.source] : []) : []),
   ])];
-  const noteBuckets=chordOnly?null:indexNotesByMeasure(part.notes||[],score.measures);
+  const noteBuckets=chordOnly&&settings.editable!==true?null:indexNotesByMeasure(part.notes||[],score.measures);
   const grips = showInlineGrips || showChordLegend ? observedChordGrips(part,chordEvents) : new Map();
   if ((showInlineGrips || showChordLegend) && settings.chordGripDisplay) suggestedChordGrips(part,chordsWithDiagrams,grips,settings);
   const fingerWarnings=(showInlineGrips || showChordLegend)?applyManualGripFingers(part,chordsWithDiagrams,grips,settings):[];
@@ -1427,6 +1465,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     const rockKey=instrument.percussion?'':rockExplicitKey(activeKey,genre);
     const base={segments,approximate,chords:reminderScope.measure?openingChords:chords,marks,time,signature,cancelSignature,rockKey,clef:instrument.clef,percussion:instrument.percussion,stringCount:instrument.stringCount,beams:planBeams(segments,measure)};
     const plan=chordOnly?base:engravingPlan(base,staffFrames[index],noteBuckets[index],measure);
+    if(settings.editable===true)plan.rhythmStatus=measureRhythmStatus(measure,noteBuckets[index],part.id);
     const labelWidth = Math.max(chordOnly ? 67 * textScale : 92 * noteScale,spacingWidth(marks));
     const widthFor = (width,harmony) => Math.ceil(Math.max(labelWidth,spacingWidth(harmony),width * engravingScale));
     let widths = [0,0];
@@ -1621,6 +1660,14 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
         if(settings.editable===true){marker.type='button';marker.dataset.selectMeasure=measureIndex;}
         else{marker.dataset.renderMeasure=measureIndex;marker.style.pointerEvents='none';}
         marker.setAttribute('aria-label', `Maat ${measure.label ?? measureIndex + 1}`);
+        if(plan.rhythmStatus){
+          const {kind,amount,label:description}=plan.rhythmStatus;
+          bar.dataset.measureRhythm=kind;
+          bar.dataset.measureRhythmAmount=String(amount);
+          bar.title=description;
+          marker.title=description;
+          marker.setAttribute('aria-description',description);
+        }
         const repeats = [measure.repeatStart ? '𝄆' : '', measure.repeatEnd ? `𝄇${measure.repeatEnd > 2 ? measure.repeatEnd + '×' : ''}` : ''];
         if (chordOnly && plan.time) repeats.push(`${measure.numerator}/${measure.denominator}`);
         const anchor = (settings.sections || []).find(value => value.measure === measureIndex);

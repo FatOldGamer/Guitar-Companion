@@ -106,12 +106,29 @@ export function validateMeasureGridShape(values: unknown): asserts values is Mea
       !integer(bar.numerator, 1, 64) ||
       !integer(bar.denominator, 1, 128) ||
       !meters.includes(bar.denominator) ||
+      !validAuthoredRhythm(bar) ||
       Math.abs(bar.start - end) >= 1e-7
     ) {
       throw new Error(error);
     }
     end = bar.start + bar.length;
   }
+}
+
+function validAuthoredRhythm(bar: DataRecord): boolean {
+  if (bar.rhythmDraft !== undefined && typeof bar.rhythmDraft !== 'boolean') return false;
+  if (bar.rhythmDraftParts !== undefined && !arrayOf(bar.rhythmDraftParts, text)) return false;
+  if (bar.rhythmRests === undefined) return true;
+  return (
+    Array.isArray(bar.rhythmRests) &&
+    (bar.rhythmRests as unknown[]).every(
+      (rest) =>
+        isDataRecord(rest) &&
+        finite(rest.offset, 0, 256) &&
+        finite(rest.duration, 0.0000001, 256) &&
+        (rest.partId === undefined || text(rest.partId)),
+    )
+  );
 }
 
 function validNote(value: unknown): value is Note {
