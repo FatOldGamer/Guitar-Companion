@@ -1,0 +1,7 @@
+Guitarist Companion · Synthesizer · Blokgolf
+
+Deze afzonderlijke instrumentklank bestaat uit synthetische golfvormen die
+lokaal zijn opgewekt met scripts/build-synth-lead.mjs. De bronklanken en de
+daaruit gebouwde klankbank zijn beschikbaar onder CC0 1.0 Universeel.
+
+https://creativecommons.org/publicdomain/zero/1.0/legalcode

@@ -22,6 +22,54 @@ function clockedAudio(){
   return {contexts,restore(){if(previous)Object.defineProperty(globalThis,'AudioContext',previous);else delete globalThis.AudioContext;}};
 }
 
+test('a silent 6/8 measure advances the visual clock and ends without opening an instrument or playing a click',async t=>{
+  t.mock.timers.enable({apis:['setInterval']});
+  const audio=clockedAudio(), frames=[], errors=[];
+  let instruments=0, completed=0;
+  const session=new PracticeSession({instrumentFactory:async()=>{instruments++;}});
+  const score={tempo:120,measures:[0,3].map(start=>({start,length:3,numerator:6,denominator:8})),
+    parts:[{id:'g',instrument:'guitar',notes:[],chords:[]},{id:'d',instrument:'drums',notes:[{beat:3,duration:.5,midi:38}],chords:[]}]};
+  const plan=planPractice(score,{scope:'all',firstMeasure:1,lastMeasure:1});
+  try{
+    assert.equal(plan.duration,1.5);
+    assert.equal(plan.notes.length,0);
+    assert.equal(await session.start(plan,{click:true,liveMetronome:true,onTick:frame=>frames.push(frame),
+      onComplete:()=>completed++,onError:error=>errors.push(error)}),true);
+    const [context]=audio.contexts;
+    for (const time of [.1,.4,.7]){context.currentTime=time;t.mock.timers.tick(16);}
+    session.changeMetronome(false);
+    session.changeMetronome(true);
+    for (const time of [1,1.3,1.55]){context.currentTime=time;t.mock.timers.tick(16);}
+    assert.ok(frames.every((frame,index)=>frame.measure===1&&(!index||frame.beat>frames[index-1].beat)));
+    assert.ok(frames.at(-1).beat>2.9);
+    assert.equal(context.sources.length,0);
+    assert.equal(instruments,0);
+    context.currentTime=1.6;t.mock.timers.tick(16);
+    assert.equal(completed,1);
+    assert.equal(frames.at(-1),null);
+    assert.deepEqual(errors,[]);
+  }finally{session.stop();audio.restore();}
+});
+
+test('a silent opening measure stays quiet and the score metronome resumes at the next sounding measure',async t=>{
+  t.mock.timers.enable({apis:['setInterval']});
+  const audio=clockedAudio(), frames=[], notes=[];
+  const session=new PracticeSession({instrumentFactory:async()=>({schedule(note,onset){notes.push({onset,midi:note.midi});},stop(){}})});
+  const score={tempo:120,measures:[{start:0,length:.5,numerator:6,denominator:8},{start:.5,length:3,numerator:6,denominator:8}],
+    parts:[{id:'g',instrument:'guitar',notes:[{beat:.5,duration:1,midi:60}],chords:[]}]};
+  const plan=planPractice(score,{beatRange:{start:0,tail:true}});
+  try{
+    assert.equal(await session.start(plan,{click:true,onTick:frame=>frames.push(frame)}),true);
+    const [context]=audio.contexts;
+    assert.deepEqual(notes,[{onset:.33,midi:60}]);
+    assert.deepEqual(clickOnsets(context).map(time=>Math.round(time*1000)),[330,580,830]);
+    for(const time of [.1,.2,.34]){context.currentTime=time;t.mock.timers.tick(16);}
+    assert.deepEqual(frames.map(frame=>frame.measure),[1,1,2]);
+    assert.ok(frames[1].beat>frames[0].beat);
+    assert.ok(Math.abs(clickOnsets(context)[0]-notes[0].onset)<.001);
+  }finally{session.stop();audio.restore();}
+});
+
 test('pause freezes countdown, playback cursor and queued music on the same audio clock',async t=>{
   t.mock.timers.enable({apis:['setInterval']});
   const audio=clockedAudio(), notes=[], frames=[], mixes=[];

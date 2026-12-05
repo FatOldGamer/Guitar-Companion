@@ -201,6 +201,7 @@ function fmSynth(patch){
   const display={
     default:path('M7.2 15.1c1 0 .9-1.6 2-1.6 1 0 1.2 2.6 2.2 2.6 .8 0 1.2-.8 1.9-.8'),
     electric:path('M7.6 13.2v3.4h1.7m2-3.4v3.4H13'),
+    pulse:path('M7.2 16.5h2v-3h2.8v3h1.8'),
     clavi:path('M7.2 16.6h6m-4-.2 1.6-2.9 1.8 1'),
     piano:path('M8 13.5h2.1v2.1m0 0 2.1 1.2H8.8'),
   }[patch];
@@ -257,6 +258,7 @@ const typeSymbols=new Map(Object.entries({
   'keys:orgel':organ(true),
   'keys:piano':piano(),
   'electronic:fm-synthesizer':fmSynth('default'),
+  'electronic:synthesizer':rect(2,7,28,18,2)+path('M6 17h20v5H6Zm4 0v5m4-5v5m4-5v5m4-5v5M6 13h3v-3h4v3h4')+circle(21,11.5,1.3)+circle(26,11.5,1.3),
 }));
 
 const recordingSymbols=new Map(Object.entries({
@@ -315,6 +317,7 @@ const recordingSymbols=new Map(Object.entries({
   'fm-electric-piano':fmSynth('electric'),
   'fm-clavisynth':fmSynth('clavi'),
   'fm-piano-1':fmSynth('piano'),
+  'square-lead-synth':fmSynth('pulse'),
 }));
 
 export function melodicInstrumentSymbol(category,type,bank){

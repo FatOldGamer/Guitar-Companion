@@ -70,7 +70,7 @@ import {harmonyTool,harmonyToolAvailability,harmonyToolLabel} from './harmony-to
 import {materializeHarmonyEdit} from './harmony-material.mjs';
 import {blankWorkspaceScore,partTabsMarkup,fileRibbonControls,ribbonTaskMarkup,partSymbol,partDisplayNames,clefDiagram} from './workspace-shell.mjs';
 import {WORKSPACE_RIBBONS,workspaceTasks} from './neutral-navigation.mjs';
-import { createPartsWorkspace, storeActivePart, appendWorkspaceScore, attachWorkspaceSource, getWorkspacePartSource } from './parts-workspace.mjs';
+import { createPartsWorkspace, storeActivePart, appendWorkspaceScore, attachWorkspaceSource, getWorkspacePartSource, switchWorkspacePart } from './parts-workspace.mjs';
 import {createNoteEntryController,entryCursorMatches} from './note-entry.mjs';
 import {percussionInstrumentVoices} from './note-entry-pitches.mjs';
 import {createNoteInsertionMenu} from './renderer/note-insertion.mjs';
@@ -146,7 +146,7 @@ const practiceLookahead=createPracticeLookahead();
 let playbackFrame, playbackBeatFrame, playbackPlan, renderedEnsemble;
 let lastGrade = null, captureMic = false, headphones = false, drag, resizeObserver, resizeFrame, toastTimer;
 let sheetReport, layoutSelection, sizePreview, sizeFrame, sizeGesture;
-let practiceDraft = {}, practiceAnchor = null;
+let practiceDraft = {}, playbackStartAfterClear = null;
 let practiceRun = 0;
 let keyboardClipboard=null, clipboardWorkspace={};
 let renderedScore, renderedSettings, renderedSheet, dragCompleted=false;
@@ -156,7 +156,7 @@ let pendingPointerAction=false,pendingRender=null,pendingTempoGraph=false;
 // A field's blur can commit before the following button receives mouseup.
 // Commit data immediately, but keep that button alive until its click arrives.
 document.addEventListener('pointerdown',event=>{
-  pendingPointerAction=event.button===0&&Boolean(event.target.closest('#app button,#app [role="button"],#app summary,#app a,#sheet .music-bar,#sheet-dialog button'));
+  pendingPointerAction=event.button===0&&Boolean(event.target.closest('#app button,#app [role="button"],#app summary,#app a,#music-sheet .music-bar,#sheet-dialog button'));
 },true);
 function flushPointerRender(){
   pendingPointerAction=false;
@@ -451,7 +451,7 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   Object.assign(state,{offerStart,compactPane:false});
   sheetDrafts.clear();
   practiceDraft = {};
-  practiceAnchor = null;
+  playbackStartAfterClear = null;
   Object.assign(state, { ...workspace, edited, pending:null, selection:[], anchor:null, undo:[], measure:0, page:1, view:'edit', sheetTab:'layout', sheetItem:null, measureSpan:null, markupAnchor:null, walkdownSearch:null, walkdownAnchor:null, walkdownPick:false, walkdownDraft:null, activeSelection:null,inspector:'guitar',panelOpen:true,loopLocked:false,builder:null,projectFileId,projectName:saved?score.title:'' });
   state.importMode=null;clipboardWorkspace={};noteEntry.reset();
   lastGrade = null;
@@ -893,6 +893,7 @@ function restoreWorkspace(snapshot){
   if(!snapshot?.score){setOptions(snapshot,{restore:true});return;}
   stopPractice();sheetDrafts.clear();practiceDraft={};
   const previous=workspaceDocument(),partChanged=state.partId!==snapshot.partId;
+  if(partChanged)playbackStartAfterClear=null;
   const partStates=snapshot.partStates||{};
   for(const [id,row] of Object.entries(partStates)){
     const currentAttempts=previous.partStates[id]?.practice?.attempts;
@@ -939,7 +940,7 @@ function adoptPartsWorkspace(next,{label='Partij toevoegen',changed=true,preserv
     return;
   }
   Object.assign(state,prepared,{documents,edited,pending:null,builder:null,view:'edit',measure:0,page:1,selection:[],noteSelection:[],sheetItem:null,activeSelection:null,measureSpan:null,anchor:null,markupAnchor:null,walkdownSearch:null,walkdownAnchor:null,walkdownPick:false,walkdownDraft:null,tempoCursor:undefined,importMode:null,loopLocked:prepared.practice.loopLocked===true});
-  practiceAnchor=null;lastGrade=null;
+  playbackStartAfterClear=null;lastGrade=null;
   state.selectionMode=edited.part.chords.length?'chords':'auto';state.guitarScope='global';state.gripFeedback='';
   state.ribbonTab=instrumentDefinition(edited.part,prepared.settings).guitarCapable&&edited.part.chords.length?'chords':'compose';state.inspector=state.ribbonTab==='chords'?'guitar':'measure';
   if(reviewImport||activeD5Station()==='sources')prepareSourceReview();
@@ -1579,23 +1580,17 @@ function practiceSpan(firstMeasure, lastMeasure) {
     ? [first-1,last-1] : null;
 }
 
-function selectPracticeRange(first, last, anchor = first) {
+function selectPracticeRange(first, last) {
   Object.assign(state.practice,{firstMeasure:first,lastMeasure:last});
   delete practiceDraft.firstMeasure;
   delete practiceDraft.lastMeasure;
-  practiceAnchor = anchor;
 }
 
 function rememberPracticeControl(control) {
   if (control.form?.id !== 'practice-form' || !control.name || state.busy) return;
   if(control.dataset.tempoField)return;
   practiceDraft[control.name] = control.type === 'checkbox' ? control.checked : control.value;
-  if (control.name === 'firstMeasure' || control.name === 'lastMeasure') {
-    const fields = control.form.elements;
-    const span = practiceSpan(fields.firstMeasure.value,fields.lastMeasure.value);
-    practiceAnchor = span ? span[0]+1 : null;
-    highlight();
-  }
+  if (control.name === 'firstMeasure' || control.name === 'lastMeasure') highlight();
 }
 
 function practicePanel() {
@@ -2344,21 +2339,28 @@ function selectedPlaybackRange(){
   return itemPracticeRange({measures,items,kind});
 }
 
+function playbackSelectionRange(){
+  if(state.activeSelection)return selectedPlaybackRange();
+  if(playbackStartAfterClear!==null&&measureAt(playbackStartAfterClear)>=0)return {start:playbackStartAfterClear,tail:true};
+  return null;
+}
+
 function syncSelectionDependents() {
   const summary=selectionSummary();
   if(['line','page'].includes(state.activeSelection?.kind))state.sheetItem=null;
   state.measureSpan=state.activeSelection?[summary.first,summary.last]:null;
   state.selection=summary.chordBeats;
   if(!state.loopLocked){
-    const range=selectedPlaybackRange(),grid=state.edited.score.measures;
+    const range=playbackSelectionRange(),grid=state.edited.score.measures;
     selectPracticeRange((range?measureAt(range.start):summary.first??0)+1,
       (range?(range.tail?grid.length-1:measureAt(range.end-.000001)):summary.last??grid.length-1)+1);
   }
   if(state.walkdownSearch&&(state.walkdownSearch.first!==summary.first||state.walkdownSearch.last!==summary.last))state.walkdownSearch=null;
 }
 
-function applySelection(selection,{item=null,notes=[],inspector,keepCursor=false}={}) {
+function applySelection(selection,{item=null,notes=[],inspector,keepCursor=false,startAfterClear=null}={}) {
   state.activeSelection=normalizeSelection(selection,state.edited.score.measures.length);
+  playbackStartAfterClear=startAfterClear;
   if(state.activeSelection?.kind!=='note'&&!keepCursor)noteEntry.reset();
   state.noteSelection=notes;
   syncSelectionDependents();
@@ -3260,14 +3262,14 @@ const effectiveOpeningTempo=practice=>Number((openingTempo(practice)*(practice.t
 
 function practiceDestination() {
   const practice=state.practice;
-  const item=state.loopLocked||practice.mode==='manual'?null:selectedPlaybackRange();
+  const item=state.loopLocked||practice.mode==='manual'?null:playbackSelectionRange();
   const first=practice.firstMeasure-1,last=practice.lastMeasure-1;
   const label=measureRangeLabel(first,last).toLowerCase();
   const loops=item?.automaticLoop&&!practice.loopCountSet&&practice.loops===1?null:practice.loops;
   if(item?.tail){
     const bar=state.edited.score.measures[first];
     const beat=Number((1+(item.start-bar.start)*bar.denominator/4).toFixed(2));
-    return {item,loops,title:`Speel vanaf maat ${measureLabel(first)}`,scope:`Vanaf maat ${measureLabel(first)} · tel ${beat}`};
+    return {item,loops,title:`Speel vanaf maat ${measureLabel(first)}`,scope:`Vanaf maat ${measureLabel(first)}${beat===1?'':` · tel ${beat}`}`};
   }
   if(state.loopLocked||state.activeSelection){
     const willRepeat=loops===null||loops>1;
@@ -3621,7 +3623,7 @@ function renderEnsembleView(view) {
   }
   const report=renderedEnsemble?.report;
   $('#sheet-status').textContent=report?`${score.parts.length} partijen · ${report.measures} maten`:'Alle partijen';
-  report?.setSelection(state.activeSelection);
+  report?.setSelection(state.activeSelection,{noteIds:state.noteSelection,chordBeats:state.selection});
 }
 
 function clearPlaybackFrame() {
@@ -3948,7 +3950,7 @@ function selectScoreRest(restId){
   if(!rest)return;
   const first=rest.measureIndex;
   useSelection({kind:'rest',first,restId},{inspector:'measure'});
-  $(`#sheet [data-rest-id="${CSS.escape(restId)}"]`)?.focus({preventScroll:true});
+  currentZoomView()?.querySelector(`[data-rest-id="${CSS.escape(restId)}"]`)?.focus({preventScroll:true});
 }
 
 function changeRestDuration(duration){
@@ -4214,6 +4216,7 @@ async function transportPlay() {
   if(form&&!form.reportValidity())return;
   if(!practiceSpan(p.firstMeasure,p.lastMeasure))throw Error('De beginmaat moet vóór of op de eindmaat staan.');
   syncSelectionDependents();
+  dismissNotice();
   await startPractice();
 }
 
@@ -4422,9 +4425,29 @@ async function submitted(form,submitter) {
 
 const inWorkspace = node => node.closest?.('#app, #sheet-dialog, #busy-strip, #workspace-library, #notice');
 
+function activateEnsemblePart(partId){
+  if(partId!==state.partId)adoptPartsWorkspace(switchWorkspacePart(workspaceDocument(),partId),{changed:false});
+}
+
+function selectEnsembleItem(target,extend){
+  const bar=target.closest('.ensemble-track-bar[data-measure-index]');
+  if(!bar)return false;
+  const item=state.selectionMode!=='measures'&&target.closest('[data-note-id],[data-chord-beat],[data-rest-id]');
+  if(item){
+    activateEnsemblePart(bar.closest('[data-ensemble-part]').dataset.ensemblePart);
+    if(item.dataset.restId!==undefined)selectScoreRest(item.dataset.restId);
+    else if(item.dataset.noteId!==undefined)chooseSheetItem('note',item.dataset.noteId,extend);
+    else chooseChord(Number(item.dataset.chordBeat),extend);
+    return true;
+  }
+  const index=Number(bar.dataset.measureIndex),anchor=extend?(state.activeSelection?.anchor??index):index;
+  useSelection({kind:'measure',first:Math.min(anchor,index),last:Math.max(anchor,index),anchor});
+  return true;
+}
+
 document.addEventListener('click', event => {
   if (!inWorkspace(event.target)) return;
-  if(dragCompleted&&event.target.closest('#sheet,#editor-preview')){event.preventDefault();return;}
+  if(dragCompleted&&event.target.closest('#sheet,#ensemble-sheet,#editor-preview')){event.preventDefault();return;}
   const printedSize = event.target.closest('#editor-preview [data-size]');
   if (printedSize && sizePreview && !state.busy) {
     event.preventDefault();
@@ -4449,6 +4472,7 @@ document.addEventListener('click', event => {
     useSelection({kind:'measure',first:Math.min(anchor,index),last:Math.max(anchor,index),anchor});
     return;
   }
+  if(state.sheetView==='ensemble'&&selectEnsembleItem(event.target,event.shiftKey)){event.preventDefault();return;}
   const pickedBar=event.target.closest('#sheet .music-bar');
   const number=event.target.closest('#sheet [data-select-measure]');
   if(number){event.preventDefault();selectWrittenMeasure(number,event.shiftKey);return;}
@@ -4633,7 +4657,8 @@ document.addEventListener('pointerup',()=>{
 document.addEventListener('pointerdown', event => {
   if (event.button !== 0 || drag || state.busy) return;
   const surface = event.target.closest('#sheet-dialog[data-sheet-window="measures"] #editor-preview .paper')?.closest('#editor-preview') ??
-    event.target.closest('#paper-view')?.querySelector('#sheet');
+    event.target.closest('#paper-view')?.querySelector('#sheet') ??
+    (state.selectionMode!=='measures'?event.target.closest('#ensemble-view')?.querySelector('#ensemble-sheet'):null);
   if (surface) drag = {pointerId:event.pointerId, x:event.clientX, y:event.clientY, surface, box:null, tabPreview:new Set(), frame:0};
 });
 function sheetDragBounds(start, event) {
@@ -4641,18 +4666,13 @@ function sheetDragBounds(start, event) {
   // A horizontal drag can select one string, and a vertical drag one onset.
   return {left, top, right:Math.max(left+1,start.x,event.clientX), bottom:Math.max(top+1,start.y,event.clientY)};
 }
-function sheetDragHits(surface, rect) {
-  const view = (surface.closest('#paper-view') ?? surface).getBoundingClientRect();
-  const left = Math.max(rect.left,view.left), right = Math.min(rect.right,view.right);
-  const top = Math.max(rect.top,view.top), bottom = Math.min(rect.bottom,view.bottom);
-  if (left >= right || top >= bottom) return {winner:null, tabHits:[]};
-  const inside = node => {
-    const bounds = node.getBoundingClientRect();
-    return bounds.width>0 && bounds.height>0 && bounds.right>left && bounds.left<right && bounds.bottom>top && bounds.top<bottom;
-  };
-  const groups = {note:[],chord:[],text:[]}, tabHits = [];
-  for (const paper of surface.querySelectorAll('.paper')) {
+function sheetDragCandidates(surface,inside) {
+  const ensemble=surface.id==='ensemble-sheet', matches=new Map();
+  for (const paper of surface.querySelectorAll(ensemble?'[data-ensemble-part]':'.paper')) {
     if (!inside(paper)) continue;
+    const partId=ensemble?paper.dataset.ensemblePart:state.partId;
+    if(!matches.has(partId))matches.set(partId,{groups:{note:[],chord:[],text:[]},tabHits:[]});
+    const {groups,tabHits}=matches.get(partId);
     for (const node of paper.querySelectorAll('[data-note-id][role="button"],[data-chord-beat],[data-select-text]')) {
       if (!inside(node)) continue;
       if (node.dataset.noteId !== undefined) {
@@ -4662,8 +4682,25 @@ function sheetDragHits(surface, rect) {
       else groups.text.push(Number(node.dataset.selectText));
     }
   }
+  return matches;
+}
+function sheetDragHits(surface, rect) {
+  const view = (surface.closest('.sheet-scroll') ?? surface).getBoundingClientRect();
+  const left = Math.max(rect.left,view.left), right = Math.min(rect.right,view.right);
+  const top = Math.max(rect.top,view.top), bottom = Math.min(rect.bottom,view.bottom);
+  if (left >= right || top >= bottom) return {winner:null, tabHits:[]};
+  const inside = node => {
+    const bounds = node.getBoundingClientRect();
+    return bounds.width>0 && bounds.height>0 && bounds.right>left && bounds.left<right && bounds.bottom>top && bounds.top<bottom;
+  };
   const preferred = state.activeSelection?.kind ?? (state.ribbonTab==='chords'?'chord':'note');
-  return {winner:dominantSheetSelection(groups,preferred),tabHits};
+  let best={winner:null,tabHits:[]};
+  for(const [partId,{groups,tabHits}] of sheetDragCandidates(surface,inside)){
+    const winner=dominantSheetSelection(groups,preferred),count=winner?.values.length??0;
+    if(count&&(count>(best.winner?.values.length??0)||count===best.winner?.values.length&&partId===state.partId))
+      best={winner:{...winner,partId},tabHits};
+  }
+  return best;
 }
 document.addEventListener('pointermove', event => {
   if (!drag || drag.pointerId !== event.pointerId || Math.abs(event.clientX-drag.x)+Math.abs(event.clientY-drag.y)<9 && !drag.box) return;
@@ -4697,10 +4734,11 @@ document.addEventListener('pointerup', event => {
   if(state.busy)return;
   const {winner}=sheetDragHits(surface,rect);
   if(!winner){useSelection(null);if(surface.id==='editor-preview')refreshSheetDialog();return;}
+  if(surface.id==='ensemble-sheet')activateEnsemblePart(winner.partId);
   if(winner.kind==='note'){
     const ids=new Set(winner.values);
     selectScoreNotes(state.edited.part.notes.filter(note=>ids.has(note.editId)||note.pitchEditIds?.some(id=>ids.has(id))));
-    if(surface.id==='sheet')$('#music-sheet')?.focus({preventScroll:true});
+    if(surface.id!=='editor-preview')$('#music-sheet')?.focus({preventScroll:true});
   }else if(winner.kind==='chord'){
     const first=measureAt(Math.min(...winner.values)),last=measureAt(Math.max(...winner.values));
     state.selectionMode='chords';
@@ -4784,7 +4822,11 @@ function clearKeyboardSelection() {
   clearSheetDrag();
   state.walkdownPick=false;
   state.walkdownAnchor=null;
-  useSelection(null);
+  const first=state.activeSelection?.first;
+  const startAfterClear=selectedPlaybackRange()?.start??noteEntry.cursor?.beat??
+    state.edited.score.measures[first]?.start??playbackStartAfterClear;
+  useSelection(null,{startAfterClear});
+  $('#music-sheet')?.focus({preventScroll:true});
 }
 
 function deleteKeyboardSelection(event,measureDialog) {
@@ -4852,10 +4894,7 @@ function pasteClipboardMeasures(before){
   notify(operation.label,false,{actions:[['undo','Ongedaan maken']]});
 }
 function useKeyboardClipboard(mode){
-  if(!hasPart()||state.sheetView==='ensemble'){
-    if(mode==='copy')notify('Kies een partij en selecteer noten of een maat.');
-    return;
-  }
+  if(!hasPart())return;
   if(mode==='copy'||mode==='cut'){copyClipboardSelection(mode);return;}
   if(!keyboardClipboard){notify('Kopieer eerst noten of maten.');return;}
   const between=mode==='paste-between';
@@ -4930,7 +4969,7 @@ document.addEventListener('keydown',event=>{
     openNoteInsertion(event.target.closest?.('#sheet [data-note-insert-before]'),event))event.stopImmediatePropagation();
 },true);
 bindWorkspaceKeyboard(document,{
-  read:()=>({busy:Boolean(state.busy),builder:state.builder,scoreOpen:hasPart(),ensemble:state.sheetView==='ensemble',
+  read:()=>({busy:Boolean(state.busy),builder:state.builder,scoreOpen:hasPart(),
     selection:state.activeSelection,cursor:noteEntry.cursor,playing:state.playing,ribbonTab:state.ribbonTab,
     practicePanel:state.practicePanelOpen,compositionInput:compositionInputRequest}),
   ribbonNames:()=>Object.keys(ribbonNames),setRibbon,
@@ -4939,8 +4978,9 @@ bindWorkspaceKeyboard(document,{
   hasLayoutSelection:()=>Boolean(layoutSelection),selectLayoutRow,
   selectText:(index,refresh)=>{selectScoreText([index]);if(refresh)refreshSheetDialog();},
   selectClef:selectStaffClef,
-  selectRest:selectScoreRest,
+  selectRest:target=>{if(!selectEnsembleItem(target,false))selectScoreRest(target.dataset.restId);},
   selectNote:(target,event)=>{
+    if(selectEnsembleItem(target,event.shiftKey))return;
     if(!target.closest('#sheet')||!noteEntry.selectFromTarget(target,event))chooseSheetItem('note',target.dataset.noteId);
   },
   run:(name,event,options)=>executeWorkspaceKey(name,event,options).catch(error=>notify(error.message,true)),
@@ -5103,7 +5143,7 @@ const commandRegistry = createCommandRegistry({
       get editHistory() { return editHistory; },
       $, changeView, dialog, dismissNotice, docking, escape, inspectScoreTheory, manageParts, notify,
       openGlobalRibbonSearch, openRibbonHelp, practiceFromSheet, render, restoreWorkspace,
-      revealRibbonTask, scrollToMeasure, setRibbon, setRibbonPreference, state, useSelection,
+      clearKeyboardSelection, revealRibbonTask, scrollToMeasure, setRibbon, setRibbonPreference, state, useSelection,
     }),
     ...bindCommandContext(notationCommands, {
       $, changeNotePitch, closeCompositionInput, commitComposition, compositionDialog,

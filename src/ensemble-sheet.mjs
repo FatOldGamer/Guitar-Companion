@@ -45,8 +45,8 @@ function structure(bar){
   return [bar.segno?'𝄋':'',bar.coda?'𝄌':'',bar.sectionLetter,bar.sectionName??bar.section].filter(Boolean).join(' · ');
 }
 
-/** A read-only view over the active part's playback measure grid. Scrolling
- * and repeat jumps only engrave the systems being approached or played. */
+/** Use the active part's playback measure grid. Scrolling and repeat jumps
+ * only engrave the systems being approached or played. */
 export function renderEnsembleSheet(container,{tracks,activePartId,scrollContainer=container.closest('.sheet-scroll')??container,width=scrollContainer.clientWidth,height=scrollContainer.clientHeight,initialMeasure=0,analysisBand}={}){
   const lead=tracks?.find(track=>track.score.parts[0]?.id===activePartId);
   if(!lead?.score.measures?.length)throw Error('Kies een partij met maten om de partituur te bekijken.');
@@ -59,7 +59,23 @@ export function renderEnsembleSheet(container,{tracks,activePartId,scrollContain
   const compact=compactEnsembleHeight(height);
   const engraver=createEnsembleEngraver(tracks,measures,{compact});
   const stack=node('div','ensemble-stack'),byMeasure=[],systems=[],queue=new Set();
-  let selected;
+  let selected,selectedRange,selectedNotes=new Set(),selectedChords=new Set();
+  function paintSelection(surface){
+    const inRange=measure=>Boolean(selectedRange&&measure>=selectedRange.first&&measure<=selectedRange.last);
+    for(const button of surface.querySelectorAll('[data-ensemble-select-measure]'))
+      button.setAttribute('aria-pressed',String(inRange(Number(button.dataset.ensembleSelectMeasure))));
+    for(const bar of surface.querySelectorAll('.ensemble-track-bar'))
+      bar.toggleAttribute('data-selected',inRange(Number(bar.dataset.measureIndex)));
+    for(const track of surface.querySelectorAll('[data-ensemble-part]')){
+      const active=track.dataset.ensemblePart===activePartId;
+      for(const note of track.querySelectorAll('[data-note-id]'))
+        note.setAttribute('aria-pressed',String(active&&selectedNotes.has(note.dataset.noteId)));
+      for(const chord of track.querySelectorAll('[data-chord-beat]'))
+        chord.setAttribute('aria-pressed',String(active&&selectedChords.has(Number(chord.dataset.chordBeat))));
+      for(const rest of track.querySelectorAll('[data-rest-id]'))
+        rest.setAttribute('aria-pressed',String(active&&selected?.restId===rest.dataset.restId));
+    }
+  }
   stack.style.setProperty('--ensemble-margin',`${margin}px`);
   stack.style.setProperty('--ensemble-label-width',`${labelWidth}px`);
   stack.toggleAttribute('data-ensemble-compact',compact);
@@ -99,7 +115,6 @@ export function renderEnsembleSheet(container,{tracks,activePartId,scrollContain
       const select=node('button','ensemble-measure-title',String(label));
       select.type='button';select.dataset.ensembleSelectMeasure=index;
       select.setAttribute('aria-label',`Maat ${label}`);
-      select.setAttribute('aria-pressed',String(Boolean(selected&&index>=selected.first&&index<=selected.last)));
       const mark=structure(bar);
       if(mark)select.append(node('span','ensemble-structure',mark));
       header.append(select);
@@ -148,6 +163,7 @@ export function renderEnsembleSheet(container,{tracks,activePartId,scrollContain
       return position;
     });
     music.append(overlay);
+    paintSelection(music);
     delete element.dataset.ensemblePending;
     system.mounted=true;
     queue.delete(system);
@@ -183,12 +199,12 @@ export function renderEnsembleSheet(container,{tracks,activePartId,scrollContain
     draw(system);
     return system.positions[index-system.indices[0]];
   };
-  const view={measures:measures.length,pages:systems.length,warnings,ensureMeasure,systemForMeasure:index=>byMeasure[index]?.element,setSelection(value){
+  const view={measures:measures.length,pages:systems.length,warnings,ensureMeasure,systemForMeasure:index=>byMeasure[index]?.element,setSelection(value,{noteIds=[],chordBeats=[]}={}){
     selected=value;
-    for(const button of stack.querySelectorAll('[data-ensemble-select-measure]')){
-      const index=Number(button.dataset.ensembleSelectMeasure);
-      button.setAttribute('aria-pressed',String(Boolean(selected&&index>=selected.first&&index<=selected.last)));
-    }
+    selectedRange=['measure','line','page'].includes(value?.kind)?value:null;
+    selectedNotes=new Set(noteIds);
+    selectedChords=new Set(chordBeats);
+    paintSelection(stack);
   },destroy(){
     disposed=true;
     observer?.disconnect();

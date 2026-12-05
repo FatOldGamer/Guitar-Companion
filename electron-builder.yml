@@ -16,6 +16,7 @@ files:
   - src/pdf-scan-preparation.mjs
   - src/audio-import-options.mjs
   - tests/desktop.cjs
+  - tests/silent-passage.cjs
   - tests/audit-audio-transcription.cjs
   - tests/audit-audio-transcription-proof.cjs
   - tests/audit-c-files.cjs
@@ -130,7 +131,7 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.28-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.29-Portable.${ext}
   unpackDirName: true
   useZip: true
   splashImage: assets/portable-splash.bmp

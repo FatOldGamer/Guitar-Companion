@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import test from 'node:test';
+import {SoundBankLoader, SpessaSynthProcessor} from 'spessasynth_core';
 import {auditRecordingLibrary, measuredPitch} from '../scripts/audit-recording-library.mjs';
-import {playbackPreset} from '../src/instruments.mjs';
+import {instrumentProgramFromName, playbackPreset} from '../src/instruments.mjs';
 import {planPractice} from '../src/practice.mjs';
 import {parseProject, projectBytes} from '../src/project.mjs';
+import {recordingGain} from '../src/recording-gain.mjs';
 import {RECORDING_BANKS, recordingAddress, recordingBank, recordingTechnique} from '../src/recording-library.mjs';
+import {recordingChoices} from '../src/recording-selector.mjs';
 
 test('pitch measurements distinguish a shifted octave from the written note', () => {
   const rate = 48000;
@@ -33,6 +37,47 @@ test('legacy MIDI choices resolve only their verified recording when one is avai
     const expected = RECORDING_BANKS.find(bank => bank.defaultFor === program);
     assert.equal(recordingBank(playbackPreset(program)), expected, `Exacte opnamekeuze voor MIDI-programma ${program}.`);
   }
+});
+
+test('existing synth lead projects use the selectable block-wave synth and retain the low written pitches', async () => {
+  const presetId = 'gc:square-lead-synth';
+  const bank = recordingBank(playbackPreset('0:0:80:0'));
+  assert.equal(bank, recordingBank(presetId));
+  assert.equal(instrumentProgramFromName('synth lead'), 80);
+  const selector = recordingChoices(presetId);
+  const group = selector.categories.find(({id}) => id === 'electronic');
+  assert.ok(group.types.find(({id}) => id === 'synthesizer').recordings.some(({id}) => id === presetId));
+
+  const bytes = await readFile(new URL(`../public/soundfonts/${bank.file}`, import.meta.url));
+  const synth = new SpessaSynthProcessor(48000, {effectsEnabled: false});
+  try {
+    await synth.ready;
+    synth.soundBankManager.addSoundBank(SoundBankLoader.fromArrayBuffer(Uint8Array.from(bytes).buffer), bank.id);
+    const {bankMSB, bankLSB, program} = recordingAddress(bank);
+    const channel = 1;
+    synth.controllerChange(channel, 0, bankMSB);
+    synth.controllerChange(channel, 32, bankLSB);
+    synth.programChange(channel, program);
+    synth.midiChannels[channel].setSystemParameter('gain', recordingGain(bank));
+    const selected = synth.midiChannels[channel].preset;
+    assert.deepEqual([selected.bankMSB, selected.bankLSB, selected.program], [bankMSB, bankLSB, 80]);
+    for (const midi of [28, 31, 61]) {
+      synth.stopAll(true);
+      synth.noteOn(channel, midi, 88);
+      const left = new Float32Array(49152), right = new Float32Array(left.length);
+      for (let frame = 0; frame < left.length; frame += 128) {
+        synth.process(left.subarray(frame, frame + 128), right.subarray(frame, frame + 128));
+      }
+      for (const from of [1024, 40000]) {
+        const signal = left.subarray(from, from + 6400);
+        const rms = Math.sqrt(signal.reduce((energy, value) => energy + value ** 2, 0) / signal.length);
+        assert.ok(rms > .005, `MIDI ${midi} klinkt ook in de aangehouden lus.`);
+        const pitch = measuredPitch(signal, midi);
+        assert.ok(pitch && pitch.correlation > .98 && Math.abs(pitch.cents) < 3, JSON.stringify({midi, pitch}));
+      }
+      synth.noteOff(channel, midi);
+    }
+  } finally { synth.destroy(); }
 });
 
 test('recorded playing techniques route to the specific bank of their instrument', () => {

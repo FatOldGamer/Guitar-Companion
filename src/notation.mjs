@@ -722,7 +722,7 @@ function markInsertionGaps(svg,{stave,list,tab,lane},measure){
   }
 }
 
-function markEditableNotes(svg, list, tablature, editable) {
+function markRenderedNotes(svg, list, tablature, editable, selectable) {
   for (const { notes, symbol,beat,end,clef } of list) {
     if (!notes.some(note => note.editId)) continue;
     const tabChildren = tablature ? svg.getElementById(`vf-${symbol.getAttribute('id')}`)?.children : null;
@@ -732,14 +732,13 @@ function markEditableNotes(svg, list, tablature, editable) {
       // the fret number or the muted-note glyph, before drawing the stems.
       const target = tablature ? tabChildren?.[index*2+1] : svg.getElementById(`vf-${symbol.noteHeads[index]?.getAttribute('id')}`);
       if (!target || tablature && (tabChildren[index*2]?.localName !== 'rect' || !['text','path'].includes(target.localName))) continue;
-      if (editable!==true) {target.dataset.renderNoteId=note.editId;continue;}
+      if (!selectable) {target.dataset.renderNoteId=note.editId;continue;}
       target.dataset.noteId = note.editId;
-      markEntryTarget(target,{kind:tablature?'tab':'staff',beat,duration:end-beat,noteId:note.editId,midi:note.midi,staff:note.staff??1,voice:note.voice??'1',clef,...(tablature?{string:note.string}:{})});
+      if(editable)markEntryTarget(target,{kind:tablature?'tab':'staff',beat,duration:end-beat,noteId:note.editId,midi:note.midi,staff:note.staff??1,voice:note.voice??'1',clef,...(tablature?{string:note.string}:{})});
       target.setAttribute('role','button');
       target.setAttribute('tabindex','0');
-      target.setAttribute('aria-label', tablature
-        ? `Noot bewerken · snaar ${note.string}, fret ${note.fret}`
-        : `Noot bewerken · ${symbol.getKeys()[index].replace('/',' ')}`);
+      const label=tablature?`snaar ${note.string}, fret ${note.fret}`:symbol.getKeys()[index].replace('/',' ');
+      target.setAttribute('aria-label',`Noot ${editable?'bewerken':'selecteren'} · ${label}`);
     }
   }
 }
@@ -810,6 +809,7 @@ function makeMeasureVoices(holder, measure, width, plan, geometry, opts) {
 
 function engraveMeasureVoices(voices, measure, width, plan, opts) {
   const { tab, previousPlan, nextPlan, engravingScale, sizes, editable } = opts;
+  const selectable=editable===true||opts.selectable===true;
   const logicalWidth = width / engravingScale;
   for (const current of voices) {
     const { context, stave, voice, list, engraving,lane } = current;
@@ -838,8 +838,8 @@ function engraveMeasureVoices(voices, measure, width, plan, opts) {
     if (current.tab || !tab) drawTuplets(svg,current,logicalWidth,current.height,sizes.noteFactor);
     for (const note of svg.querySelectorAll('.vf-stavenote')) note.dataset.size = 'noteSize';
     for (const digit of svg.querySelectorAll('.vf-tabnote > text')) digit.dataset.size = 'tabNumberSize';
-    markEditableNotes(svg,list,current.tab,editable);
-    markWrittenRests(svg,list,measure,editable===true);
+    markRenderedNotes(svg,list,current.tab,editable===true,selectable);
+    markWrittenRests(svg,list,measure,selectable);
     if(editable===true){
       markEntrySlots(svg,current,measure,logicalWidth,current.height,opts.entryContext,lane);
       markInsertionGaps(svg,current,measure);
@@ -2005,7 +2005,7 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
   const native=part.measures??written.measures;
   const staffFrames=chordOnly?[]:planStaffClefs(part,native,reference,instrument,settings);
   let nativeIndex=-1,activeKey={key:part.key??written.key,mode:part.mode??written.mode},lastSignature=genreSignature(activeKey,genre);
-  const measures=[],frames=[];
+  const measures=[],frames=[],nativeIndices=[];
   for(const [index,bar] of reference.entries()){
     while(native[nativeIndex+1]?.start<=bar.start+EPS){
       const current=native[++nativeIndex];
@@ -2014,6 +2014,7 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
     const source=native[nativeIndex],aligned=source&&nearBeat(source.start,bar.start)&&nearBeat(source.length,bar.length);
     const measure=aligned?{...source,numerator:bar.numerator,denominator:bar.denominator}:{start:bar.start,length:bar.length,numerator:bar.numerator,denominator:bar.denominator};
     measures.push(measure);
+    nativeIndices.push(nativeIndex);
     const signature=instrument.percussion?'C':genreSignature(activeKey,genre);
     const previous=reference[index-1],time=!previous||previous.numerator!==bar.numerator||previous.denominator!==bar.denominator;
     const rockKey=instrument.percussion?'':rockExplicitKey(activeKey,genre);
@@ -2026,7 +2027,7 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
     if(index<0||index>=measures.length)return null;
     if(!cached[index]){
       const measure=measures[index],framesAt=frames[index];
-      const restContext={partId:part.id,measureIndex:index};
+      const restContext={partId:part.id,measureIndex:nativeIndices[index]};
       const {segments}=chordOnly?{segments:[]}:measureSegments(notes[index],measure,[],restContext);
       const base={...framesAt,segments,chords:chordBuckets[index].printed,marks:techniqueMarks(segments,{staff:instrument.staff}),beams:planBeams(segments,measure)};
       cached[index]=chordOnly?base:engravingPlan(base,staffFrames[index],notes[index],measure,restContext);
@@ -2083,7 +2084,7 @@ export function createEnsembleEngraver(tracks, reference, {compact=false}={}) {
           const harmony=row.harmony?element('div','harmony'):null;
           if(harmony)holder.append(harmony);
           const {staff,tab,octaveShift}=row.instrument;
-          const opts={staff,tab,first,octaveShift,sizes:row.sizes,theme:row.theme,engravingScale:ensembleScale,
+          const opts={staff,tab,first,octaveShift,sizes:row.sizes,theme:row.theme,engravingScale:ensembleScale,selectable:true,
             previousPlan:row.planAt(index-1),nextPlan:row.planAt(index+1),
             barlines:measureBarlines(measure,first?null:row.measures[index-1],column===indices.length-1?null:row.measures[index+1])};
           const voices=makeMeasureVoices(holder,measure,width,plan,row.geometry,opts);
@@ -2099,7 +2100,7 @@ export function createEnsembleEngraver(tracks, reference, {compact=false}={}) {
         for(const {row,holder,measure,plan,opts,voices:trackVoices,harmony} of layers){
           engraveMeasureVoices(trackVoices,measure,width,plan,opts);
           if(first&&row.instrument.program<8)grandStaves.push({voices:trackVoices,theme:row.theme});
-          if(harmony)positionMarks(harmony,plan.chords,points,width,true,row.textScale,row.theme);
+          if(harmony)positionMarks(harmony,plan.chords,points,width,true,row.textScale,row.theme,undefined,true);
           if(row.techniques)holder.append(positionMarks(element('div','technique-marks'),plan.marks,points,width,false,row.textScale,row.theme));
         }
         return points.map(({beat,x})=>[beat,x]);

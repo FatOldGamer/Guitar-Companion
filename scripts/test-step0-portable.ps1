@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd35-voorbewerking', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion', 'pdf-nieuwe-proef', 'audio-wav', 'audio-mp3', 'audio-meerpartijen', 'audio-rock', 'audio-rock-68', 'audio-orchestra', 'audio-solo', 'audio-solo-anker', 'audio-solo-publiek')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd35-voorbewerking', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion', 'pdf-nieuwe-proef', 'audio-wav', 'audio-mp3', 'audio-meerpartijen', 'audio-rock', 'audio-rock-68', 'audio-orchestra', 'audio-solo', 'audio-solo-anker', 'audio-solo-publiek', 'silent-passage')]
     [string[]] $Case,
     [string] $ColourPlan,
     [string] $RecognitionPlan,
@@ -173,6 +173,7 @@ $routes = @{
     'audio-solo' = @{ arguments = @('--accept-audit-audio-transcription','--audio-profile=solo-violin','--audio-auto-tempo'); reports = @('audit-audio-transcription.json') }
     'audio-solo-anker' = @{ arguments = @('--accept-audit-audio-transcription','--audio-profile=solo-violin','--audio-auto-tempo'); reports = @('audit-audio-transcription.json') }
     'audio-solo-publiek' = @{ arguments = @('--accept-audit-audio-transcription','--audio-profile=solo-violin','--audio-auto-tempo'); reports = @('audit-audio-transcription.json') }
+    'silent-passage' = @{ arguments = @(); reports = @('silent-passage.json') }
 }
 
 if ($ColourPlan) {
@@ -207,6 +208,7 @@ $versions = @{
     'Guitarist-Companion-0.6d.26-Portable.exe' = @('0.6d.26','0.6.0-d.26')
     'Guitarist-Companion-0.6d.27-Portable.exe' = @('0.6d.27','0.6.0-d.27')
     'Guitarist-Companion-0.6d.28-Portable.exe' = @('0.6d.28','0.6.0-d.28')
+    'Guitarist-Companion-0.6d.29-Portable.exe' = @('0.6d.29','0.6.0-d.29')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
@@ -219,7 +221,12 @@ if (!$Case) {
 }
 if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.style.arguments += '--d31-fixed-viewport' }
 if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.'d32-chords'.arguments += '--d36-locks' }
-if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23','0.6d.24','0.6d.25','0.6d.26','0.6d.27','0.6d.28') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
+if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23','0.6d.24','0.6d.25','0.6d.26','0.6d.27','0.6d.28','0.6d.29') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
+if ($Case -contains 'silent-passage') {
+    $project = $env:GC_SILENT_PASSAGE_PROJECT
+    if (!$project -or !(Test-Path -LiteralPath $project -PathType Leaf)) { throw 'Geef het opgeslagen 6/8-rockproject op voor de afspeelproef.' }
+    $routes.'silent-passage'.arguments = @("--accept-silent-passage=$((Resolve-Path -LiteralPath $project).ProviderPath)", '--silent-passage-synth')
+}
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'
@@ -266,7 +273,7 @@ foreach ($audioCase in $audioFixtures.Keys | Where-Object { $Case -contains $_ }
     if (!$audioFixture -or !(Test-Path -LiteralPath $audioFixture -PathType Leaf)) { throw "De proef $audioCase vereist een echte lokale audio-opname." }
     $audioPath = (Resolve-Path -LiteralPath $audioFixture).ProviderPath
     $routes[$audioCase].arguments += "--audio-transcription-fixture=$audioPath"
-    if ($versions[0] -eq '0.6d.28') { $routes[$audioCase].arguments += '--audio-audit-raw' }
+    if ($versions[0] -in '0.6d.28','0.6d.29') { $routes[$audioCase].arguments += '--audio-audit-raw' }
     if ($audioCase -eq 'audio-solo-anker') {
         $anchor = $env:GC_AUDIO_TEST_SOLO_DOWNBEAT
         if (!$anchor) {

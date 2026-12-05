@@ -186,7 +186,7 @@
     border-top: 1px solid var(--ui-colour-border-231);
     border-radius: 0;
     box-shadow: none;
-    pointer-events: auto;
+    pointer-events: none;
   }
   #c-workspace-status > #notice.notice.show { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: flex-end; }
   #c-workspace-status > #notice.notice.error { background: var(--danger-tint); color: var(--ui-colour-danger); }

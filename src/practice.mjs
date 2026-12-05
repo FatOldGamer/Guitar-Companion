@@ -488,7 +488,6 @@ export function planPractice(source,{partId,harmonyPart,firstMeasure=1,lastMeasu
     playbackDetails.set(routed,playbackDetails.get(note));
     return routed;
   })).sort((a,b)=>a.time-b.time):notes;
-  if (mode==='score'&&!soundingNotes.length) throw new Error('De passage bevat geen klinkende noten. Kies eigen aanslagen of vrije metronoom.');
   const firstPlayed=measures[bars[0].measure-1];
   const countInNumerator=metronomeNumerator??firstPlayed.numerator;
   const countInDenominator=metronomeDenominator??firstPlayed.denominator;
@@ -792,6 +791,25 @@ function audibleTime(context){
   return Math.max(0,context.currentTime-(context.baseLatency||0)-(context.outputLatency||0));
 }
 
+function audibleScoreClicks(plan) {
+  if(plan.mode!=='score')return plan.clicks;
+  const notes=plan.playbackNotes??plan.notes, clicks=[];
+  let noteIndex=0, clickIndex=0, release=-Infinity;
+  // Follow performed occurrences, including a note tied across a measure line.
+  for(const bar of plan.bars){
+    const end=bar.time+bar.duration-EPS;
+    while(notes[noteIndex]?.time<end){
+      const {time,duration}=notes[noteIndex++];
+      release=Math.max(release,time+duration);
+    }
+    while(plan.clicks[clickIndex]?.time<end){
+      const click=plan.clicks[clickIndex++];
+      if(release>bar.time+EPS)clicks.push(click);
+    }
+  }
+  return clicks;
+}
+
 // Both the sampler and these short click buffers are queued on the audio clock.
 // Keep enough events ahead for an expensive page update, without queuing the
 // entire score in the synthesizer's individually sorted MIDI event queue.
@@ -1010,7 +1028,8 @@ export class PracticeSession {
       const frameTime=time=>Math.round(time*rate)/rate;
       const start=frameTime(context.currentTime+wait+countIn), monitor=new PracticeAttackMonitor(), observations=[];
       const countInTicks=plan.countInClicks??[];
-      const ticks=[...countInTicks,...(click||liveMetronome?plan.clicks:[])];
+      const scoreTicks=click||liveMetronome?audibleScoreClicks(plan):[];
+      const ticks=[...countInTicks,...scoreTicks];
       const clickOffset=(plan.clickOffsetMs??CLICK_OFFSET_MS.default)/1000;
       const cycle=plan.cycleDuration??plan.duration;
       const period=repeat&&!plan.cycleDuration?Math.max(.02,cycle):cycle;
@@ -1023,7 +1042,7 @@ export class PracticeSession {
       const outputEnd=(pulse,round=0)=>Math.max(duration,pulse?clickTime(pulse,round)+CLICK_DURATION:0);
       const countInOutputEnd=outputEnd(countInTicks.at(-1));
       const scoreOutputEnd=ticks.length>countInTicks.length?outputEnd(ticks.at(-1),rounds-1):countInOutputEnd;
-      const captureLead=click||countInTicks.length?Math.min(clickOffset,0):0;
+      const captureLead=click&&scoreTicks.length||countInTicks.length?Math.min(clickOffset,0):0;
       capture?.start(frameTime(start-countIn+captureLead),frameTime(start+(click?scoreOutputEnd:countInOutputEnd)));
       let clickIndex=0,noteIndex=0,clickRound=0,noteRound=0;
       const positionAt=time=>{
@@ -1069,7 +1088,7 @@ export class PracticeSession {
           if(audible>=(run.clickEnabled?scoreOutputEnd:countInOutputEnd)&&time>=duration+(listen?.12:0)&&(!capture||capture.finished)){
             this.stop();
             onTick?.(null);
-            onComplete?.(observations,{signalUncertain:listen&&!headphones&&Boolean(run.hadMetronome&&plan.clicks.length||notes.length)});
+            onComplete?.(observations,{signalUncertain:listen&&!headphones&&Boolean(run.hadMetronome&&scoreTicks.length||notes.length)});
           } else if(onTick){
             const position=positionAt(audible);
             const tickPosition=clickOffset?positionAt(audible-clickOffset):position;

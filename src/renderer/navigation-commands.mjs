@@ -244,8 +244,8 @@ export const navigationCommands = [
   },
   {
     ids: ['clear-selection'],
-    run: ({ useSelection }) => {
-      useSelection(null);
+    run: ({ clearKeyboardSelection }) => {
+      clearKeyboardSelection();
     },
   },
 ];

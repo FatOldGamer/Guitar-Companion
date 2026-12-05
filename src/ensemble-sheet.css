@@ -76,6 +76,15 @@
 
 .ensemble-track-bar.music-bar { border-radius: 0; padding: 2px 0; }
 .ensemble-track-bar .engraving { overflow: hidden; }
+.ensemble-track-bar :is([data-chord-beat],[data-rest-id]) { cursor: pointer; }
+.ensemble-track-bar :is([data-chord-beat],[data-note-id],[data-rest-id]):focus-visible {
+  outline: 2px solid var(--ui-colour-focus,var(--palette-306dac));
+  outline-offset: 2px;
+}
+.ensemble-track-bar [data-rest-id][aria-pressed='true'] :is(path,ellipse,circle,text) {
+  fill: var(--ui-colour-selection-ink);
+}
+.ensemble-track-bar [data-chord-beat][aria-pressed='true'] { color: var(--ui-colour-selection-ink); }
 .ensemble-stack[data-ensemble-compact] { padding-block: var(--space-8); }
 .ensemble-stack[data-ensemble-compact] .ensemble-track-bar.music-bar { padding-block: 1px; }
 .ensemble-playback-grid { position: absolute; inset: 0; z-index: 3; pointer-events: none; }

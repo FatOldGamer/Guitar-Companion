@@ -72,7 +72,7 @@ const synthPackages=await Promise.all(['spessasynth_lib','spessasynth_core','stb
   return `${name} ${data.version}: ${data.license}; ${data.repository?.url??data.homepage??''}`;
 }));
 await writeFile(path.join(notices,'Instrument-Library.txt'),
-  `${RECORDING_BANKS.length} named instrument banks built from original recorded samples. Instrument source manifests and source terms are in recordings/.\n`+
+  `${RECORDING_BANKS.length} named instrument banks with recorded or synthesized samples. Instrument source manifests and source terms are in recordings/.\n`+
   synthPackages.join('\n')+'\n'+
   'stb-vorbis includes the original stb_vorbis decoder under its public-domain or MIT option; its upstream notice is described in STB-Vorbis-Readme.md.\n');
 const omrNotices = 'Audiveris 5.11.0 (GNU AGPL v3). Exact source and build files: https://github.com/Audiveris/audiveris/tree/5.11.0\nEnglish OCR data from Tesseract (Apache 2.0): https://github.com/tesseract-ocr/tessdata/tree/4.1.0\nJava runtime notices ship in the Audiveris runtime directory.\n';

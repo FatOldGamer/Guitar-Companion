@@ -1,0 +1,356 @@
+{
+  "id": "square-lead-synth",
+  "name": "Synthesizer · Blokgolf",
+  "family": "Synthesizers",
+  "category": "electrophone",
+  "pitch": "pitched",
+  "excitation": "Een elektronisch opgewekte blokgolf met gedoseerde boventonen en een korte uitklank.",
+  "source": {
+    "name": "Guitarist Companion · eigen syntheseklank",
+    "url": "https://github.com/FatOldGamer/Guitar-Companion",
+    "generator": "scripts/build-synth-lead.mjs",
+    "license": "CC0-1.0",
+    "licenseFile": "recordings/Guitarist-Companion-Synth-CC0.txt",
+    "licenseSha256": "9d6f8e6d1e653ac261da30aa9099cfbc766aa63043071eadc983a8d5b02b1f9a"
+  },
+  "file": "square-lead-synth.sf3",
+  "bytes": 123266,
+  "sha256": "4ad2c6b24f680528d1ca062d0c7478aedfe4d0b73af0b84ad290b8f9a9362f82",
+  "program": 80,
+  "bankMSB": 111,
+  "bankLSB": 0,
+  "patchProgram": 80,
+  "defaultFor": 80,
+  "range": [
+    0,
+    127
+  ],
+  "melodyRange": [
+    24,
+    96
+  ],
+  "aliases": [
+    "synth lead",
+    "square lead",
+    "blokgolf",
+    "lead synth"
+  ],
+  "onsetToleranceMs": 16,
+  "samples": [
+    {
+      "root": 2,
+      "keyMin": 0,
+      "keyMax": 5,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "0e0f55d052552da6556a0c129eef88185a5ecfa40c3d4acbe027e5075097965b",
+      "loop": {
+        "start": 20922,
+        "end": 41844
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 8,
+      "keyMin": 6,
+      "keyMax": 11,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "be4f8ebd49baba47fbdadc3ed77dba60064c153bc0e466f59ffc1cfcdffb2cec",
+      "loop": {
+        "start": 14794,
+        "end": 29588
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 14,
+      "keyMin": 12,
+      "keyMax": 17,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "06dd156f22e7cc9b2727d23ef3edfa52617a650d0a661c9cc6b0c1b274a112ea",
+      "loop": {
+        "start": 10461,
+        "end": 20922
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 20,
+      "keyMin": 18,
+      "keyMax": 23,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "33694ac7ce87dcaf7646194ab30369a3bd75c12d58d219a533bc2d062227460f",
+      "loop": {
+        "start": 9246,
+        "end": 18492
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 26,
+      "keyMin": 24,
+      "keyMax": 29,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "0ff99057133016d8603c3e1844a3750c3db491b483ff6829dfa78f15d1f9504f",
+      "loop": {
+        "start": 9153,
+        "end": 18306
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 32,
+      "keyMin": 30,
+      "keyMax": 35,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "aa3d63072be79767ea6ef2b90d047ff630563f3cb4b7aa91f9e4d346daf749da",
+      "loop": {
+        "start": 8322,
+        "end": 16644
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 38,
+      "keyMin": 36,
+      "keyMax": 41,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "0f17fe8d91ac4dce559e91ec39ab3f5e832d0a69cc6505f9a915509be55b3dfd",
+      "loop": {
+        "start": 8499,
+        "end": 16998
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 44,
+      "keyMin": 42,
+      "keyMax": 47,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "9a08676ea2042ac632c786523b63dade143b358ab9bb39973fdf0f146b33a151",
+      "loop": {
+        "start": 8784,
+        "end": 17568
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 50,
+      "keyMin": 48,
+      "keyMax": 53,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "8967e568464c5a62ee06494c6cebba3cfc3b4528495113aa6f9297f5d2f46fc4",
+      "loop": {
+        "start": 8499,
+        "end": 16998
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 56,
+      "keyMin": 54,
+      "keyMax": 59,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "5aba46f56964fb447c60f71e25430b6cb52e4ff6f03f99827f4d8d1aa1acdd68",
+      "loop": {
+        "start": 8553,
+        "end": 17106
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 62,
+      "keyMin": 60,
+      "keyMax": 65,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "3268b725a6eed7412edbc0ef34f06ec152fc50fb43308585882eef80df921314",
+      "loop": {
+        "start": 8663,
+        "end": 17326
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 68,
+      "keyMin": 66,
+      "keyMax": 71,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "62cf705083ae8f9e53850f1da62bd399a6753d8915764ab747729fb5f81081d3",
+      "loop": {
+        "start": 8668,
+        "end": 17336
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 74,
+      "keyMin": 72,
+      "keyMax": 77,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "9427cdab0c6005b80852f67c8d6513bbd3005b737835f526e32874fb57ac88d3",
+      "loop": {
+        "start": 8663,
+        "end": 17326
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 80,
+      "keyMin": 78,
+      "keyMax": 83,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "79875f777df2382201f23515ade45ee3bdbf94b209fa964481b311449a739209",
+      "loop": {
+        "start": 8668,
+        "end": 17336
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 86,
+      "keyMin": 84,
+      "keyMax": 89,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "0c9a43153db658376748a22b403acae8652c79a8d1bd8de05dd88df241636d66",
+      "loop": {
+        "start": 8622,
+        "end": 17244
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 92,
+      "keyMin": 90,
+      "keyMax": 95,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "a645bb735b855bab627508053060ded701c4599e6605320c67314808ddc8df98",
+      "loop": {
+        "start": 8639,
+        "end": 17278
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 98,
+      "keyMin": 96,
+      "keyMax": 101,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "e9e8dcb9f5c097558a5a0486a0eb7d5bd9aca72da9b282ba8875583646b600f3",
+      "loop": {
+        "start": 8643,
+        "end": 17286
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 104,
+      "keyMin": 102,
+      "keyMax": 107,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "6650cb96494a00b198574f7a32c9512570b51995ffca0f3c726936914adf965e",
+      "loop": {
+        "start": 8639,
+        "end": 17278
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 110,
+      "keyMin": 108,
+      "keyMax": 113,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "96f7ad1e832ffcf5f8563335398384689e78902caf6012030ae4cbe493edd33d",
+      "loop": {
+        "start": 8643,
+        "end": 17286
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 116,
+      "keyMin": 114,
+      "keyMax": 119,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "19df053648ee5a0bfecda0ff3693e352651a4bc1c18c21c2c58c6f5d42f173ba",
+      "loop": {
+        "start": 8639,
+        "end": 17278
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 122,
+      "keyMin": 120,
+      "keyMax": 125,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "106ad473d543fc0ccfbe868ef2b26c48450d7903b066e18571e7aef62b7f9a6a",
+      "loop": {
+        "start": 8643,
+        "end": 17286
+      },
+      "releaseMs": 45
+    },
+    {
+      "root": 126,
+      "keyMin": 126,
+      "keyMax": 127,
+      "velocityMin": 1,
+      "velocityMax": 127,
+      "sourcePath": "scripts/build-synth-lead.mjs",
+      "sha256": "8f70876aadedd3dafafdd69aa6deb5b56ba208da1f42345aa33bbdc3666b4c54",
+      "loop": {
+        "start": 8639,
+        "end": 17278
+      },
+      "releaseMs": 45
+    }
+  ],
+  "processing": {
+    "sampleRate": 48000,
+    "codec": "Ogg Vorbis q7",
+    "channels": 1,
+    "maximumPitchShiftSemitones": 3,
+    "releaseMs": 45
+  }
+}

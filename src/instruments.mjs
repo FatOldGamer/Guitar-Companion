@@ -55,7 +55,8 @@ const gmAliases={
   46:['harp','concert harp','pedal harp','pedaalharp'],47:['timpani','kettledrum','keteltrom'],
   59:['muted trumpet','trumpet muted','sourdine trumpet'],60:['horn in eb','horn in es'],61:['brass section'],68:['oboe','haubois','hautbois'],
   70:['bassoon','basson','fagott'],73:['flute','fluit','flute in c','concert flute'],74:['recorder','soprano recorder','sopraanblokfluit'],
-  75:['pan flute','panpipes'],105:['banjo'],109:['bagpipes','bagpipe','doedelzak'],
+  75:['pan flute','panpipes'],80:['synth lead','square lead','lead 1 (square)','square wave','synthesizer','synthesizer blokgolf'],
+  105:['banjo'],109:['bagpipes','bagpipe','doedelzak'],
   114:['steel drum','steel pan','steelpan'],115:['woodblock effect'],116:['taiko drum'],
 };
 

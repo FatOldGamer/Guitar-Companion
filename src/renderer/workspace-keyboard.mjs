@@ -87,8 +87,8 @@ function handleActivation(event, services, editable, measureDialog) {
     return take(event, () => services.selectText(Number(event.target.dataset.selectText), measureDialog));
   const clef = editable && event.target.closest?.('#sheet [data-select-clef]');
   if (clef) return take(event, () => services.selectClef(clef));
-  const rest = editable && event.target.closest?.('#sheet [data-rest-id]');
-  if (rest) return take(event, () => services.selectRest(rest.dataset.restId));
+  const rest = editable && event.target.closest?.('#sheet [data-rest-id],#ensemble-sheet [data-rest-id]');
+  if (rest) return take(event, () => services.selectRest(rest));
   if (event.target.matches?.('[data-note-id][role="button"]'))
     return take(event, () => services.selectNote(event.target, event));
   return false;
@@ -96,7 +96,7 @@ function handleActivation(event, services, editable, measureDialog) {
 
 function handleScopedCommand(event, services, session, dialog) {
   const measureDialog = dialog?.dataset.sheetWindow === 'measures';
-  const canEdit = session.scoreOpen && !session.builder && !session.ensemble && (!dialog || measureDialog);
+  const canEdit = session.scoreOpen && !session.builder && (!dialog || measureDialog);
   if (handleActivation(event, services, canEdit, measureDialog)) return;
   const scopes = commandScopes({ ...session, canEdit }, event);
   const binding = resolveShortcut(

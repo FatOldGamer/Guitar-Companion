@@ -1,0 +1,4944 @@
+{
+  "status": "passed",
+  "version": "0.6.0-d.29",
+  "packaged": true,
+  "visible": true,
+  "selectedSilence": {
+    "trace": [
+      {
+        "measure": 1,
+        "x": 65.23,
+        "seconds": 0.152
+      },
+      {
+        "measure": 1,
+        "x": 76.91,
+        "seconds": 0.16
+      },
+      {
+        "measure": 1,
+        "x": 89.28,
+        "seconds": 0.18133333333333335
+      },
+      {
+        "measure": 1,
+        "x": 99,
+        "seconds": 0.2
+      },
+      {
+        "measure": 1,
+        "x": 108.17,
+        "seconds": 0.21066666666666667
+      },
+      {
+        "measure": 1,
+        "x": 121.76,
+        "seconds": 0.22133333333333333
+      },
+      {
+        "measure": 1,
+        "x": 131.9,
+        "seconds": 0.24
+      },
+      {
+        "measure": 1,
+        "x": 141.29,
+        "seconds": 0.2613333333333333
+      },
+      {
+        "measure": 1,
+        "x": 153.94,
+        "seconds": 0.272
+      },
+      {
+        "measure": 1,
+        "x": 164.66,
+        "seconds": 0.2906666666666667
+      },
+      {
+        "measure": 1,
+        "x": 174.03,
+        "seconds": 0.312
+      },
+      {
+        "measure": 1,
+        "x": 183.96,
+        "seconds": 0.32
+      },
+      {
+        "measure": 1,
+        "x": 196.54,
+        "seconds": 0.3413333333333333
+      }
+    ],
+    "sound": {
+      "blocks": 128,
+      "samplesWhileCursor": 9088,
+      "clicks": [],
+      "noteCount": 0,
+      "firstNote": null,
+      "peak": 0,
+      "peakBeforeFirstNote": 0,
+      "banks": [],
+      "presets": [],
+      "rendered": [],
+      "clickGains": []
+    }
+  },
+  "fromFirstAfterEscape": {
+    "trace": [
+      {
+        "measure": 1,
+        "x": 55.58,
+        "seconds": 0.2613333333333333
+      },
+      {
+        "measure": 1,
+        "x": 66.73,
+        "seconds": 0.272
+      },
+      {
+        "measure": 1,
+        "x": 76.85,
+        "seconds": 0.28
+      },
+      {
+        "measure": 1,
+        "x": 91.37,
+        "seconds": 0.312
+      },
+      {
+        "measure": 1,
+        "x": 101.76,
+        "seconds": 0.33066666666666666
+      },
+      {
+        "measure": 1,
+        "x": 109.94,
+        "seconds": 0.3413333333333333
+      },
+      {
+        "measure": 1,
+        "x": 120.52,
+        "seconds": 0.352
+      },
+      {
+        "measure": 1,
+        "x": 134.61,
+        "seconds": 0.37066666666666664
+      },
+      {
+        "measure": 1,
+        "x": 143.48,
+        "seconds": 0.392
+      },
+      {
+        "measure": 1,
+        "x": 153.12,
+        "seconds": 0.4
+      },
+      {
+        "measure": 1,
+        "x": 167.03,
+        "seconds": 0.42133333333333334
+      },
+      {
+        "measure": 1,
+        "x": 176.65,
+        "seconds": 0.4266666666666667
+      },
+      {
+        "measure": 1,
+        "x": 186.25,
+        "seconds": 0.4266666666666667
+      },
+      {
+        "measure": 1,
+        "x": 197.48,
+        "seconds": 0.45066666666666666
+      },
+      {
+        "measure": 1,
+        "x": 201.5,
+        "seconds": 0.472
+      },
+      {
+        "measure": 2,
+        "x": 16.14,
+        "seconds": 0.49066666666666664
+      },
+      {
+        "measure": 2,
+        "x": 22.67,
+        "seconds": 0.512
+      }
+    ],
+    "sound": {
+      "blocks": 192,
+      "samplesWhileCursor": 12032,
+      "clicks": [
+        0.42845833333333333,
+        0.6784583333333334,
+        0.9284583333333334,
+        1.1784583333333334,
+        1.4284583333333334
+      ],
+      "noteCount": 9,
+      "firstNote": 0.42845833333333333,
+      "peak": 0.12311841547489166,
+      "peakBeforeFirstNote": 0,
+      "banks": [
+        "square-lead-synth",
+        "acoustic-jazz-drum-kit"
+      ],
+      "presets": [
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 113,
+          "name": "Akoestisch jazzdrumstel",
+          "isGMGSDrum": true,
+          "isDrum": true
+        }
+      ],
+      "rendered": [
+        {
+          "channel": 0,
+          "midi": 31,
+          "frame": 20566
+        },
+        {
+          "channel": 0,
+          "midi": 43,
+          "frame": 20566
+        },
+        {
+          "channel": 0,
+          "midi": 50,
+          "frame": 20566
+        },
+        {
+          "channel": 0,
+          "midi": 55,
+          "frame": 20566
+        },
+        {
+          "channel": 1,
+          "midi": 36,
+          "frame": 20566
+        }
+      ],
+      "clickGains": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "fromLaterAfterEscape": {
+    "trace": [
+      {
+        "measure": 3,
+        "x": 16.93,
+        "seconds": 0.21066666666666667
+      },
+      {
+        "measure": 3,
+        "x": 19.89,
+        "seconds": 0.21066666666666667
+      },
+      {
+        "measure": 3,
+        "x": 23.97,
+        "seconds": 0.232
+      }
+    ],
+    "sound": {
+      "blocks": 80,
+      "samplesWhileCursor": 128,
+      "clicks": [
+        0.14933333333333335,
+        0.3993333333333333,
+        0.6493333333333333,
+        0.8993333333333333,
+        1.1493333333333333
+      ],
+      "noteCount": 13,
+      "firstNote": 0.14933333333333335,
+      "peak": 0.11899322271347046,
+      "peakBeforeFirstNote": 0,
+      "banks": [
+        "square-lead-synth",
+        "acoustic-jazz-drum-kit"
+      ],
+      "presets": [
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 113,
+          "name": "Akoestisch jazzdrumstel",
+          "isGMGSDrum": true,
+          "isDrum": true
+        }
+      ],
+      "rendered": [
+        {
+          "channel": 0,
+          "midi": 28,
+          "frame": 7168
+        },
+        {
+          "channel": 0,
+          "midi": 40,
+          "frame": 7168
+        },
+        {
+          "channel": 0,
+          "midi": 47,
+          "frame": 7168
+        },
+        {
+          "channel": 0,
+          "midi": 52,
+          "frame": 7168
+        },
+        {
+          "channel": 1,
+          "midi": 36,
+          "frame": 7168
+        }
+      ],
+      "clickGains": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "fromActiveNoteAfterEscape": {
+    "trace": [
+      {
+        "measure": 2,
+        "x": 16.6,
+        "seconds": 0.18666666666666668
+      },
+      {
+        "measure": 2,
+        "x": 21.28,
+        "seconds": 0.2
+      },
+      {
+        "measure": 2,
+        "x": 23.39,
+        "seconds": 0.21866666666666668
+      },
+      {
+        "measure": 2,
+        "x": 28.16,
+        "seconds": 0.232
+      }
+    ],
+    "sound": {
+      "blocks": 80,
+      "samplesWhileCursor": 1280,
+      "clicks": [
+        0.13066666666666665,
+        0.38066666666666665,
+        0.6306666666666667,
+        0.8806666666666667,
+        1.1306666666666667
+      ],
+      "noteCount": 9,
+      "firstNote": 0.13066666666666665,
+      "peak": 0.12340083718299866,
+      "peakBeforeFirstNote": 0,
+      "banks": [
+        "square-lead-synth",
+        "acoustic-jazz-drum-kit"
+      ],
+      "presets": [
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 113,
+          "name": "Akoestisch jazzdrumstel",
+          "isGMGSDrum": true,
+          "isDrum": true
+        }
+      ],
+      "rendered": [
+        {
+          "channel": 0,
+          "midi": 31,
+          "frame": 6272
+        },
+        {
+          "channel": 0,
+          "midi": 43,
+          "frame": 6272
+        },
+        {
+          "channel": 0,
+          "midi": 50,
+          "frame": 6272
+        },
+        {
+          "channel": 0,
+          "midi": 55,
+          "frame": 6272
+        },
+        {
+          "channel": 1,
+          "midi": 36,
+          "frame": 6272
+        }
+      ],
+      "clickGains": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "fromOtherNoteAfterEscape": {
+    "trace": [
+      {
+        "measure": 3,
+        "x": 16.56,
+        "seconds": 0.20533333333333334
+      },
+      {
+        "measure": 3,
+        "x": 21.51,
+        "seconds": 0.22133333333333333
+      },
+      {
+        "measure": 3,
+        "x": 28.2,
+        "seconds": 0.24
+      },
+      {
+        "measure": 3,
+        "x": 32.96,
+        "seconds": 0.25066666666666665
+      },
+      {
+        "measure": 3,
+        "x": 38.06,
+        "seconds": 0.264
+      }
+    ],
+    "sound": {
+      "blocks": 96,
+      "samplesWhileCursor": 2432,
+      "clicks": [
+        0.14133333333333334,
+        0.3913333333333333,
+        0.6413333333333333,
+        0.8913333333333333,
+        1.1413333333333333
+      ],
+      "noteCount": 13,
+      "firstNote": 0.14133333333333334,
+      "peak": 0.11899322271347046,
+      "peakBeforeFirstNote": 0,
+      "banks": [
+        "square-lead-synth",
+        "acoustic-jazz-drum-kit"
+      ],
+      "presets": [
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 113,
+          "name": "Akoestisch jazzdrumstel",
+          "isGMGSDrum": true,
+          "isDrum": true
+        }
+      ],
+      "rendered": [
+        {
+          "channel": 0,
+          "midi": 28,
+          "frame": 6784
+        },
+        {
+          "channel": 0,
+          "midi": 40,
+          "frame": 6784
+        },
+        {
+          "channel": 0,
+          "midi": 47,
+          "frame": 6784
+        },
+        {
+          "channel": 0,
+          "midi": 52,
+          "frame": 6784
+        },
+        {
+          "channel": 1,
+          "midi": 36,
+          "frame": 6784
+        }
+      ],
+      "clickGains": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "fromBoxAfterEscape": {
+    "selectedNotes": 5,
+    "trace": [
+      {
+        "measure": 2,
+        "x": 13.82,
+        "seconds": 0.192
+      },
+      {
+        "measure": 2,
+        "x": 18.57,
+        "seconds": 0.21066666666666667
+      },
+      {
+        "measure": 2,
+        "x": 24.22,
+        "seconds": 0.22133333333333333
+      },
+      {
+        "measure": 2,
+        "x": 29.21,
+        "seconds": 0.24
+      }
+    ],
+    "sound": {
+      "blocks": 80,
+      "samplesWhileCursor": 1024,
+      "clicks": [
+        0.136,
+        0.386,
+        0.636,
+        0.886,
+        1.136
+      ],
+      "noteCount": 9,
+      "firstNote": 0.136,
+      "peak": 0.12340083718299866,
+      "peakBeforeFirstNote": 0,
+      "banks": [
+        "square-lead-synth",
+        "acoustic-jazz-drum-kit"
+      ],
+      "presets": [
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 113,
+          "name": "Akoestisch jazzdrumstel",
+          "isGMGSDrum": true,
+          "isDrum": true
+        }
+      ],
+      "rendered": [
+        {
+          "channel": 0,
+          "midi": 31,
+          "frame": 6528
+        },
+        {
+          "channel": 0,
+          "midi": 43,
+          "frame": 6528
+        },
+        {
+          "channel": 0,
+          "midi": 50,
+          "frame": 6528
+        },
+        {
+          "channel": 0,
+          "midi": 55,
+          "frame": 6528
+        },
+        {
+          "channel": 1,
+          "midi": 36,
+          "frame": 6528
+        }
+      ],
+      "clickGains": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "fullSilence": {
+    "trace": [
+      {
+        "measure": 1,
+        "x": 58.68,
+        "seconds": 0.152
+      },
+      {
+        "measure": 1,
+        "x": 62.91,
+        "seconds": 0.152
+      },
+      {
+        "measure": 1,
+        "x": 68.98,
+        "seconds": 0.17066666666666666
+      },
+      {
+        "measure": 1,
+        "x": 73.55,
+        "seconds": 0.18133333333333335
+      },
+      {
+        "measure": 1,
+        "x": 81.53,
+        "seconds": 0.21066666666666667
+      },
+      {
+        "measure": 1,
+        "x": 85.8,
+        "seconds": 0.22133333333333333
+      },
+      {
+        "measure": 1,
+        "x": 91.01,
+        "seconds": 0.232
+      },
+      {
+        "measure": 1,
+        "x": 98.28,
+        "seconds": 0.25066666666666665
+      },
+      {
+        "measure": 1,
+        "x": 103.4,
+        "seconds": 0.272
+      },
+      {
+        "measure": 1,
+        "x": 108.42,
+        "seconds": 0.28
+      },
+      {
+        "measure": 1,
+        "x": 113.42,
+        "seconds": 0.2986666666666667
+      },
+      {
+        "measure": 1,
+        "x": 120.61,
+        "seconds": 0.32
+      },
+      {
+        "measure": 1,
+        "x": 126.66,
+        "seconds": 0.33066666666666666
+      },
+      {
+        "measure": 1,
+        "x": 131.06,
+        "seconds": 0.3413333333333333
+      },
+      {
+        "measure": 1,
+        "x": 138.11,
+        "seconds": 0.37066666666666664
+      },
+      {
+        "measure": 1,
+        "x": 143.06,
+        "seconds": 0.38133333333333336
+      },
+      {
+        "measure": 1,
+        "x": 148.03,
+        "seconds": 0.392
+      },
+      {
+        "measure": 1,
+        "x": 155.67,
+        "seconds": 0.4106666666666667
+      },
+      {
+        "measure": 1,
+        "x": 160.68,
+        "seconds": 0.432
+      },
+      {
+        "measure": 1,
+        "x": 165.48,
+        "seconds": 0.44
+      },
+      {
+        "measure": 1,
+        "x": 172.86,
+        "seconds": 0.4613333333333333
+      },
+      {
+        "measure": 1,
+        "x": 176.29,
+        "seconds": 0.472
+      },
+      {
+        "measure": 1,
+        "x": 183.84,
+        "seconds": 0.49066666666666664
+      },
+      {
+        "measure": 1,
+        "x": 187.83,
+        "seconds": 0.5013333333333333
+      },
+      {
+        "measure": 1,
+        "x": 195.63,
+        "seconds": 0.52
+      },
+      {
+        "measure": 1,
+        "x": 200.5,
+        "seconds": 0.5413333333333333
+      },
+      {
+        "measure": 1,
+        "x": 205.16,
+        "seconds": 0.552
+      },
+      {
+        "measure": 1,
+        "x": 212.52,
+        "seconds": 0.5706666666666667
+      },
+      {
+        "measure": 1,
+        "x": 217.74,
+        "seconds": 0.592
+      },
+      {
+        "measure": 1,
+        "x": 222.59,
+        "seconds": 0.6
+      },
+      {
+        "measure": 1,
+        "x": 229.77,
+        "seconds": 0.6213333333333333
+      },
+      {
+        "measure": 1,
+        "x": 234.96,
+        "seconds": 0.64
+      },
+      {
+        "measure": 1,
+        "x": 240.05,
+        "seconds": 0.6506666666666666
+      },
+      {
+        "measure": 1,
+        "x": 244.86,
+        "seconds": 0.6613333333333333
+      },
+      {
+        "measure": 1,
+        "x": 252.06,
+        "seconds": 0.68
+      },
+      {
+        "measure": 1,
+        "x": 256.94,
+        "seconds": 0.7013333333333334
+      },
+      {
+        "measure": 1,
+        "x": 262.24,
+        "seconds": 0.712
+      },
+      {
+        "measure": 1,
+        "x": 267.58,
+        "seconds": 0.7306666666666667
+      },
+      {
+        "measure": 1,
+        "x": 274.66,
+        "seconds": 0.752
+      },
+      {
+        "measure": 1,
+        "x": 279.51,
+        "seconds": 0.76
+      },
+      {
+        "measure": 1,
+        "x": 286.37,
+        "seconds": 0.7706666666666667
+      },
+      {
+        "measure": 1,
+        "x": 291.78,
+        "seconds": 0.8
+      },
+      {
+        "measure": 1,
+        "x": 297.04,
+        "seconds": 0.8106666666666666
+      },
+      {
+        "measure": 1,
+        "x": 302.72,
+        "seconds": 0.8213333333333334
+      },
+      {
+        "measure": 1,
+        "x": 308.16,
+        "seconds": 0.84
+      },
+      {
+        "measure": 1,
+        "x": 313.63,
+        "seconds": 0.8506666666666667
+      },
+      {
+        "measure": 1,
+        "x": 319.19,
+        "seconds": 0.872
+      },
+      {
+        "measure": 1,
+        "x": 326.5,
+        "seconds": 0.8906666666666667
+      },
+      {
+        "measure": 1,
+        "x": 331.66,
+        "seconds": 0.912
+      },
+      {
+        "measure": 1,
+        "x": 336.29,
+        "seconds": 0.92
+      },
+      {
+        "measure": 1,
+        "x": 343.9,
+        "seconds": 0.9413333333333334
+      },
+      {
+        "measure": 1,
+        "x": 349.1,
+        "seconds": 0.96
+      },
+      {
+        "measure": 1,
+        "x": 353.87,
+        "seconds": 0.9706666666666667
+      },
+      {
+        "measure": 1,
+        "x": 359.13,
+        "seconds": 0.992
+      },
+      {
+        "measure": 1,
+        "x": 365.32,
+        "seconds": 1
+      },
+      {
+        "measure": 1,
+        "x": 370.6,
+        "seconds": 1.0106666666666666
+      },
+      {
+        "measure": 1,
+        "x": 376.37,
+        "seconds": 1.032
+      },
+      {
+        "measure": 1,
+        "x": 383.55,
+        "seconds": 1.0506666666666666
+      },
+      {
+        "measure": 1,
+        "x": 389.17,
+        "seconds": 1.072
+      },
+      {
+        "measure": 1,
+        "x": 393.55,
+        "seconds": 1.08
+      },
+      {
+        "measure": 1,
+        "x": 401.27,
+        "seconds": 1.1013333333333333
+      },
+      {
+        "measure": 1,
+        "x": 405.89,
+        "seconds": 1.112
+      },
+      {
+        "measure": 1,
+        "x": 410.81,
+        "seconds": 1.1306666666666667
+      },
+      {
+        "measure": 2,
+        "x": 19.88,
+        "seconds": 1.152
+      },
+      {
+        "measure": 2,
+        "x": 24.6,
+        "seconds": 1.16
+      },
+      {
+        "measure": 2,
+        "x": 32.71,
+        "seconds": 1.1813333333333333
+      },
+      {
+        "measure": 2,
+        "x": 38.03,
+        "seconds": 1.192
+      },
+      {
+        "measure": 2,
+        "x": 44.88,
+        "seconds": 1.2106666666666666
+      },
+      {
+        "measure": 2,
+        "x": 50.43,
+        "seconds": 1.232
+      },
+      {
+        "measure": 2,
+        "x": 55.8,
+        "seconds": 1.24
+      },
+      {
+        "measure": 2,
+        "x": 63.22,
+        "seconds": 1.2506666666666666
+      },
+      {
+        "measure": 2,
+        "x": 69.53,
+        "seconds": 1.272
+      },
+      {
+        "measure": 2,
+        "x": 75.36,
+        "seconds": 1.2906666666666666
+      },
+      {
+        "measure": 2,
+        "x": 81.87,
+        "seconds": 1.3013333333333332
+      },
+      {
+        "measure": 2,
+        "x": 87.88,
+        "seconds": 1.312
+      },
+      {
+        "measure": 2,
+        "x": 94.55,
+        "seconds": 1.3413333333333333
+      },
+      {
+        "measure": 2,
+        "x": 100.48,
+        "seconds": 1.352
+      },
+      {
+        "measure": 2,
+        "x": 108.77,
+        "seconds": 1.3706666666666667
+      },
+      {
+        "measure": 2,
+        "x": 114.05,
+        "seconds": 1.3813333333333333
+      },
+      {
+        "measure": 2,
+        "x": 120.08,
+        "seconds": 1.4
+      },
+      {
+        "measure": 2,
+        "x": 126.54,
+        "seconds": 1.4106666666666667
+      },
+      {
+        "measure": 2,
+        "x": 133.89,
+        "seconds": 1.432
+      },
+      {
+        "measure": 2,
+        "x": 140.2,
+        "seconds": 1.4506666666666668
+      },
+      {
+        "measure": 2,
+        "x": 147.96,
+        "seconds": 1.472
+      },
+      {
+        "measure": 2,
+        "x": 151.88,
+        "seconds": 1.48
+      },
+      {
+        "measure": 2,
+        "x": 158.63,
+        "seconds": 1.5013333333333334
+      },
+      {
+        "measure": 2,
+        "x": 164.95,
+        "seconds": 1.512
+      },
+      {
+        "measure": 2,
+        "x": 172.28,
+        "seconds": 1.5306666666666666
+      },
+      {
+        "measure": 2,
+        "x": 177.99,
+        "seconds": 1.552
+      },
+      {
+        "measure": 2,
+        "x": 183.39,
+        "seconds": 1.56
+      },
+      {
+        "measure": 2,
+        "x": 192.32,
+        "seconds": 1.5813333333333333
+      },
+      {
+        "measure": 2,
+        "x": 197.01,
+        "seconds": 1.592
+      },
+      {
+        "measure": 2,
+        "x": 202.75,
+        "seconds": 1.6106666666666667
+      },
+      {
+        "measure": 2,
+        "x": 211.2,
+        "seconds": 1.632
+      },
+      {
+        "measure": 2,
+        "x": 216.71,
+        "seconds": 1.64
+      },
+      {
+        "measure": 2,
+        "x": 222.67,
+        "seconds": 1.6613333333333333
+      },
+      {
+        "measure": 2,
+        "x": 228.72,
+        "seconds": 1.672
+      },
+      {
+        "measure": 2,
+        "x": 236.1,
+        "seconds": 1.6906666666666668
+      },
+      {
+        "measure": 2,
+        "x": 241.83,
+        "seconds": 1.7013333333333334
+      },
+      {
+        "measure": 2,
+        "x": 249.64,
+        "seconds": 1.72
+      },
+      {
+        "measure": 2,
+        "x": 255.46,
+        "seconds": 1.7413333333333334
+      },
+      {
+        "measure": 2,
+        "x": 260.49,
+        "seconds": 1.752
+      },
+      {
+        "measure": 2,
+        "x": 268.58,
+        "seconds": 1.7706666666666666
+      },
+      {
+        "measure": 2,
+        "x": 274.82,
+        "seconds": 1.7813333333333334
+      },
+      {
+        "measure": 2,
+        "x": 280.46,
+        "seconds": 1.8
+      },
+      {
+        "measure": 2,
+        "x": 285.99,
+        "seconds": 1.8213333333333332
+      },
+      {
+        "measure": 2,
+        "x": 293.37,
+        "seconds": 1.832
+      },
+      {
+        "measure": 2,
+        "x": 299.81,
+        "seconds": 1.84
+      },
+      {
+        "measure": 2,
+        "x": 305.69,
+        "seconds": 1.872
+      },
+      {
+        "measure": 2,
+        "x": 312.14,
+        "seconds": 1.88
+      },
+      {
+        "measure": 2,
+        "x": 318.31,
+        "seconds": 1.8906666666666667
+      },
+      {
+        "measure": 2,
+        "x": 324.39,
+        "seconds": 1.912
+      },
+      {
+        "measure": 2,
+        "x": 330.98,
+        "seconds": 1.9306666666666668
+      },
+      {
+        "measure": 2,
+        "x": 338.53,
+        "seconds": 1.952
+      },
+      {
+        "measure": 2,
+        "x": 343.36,
+        "seconds": 1.96
+      },
+      {
+        "measure": 2,
+        "x": 352.61,
+        "seconds": 1.9813333333333334
+      },
+      {
+        "measure": 2,
+        "x": 356.26,
+        "seconds": 1.992
+      },
+      {
+        "measure": 2,
+        "x": 364.19,
+        "seconds": 2.010666666666667
+      },
+      {
+        "measure": 2,
+        "x": 368.92,
+        "seconds": 2.021333333333333
+      },
+      {
+        "measure": 2,
+        "x": 377.45,
+        "seconds": 2.050666666666667
+      },
+      {
+        "measure": 2,
+        "x": 383.15,
+        "seconds": 2.0613333333333332
+      },
+      {
+        "measure": 2,
+        "x": 388.45,
+        "seconds": 2.072
+      },
+      {
+        "measure": 2,
+        "x": 396.14,
+        "seconds": 2.0906666666666665
+      },
+      {
+        "measure": 2,
+        "x": 402.26,
+        "seconds": 2.112
+      },
+      {
+        "measure": 2,
+        "x": 407.76,
+        "seconds": 2.12
+      }
+    ],
+    "sound": {
+      "blocks": 800,
+      "samplesWhileCursor": 94465,
+      "clicks": [],
+      "noteCount": 0,
+      "firstNote": null,
+      "peak": 0,
+      "peakBeforeFirstNote": 0,
+      "banks": [],
+      "presets": [],
+      "rendered": [],
+      "clickGains": []
+    }
+  },
+  "synthLead": {
+    "trace": [
+      {
+        "measure": 2,
+        "x": 19.91,
+        "seconds": 0.2
+      },
+      {
+        "measure": 2,
+        "x": 23.84,
+        "seconds": 0.20533333333333334
+      },
+      {
+        "measure": 2,
+        "x": 29.4,
+        "seconds": 0.232
+      },
+      {
+        "measure": 2,
+        "x": 32.32,
+        "seconds": 0.232
+      }
+    ],
+    "sound": {
+      "blocks": 80,
+      "samplesWhileCursor": 640,
+      "clicks": [
+        0.12533333333333332,
+        0.37533333333333335,
+        0.6253333333333333,
+        0.8753333333333333,
+        1.1253333333333333
+      ],
+      "noteCount": 9,
+      "firstNote": 0.12533333333333332,
+      "peak": 0.028185304254293442,
+      "peakBeforeFirstNote": 0,
+      "banks": [
+        "square-lead-synth",
+        "acoustic-jazz-drum-kit"
+      ],
+      "presets": [
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 2,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 3,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 4,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 5,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 6,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 7,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 8,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 9,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 10,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 11,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 12,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 13,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 14,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 15,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 0,
+          "bankLSB": 0,
+          "bankMSB": 111,
+          "program": 80,
+          "name": "square-lead-synth",
+          "isGMGSDrum": false,
+          "isDrum": false
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 64,
+          "name": "User Drum Set 1",
+          "isGMGSDrum": true,
+          "isDrum": true
+        },
+        {
+          "channel": 1,
+          "bankLSB": 0,
+          "bankMSB": 0,
+          "program": 113,
+          "name": "Akoestisch jazzdrumstel",
+          "isGMGSDrum": true,
+          "isDrum": true
+        }
+      ],
+      "rendered": [
+        {
+          "channel": 0,
+          "midi": 31,
+          "frame": 6016
+        },
+        {
+          "channel": 0,
+          "midi": 43,
+          "frame": 6016
+        },
+        {
+          "channel": 0,
+          "midi": 50,
+          "frame": 6016
+        },
+        {
+          "channel": 0,
+          "midi": 55,
+          "frame": 6016
+        },
+        {
+          "channel": 1,
+          "midi": 36,
+          "frame": 6016
+        }
+      ],
+      "clickGains": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "portableExecutable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d29-final\\Guitarist-Companion-0.6d.29-Portable.exe",
+  "portableSha256": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4"
+}

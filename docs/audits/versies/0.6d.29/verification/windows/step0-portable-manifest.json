@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "startedUtc": "2026-12-05T19:20:19.4287323+00:00",
+  "version": "0.6d.29",
+  "executable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d29-final\\Guitarist-Companion-0.6d.29-Portable.exe",
+  "checksums": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d29-final\\SHA256SUMS.txt",
+  "sha256Before": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4",
+  "expectedSha256": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4",
+  "cases": [
+    {
+      "id": "silent-passage",
+      "sha256": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-silent-passage=D:\\Codex\\Guitar Companion\\Versies\\0.6d.28\\verification\\windows\\audio-rock-68\\uit-audio.guitarist",
+        "--silent-passage-synth",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d29-verification-final\\windows\\silent-passage"
+      ],
+      "output": "silent-passage",
+      "startedUtc": "2026-12-05T19:20:19.5226990+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "silent-passage.stdout.log",
+      "stderr": "silent-passage.stderr.log",
+      "reports": [
+        {
+          "file": "silent-passage\\silent-passage.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.29",
+          "packaged": true,
+          "portableSha256": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4"
+        }
+      ],
+      "pid": 31560,
+      "finishedUtc": "2026-12-05T19:21:20.6646988+00:00"
+    },
+    {
+      "id": "audio-rock-68",
+      "sha256": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-profile=rock",
+        "--audio-auto-tempo",
+        "--audio-infer-meter",
+        "--audio-audit-6-8",
+        "--audio-transcription-fixture=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\audio-repertoire-fixtures\\rock-68\\proefmix.mp3",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d29-verification-final\\windows\\audio-rock-68"
+      ],
+      "output": "audio-rock-68",
+      "startedUtc": "2026-12-05T19:20:20.6644141+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-rock-68.stdout.log",
+      "stderr": "audio-rock-68.stderr.log",
+      "reports": [
+        {
+          "file": "audio-rock-68\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.29",
+          "packaged": true,
+          "portableSha256": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4"
+        }
+      ],
+      "pid": 38248,
+      "finishedUtc": "2026-12-05T19:21:54.8698981+00:00"
+    }
+  ],
+  "sha256After": "5a06363da9fcfb0e314d94c481369ddf2fa040418e77478880a438d6f94c60b4",
+  "finishedUtc": "2026-12-05T19:21:56.2911735+00:00"
+}

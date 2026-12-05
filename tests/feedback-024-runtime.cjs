@@ -13188,6 +13188,45 @@ var recording_catalog_default = [
     onsetToleranceMs: 65
   },
   {
+    id: "square-lead-synth",
+    name: "Synthesizer \xB7 Blokgolf",
+    family: "Synthesizers",
+    category: "electrophone",
+    excitation: "Een elektronisch opgewekte blokgolf met gedoseerde boventonen en een korte uitklank.",
+    source: {
+      name: "Guitarist Companion \xB7 eigen syntheseklank",
+      url: "https://github.com/FatOldGamer/Guitar-Companion",
+      generator: "scripts/build-synth-lead.mjs",
+      license: "CC0-1.0",
+      licenseFile: "recordings/Guitarist-Companion-Synth-CC0.txt",
+      licenseSha256: "9d6f8e6d1e653ac261da30aa9099cfbc766aa63043071eadc983a8d5b02b1f9a"
+    },
+    file: "square-lead-synth.sf3",
+    bytes: 123266,
+    sha256: "4ad2c6b24f680528d1ca062d0c7478aedfe4d0b73af0b84ad290b8f9a9362f82",
+    program: 80,
+    bankMSB: 111,
+    bankLSB: 0,
+    patchProgram: 80,
+    range: [
+      0,
+      127
+    ],
+    melodyRange: [
+      24,
+      96
+    ],
+    defaultFor: 80,
+    aliases: [
+      "synth lead",
+      "square lead",
+      "blokgolf",
+      "lead synth"
+    ],
+    pitch: "pitched",
+    onsetToleranceMs: 16
+  },
+  {
     id: "steelpan-c-tenor",
     name: "Steelpan \xB7 C-tenor",
     family: "Gestemd slagwerk",
@@ -14652,6 +14691,7 @@ var gmAliases = {
   73: ["flute", "fluit", "flute in c", "concert flute"],
   74: ["recorder", "soprano recorder", "sopraanblokfluit"],
   75: ["pan flute", "panpipes"],
+  80: ["synth lead", "square lead", "lead 1 (square)", "square wave", "synthesizer", "synthesizer blokgolf"],
   105: ["banjo"],
   109: ["bagpipes", "bagpipe", "doedelzak"],
   114: ["steel drum", "steel pan", "steelpan"],
@@ -14930,6 +14970,7 @@ var recording_gain_default = {
   "snare-drum": 3.7,
   "soprano-sax-bb-vibrato": -1.1,
   "soprano-sax-bb": -1.1,
+  "square-lead-synth": -9.1,
   "steelpan-c-tenor": 3.5,
   strumstick: 2,
   "suspended-cymbal": 9.3,
@@ -16267,7 +16308,6 @@ function planPractice(source, { partId, harmonyPart, firstMeasure = 1, lastMeasu
     playbackDetails.set(routed, playbackDetails.get(note));
     return routed;
   })).sort((a, b) => a.time - b.time) : notes;
-  if (mode === "score" && !soundingNotes.length) throw new Error("De passage bevat geen klinkende noten. Kies eigen aanslagen of vrije metronoom.");
   const firstPlayed = measures[bars[0].measure - 1];
   const countInNumerator = metronomeNumerator ?? firstPlayed.numerator;
   const countInDenominator = metronomeDenominator ?? firstPlayed.denominator;
