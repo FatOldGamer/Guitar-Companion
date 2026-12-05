@@ -1,4 +1,5 @@
 import { arrangeScore } from '../arrangement.mjs';
+import { AUDIO_DENOMINATORS, audioImportSettings } from '../audio-import-options.mjs';
 import { scoreToMidi, scoreToXml } from '../export.mjs';
 import { fileByteArray } from '../file-bytes.mjs';
 import { openOutputDialog } from '../output-dialog.mjs';
@@ -6,8 +7,9 @@ import { appendWorkspaceScore, switchWorkspacePart } from '../parts-workspace.mj
 import { parseProject, projectBytes } from '../project.mjs';
 import { asciiPitchText } from '../project-genre.mjs';
 import { previewScan } from '../scan-preview.mjs';
-import { getSourceDocument, importMusic } from '../sources.mjs';
+import { getSourceDocument, importMusic, isAudioSource } from '../sources.mjs';
 import { partDisplayNames } from '../workspace-shell.mjs';
+import { decodeRecognitionAudio } from './audio-file-decode.mjs';
 
 function filePicker(services) {
   const { api } = services;
@@ -72,6 +74,47 @@ async function chooseScan(services, file, initialPages = '') {
   return { recognize: (data) => api.recognize(data), pages: String(decision.fields.get('pages') || '').trim() };
 }
 
+const audioBeatUnits = AUDIO_DENOMINATORS.map((unit) => [
+  unit,
+  `${{ 2: 'Halve noot', 4: 'Kwartnoot', 8: 'Achtste noot', 16: 'Zestiende noot' }[unit]} (${unit})`,
+]);
+
+async function chooseAudioTranscription(services, file, previous = {}) {
+  const { api, dialog, escape, field, select } = services;
+  if (!api?.transcribeAudio) throw new Error('Gebruik de Windows-app om uit een opname bladmuziek te maken.');
+  if ((await api.info?.())?.audio === false) {
+    throw new Error(
+      'De lokale audiomodule ontbreekt. Open een volledige Guitarist Companion Portable met audiotranscriptie.',
+    );
+  }
+  const decision = await dialog({
+    title: 'Opname naar bladmuziek',
+    body: `<div class="audio-import-settings"><p><strong>${escape(file.name)}</strong></p><p>De opname wordt lokaal verwerkt. Instrumentnamen, noten en ritme zijn schattingen. Vergelijk de partijen met de opname. Een partij kan meerdere instrumenten bevatten.</p>
+      ${field('Tempo (BPM)', 'audio-tempo', previous.tempo ?? '', 'number', 'min="20" max="300" step="0.01" placeholder="Schatten"')}
+      <div class="fields">${field('Tellen per maat', 'audio-numerator', previous.numerator ?? 4, 'number', 'min="1" max="32" step="1" required')}
+      ${select('Nootwaarde van één tel', 'audio-denominator', previous.denominator ?? 4, audioBeatUnits)}</div></div>`,
+    buttons: [
+      ['cancel', 'Annuleren'],
+      ['transcribe', 'Maak bladmuziek', true],
+    ],
+  });
+  if (!decision) return null;
+  const bpm = String(decision.fields.get('audio-tempo') ?? '').trim();
+  const settings = audioImportSettings({
+    ...(bpm ? { tempo: Number(bpm) } : {}),
+    numerator: Number(decision.fields.get('audio-numerator')),
+    denominator: Number(decision.fields.get('audio-denominator')),
+  });
+  return {
+    settings,
+    transcribeAudio: (context) => async (data) => {
+      const bytes = await decodeRecognitionAudio(data.bytes, context);
+      context.signal?.throwIfAborted();
+      return api.transcribeAudio({ ...data, bytes, ...settings });
+    },
+  };
+}
+
 function showImportFailure(services, error, name) {
   const { render, state } = services;
   state.importFailure = { name, message: error.message || String(error) };
@@ -92,10 +135,56 @@ async function openChosenFile(services) {
   await openLocal(services, file);
 }
 
-async function openLocal(services, file, { previousPages = '', mode = services.state.importMode } = {}) {
+async function prepareLocalImport(services, file, previousPages, audioSettings) {
+  if (isAudioSource(file.name)) {
+    const audio = await chooseAudioTranscription(services, file, audioSettings);
+    return (
+      audio && {
+        kind: 'audio',
+        options: (context) => ({ transcribeAudio: audio.transcribeAudio(context) }),
+        retry: { audioSettings: audio.settings },
+      }
+    );
+  }
+  if (/\.(pdf|png|jpe?g|tiff?)$/i.test(file.name)) {
+    const scan = await chooseScan(services, file, previousPages);
+    return (
+      scan && {
+        kind: scan.pdfMode === 'library' ? 'library' : 'scan',
+        options: () => scan,
+        retry: { previousPages: scan.pages },
+      }
+    );
+  }
+  return { kind: 'notation', options: () => ({}) };
+}
+
+const localImportLabels = {
+  audio: 'Noten uit opname herkennen…',
+  scan: 'Noten herkennen…',
+  library: 'Bibliotheektranscriptie openen…',
+  notation: 'Muziek inladen…',
+};
+
+async function loadLocalScore(services, file, route, context, approval, mode) {
+  const { state, chooseImported } = services;
+  const score = await importMusic(file, { ...context, ...route.options(context) });
+  context.signal.throwIfAborted();
+  if (!score) return 'Geannuleerd. Je project is ongewijzigd.';
+  const showEnsemble = route.kind === 'audio';
+  state.importScore = score;
+  state.importSource = ['scan', 'library'].includes(route.kind)
+    ? (getSourceDocument(score) ?? { name: file.name, bytes: await fileByteArray(file) })
+    : undefined;
+  if (!(await chooseImported(score, approval, { mode, showEnsemble }))) return 'Je project is ongewijzigd.';
+  await acceptOpenFile(services, file);
+  if (showEnsemble) return 'Bladmuziek gemaakt als concept. Kies een partij om die te bewerken.';
+  return state.pending ? 'Muziek ingelezen. Kies je partij.' : 'Muziek ingelezen. Kies je partij of druk op Spelen.';
+}
+
+async function openLocal(services, file, { previousPages, audioSettings, mode = services.state.importMode } = {}) {
   const {
     adoptPartsWorkspace,
-    chooseImported,
     clearUnchosenSource,
     confirmScanImport,
     notify,
@@ -105,7 +194,7 @@ async function openLocal(services, file, { previousPages = '', mode = services.s
     workspaceDocument,
   } = services;
   if (!file) return;
-  state.retryImport = () => openLocal(services, file, { previousPages, mode });
+  state.retryImport = () => openLocal(services, file, { previousPages, audioSettings, mode });
   state.importFailure = null;
   try {
     if (file.project || /\.guitarist$/i.test(file.name || '')) {
@@ -120,37 +209,24 @@ async function openLocal(services, file, { previousPages = '', mode = services.s
       await acceptOpenFile(services, file);
       return;
     }
-    const isScan = /\.(pdf|png|jpe?g|tiff?)$/i.test(file.name);
-    const scan = isScan ? await chooseScan(services, file, previousPages) : {};
-    if (!scan) {
+    const route = await prepareLocalImport(services, file, previousPages, audioSettings);
+    if (!route) {
       notify('Geannuleerd. Je project is ongewijzigd.');
       return;
     }
-    const scanApproval = isScan ? await confirmScanImport(mode) : undefined;
-    if (scanApproval === false) return;
+    const approval = route.kind === 'notation' ? undefined : await confirmScanImport(mode);
+    if (approval === false) return;
     if (clearUnchosenSource()) render();
-    state.retryImport = () => openLocal(services, file, { previousPages: scan.pages ?? '', mode });
+    state.retryImport = () => openLocal(services, file, { ...route.retry, mode });
     await task(
-      async (context) => {
-        const score = await importMusic(file, { ...context, ...scan });
-        context.signal.throwIfAborted();
-        if (!score) return 'Geannuleerd. Je project is ongewijzigd.';
-        state.importScore = score;
-        state.importSource = isScan
-          ? (getSourceDocument(score) ?? { name: file.name, bytes: await fileByteArray(file) })
-          : undefined;
-        if (!(await chooseImported(score, scanApproval, { mode }))) return 'Je project is ongewijzigd.';
-        await acceptOpenFile(services, file);
-        return state.pending
-          ? 'Muziek ingelezen. Kies je partij.'
-          : 'Muziek ingelezen. Kies je partij of druk op Spelen.';
-      },
-      scan.pdfMode === 'library' ? 'Bibliotheektranscriptie openen…' : isScan ? 'Noten herkennen…' : 'Muziek inladen…',
+      (context) => loadLocalScore(services, file, route, context, approval, mode),
+      localImportLabels[route.kind],
       true,
       {
-        recognizing: isScan && scan.pdfMode !== 'library',
+        recognizing: ['scan', 'audio'].includes(route.kind),
+        audio: route.kind === 'audio',
         importName: file.name,
-        pageRange: /\.pdf$/i.test(file.name) ? scan.pages || 'Alle pagina’s' : undefined,
+        pageRange: /\.pdf$/i.test(file.name) ? route.retry.previousPages || 'Alle pagina’s' : undefined,
       },
     );
   } catch (error) {

@@ -25,6 +25,10 @@ import { asciiPitchText } from './project-genre.mjs';
 import { applyKnownPdfLayout } from './pdf-layout-review.mjs';
 import { identityForPdfBytes, pdfLayoutPart } from './pdf-known-layouts.mjs';
 import { reviewedPaganiniScore } from './paganini-transcription.mjs';
+import { audioImportSettings, isAudioSource, MAX_AUDIO_BYTES } from './audio-import-options.mjs';
+import { rhythmForAudioScore } from './core/audio-rhythm.ts';
+
+export { isAudioSource } from './audio-import-options.mjs';
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_BARS = 1500;
@@ -1291,18 +1295,38 @@ export async function parseGuitarPro(bytes, { name = 'Partituur.gp' } = {}) {
 
 const scanExtensions = new Set(['pdf', 'png', 'jpg', 'jpeg', 'tif', 'tiff']);
 const structuredExtensions = new Set(['musicxml', 'xml', 'mxl', 'mid', 'midi', 'gp', 'gp3', 'gp4', 'gp5', 'gp6', 'gp7', 'gp8', 'gpx', 'cho', 'chordpro', 'chopro', 'tab', 'txt']);
-const audioExtensions = new Set(['mp3', 'wav', 'flac', 'm4a', 'ogg', 'opus', 'aiff', 'aac']);
 
 async function inputBytes(file, signal) {
   aborted(signal);
   const isPdf = extension(file?.name) === 'pdf';
-  const maximum = isPdf ? MAX_PDF_BYTES : MAX_BYTES;
-  const label = isPdf ? `PDF van maximaal ${MAX_PDF_MB} MB` : 'muziekbestand van maximaal 20 MB';
+  const isAudio = isAudioSource(file?.name);
+  const maximum = isPdf ? MAX_PDF_BYTES : isAudio ? MAX_AUDIO_BYTES : MAX_BYTES;
+  const label = isPdf ? `PDF van maximaal ${MAX_PDF_MB} MB` : isAudio ? 'audio-opname van maximaal 160 MB' : 'muziekbestand van maximaal 20 MB';
   if (!file?.name || file.size > maximum) throw new Error(`Kies een ${label}.`);
   const bytes = await fileByteArray(file);
   aborted(signal);
   if (!bytes?.length || bytes.byteLength > maximum) throw new Error(`Kies een leesbaar ${label}.`);
   return bytes;
+}
+
+async function importAudio(name, bytes, { transcribeAudio, onStatus, signal }) {
+  onStatus?.('Audio openen…');
+  const result = await transcribeAudio({ name, bytes });
+  aborted(signal);
+  if (!result || result.canceled) return null;
+  const settings = audioImportSettings(result.settings);
+  const audio = await parseMidi(await inputBytes(result, signal), { name });
+  const { parts, bpm, end, estimated } = rhythmForAudioScore(audio, settings.tempo);
+  audio.title = titleFrom(name);
+  audio.origin = { filename: name, format: 'Audio', method: 'Dettato' };
+  audio.tempo = bpm;
+  audio.tempoMap = [{ beat: 0, bpm }];
+  audio.parts = parts;
+  audio.measures = rhythmicGrid(end, [{ beat: 0, meter: [settings.numerator, settings.denominator] }]);
+  if (settings.tempo === undefined) audio.warnings.push(estimated ? `Geschat tempo ${bpm} BPM. Controleer het ritme.` : `Begintempo ${bpm} BPM gebruikt. Controleer tempo en ritme.`);
+  audio.warnings.push('Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname.');
+  if (Array.isArray(result.warnings)) audio.warnings.push(...result.warnings.slice(0, 10).map(value => clean(value)));
+  return checkScore(audio);
 }
 
 function recognitionPages(pages) {
@@ -1465,9 +1489,12 @@ async function importScan(name, ext, bytes, { recognize, pages, signal, onStatus
 export async function importMusic(file, options = {}) {
   const {signal,onStatus}=options;
   const name=clean(file?.name,400),ext=extension(name);
-  if(audioExtensions.has(ext))throw new Error('Een geluidsopname levert hier geen uitgelezen bladmuziek. Kies een notatiebestand, tab of scan.');
+  const isAudio=isAudioSource(name);
+  if(isAudio&&typeof options.transcribeAudio!=='function')throw new Error('Audiotranscriptie is beschikbaar in de desktopversie van Guitarist Companion.');
+  if(ext==='aiff'||ext==='aif')throw new Error('Zet deze AIFF-opname om naar WAV om de noten te herkennen.');
   const bytes=await inputBytes(file,signal);
   onStatus?.(`Leest ${name}…`);
+  if(isAudio)return importAudio(name,bytes,options);
   if(scanExtensions.has(ext))return importScan(name,ext,bytes,options);
   let score;
   if (isLegacyGp(bytes) || /^gp(?:[3-8]|x)?$/.test(ext)) score = await parseGuitarPro(bytes, { name });

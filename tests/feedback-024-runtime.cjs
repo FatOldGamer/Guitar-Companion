@@ -28108,6 +28108,14 @@ var melody = (title, measureCounts) => ({
 var baby = melody("Baby Brown", [41, 40]);
 var bigButter = melody("Big Butter and Egg Man", [36]);
 
+// src/audio-import-options.mjs
+var AUDIO_EXTENSIONS = Object.freeze(["wav", "mp3", "flac", "m4a", "aac", "ogg", "opus"]);
+var AUDIO_SAMPLE_RATE = 48e3;
+var MAX_AUDIO_SECONDS = 12 * 60;
+var MAX_AUDIO_BYTES = 160 * 1024 * 1024;
+var MAX_AUDIO_PCM_BYTES = 44 + 2 * AUDIO_SAMPLE_RATE * MAX_AUDIO_SECONDS;
+var AUDIO_DENOMINATORS = Object.freeze([2, 4, 8, 16]);
+
 // src/sources.mjs
 var MAX_BYTES = 20 * 1024 * 1024;
 var MAX_BARS2 = 1500;

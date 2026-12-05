@@ -25,6 +25,8 @@ const requestPublic=publicRequests.request;
 const {omrRecoveryPlan,omrIncompletePages}=require('./omr-book.cjs');
 const {MAX_PDF_BYTES,MAX_PDF_PAGES,pdfRecognitionBudgetMs}=require('../src/pdf-limits.mjs');
 const {layoutForPdfSha,mayContainKnownPdfLayout,pdfLayoutPart}=require('../src/pdf-known-layouts.mjs');
+const {AUDIO_EXTENSIONS,isAudioSource,MAX_AUDIO_BYTES,MAX_AUDIO_PCM_BYTES}=require('../src/audio-import-options.mjs');
+const {audioEngineAvailable,transcribeAudioFile}=require('./audio-transcription.cjs');
 
 const entry = path.resolve(__dirname, '../dist/index.html');
 const entryUrl = pathToFileURL(entry).href;
@@ -84,7 +86,13 @@ function fileBytes(value,maximum=limit) {
   return Buffer.from(value);
 }
 
-async function readBounded(filename,{signal,maximum=/\.(guitarist|json)$/i.test(filename)?projectLimit:/\.pdf$/i.test(filename)?MAX_PDF_BYTES:limit}={}) {
+function localFileLimit(filename) {
+  if (/\.(guitarist|json)$/i.test(filename)) return projectLimit;
+  if (/\.pdf$/i.test(filename)) return MAX_PDF_BYTES;
+  return isAudioSource(filename) ? MAX_AUDIO_BYTES : limit;
+}
+
+async function readBounded(filename,{signal,maximum=localFileLimit(filename)}={}) {
   signal?.throwIfAborted();
   const handle = await fs.open(filename, 'r');
   try {
@@ -233,18 +241,27 @@ function omrHome() {
   return __dirname.includes('.asar') ? path.resolve(__dirname, '../../audiveris') : path.resolve(__dirname, '../.local/audiveris/Audiveris');
 }
 
-async function recognize({ name, bytes: value, pages, notationOnly, scanPreparation }) {
+function audioEngineHome() {
+  return app.isPackaged ? path.join(process.resourcesPath,'audio-transcription') : path.resolve(__dirname,'../.local/audio-transcription/runtime');
+}
+
+function startRecognitionJob() {
   if (recognition) throw new Error('Er loopt al een herkenning.');
-  const extension = path.extname(name).toLowerCase(), isPdf=extension==='.pdf';
-  const bytes = fileBytes(value,isPdf?MAX_PDF_BYTES:limit);
-  const valid = { '.pdf': () => bytes.subarray(0, 5).toString() === '%PDF-', '.png': () => bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])), '.jpg': () => bytes[0] === 255 && bytes[1] === 216, '.jpeg': () => bytes[0] === 255 && bytes[1] === 216, '.tif': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')), '.tiff': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')) };
-  if (!owns(valid, extension) || !valid[extension]()) throw new Error('Kies een geldige PDF, PNG, JPG of TIFF.');
-  const home = omrHome(), executable = path.join(home, 'Audiveris.exe');
   const job = { controller: new AbortController(), child: null, canceled:false };
   recognition = job;
   job.progress=createRecognitionProgress({send:event=>{
     if(recognition===job&&win?.webContents&&!win.webContents.isDestroyed?.()&&trusted(win.webContents.mainFrame.url))win.webContents.send('guitarist:recognition-progress',event);
   }});
+  return job;
+}
+
+async function recognize({ name, bytes: value, pages, notationOnly, scanPreparation }) {
+  const extension = path.extname(name).toLowerCase(), isPdf=extension==='.pdf';
+  const bytes = fileBytes(value,isPdf?MAX_PDF_BYTES:limit);
+  const valid = { '.pdf': () => bytes.subarray(0, 5).toString() === '%PDF-', '.png': () => bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])), '.jpg': () => bytes[0] === 255 && bytes[1] === 216, '.jpeg': () => bytes[0] === 255 && bytes[1] === 216, '.tif': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')), '.tiff': () => ['49492a00','4d4d002a'].includes(bytes.subarray(0,4).toString('hex')) };
+  if (!owns(valid, extension) || !valid[extension]()) throw new Error('Kies een geldige PDF, PNG, JPG of TIFF.');
+  const home = omrHome(), executable = path.join(home, 'Audiveris.exe');
+  const job=startRecognitionJob();
   job.progress.update('prepare','Bronbestand en lokale herkenner voorbereiden.');
   const temp = path.resolve(os.tmpdir());
   let directory,outcome='failed';
@@ -433,9 +450,9 @@ function start() {
   return loaded;
 }
 
-handle('info', async () => ({ version: publicVersion, omr: await fs.access(path.join(omrHome(), 'Audiveris.exe')).then(() => true, () => false) }));
+handle('info', async () => ({ version: publicVersion, audio: await audioEngineAvailable(audioEngineHome()), omr: await fs.access(path.join(omrHome(), 'Audiveris.exe')).then(() => true, () => false) }));
 handle('choose-file', async () => {
-  const extensions = ['guitarist','json','pdf','png','jpg','jpeg','tif','tiff','gp','gp3','gp4','gp5','gp6','gp7','gp8','gpx','mxl','xml','musicxml','mid','midi','txt','tab','cho','chopro','chordpro'];
+  const extensions = ['guitarist','json','pdf','png','jpg','jpeg','tif','tiff','gp','gp3','gp4','gp5','gp6','gp7','gp8','gpx','mxl','xml','musicxml','mid','midi','txt','tab','cho','chopro','chordpro',...AUDIO_EXTENSIONS];
   const defaultPath=await recentProjects.openFolder();
   const result = await dialog.showOpenDialog(win, { title:'Bestand openen', properties:['openFile'], filters:[{name:'Alle muziekbestanden',extensions}],...(defaultPath?{defaultPath}:{}) });
   if (result.canceled || !result.filePaths[0]) return null;
@@ -483,6 +500,11 @@ handle('cancel-pdf-layout',()=>{
   pdfLayout.abort();return true;
 });
 handle('recognize', recognize);
+handle('transcribe-audio', async ({ name, bytes: value, settings }) => {
+  const bytes=fileBytes(value,MAX_AUDIO_PCM_BYTES),job=startRecognitionJob();
+  try { return await transcribeAudioFile({name,bytes,settings,home:audioEngineHome()},job); }
+  finally { recognition=null; }
+});
 handle('cancel-recognition', () => {
   if (!recognition || recognition.controller.signal.aborted) return false;
   recognition.canceled = true;

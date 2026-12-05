@@ -14,7 +14,9 @@ files:
   - src/pdf-limits.mjs
   - src/pdf-known-layouts.mjs
   - src/pdf-scan-preparation.mjs
+  - src/audio-import-options.mjs
   - tests/desktop.cjs
+  - tests/audit-audio-transcription.cjs
   - tests/audit-c-files.cjs
   - tests/audit-c-workspace.cjs
   - tests/audit-c-practice.cjs
@@ -89,6 +91,8 @@ electronFuses:
   onlyLoadAppFromAsar: true
   enableEmbeddedAsarIntegrityValidation: true
 extraResources:
+  - from: .local/audio-transcription/runtime
+    to: audio-transcription
   - from: .local/poppler
     to: poppler
   - from: .local/audiveris/Audiveris
@@ -121,7 +125,7 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.25-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.26-Portable.${ext}
   unpackDirName: true
   useZip: true
   splashImage: assets/portable-splash.bmp

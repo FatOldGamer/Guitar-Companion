@@ -261,7 +261,7 @@ function setDirty(value) {
   if(state.dirty&&!state.builder){state.isExample=false;state.offerStart=false;}
   if(!state.dirty&&!state.builder&&hasPart()){state.cleanFingerprint=musicFingerprint();state.cleanIsExample=state.isExample;}
   api?.setDirty(needsCloseSave()).catch(() => {});
-  const status = $('#project-state');
+  const status = $('#project-state [data-project-save-state]')??$('#project-state');
   if (status) status.textContent = `${state.dirty?'Niet opgeslagen':state.isExample?'Voorbeeld':state.projectName?'Opgeslagen':'Nieuw muziekstuk'}${sheetDrafts.size?' · onvoltooide invoer':''}`;
 }
 
@@ -424,7 +424,7 @@ function changeView(view) {
   render();
 }
 
-async function startProject(score, id, saved = null, {builderCommit=false,pristine=false,isExample=false,offerStart=false,initialSettings={},sourceFile,projectFileId=sourceFile?.localFileId,scanApproval}={}) {
+async function startProject(score, id, saved = null, {builderCommit=false,pristine=false,isExample=false,offerStart=false,initialSettings={},sourceFile,projectFileId=sourceFile?.localFileId,scanApproval,showEnsemble=false}={}) {
   verifyScore(score);
   const part = score.parts.find(item => item.id === id);
   if (!playablePart(part)) throw new Error('Kies een partij met speelbare noten of akkoorden.');
@@ -447,7 +447,7 @@ async function startProject(score, id, saved = null, {builderCommit=false,pristi
   state.soloParts.clear();
   captureMic=false;
   state.practiceMicStatus='';
-  state.sheetView='part';
+  state.sheetView=showEnsemble&&score.parts.length>1?'ensemble':'part';
   Object.assign(state,{offerStart,compactPane:false});
   sheetDrafts.clear();
   practiceDraft = {};
@@ -484,7 +484,7 @@ function setPending(score, scanApproval) {
   stopPractice();
 }
 
-async function chooseImported(score, scanApproval, {mode=state.importMode,partId}={}) {
+async function chooseImported(score, scanApproval, {mode=state.importMode,partId,showEnsemble=false}={}) {
   verifyScore(score);
   const choices=getRecognizedScoreChoices(score);
   if(choices&&!partId){
@@ -502,8 +502,7 @@ async function chooseImported(score, scanApproval, {mode=state.importMode,partId
   }
   const parts=score.parts.filter(playablePart);
   if(!parts.length)throw Error('Deze bron bevat geen speelbare partij. Je huidige muziek blijft behouden.');
-  if(partId)return startProject(score,partId,null,{scanApproval});
-  if(parts.length===1)return startProject(score,parts[0].id,null,{scanApproval});
+  if(partId||showEnsemble||parts.length===1)return startProject(score,partId??parts[0].id,null,{scanApproval,showEnsemble});
   setPending(score,scanApproval);return true;
 }
 
@@ -667,10 +666,10 @@ function resetSheetItem() {
   notify('Bron hersteld.');
 }
 
-async function task(work, initial = 'Bezig…', cancelable = true, {recognizing=false,importName,pageRange}={}) {
+async function task(work, initial = 'Bezig…', cancelable = true, {recognizing=false,importName,pageRange,audio=false}={}) {
   if (state.busy) return;
   const focusAnchor=captureWorkspaceFocus($('#app')),previousScore=state.score;
-  const ticket = { status:'',initial,started:Date.now(),phase:'prepare',controller:new AbortController(),cancelable,recognizing,pageRange,isImport:/muziek|partij|bron|herken/i.test(initial) };
+  const ticket = { status:'',initial,started:Date.now(),phase:'prepare',controller:new AbortController(),cancelable,recognizing,pageRange,audio,isImport:/muziek|partij|bron|herken/i.test(initial) };
   state.importFailure=null;
   state.busy = ticket;
   render();
@@ -687,10 +686,11 @@ async function task(work, initial = 'Bezig…', cancelable = true, {recognizing=
 
 function taskProgressView(){
   const ticket=state.busy;
+  const steps=ticket.audio?['Opname voorbereiden','Instrumenten en noten herkennen','Bladmuziek maken']:['Bron voorbereiden','Noten en ritme herkennen','Muziekpartijen maken'];
   return `<div class="task-progress-window">
     <h2>${ticket.controller.signal.aborted?'Bewerking annuleren…':escape(ticket.initial)}</h2>
     <div class="progress-activity" role="progressbar" aria-label="Bewerking is bezig"></div>
-    <ol class="recognition-steps" aria-label="Stappen van notenherkenning" ${ticket.recognizing?'':'hidden'}>${[['prepare','Bron voorbereiden'],['recognize','Noten en ritme herkennen'],['recover','Muziekpartijen maken']].map(([phase,text],index)=>`<li data-progress-phase="${phase}"><span aria-hidden="true">${index+1}</span>${text}</li>`).join('')}</ol>
+    <ol class="recognition-steps" aria-label="Stappen van notenherkenning" ${ticket.recognizing?'':'hidden'}>${['prepare','recognize','recover'].map((phase,index)=>`<li data-progress-phase="${phase}"><span aria-hidden="true">${index+1}</span>${steps[index]}</li>`).join('')}</ol>
     <p id="busy-status" role="status" ${ticket.status?'':'hidden'}>${escape(ticket.status)}</p>
     <div class="task-progress-meta">${ticket.pageRange?`<span>Gekozen bereik · ${escape(ticket.pageRange)}</span>`:''}<span id="task-source-page" hidden></span><span id="task-elapsed">0 sec bezig</span></div>
     <div class="task-progress-actions">${state.playing?action('practice-stop','Afspelen stoppen'):''}${ticket.cancelable?action('cancel','Annuleren',''):''}</div>
@@ -702,7 +702,7 @@ function updateTaskProgress(){
   const status=$('#busy-status');if(status){status.hidden=!ticket.status;if(status.textContent!==ticket.status)status.textContent=ticket.status;}
   const seconds=Math.max(0,Math.floor((Date.now()-ticket.started)/1000));
   if($('#task-elapsed'))$('#task-elapsed').textContent=seconds<60?`${seconds} sec bezig`:`${Math.floor(seconds/60)} min ${seconds%60} sec bezig`;
-  const page=$('#task-source-page');if(page){page.hidden=!ticket.recognizing||!ticket.page;page.textContent=ticket.page?`Melding herkenner · pagina ${ticket.page}`:'';}
+  const page=$('#task-source-page');if(page){page.hidden=!ticket.recognizing||!ticket.page;page.textContent=ticket.page?`${ticket.audio?'Audiofragment':'Melding herkenner · pagina'} ${ticket.page}${ticket.audio&&ticket.pageCount?` van ${ticket.pageCount}`:''}`:'';}
   const steps=$('#busy-strip .recognition-steps');if(steps)steps.hidden=!ticket.recognizing;
   const phases=['prepare','recognize','recover','done'],index=phases.indexOf(ticket.phase);
   for(const item of document.querySelectorAll('[data-progress-phase]')){
@@ -2394,6 +2394,7 @@ function activeSourceScore(){
 function activeSourceLabel(){
   const source=activeSourceScore(),part=state.score.parts.find(p=>p.id===state.partId);
   if(usesSampledLibraryReview(source))return 'Steekproef gecontroleerd';
+  if(source.origin?.format==='Audio')return 'Concept uit opname. Controleer instrumenten en partijen.';
   const edits=[source.compositionEdits,state.score.noteCompositionEdits,state.score.structureCompositionEdits];
   if(part.composed||edits.some(row=>row&&(!row.partId||row.partId===state.partId))){
     if(source.recognition&&!source.recognition.sourceVerified)return 'Bewerkt herkenningsconcept';
@@ -2410,10 +2411,11 @@ function activeKeyLabel(){
 }
 function workspaceHeader() {
   const saved=state.dirty?'Niet opgeslagen':state.isExample?'Voorbeeld':state.projectName?'Opgeslagen':'Nieuw muziekstuk';
+  const audioConcept=activeSourceScore().origin?.format==='Audio';
   return `<span class="d5-project-genre">${iconAction('d5-settings','Genre · '+ICON_GENRE_LABELS[projectGenre(state.score)],'genre')}</span>
     ${action('d5-project-menu','Stuk','','project-folder')}
     <div class="workspace-title"><h1 title="${escape(activeSheetTitle())}">${escape(activeSheetTitle())}</h1>
-    <p id="project-state" title="${escape(activeSourceLabel())}">${saved}${sheetDrafts.size?' · onvoltooide invoer':''}</p></div>`;
+    <p id="project-state" title="${escape(activeSourceLabel())}">${audioConcept?'Audioconcept · ':''}<span data-project-save-state>${saved}${sheetDrafts.size?' · onvoltooide invoer':''}</span></p></div>`;
 }
 
 const chromeSnapshots=new WeakMap();
@@ -5034,7 +5036,7 @@ const { openGlobalRibbonSearch, openRibbonHelp } = ribbonDialogs;
 const { filePicker, acceptOpenFile, openProjectFile, chooseScan, openChosenFile, openLocal, runSave, exportDialog } =
   createProjectFiles({
     activeSheetTitle, adoptPartsWorkspace, api, chooseImported, clearUnchosenSource, confirmScanImport, dialog, docking,
-    ensurePartSheet, escape, field, hasPart, notify, openSheetDialog, refreshRecents, render, saveBuilderProject,
+    ensurePartSheet, escape, field, hasPart, notify, openSheetDialog, refreshRecents, render, saveBuilderProject, select,
     setDirty, setRibbon, startProject, state, task, workspaceDocument, workspaceSaveTitle,
   });
 const { mixerPractice, partMonitoring, mixerPreset, mixerView, updatePartMix, mixSliderChanged, partVolume, mixerProperties } =

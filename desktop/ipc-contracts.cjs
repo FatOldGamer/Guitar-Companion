@@ -3,6 +3,7 @@
 
 const { MAX_PDF_PAGES } = require('../src/pdf-limits.mjs');
 const { MAX_SCAN_PREPARATION_PAGES, SCAN_PREPARATION_MODES } = require('../src/pdf-scan-preparation.mjs');
+const { audioImportSettings, isAudioSource } = require('../src/audio-import-options.mjs');
 
 const outputKinds = /** @type {const} */ (['pdf', 'xml', 'midi']);
 const saveKinds = /** @type {const} */ (['project', 'wav', ...outputKinds]);
@@ -147,6 +148,19 @@ function recognize(value) {
 }
 
 /** @param {unknown} value */
+function transcribeAudio(value) {
+  const error = 'Kies een ondersteunde audio-opname.';
+  const { name, bytes: data, tempo, numerator, denominator } = record(value, error);
+  const nameText = text(name, error);
+  if (!isAudioSource(nameText) || nameText.length > 400) throw Error(error);
+  return {
+    name: nameText,
+    bytes: bytes(data, fileBytesError),
+    settings: audioImportSettings({ tempo, numerator, denominator }),
+  };
+}
+
+/** @param {unknown} value */
 function revealSaved(value) {
   const error = 'Kies een bestand dat tijdens deze sessie is opgeslagen.';
   const { fileId, action } = record(value, error);
@@ -203,6 +217,7 @@ const mainRequests = {
   'inspect-pdf': inspectPdf,
   'cancel-pdf-layout': none,
   recognize,
+  'transcribe-audio': transcribeAudio,
   'cancel-recognition': none,
   'set-dirty': (value) => boolean(value, 'Geef aan of het muziekstuk onbewaarde wijzigingen heeft.'),
   'complete-close-save': (value) => boolean(value, 'Geef aan of het muziekstuk is opgeslagen.'),

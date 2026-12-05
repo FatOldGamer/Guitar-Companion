@@ -5,11 +5,14 @@ import { access, copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/p
 import path from 'node:path';
 import {RECORDING_BANKS,recordingLicenseList} from '../src/recording-library.mjs';
 import {MS_BASIC_LICENSE_SOURCE} from '../src/recording-licenses.mjs';
+import { verifyAudioEngine } from './audio-engine-manifest.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const output = path.resolve(root, process.argv[2] || 'release');
 const electron = path.join(root, 'node_modules/electron/dist');
 const {displayVersion,version}=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
+const audioEngine=await verifyAudioEngine(path.join(root,'.local/audio-transcription/runtime'));
+console.log(`Audioherkenner ${audioEngine.engine} ${audioEngine.version} en ${audioEngine.files.length} bestanden gecontroleerd.`);
 for (const file of ['Audiveris.exe', 'app/audiveris.jar', 'tessdata/eng.traineddata', 'runtime/bin/server/jvm.dll']) {
   await access(path.join(root, '.local/audiveris/Audiveris', file)).catch(() => { throw new Error(`Audiveris mist ${file}. Voer scripts/prepare-omr.ps1 uit.`); });
 }

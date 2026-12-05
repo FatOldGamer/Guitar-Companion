@@ -25,6 +25,7 @@ contextBridge.exposeInMainWorld('guitarist', {
   inspectPdf: data => invoke('inspect-pdf', data),
   cancelPdfLayout: () => invoke('cancel-pdf-layout'),
   recognize: data => invoke('recognize', data),
+  transcribeAudio: data => invoke('transcribe-audio', data),
   onRecognitionProgress: listener => {
     if(typeof listener!=='function')throw new TypeError('Kies een geldige voortgangsontvanger.');
     const receive=(_event,progress)=>listener(progress);

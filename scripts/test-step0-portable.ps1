@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd35-voorbewerking', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion', 'pdf-nieuwe-proef')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd35-voorbewerking', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion', 'pdf-nieuwe-proef', 'audio-wav', 'audio-mp3', 'audio-meerpartijen')]
     [string[]] $Case,
     [string] $ColourPlan,
     [string] $RecognitionPlan,
@@ -164,6 +164,9 @@ $routes = @{
     'music-clipboard' = @{ arguments = @('--accept-audit-music-clipboard'); reports = @('audit-music-clipboard.json') }
     'recording-expansion' = @{ arguments = @('--accept-audit-recording-expansion'); reports = @('audit-recording-expansion.json') }
     'pdf-nieuwe-proef' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('herkenning.json') }
+    'audio-wav' = @{ arguments = @('--accept-audit-audio-transcription'); reports = @('audit-audio-transcription.json') }
+    'audio-mp3' = @{ arguments = @('--accept-audit-audio-transcription','--audio-auto-tempo','--audio-cancel'); reports = @('audit-audio-transcription.json') }
+    'audio-meerpartijen' = @{ arguments = @('--accept-audit-audio-transcription'); reports = @('audit-audio-transcription.json') }
 }
 
 if ($ColourPlan) {
@@ -195,6 +198,7 @@ $versions = @{
     'Guitarist-Companion-0.6d.23-Portable.exe' = @('0.6d.23','0.6.0-d.23')
     'Guitarist-Companion-0.6d.24-Portable.exe' = @('0.6d.24','0.6.0-d.24')
     'Guitarist-Companion-0.6d.25-Portable.exe' = @('0.6d.25','0.6.0-d.25')
+    'Guitarist-Companion-0.6d.26-Portable.exe' = @('0.6d.26','0.6.0-d.26')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
@@ -207,7 +211,7 @@ if (!$Case) {
 }
 if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.style.arguments += '--d31-fixed-viewport' }
 if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.'d32-chords'.arguments += '--d36-locks' }
-if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23','0.6d.24','0.6d.25') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
+if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23','0.6d.24','0.6d.25','0.6d.26') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'
@@ -237,6 +241,16 @@ if ($Case -contains 'paganini') {
 if ($Case -contains 'pdf-nieuwe-proef') {
     if (!$RecognitionPlan -or !(Test-Path -LiteralPath $RecognitionPlan -PathType Leaf)) { throw 'De herkenningsproef vereist een vooraf geregistreerde PDF-selectie.' }
     $routes.'pdf-nieuwe-proef'.arguments += "--d35-pdf-cases=$((Resolve-Path -LiteralPath $RecognitionPlan).ProviderPath)"
+}
+$audioFixtures = [ordered]@{
+    'audio-wav' = $env:GC_AUDIO_TEST_WAV
+    'audio-mp3' = $env:GC_AUDIO_TEST_MP3
+    'audio-meerpartijen' = $env:GC_AUDIO_TEST_ENSEMBLE
+}
+foreach ($audioCase in $audioFixtures.Keys | Where-Object { $Case -contains $_ }) {
+    $audioFixture = $audioFixtures[$audioCase]
+    if (!$audioFixture -or !(Test-Path -LiteralPath $audioFixture -PathType Leaf)) { throw "De proef $audioCase vereist een echte lokale audio-opname." }
+    $routes[$audioCase].arguments += "--audio-transcription-fixture=$((Resolve-Path -LiteralPath $audioFixture).ProviderPath)"
 }
 if (!$Checksums) { $Checksums = Join-Path $portableDirectory 'SHA256SUMS.txt' }
 $checksumsPath = (Resolve-Path -LiteralPath $Checksums).ProviderPath
