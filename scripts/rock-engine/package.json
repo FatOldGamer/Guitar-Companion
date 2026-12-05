@@ -1,0 +1,8 @@
+{
+  "name": "guitarist-companion-rock-runtime",
+  "private": true,
+  "dependencies": {
+    "@audio/neural-separate": "0.7.1",
+    "onnxruntime-node": "1.30.0"
+  }
+}

@@ -157,7 +157,10 @@ function toMidi(parts) {
 
 export async function makeFixture(folder, long = false) {
   const parts = long ? makeLongParts() : makeParts();
-  const seconds = long ? 24.65 : duration;
+  return renderFixture(folder, { parts, seconds: long ? 24.65 : duration });
+}
+
+export async function renderFixture(folder, { parts, seconds, metadata = {}, midiBytes = toMidi(parts) }) {
   await mkdir(folder, { recursive: true });
   const left = new Float32Array(Math.round(seconds * sampleRate));
   const right = new Float32Array(left.length);
@@ -174,10 +177,10 @@ export async function makeFixture(folder, long = false) {
     await writeFile(path.join(folder, part.recording.stem), stem);
   }
   const mix = toWave(left, right);
-  const manifest = { sampleRate, duration: seconds, tempo, timeSignature: [4, 4], mix: 'proefmix.wav', mixSha256: digest(mix), parts };
+  const manifest = { sampleRate, duration: seconds, tempo, timeSignature: [4, 4], mix: 'proefmix.wav', mixSha256: digest(mix), ...metadata, parts };
   await Promise.all([
     writeFile(path.join(folder, manifest.mix), mix),
-    writeFile(path.join(folder, 'bronpartijen.mid'), toMidi(parts)),
+    writeFile(path.join(folder, 'bronpartijen.mid'), midiBytes),
     writeFile(path.join(folder, 'verwacht.json'), JSON.stringify(manifest, null, 2) + '\n'),
   ]);
   return manifest;

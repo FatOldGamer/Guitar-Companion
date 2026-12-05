@@ -28112,10 +28112,20 @@ var bigButter = melody("Big Butter and Egg Man", [36]);
 // src/audio-import-options.mjs
 var AUDIO_EXTENSIONS = Object.freeze(["wav", "mp3", "flac", "m4a", "aac", "ogg", "opus"]);
 var AUDIO_SAMPLE_RATE = 48e3;
-var MAX_AUDIO_SECONDS = 12 * 60;
+var MAX_AUDIO_SECONDS = 20 * 60;
 var MAX_AUDIO_BYTES = 160 * 1024 * 1024;
-var MAX_AUDIO_PCM_BYTES = 44 + 2 * AUDIO_SAMPLE_RATE * MAX_AUDIO_SECONDS;
+var MAX_AUDIO_PCM_BYTES = 44 + 4 * AUDIO_SAMPLE_RATE * MAX_AUDIO_SECONDS;
 var AUDIO_DENOMINATORS = Object.freeze([2, 4, 8, 16]);
+var AUDIO_PROFILES = Object.freeze(["mix", "rock", "orchestra", "solo-violin"]);
+
+// src/core/audio-solo-rhythm.ts
+var MIN_PERIOD = 0.2;
+var MAX_PERIOD = 2.4;
+var PERIOD_STEP = 0.026;
+var PERIODS = Array.from(
+  { length: Math.floor(Math.log(MAX_PERIOD / MIN_PERIOD) / PERIOD_STEP) + 1 },
+  (_, index) => MIN_PERIOD * Math.exp(PERIOD_STEP * index)
+);
 
 // src/sources.mjs
 var MAX_BYTES = 20 * 1024 * 1024;

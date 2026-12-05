@@ -5,14 +5,16 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
-const { Midi } = require('./feedback-024-runtime.cjs');
+const { Midi, scoreTempoPoints, tempoAt, tempoSeconds } = require('./feedback-024-runtime.cjs');
 const { controls } = require('./audit-d9.cjs');
 const { clickAt, saveEditorProject } = require('./audit-note-insertion.cjs');
+const { MAX_AUDIO_SECONDS } = require('../src/audio-import-options.mjs');
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const argument = (name) => process.argv.find((arg) => arg.startsWith(name + '='))?.slice(name.length + 1);
 const tabs = '#part-tabs [role=tab]';
 const ensemble = '#ensemble-view:not([hidden]) .ensemble-system';
+const singleScore = '#paper-view:not([hidden]) #sheet [data-entry-note-id]';
 const audioDialog = 'dialog[open] .audio-import-settings';
 const title = '.workspace-title h1';
 
@@ -37,34 +39,67 @@ async function openFile(c) {
   await clickAt(c, 'dialog[open] [value=open-project]');
 }
 
-async function chooseTempo(c, tempo) {
+async function chooseAudioSettings(c, { profile, tempo, meter, inferMeter, firstDownbeatSeconds }) {
   await waitFor(c, `Boolean(${c.get(audioDialog)}?.checkVisibility())`, 'De gewone bestandenkiezer opent de audiotranscriptie');
-  if (tempo !== undefined) await c.read(`(() => {
-    const field = document.querySelector('input[name=audio-tempo]');
-    field.value = ${JSON.stringify(String(tempo))};
-    field.dispatchEvent(new Event('input',{bubbles:true}));
-    field.dispatchEvent(new Event('change',{bubbles:true}));
+  const selected = await c.read(`(() => {
+    const pane = ${c.get(audioDialog)};
+    const field = (name) => pane.querySelector('[name="audio-'+name+'"]');
+    const set = (name, value) => {
+      const input = field(name);
+      if (!input) return null;
+      const key = input.type === 'checkbox' ? 'checked' : 'value';
+      input[key] = value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+      return input[key];
+    };
+    return {
+      profile: set('profile', ${JSON.stringify(profile)}),
+      tempo: set('tempo', ${JSON.stringify(String(tempo ?? ''))}),
+      numerator: set('numerator', ${JSON.stringify(String(meter[0]))}),
+      denominator: set('denominator', ${JSON.stringify(String(meter[1]))}),
+      inferMeter: set('infer-meter', ${inferMeter}),
+      firstDownbeat: set('first-downbeat', ${JSON.stringify(String(firstDownbeatSeconds ?? ''))}),
+      rockControls: field('infer-meter')?.checkVisibility() ?? false,
+      soloControls: field('first-downbeat')?.checkVisibility() ?? false,
+    };
   })()`);
-  else assert.equal(await c.read(`document.querySelector('[name=audio-tempo]').value`), '');
-  assert.equal(await c.read(`document.querySelector('[name=audio-numerator]').value`), '4');
-  assert.equal(await c.read(`document.querySelector('[name=audio-denominator]').value`), '4');
+  assert.equal(selected.tempo, String(tempo ?? ''));
+  assert.equal(selected.numerator, String(meter[0]));
+  assert.equal(selected.denominator, String(meter[1]));
+  if (selected.profile !== null || profile !== 'mix') assert.equal(selected.profile, profile);
+  assert.equal(selected.rockControls, profile === 'rock');
+  assert.equal(selected.soloControls, profile === 'solo-violin');
+  if (profile === 'rock') assert.equal(selected.inferMeter, inferMeter);
+  if (profile === 'solo-violin') assert.equal(selected.firstDownbeat, String(firstDownbeatSeconds ?? ''));
   await c.screenshot('01-audio-import');
 }
 
-async function beginRecognition(c, tempo) {
+async function beginRecognition(c, settings) {
   await openFile(c);
-  await chooseTempo(c, tempo);
+  await chooseAudioSettings(c, settings);
   await clickAt(c, 'dialog[open] [value=transcribe]');
   await waitFor(c, `Boolean(${c.get('#busy-strip')}?.checkVisibility())`, 'De voortgang van de audiotranscriptie verschijnt', 15_000);
   assert.ok(await c.read(`Boolean(${c.get('#busy-strip [data-action=cancel]')}?.checkVisibility())`));
 }
 
-async function checkCancellation(c, tempo) {
+async function watchRecognition(c) {
+  await c.read(`window.audioAuditProgress=[]; window.stopAudioAuditProgress=guitarist.onRecognitionProgress(row=>window.audioAuditProgress.push(row)); true`);
+  return () => c.read(`(() => {
+    window.stopAudioAuditProgress();
+    const events = window.audioAuditProgress;
+    delete window.audioAuditProgress;
+    delete window.stopAudioAuditProgress;
+    return events;
+  })()`);
+}
+
+async function checkCancellation(c, settings) {
   const projectTitle = await c.read(`${c.get(title)}?.textContent`);
   const projectParts = await c.read(`[...document.querySelectorAll(${JSON.stringify(tabs)})].map(node=>node.dataset.action)`);
-  await c.read(`window.audioAuditProgress=[]; window.stopAudioAuditProgress=guitarist.onRecognitionProgress(row=>window.audioAuditProgress.push(row)); true`);
+  const stopWatching = await watchRecognition(c);
   try {
-    await beginRecognition(c, tempo);
+    await beginRecognition(c, settings);
     const native = await waitFor(c, `window.audioAuditProgress.find(row=>row.phase==='recognize')`, 'Het lokale audioherkenningsproces is gestart');
     await clickAt(c, '#busy-strip [data-action=cancel]');
     await waitFor(c, `!${c.get('#busy-strip')}`, 'De audiotranscriptie is geannuleerd');
@@ -75,48 +110,126 @@ async function checkCancellation(c, tempo) {
     await c.screenshot('00-audio-geannuleerd');
     return { unchanged: true, nativePhase: native.detail, state: ended.state, title: projectTitle };
   } finally {
-    await c.read('window.stopAudioAuditProgress(); true');
+    await stopWatching();
   }
 }
 
-async function recognize(c, tempo) {
-  await beginRecognition(c, tempo);
+async function recognize(c, settings) {
+  const previous = await c.read(`${c.get(title)}?.textContent.trim()`);
+  await beginRecognition(c, settings);
   await c.screenshot('02-audio-transcriptie-voortgang');
   const observed = await waitFor(c, `(() => {
+    const failure = ${c.get('#import-failure [data-import-cause]')};
+    if (failure) return { error: failure.textContent.trim() };
     const rows = [...document.querySelectorAll(${JSON.stringify(tabs)})];
     const system = ${c.get(ensemble)};
-    if (${c.get('#busy-strip')} || !system || rows.length < 2) return null;
+    if (${c.get('#busy-strip')} || ${c.get(title)}?.textContent.trim() === ${JSON.stringify(previous)}) return null;
+    if (rows.length === 1 && ${settings.profile !== 'mix'} && ${c.get(singleScore)}?.checkVisibility()) {
+      const name = rows[0].textContent.trim();
+      return {tabs: [name], names: [name], ids: [decodeURIComponent(rows[0].dataset.action.split(':')[1])], view: 'part'};
+    }
+    if (!system || rows.length < 2) return null;
     const tracks = [...system.querySelectorAll('[data-ensemble-part]')];
     return tracks.length === rows.length && {
       tabs: rows.map(row => row.textContent.trim()),
       names: tracks.map(track => track.getAttribute('aria-label')),
       ids: tracks.map(track => track.dataset.ensemblePart),
+      view: 'ensemble',
     };
-  })()`, 'Alle herkende partijen staan samen in de editor', 240_000);
+  })()`, 'De herkende partijen staan in de editor', 600_000);
+  assert.ok(!observed.error, observed.error);
   assert.deepEqual(observed.names, observed.tabs);
   assert.equal(new Set(observed.ids).size, observed.ids.length);
   await c.screenshot('03-audio-alle-herkende-partijen');
   return observed;
 }
 
-function checkSavedScore(saved, file, tempo, observed) {
+async function recognizeAndRecord(c, settings, report) {
+  const stopWatching = await watchRecognition(c);
+  try {
+    const observed = await recognize(c, settings);
+    await waitFor(c, `window.audioAuditProgress.find(row=>row.phase==='done'&&row.state==='completed')`,
+      'De lokale audioherkenner bevestigt het afronden');
+    return observed;
+  } finally {
+    try { report.progress = await stopWatching(); }
+    catch (error) { report.progressError = error.message; }
+  }
+}
+
+function savedRhythm(score, reference, { profile, inferMeter }) {
+  const points = scoreTempoPoints(score);
+  const secondsAt = (beat) => tempoSeconds(points, 0, beat);
+  const firstFull = score.measures.find((bar) => Math.abs(bar.length - bar.numerator * 4 / bar.denominator) < 1e-6);
+  const firstFullMeasureSeconds = firstFull ? secondsAt(firstFull.start) : null;
+  const firstDownbeatSeconds = score.origin?.firstDownbeatSeconds ??
+    (profile === 'solo-violin' || inferMeter ? null : firstFullMeasureSeconds);
+  const firstNoteBeat = score.parts.reduce((first, part) => part.notes.reduce((min, note) => Math.min(min, note.beat), first), Infinity);
+  const referenceSeconds = reference?.firstDownbeatSeconds ?? null;
+  const relative = (seconds, downbeat) => downbeat === null ? null : seconds - downbeat;
+  return {
+    firstDownbeatSeconds,
+    firstFullMeasureSeconds,
+    firstNoteSeconds: secondsAt(firstNoteBeat),
+    pickupBeats: firstFull ? Math.max(0, firstFull.start - firstNoteBeat) : null,
+    measures: score.measures.map(({ start, length, numerator, denominator, label }, index) => {
+      const unit = 4 / denominator;
+      const startSeconds = secondsAt(start);
+      return { index, label, startBeat: start, length, meter: [numerator, denominator], partial: Math.abs(length - numerator * unit) > 1e-6,
+        startSeconds, endSeconds: secondsAt(start + length), relativeStartSeconds: relative(startSeconds, firstDownbeatSeconds),
+        startRelativeToReferenceSeconds: relative(startSeconds, referenceSeconds), quarterBpm: tempoAt(points, start),
+        beatSeconds: Array.from({ length: Math.ceil(length / unit - 1e-6) }, (_, beat) => secondsAt(start + beat * unit)),
+      };
+    }),
+    tempoMarkers: points.map((point) => ({ ...point, seconds: secondsAt(point.beat) })),
+  };
+}
+
+function checkSavedScore(saved, file, { profile, tempo, meter, inferMeter, firstDownbeatSeconds }, observed, reference) {
   const score = saved.score;
   assert.equal(score.origin?.filename, path.basename(file));
   assert.equal(score.origin?.format, 'Audio');
-  if (tempo === undefined) {
+  if (tempo === undefined || profile === 'solo-violin' || inferMeter) {
     assert.ok(score.tempo >= 20 && score.tempo <= 300);
-    assert.ok(score.warnings.some((warning) => /(?:Geschat tempo|Begintempo) .* BPM/.test(warning)));
+    if (profile === 'mix') assert.ok(score.warnings.some((warning) => /(?:Geschat tempo|Begintempo) .* BPM/.test(warning)));
   } else assert.equal(score.tempo, tempo);
-  assert.equal(score.measures[0].numerator, 4);
-  assert.equal(score.measures[0].denominator, 4);
+  if (profile !== 'mix') assert.equal(score.origin.profile, profile);
+  const storedMeter = [score.measures[0].numerator, score.measures[0].denominator];
+  if (!inferMeter) assert.deepEqual(storedMeter, meter);
   assert.ok(score.warnings.some((warning) => /Concept uit audio/i.test(warning)));
   assert.deepEqual(score.parts.map((part) => part.id), observed.ids);
   assert.ok(score.parts.every((part) => part.notes.length && part.notes.some((note) => Number.isInteger(note.midi))));
+  const rhythm = savedRhythm(score, reference, { profile, inferMeter });
+  if (firstDownbeatSeconds !== undefined) {
+    assert.ok(Number.isFinite(rhythm.firstDownbeatSeconds));
+    assert.ok(Math.abs(rhythm.firstDownbeatSeconds - firstDownbeatSeconds) < 0.001);
+  }
   return {
-    tempo: score.tempo, meter: [score.measures[0].numerator, score.measures[0].denominator], measures: score.measures.length,
-    warnings: score.warnings, origin: score.origin,
-    parts: score.parts.map(({ id, name, notes, instrument, program, isDrum }) => ({ id, name, instrument, program, isDrum, notes: notes.length })),
+    tempo: score.tempo, meter: storedMeter, measures: score.measures.length,
+    warnings: score.warnings, origin: score.origin, rhythm,
+    parts: score.parts.map(({ id, name, notes, instrument, instrumentType, program, percussion }) =>
+      ({ id, name, instrument, instrumentType, program, percussion: percussion === true, notes: notes.length })),
   };
+}
+
+function specializationChecks(profile, reference, sourceHash, saved, progress) {
+  const expectedSource = sourceHash === reference?.audio?.sha256 || sourceHash === reference?.mixSha256;
+  if (!expectedSource || !Array.isArray(reference?.parts)) return null;
+  const details = progress.filter(({ phase }) => phase === 'recognize').map(({ detail }) => detail);
+  if (profile === 'rock' && /^Eigen rockproef\b/.test(reference.description) && reference.parts.some(({ family }) => family === 'guitar')) {
+    return {
+      'Een gitaarlaag is naar noten omgezet': details.some((detail) => /^Gitaar en overige instrumenten naar noten omzetten/.test(detail)),
+      'De partituur bevat een gitaarpartij met MIDI-programma 24–31': saved.parts.some(({ program, percussion }) => Number.isInteger(program) && program >= 24 && program <= 31 && !percussion),
+    };
+  }
+  if (profile === 'orchestra' && /^Eigen orkestfragment\b/.test(reference.description)) {
+    return {
+      'De linker- en rechterkant zijn beide afzonderlijk geanalyseerd': ['Links', 'Rechts'].every((side) =>
+        details.some((detail) => detail.startsWith(`${side} in het orkest afzonderlijk beluisteren`))),
+      'De partituur bevestigt dat de stereocontrole is uitgevoerd': saved.warnings.some((warning) => /^Stereocontrole bevestigde\b/.test(warning)),
+    };
+  }
+  return null;
 }
 
 function pitchOccurrences(notes) {
@@ -131,7 +244,7 @@ function pitchOccurrences(notes) {
 const sameRecognizedNotes = (parts) => parts.map(({ id, program, notes }) => ({ id, program, notes: pitchOccurrences(notes) }));
 
 async function checkNoteEdit(c, project, original) {
-  const part = original.score.parts.find((candidate) => !candidate.isDrum && candidate.instrument !== 'drums');
+  const part = original.score.parts.find((candidate) => !candidate.percussion && candidate.instrument !== 'drums');
   assert.ok(part, 'De proef bevat een melodische partij.');
   await clickAt(c, c.actions('station:write'));
   await clickAt(c, c.actions(`part-switch:${encodeURIComponent(part.id)}`));
@@ -168,13 +281,13 @@ async function exportParts(c, format, count, folder) {
   await clickAt(c, c.actions('station:output'));
   await clickAt(c, `#tool-panel ${c.actions(`export-dialog:${format}`)}`);
   await waitFor(c, `Boolean(${c.get(editor)})`, 'Het exportvenster opent');
-  await c.read(`(() => {
+  if (count > 1) await c.read(`(() => {
     const select = ${c.get(`${editor} [name=part]`)};
     select.value = 'all';
     select.dispatchEvent(new Event('change',{bubbles:true}));
   })()`);
-  assert.equal(await c.read(`${c.get(`${editor} [name=part]`)}.value`), 'all');
-  await waitFor(c, `Boolean(${c.get(submit)}?.checkVisibility())`, `Alle partijen staan klaar voor ${format.toUpperCase()}`);
+  assert.equal(await c.read(`${c.get(`${editor} [name=part]`)}.value`), count > 1 ? 'all' : '0');
+  await waitFor(c, `Boolean(${c.get(submit)}?.checkVisibility())`, `De partijen staan klaar voor ${format.toUpperCase()}`);
   await c.screenshot(format === 'pdf' ? '04-audio-uitvoer-pdf' : '05-audio-uitvoer-midi');
   await clickAt(c, submit);
   await waitFor(c, `!${c.get(editor)}`, `Het exportvenster sluit na ${format.toUpperCase()}`);
@@ -201,12 +314,14 @@ function readMidiParts(bytes) {
   };
 }
 
-async function combineMidiForMeasurement(folder, exports, tempo, output) {
+async function combineMidiForMeasurement(folder, exports, output) {
   const grouped = new Midi();
-  grouped.header.name = 'Uitgevoerde audioherkenning';
-  grouped.header.setTempo(tempo);
-  for (const { file } of exports) {
+  for (const [index, { file }] of exports.entries()) {
     const piece = new Midi(await fs.readFile(path.join(folder, file)));
+    if (index === 0) {
+      grouped.header.fromJSON(piece.header.toJSON());
+      grouped.header.name = 'Uitgevoerde audioherkenning';
+    }
     for (const track of piece.tracks.filter((candidate) => candidate.notes.length)) {
       const target = grouped.addTrack();
       target.name = track.name;
@@ -240,11 +355,34 @@ async function checkReopen(c, observed, setFile, project, folder) {
   assert.equal(await c.read(`document.querySelectorAll(${JSON.stringify(tabs)}).length`), 1);
   setFile(project);
   await openFile(c);
-  await waitFor(c, `document.querySelectorAll(${JSON.stringify(tabs)}).length===${observed.ids.length}`, 'De opgeslagen partijen openen opnieuw');
-  assert.deepEqual(await c.read(`[...document.querySelectorAll(${JSON.stringify(tabs)})].map(node=>node.textContent.trim())`), observed.tabs);
-  if (!(await c.read(`Boolean(${c.get(ensemble)})`))) await clickAt(c, `#part-tabs ${c.actions('ensemble-view')}`);
-  await waitFor(c, `Boolean(${c.get(ensemble)}?.querySelector('[data-ensemble-part]'))`, 'Alle opgeslagen partijen keren terug op het blad');
+  await waitFor(c, `JSON.stringify([...document.querySelectorAll(${JSON.stringify(tabs)})].map(node=>node.textContent.trim()))===${JSON.stringify(JSON.stringify(observed.tabs))}`,
+    'De opgeslagen partijen openen opnieuw');
+  if (observed.view === 'ensemble') {
+    if (!(await c.read(`Boolean(${c.get(ensemble)})`))) await clickAt(c, `#part-tabs ${c.actions('ensemble-view')}`);
+    await waitFor(c, `Boolean(${c.get(ensemble)}?.querySelector('[data-ensemble-part]'))`, 'Alle opgeslagen partijen keren terug op het blad');
+  } else {
+    await waitFor(c, `Boolean(${c.get(singleScore)}?.checkVisibility())`, 'De noten van de opgeslagen partij keren terug op het blad');
+  }
   await c.screenshot('06-audio-opgeslagen-en-heropend');
+}
+
+function recognitionSettings(reference) {
+  const profile = argument('--audio-profile') ?? 'mix';
+  const inferMeter = process.argv.includes('--audio-infer-meter');
+  const anchor = argument('--audio-first-downbeat');
+  const firstDownbeatSeconds = anchor === undefined ? undefined : Number(anchor);
+  assert.ok(['mix', 'rock', 'orchestra', 'solo-violin'].includes(profile), `Onbekend audioprofiel ${profile}.`);
+  if (inferMeter) assert.equal(profile, 'rock', 'Maatsoorten schatten hoort bij een rockopname.');
+  if (anchor !== undefined) {
+    assert.equal(profile, 'solo-violin', 'Een gekozen eerste volle maat hoort bij een vioolsolo.');
+    assert.ok(anchor.trim() && Number.isFinite(firstDownbeatSeconds) && firstDownbeatSeconds >= 0 && firstDownbeatSeconds < MAX_AUDIO_SECONDS,
+      `Het tijdstip moet binnen de eerste ${MAX_AUDIO_SECONDS / 60} minuten liggen.`);
+  }
+  return {
+    profile, inferMeter, firstDownbeatSeconds,
+    tempo: process.argv.includes('--audio-auto-tempo') ? undefined : reference?.tempo ?? 120,
+    meter: profile === 'mix' || inferMeter ? [4, 4] : reference?.timeSignature ?? [4, 4],
+  };
 }
 
 async function runAuditAudioTranscription({ app, win, dialog, output }) {
@@ -260,8 +398,19 @@ async function runAuditAudioTranscription({ app, win, dialog, output }) {
       if (error.code !== 'ENOENT') throw error;
       return null;
     });
-    const tempo = process.argv.includes('--audio-auto-tempo') ? undefined : reference?.tempo ?? 120;
-    report.tempoMode = tempo === undefined ? 'automatic' : 'manual';
+    const settings = recognitionSettings(reference);
+    report.settings = settings;
+    report.tempoMode = settings.tempo === undefined ? 'automatic' : 'manual';
+    if (reference) report.reference = {
+      tempo: reference.tempo,
+      meter: reference.timeSignature,
+      rhythm: reference.rhythm ? {
+        ...reference.rhythm,
+        measures: reference.rhythm.measures.map((bar) => ({
+          ...bar, relativeStartSeconds: bar.startSeconds - reference.rhythm.firstDownbeatSeconds,
+        })),
+      } : undefined,
+    };
     report.source = { filename: path.basename(source), sha256Before: hash(await fs.readFile(source)) };
     const project = path.join(output, 'uit-audio.guitarist');
     const exports = path.join(output, 'uitvoer');
@@ -269,25 +418,31 @@ async function runAuditAudioTranscription({ app, win, dialog, output }) {
     let file = source;
     dialog.showOpenDialog = async (_window, options) => ({ canceled: false, filePaths: [options.properties.includes('openDirectory') ? exports : file] });
     dialog.showSaveDialog = async (_window, options) => {
-      assert.ok(options.filters[0].extensions.includes('guitarist'), 'De werkmapdialoog wordt geopend voor het project.');
-      return { canceled: false, filePath: project };
+      const [extension] = options.filters[0].extensions;
+      assert.ok(['guitarist', 'pdf', 'mid'].includes(extension), 'De dialoog vraagt om een project, PDF of MIDI-bestand.');
+      return { canceled: false, filePath: extension === 'guitarist' ? project : path.join(exports, path.basename(options.defaultPath)) };
     };
     win.setContentSize(1424, 921);
     if (process.argv.includes('--visible-tool-windows')) win.show();
     report.visible = win.isVisible();
     c.wc.debugger.attach('1.3');
-    if (process.argv.includes('--audio-cancel')) report.cancellation = await checkCancellation(c, tempo);
-    const observed = await recognize(c, tempo);
+    if (process.argv.includes('--audio-cancel')) report.cancellation = await checkCancellation(c, settings);
+    const observed = await recognizeAndRecord(c, settings, report);
     report.ensemble = observed;
     const saved = await saveEditorProject(c, project);
-    report.saved = checkSavedScore(saved, source, tempo, observed);
+    report.saved = checkSavedScore(saved, source, settings, observed, reference?.rhythm);
+    const rhythmFile = 'uitvoer-ritme-voor-meting.json';
+    await fs.writeFile(path.join(output, rhythmFile), JSON.stringify(report.saved.rhythm, null, 2) + '\n');
     report.edit = await checkNoteEdit(c, project, saved);
     report.pdf = await exportParts(c, 'pdf', observed.ids.length, exports);
     report.midi = await exportParts(c, 'midi', observed.ids.length, exports);
-    report.measurement = await combineMidiForMeasurement(exports, report.midi, report.saved.tempo, output);
+    report.measurement = { ...await combineMidiForMeasurement(exports, report.midi, output), rhythmFile };
     await checkReopen(c, observed, (next) => { file = next; }, project, output);
     report.source.sha256After = hash(await fs.readFile(source));
     assert.equal(report.source.sha256Before, report.source.sha256After);
+    assert.ok(report.progress?.some(({ phase }) => phase === 'recognize'), report.progressError || 'De herkenningsfasen ontbreken.');
+    report.specialization = specializationChecks(settings.profile, reference, report.source.sha256Before, report.saved, report.progress);
+    for (const [description, verified] of Object.entries(report.specialization ?? {})) assert.ok(verified, description);
     report.status = 'passed';
   } catch (error) {
     report.error = error.stack || String(error);

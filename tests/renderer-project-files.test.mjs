@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import midiPackage from '@tonejs/midi';
+import { AUDIO_SAMPLE_RATE, MAX_AUDIO_SECONDS } from '../src/audio-import-options.mjs';
 import { projectBytes } from '../src/project.mjs';
 import { encodeRecognitionWave } from '../src/renderer/audio-file-decode.mjs';
 import { createProjectFiles } from '../src/renderer/project-files.mjs';
@@ -176,7 +177,8 @@ test('audio encoding retains the frame count and writes bounded mono PCM at 48 k
     [16384, -8192, 0, -32768],
   );
   await assert.rejects(() => encodeRecognitionWave(sampleBuffer, AbortSignal.abort()), { name: 'AbortError' });
-  await assert.rejects(() => encodeRecognitionWave({ ...sampleBuffer, length: 34_560_001 }), /maximaal 12 minuten/);
+  await assert.rejects(() => encodeRecognitionWave({ ...sampleBuffer, length: AUDIO_SAMPLE_RATE * MAX_AUDIO_SECONDS + 1 }),
+    new RegExp(`maximaal ${MAX_AUDIO_SECONDS / 60} minuten`));
 });
 
 test('opening audio without the local engine keeps the project available and explains the missing module', async () => {

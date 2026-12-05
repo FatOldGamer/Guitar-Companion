@@ -5,14 +5,17 @@ import { access, copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/p
 import path from 'node:path';
 import {RECORDING_BANKS,recordingLicenseList} from '../src/recording-library.mjs';
 import {MS_BASIC_LICENSE_SOURCE} from '../src/recording-licenses.mjs';
-import { verifyAudioEngine } from './audio-engine-manifest.mjs';
+import { verifyAudioEngine, verifyRockEngine } from './audio-engine-manifest.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const output = path.resolve(root, process.argv[2] || 'release');
 const electron = path.join(root, 'node_modules/electron/dist');
 const {displayVersion,version}=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));
-const audioEngine=await verifyAudioEngine(path.join(root,'.local/audio-transcription/runtime'));
-console.log(`Audioherkenner ${audioEngine.engine} ${audioEngine.version} en ${audioEngine.files.length} bestanden gecontroleerd.`);
+const audioEngines=await Promise.all([
+  verifyAudioEngine(path.join(root,'.local/audio-transcription/runtime')),
+  verifyRockEngine(path.join(root,'.local/audio-rock/runtime')),
+]);
+for (const engine of audioEngines) console.log(`${engine.engine} ${engine.version} en ${engine.files.length} bestanden gecontroleerd.`);
 for (const file of ['Audiveris.exe', 'app/audiveris.jar', 'tessdata/eng.traineddata', 'runtime/bin/server/jvm.dll']) {
   await access(path.join(root, '.local/audiveris/Audiveris', file)).catch(() => { throw new Error(`Audiveris mist ${file}. Voer scripts/prepare-omr.ps1 uit.`); });
 }
@@ -91,6 +94,11 @@ await run('scripts/build-spessa-worklet.mjs', ['--check']);
 await run('scripts/build-feedback-runtime.mjs', []);
 await run('node_modules/vite/bin/vite.js', ['build','--configLoader','native']);
 await run('node_modules/electron-builder/cli.js', ['--win','portable','--x64','--publish','never',`--config.electronDist=${electron}`,`--config.directories.output=${output}`]);
+const packagedResources=path.join(output,'win-unpacked','resources');
+await Promise.all([
+  verifyAudioEngine(path.join(packagedResources,'audio-transcription')),
+  verifyRockEngine(path.join(packagedResources,'audio-rock')),
+]);
 const name = `Guitarist-Companion-${displayVersion??version}-Portable.exe`;
 const hash = createHash('sha256');
 for await (const chunk of createReadStream(path.join(output, name))) hash.update(chunk);

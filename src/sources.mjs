@@ -26,7 +26,9 @@ import { applyKnownPdfLayout } from './pdf-layout-review.mjs';
 import { identityForPdfBytes, pdfLayoutPart } from './pdf-known-layouts.mjs';
 import { reviewedPaganiniScore } from './paganini-transcription.mjs';
 import { audioImportSettings, isAudioSource, MAX_AUDIO_BYTES } from './audio-import-options.mjs';
-import { rhythmForAudioScore } from './core/audio-rhythm.ts';
+import { rhythmForAudioScore, rhythmForRockScore, rhythmForViolinScore } from './core/audio-rhythm.ts';
+import { refineOrchestra } from './core/audio-orchestra.ts';
+import { refineRock } from './core/audio-rock-parts.ts';
 
 export { isAudioSource } from './audio-import-options.mjs';
 
@@ -1309,6 +1311,46 @@ async function inputBytes(file, signal) {
   return bytes;
 }
 
+async function audioVariants(result, roles, signal) {
+  const scores = {};
+  for (const role of roles) {
+    aborted(signal);
+    const variant = result.variants?.find((item) => item?.role === role);
+    if (!variant) continue;
+    try { scores[role] = await parseMidi(await inputBytes({ name: `${role}.mid`, bytes: variant.bytes }, signal)); }
+    catch { aborted(signal); }
+  }
+  return scores;
+}
+
+async function readAudioProfile(audio, result, settings, signal) {
+  if (settings.profile === 'solo-violin') {
+    const rhythm = rhythmForViolinScore(audio, settings);
+    if (rhythm.downbeatSource === 'unresolved') audio.warnings.push('Het begin van de eerste volle maat is onzeker. Je kunt het tijdstip invullen bij import.');
+    if (rhythm.tempoMap.length > 1) audio.warnings.push('Tempowisselingen volgen de geschatte puls in de opname.');
+    return rhythm;
+  }
+  if (settings.profile === 'rock') {
+    const variants = await audioVariants(result, ['drums', 'bass', 'other'], signal);
+    const resultParts = refineRock(audio, variants);
+    const rhythm = rhythmForRockScore(audio, resultParts.parts, settings);
+    if (!resultParts.isolated.length) audio.warnings.push('Geen extra partijen bevestigd met de gescheiden lagen. Vergelijk de partijen met de opname.');
+    for (const part of resultParts.uncertain) audio.warnings.push(`${part}. Controleer het instrument aan de opname.`);
+    if (settings.inferMeter && !rhythm.meterEstimated) audio.warnings.push('Geen betrouwbare maatsoortwisselingen gevonden. De gekozen maatsoort is gebruikt.');
+    if (rhythm.meterEstimated) audio.warnings.push(`Geschat kwartnoottempo ${rhythm.heardBpm} BPM. Controleer de maatsoorten op het blad.`);
+    return rhythm;
+  }
+  if (settings.profile === 'orchestra') {
+    const { left, right } = await audioVariants(result, ['left', 'right'], signal);
+    const analysis = refineOrchestra(audio, left, right);
+    audio.parts = analysis.parts;
+    if (left && right) audio.warnings.push(`Stereocontrole bevestigde ${analysis.reinforced} inzetten en voegde er ${analysis.recovered} toe. Een partij kan meerdere instrumenten bevatten.`);
+    else audio.warnings.push('Er zijn onvoldoende afzonderlijke stereobeelden voor extra instrumentcontrole.');
+  }
+  const rhythm = rhythmForAudioScore(audio, settings.tempo);
+  return { ...rhythm, tempoMap: [{ beat: 0, bpm: rhythm.bpm }], meters: [{ beat: 0, meter: [settings.numerator, settings.denominator] }], firstDownbeatSeconds: null };
+}
+
 async function importAudio(name, bytes, { transcribeAudio, onStatus, signal }) {
   onStatus?.('Audio openen…');
   const result = await transcribeAudio({ name, bytes });
@@ -1316,14 +1358,16 @@ async function importAudio(name, bytes, { transcribeAudio, onStatus, signal }) {
   if (!result || result.canceled) return null;
   const settings = audioImportSettings(result.settings);
   const audio = await parseMidi(await inputBytes(result, signal), { name });
-  const { parts, bpm, end, estimated } = rhythmForAudioScore(audio, settings.tempo);
+  const { parts, bpm, end, estimated, tempoMap, meters, firstDownbeatSeconds } = await readAudioProfile(audio, result, settings, signal);
+  aborted(signal);
   audio.title = titleFrom(name);
-  audio.origin = { filename: name, format: 'Audio', method: 'Dettato' };
+  audio.origin = { filename: name, format: 'Audio', method: 'Dettato', ...(settings.profile ? { profile: settings.profile } : {}),
+    ...(firstDownbeatSeconds === null ? {} : { firstDownbeatSeconds }) };
   audio.tempo = bpm;
-  audio.tempoMap = [{ beat: 0, bpm }];
+  audio.tempoMap = tempoMap;
   audio.parts = parts;
-  audio.measures = rhythmicGrid(end, [{ beat: 0, meter: [settings.numerator, settings.denominator] }]);
-  if (settings.tempo === undefined) audio.warnings.push(estimated ? `Geschat tempo ${bpm} BPM. Controleer het ritme.` : `Begintempo ${bpm} BPM gebruikt. Controleer tempo en ritme.`);
+  audio.measures = rhythmicGrid(end, meters);
+  if (settings.tempo === undefined && firstDownbeatSeconds === null) audio.warnings.push(estimated ? `Geschat tempo ${bpm} BPM. Controleer het ritme.` : `Begintempo ${bpm} BPM gebruikt. Controleer tempo en ritme.`);
   audio.warnings.push('Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname.');
   if (Array.isArray(result.warnings)) audio.warnings.push(...result.warnings.slice(0, 10).map(value => clean(value)));
   return checkScore(audio);

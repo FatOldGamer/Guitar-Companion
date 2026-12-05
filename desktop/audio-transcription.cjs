@@ -4,7 +4,7 @@ const { spawn } = require('node:child_process');
 const fs = require('node:fs/promises');
 const { availableParallelism, tmpdir } = require('node:os');
 const path = require('node:path');
-const { AUDIO_SAMPLE_RATE, MAX_AUDIO_PCM_BYTES } = require('../src/audio-import-options.mjs');
+const { inspectAudioPcm, hasAudibleStereo, monoPerspective } = require('./audio-wave.cjs');
 
 const modelFile = 'dettato-f16.gguf';
 const executableFile = 'audiocpp_cli.exe';
@@ -17,18 +17,7 @@ const stageByLog = [
 ];
 
 function audioDuration(bytes) {
-  const error = 'De audio kon niet als lokale WAV worden voorbereid. Open een opname van maximaal twaalf minuten.';
-  if (!Buffer.isBuffer(bytes) || bytes.length <= 44 || bytes.length > MAX_AUDIO_PCM_BYTES || bytes.length % 2 !== 0) {
-    throw new Error(error);
-  }
-  if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 16) !== 'WAVEfmt ' ||
-      bytes.toString('ascii', 36, 40) !== 'data' || bytes.readUInt32LE(4) !== bytes.length - 8 ||
-      bytes.readUInt32LE(16) !== 16 || bytes.readUInt16LE(20) !== 1 || bytes.readUInt16LE(22) !== 1 ||
-      bytes.readUInt32LE(24) !== AUDIO_SAMPLE_RATE || bytes.readUInt32LE(28) !== AUDIO_SAMPLE_RATE * 2 ||
-      bytes.readUInt16LE(32) !== 2 || bytes.readUInt16LE(34) !== 16 || bytes.readUInt32LE(40) !== bytes.length - 44) {
-    throw new Error(error);
-  }
-  return (bytes.length - 44) / (AUDIO_SAMPLE_RATE * 2);
+  return inspectAudioPcm(bytes).seconds;
 }
 
 async function audioEngineAvailable(home) {
@@ -88,11 +77,63 @@ async function readEngineMidi(directory) {
   return new Uint8Array(midi);
 }
 
-async function runAudioTranscription({ home, bytes, signal, onStage = () => {}, spawnProcess = spawn }) {
-  const seconds = audioDuration(bytes);
+async function detectVariant({ role, input, directory, signal, ...engine }) {
+  const output = path.join(directory, role);
+  await fs.mkdir(output);
+  await runCli({ ...engine, input, directory: output, signal });
   signal.throwIfAborted();
+  return { role, bytes: await readEngineMidi(output) };
+}
+
+async function orchestraVariants(bytes, wave, options) {
+  if (!hasAudibleStereo(bytes, wave)) return [];
+  const variants = [];
+  for (const [role, label] of [['left', 'Links'], ['right', 'Rechts']]) {
+    options.signal.throwIfAborted();
+    options.onStage(`${label} in het orkest afzonderlijk beluisteren…`);
+    const input = path.join(options.directory, `${role}.wav`);
+    const perspective = await monoPerspective(bytes, wave, role, options.signal);
+    await fs.writeFile(input, perspective, { signal: options.signal });
+    try { variants.push(await detectVariant({ ...options, role, input, onStage: () => {} })); }
+    catch { options.signal.throwIfAborted(); }
+    finally { await fs.rm(input, { force: true }); }
+  }
+  return variants;
+}
+
+const rockHome = (home) => path.basename(home) === 'runtime'
+  ? path.resolve(home, '../../audio-rock/runtime')
+  : path.join(path.dirname(home), 'audio-rock');
+
+async function rockVariants(input, options) {
+  try {
+    const { separateRock } = require('./rock-separation.cjs');
+    const result = await separateRock({ wavPath: input, directory: options.directory, signal: options.signal,
+      runtimeHome: rockHome(options.home), onProgress: (progress) => {
+        const detail = typeof progress === 'string' ? progress : progress?.detail;
+        if (typeof detail === 'string') options.onStage(detail);
+      } });
+    const variants = [];
+    for (const [role, label] of [['drums', 'Drumlaag'], ['bass', 'Baslaag'], ['other', 'Gitaar en overige instrumenten']]) {
+      const layer = result.layers.find((item) => item.role === role);
+      if (!layer) continue;
+      options.onStage(`${label} naar noten omzetten…`);
+      try { variants.push(await detectVariant({ ...options, role, input: layer.wavPath, onStage: () => {} })); }
+      catch { options.signal.throwIfAborted(); }
+    }
+    return { variants };
+  } catch {
+    options.signal.throwIfAborted();
+    return { variants: [] };
+  }
+}
+
+async function runAudioAnalysis({ home, bytes, signal, onStage = () => {}, spawnProcess = spawn, profile, firstDownbeatSeconds }) {
+  const wave = inspectAudioPcm(bytes);
+  signal.throwIfAborted();
+  if (firstDownbeatSeconds >= wave.seconds) throw new Error('De eerste volle maat moet binnen de opname beginnen.');
   if (!(await audioEngineAvailable(home))) throw new Error('De lokale audioherkenner ontbreekt. Open een portable met audioherkenning.');
-  const timeout = AbortSignal.timeout(Math.max(360_000, 120_000 + Math.ceil(seconds * 9000)));
+  const timeout = AbortSignal.timeout(Math.max(360_000, 120_000 + Math.ceil(wave.seconds * 9000)));
   const active = AbortSignal.any([signal, timeout]);
   const directory = await fs.mkdtemp(path.join(tmpdir(), 'gc-audio-'));
   try {
@@ -100,11 +141,15 @@ async function runAudioTranscription({ home, bytes, signal, onStage = () => {}, 
     await fs.writeFile(input, bytes, { signal: active });
     active.throwIfAborted();
     onStage('De lokale audioherkenner wordt geladen…');
-    await runCli({ home, input, directory, signal: active, onStage, spawnProcess });
+    const engine = { home, directory, signal: active, onStage, spawnProcess };
+    await runCli({ ...engine, input });
     active.throwIfAborted();
-    const result = await readEngineMidi(directory);
+    const primary = await readEngineMidi(directory);
+    const variations = profile === 'orchestra' ? { variants: await orchestraVariants(bytes, wave, engine) }
+      : profile === 'rock' ? await rockVariants(input, engine) : { variants: [] };
     active.throwIfAborted();
-    return result;
+    return { bytes: primary, variants: variations.variants.map(({ role, bytes }) => ({ role, bytes })),
+      ...(profile === 'orchestra' ? { spatial: variations.variants.length === 2 } : {}) };
   } catch (error) {
     if (timeout.aborted && !signal.aborted) throw new Error('De audioherkenning is verlopen. Kies een korter fragment.');
     throw error;
@@ -113,15 +158,19 @@ async function runAudioTranscription({ home, bytes, signal, onStage = () => {}, 
   }
 }
 
+async function runAudioTranscription(options) {
+  return (await runAudioAnalysis(options)).bytes;
+}
+
 async function transcribeAudioFile({ name, home, bytes, settings }, job) {
   let outcome = 'failed';
   try {
     job.progress.update('prepare', 'De opname wordt lokaal voorbereid.');
-    const notes = await runAudioTranscription({ home, bytes, signal: job.controller.signal,
+    const analysis = await runAudioAnalysis({ home, bytes, ...settings, signal: job.controller.signal,
       onStage: (detail) => job.progress.update('recognize', detail) });
     job.controller.signal.throwIfAborted();
     outcome = 'completed';
-    return { name: `${path.parse(name).name}.mid`, bytes: notes, settings };
+    return { name: `${path.parse(name).name}.mid`, ...analysis, settings };
   } catch (error) {
     if (job.canceled) { outcome = 'canceled'; return { canceled: true }; }
     throw error;

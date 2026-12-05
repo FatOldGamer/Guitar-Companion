@@ -1,5 +1,7 @@
 import type { Note, Part, Score } from './music-model.ts';
 import { scoreTempoPoints, tempoSeconds } from './tempo.ts';
+import { estimateRockTempo, rockMeterMap } from './audio-rock-meter.ts';
+import { inferSoloPulse } from './audio-solo-rhythm.ts';
 
 const DEFAULT_BPM = 120;
 const SIXTEENTH = 0.25;
@@ -77,16 +79,113 @@ function quantizedPart(part: Part, beatAt: (beat: number) => number): Part {
   return { ...part, notes: notes.sort((a, b) => a.beat - b.beat || a.midi - b.midi) };
 }
 
+type Meter = [number, number];
+type AudioRhythmOptions = {
+  tempo?: number;
+  numerator: number;
+  denominator: number;
+  firstDownbeatSeconds?: number;
+  inferMeter?: boolean;
+};
+
+function timeline(score: Score) {
+  const points = scoreTempoPoints(score);
+  return (beat: number) => tempoSeconds(points, 0, beat);
+}
+
+function quantizeAudio(parts: readonly Part[], toBeat: (beat: number) => number) {
+  const snapped = parts.map((part) => quantizedPart(part, (beat) => Math.round(toBeat(beat) / SIXTEENTH) * SIXTEENTH));
+  let end = 0;
+  for (const part of snapped) for (const note of part.notes) end = Math.max(end, note.beat + note.duration);
+  return { parts: snapped, end };
+}
+
+export function rhythmForViolinScore(score: Score, options: AudioRhythmOptions) {
+  const toSeconds = timeline(score);
+  const pitched = score.parts.filter((part) => !part.percussion).flatMap((part) => part.notes);
+  if (!pitched.length) throw new Error('Er zijn geen toonhoogten herkend voor de vioolpartij.');
+  const pulse = inferSoloPulse(
+    pitched.map((note) => ({
+      startSeconds: toSeconds(note.beat),
+      endSeconds: toSeconds(note.beat + note.duration),
+      velocity: typeof note.velocity === 'number' ? note.velocity : undefined,
+    })),
+    { ...options, bpm: options.tempo },
+  );
+  const violin = {
+    id: 'audio-violin',
+    name: 'Viool',
+    instrument: 'other',
+    instrumentType: 'gm:40',
+    program: 40,
+    channel: 0,
+    percussion: false,
+    notes: pitched,
+    chords: [],
+  };
+  const meter: Meter = [options.numerator, options.denominator];
+  const pickup = (pulse.firstDownbeatBeat ?? 0) % ((4 * meter[0]) / meter[1]);
+  const meters = [{ beat: 0, meter }, ...(pickup > 0 ? [{ beat: pickup, meter }] : [])];
+  return {
+    ...quantizeAudio([violin], (beat) => pulse.beatAtSeconds(toSeconds(beat))),
+    bpm: pulse.tempo,
+    tempoMap: pulse.tempoMap,
+    meters,
+    estimated: pulse.estimated,
+    firstDownbeatSeconds: pulse.firstDownbeatSeconds,
+    downbeatSource: pulse.downbeatSource,
+  };
+}
+
+export function rhythmForRockScore(score: Score, parts: readonly Part[], options: AudioRhythmOptions) {
+  const toSeconds = timeline(score);
+  const attacks = score.parts.flatMap((part) =>
+    part.notes.map((note) => ({
+      seconds: toSeconds(note.beat),
+      midi: note.midi,
+      percussion: part.percussion === true,
+    })),
+  );
+  const fallback = estimateAudioTempo(attackTimes(score.parts, toSeconds)).bpm;
+  const tempo = options.tempo ? { bpm: options.tempo, confident: false } : estimateRockTempo(attacks, fallback);
+  const { bpm } = tempo;
+  const detected = options.inferMeter ? rockMeterMap(attacks, bpm) : { changes: [], downbeatSeconds: null };
+  const anchor = detected.downbeatSeconds ?? 0;
+  const intro = anchor >= 0.02 ? Math.max(SIXTEENTH, Math.round((anchor * bpm) / (60 * SIXTEENTH)) * SIXTEENTH) : 0;
+  const introBpm = intro > 0 ? (intro * 60) / anchor : bpm;
+  const hasIntro = intro > 0 && introBpm <= 1000;
+  const start = hasIntro ? intro : 0;
+  const beatAt = (seconds: number) =>
+    hasIntro && seconds < anchor
+      ? (seconds * introBpm) / 60
+      : Math.max(0, start + ((seconds - (hasIntro ? anchor : 0)) * bpm) / 60);
+  const requested: Meter = [options.numerator, options.denominator];
+  const changes = detected.changes.map(({ beat, meter }) => ({ beat: start + beat, meter }));
+  const meters =
+    hasIntro || !changes.length ? [{ beat: 0, meter: changes[0]?.meter ?? requested }, ...changes] : changes;
+  const tempoMap = hasIntro
+    ? [
+        { beat: 0, bpm: introBpm },
+        { beat: intro, bpm },
+      ]
+    : [{ beat: 0, bpm }];
+  return {
+    ...quantizeAudio(parts, (beat) => beatAt(toSeconds(beat))),
+    bpm: tempoMap[0].bpm,
+    heardBpm: bpm,
+    estimated: tempo.confident,
+    meters,
+    tempoMap,
+    firstDownbeatSeconds: detected.downbeatSeconds,
+    meterEstimated: changes.length > 0,
+  };
+}
+
 export function rhythmForAudioScore(score: Score, requestedBpm?: number) {
-  const sourceTempo = scoreTempoPoints(score);
-  const toSeconds = (beat: number) => tempoSeconds(sourceTempo, 0, beat);
+  const toSeconds = timeline(score);
   const { bpm, estimated } =
     requestedBpm === undefined
       ? estimateAudioTempo(attackTimes(score.parts, toSeconds))
       : { bpm: requestedBpm, estimated: false };
-  const beatAt = (beat: number) => Math.round((toSeconds(beat) * bpm) / (60 * SIXTEENTH)) * SIXTEENTH;
-  const parts = score.parts.map((part) => quantizedPart(part, beatAt));
-  let end = 0;
-  for (const part of parts) for (const note of part.notes) end = Math.max(end, note.beat + note.duration);
-  return { parts, bpm, end, estimated };
+  return { ...quantizeAudio(score.parts, (beat) => (toSeconds(beat) * bpm) / 60), bpm, estimated };
 }

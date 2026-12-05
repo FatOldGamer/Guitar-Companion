@@ -93,6 +93,10 @@ electronFuses:
 extraResources:
   - from: .local/audio-transcription/runtime
     to: audio-transcription
+  - from: .local/audio-rock/runtime
+    to: audio-rock
+  - from: .local/audio-rock/runtime/node_modules
+    to: audio-rock/node_modules
   - from: .local/poppler
     to: poppler
   - from: .local/audiveris/Audiveris
@@ -125,7 +129,7 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.26-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.27-Portable.${ext}
   unpackDirName: true
   useZip: true
   splashImage: assets/portable-splash.bmp

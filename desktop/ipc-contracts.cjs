@@ -150,13 +150,22 @@ function recognize(value) {
 /** @param {unknown} value */
 function transcribeAudio(value) {
   const error = 'Kies een ondersteunde audio-opname.';
-  const { name, bytes: data, tempo, numerator, denominator } = record(value, error);
+  const {
+    name,
+    bytes: data,
+    tempo,
+    numerator,
+    denominator,
+    profile,
+    inferMeter,
+    firstDownbeatSeconds,
+  } = record(value, error);
   const nameText = text(name, error);
   if (!isAudioSource(nameText) || nameText.length > 400) throw Error(error);
   return {
     name: nameText,
     bytes: bytes(data, fileBytesError),
-    settings: audioImportSettings({ tempo, numerator, denominator }),
+    settings: audioImportSettings({ tempo, numerator, denominator, profile, inferMeter, firstDownbeatSeconds }),
   };
 }
 

@@ -161,6 +161,9 @@ h1 { font-weight: 760; font-size: clamp(var(--type-24), 4.45vw, var(--type-24));
 .field { min-width: 0; display: grid; gap: var(--space-4); align-content: start; margin-bottom: var(--space-8); }
 .field > span { font-size: var(--type-12); font-weight: 720; color: var(--ui-colour-text-223,var(--palette-50453b)); }
 .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-8); }
+.audio-rock-settings,.audio-solo-settings { display: none; }
+.audio-import-settings:has(option[value="rock"]:checked) .audio-rock-settings,
+.audio-import-settings:has(option[value="solo-violin"]:checked) .audio-solo-settings { display: block; }
 input, select, textarea { border: 1px solid var(--ui-colour-control-border,var(--palette-d9d5cb)); border-radius: var(--radius-4); color: var(--ink); background: var(--sheet-white); padding: var(--space-4) var(--space-8); min-width: 0; font-size: var(--type-13); }
 textarea { resize: vertical; }
 .check { display: flex; align-items: center; gap: var(--space-8); color: var(--ui-colour-text-223,var(--palette-50453b)); font-size: var(--type-13); margin-bottom: var(--space-8); }

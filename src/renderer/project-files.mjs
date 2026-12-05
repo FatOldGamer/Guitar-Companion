@@ -1,5 +1,5 @@
 import { arrangeScore } from '../arrangement.mjs';
-import { AUDIO_DENOMINATORS, audioImportSettings } from '../audio-import-options.mjs';
+import { AUDIO_DENOMINATORS, audioImportSettings, MAX_AUDIO_SECONDS } from '../audio-import-options.mjs';
 import { scoreToMidi, scoreToXml } from '../export.mjs';
 import { fileByteArray } from '../file-bytes.mjs';
 import { openOutputDialog } from '../output-dialog.mjs';
@@ -79,6 +79,27 @@ const audioBeatUnits = AUDIO_DENOMINATORS.map((unit) => [
   `${{ 2: 'Halve noot', 4: 'Kwartnoot', 8: 'Achtste noot', 16: 'Zestiende noot' }[unit]} (${unit})`,
 ]);
 
+const audioProfiles = [
+  ['mix', 'Gemengde opname'],
+  ['rock', 'Rockband'],
+  ['orchestra', 'Orkest'],
+  ['solo-violin', 'Vioolsolo zonder begeleiding'],
+];
+
+function readAudioSettings(fields) {
+  const bpm = String(fields.get('audio-tempo') ?? '').trim();
+  const profile = fields.get('audio-profile') || 'mix';
+  const downbeat = String(fields.get('audio-first-downbeat') ?? '').trim();
+  return audioImportSettings({
+    ...(bpm ? { tempo: Number(bpm) } : {}),
+    numerator: Number(fields.get('audio-numerator')),
+    denominator: Number(fields.get('audio-denominator')),
+    profile,
+    ...(profile === 'rock' ? { inferMeter: fields.get('audio-infer-meter') === 'yes' } : {}),
+    ...(profile === 'solo-violin' && downbeat ? { firstDownbeatSeconds: Number(downbeat) } : {}),
+  });
+}
+
 async function chooseAudioTranscription(services, file, previous = {}) {
   const { api, dialog, escape, field, select } = services;
   if (!api?.transcribeAudio) throw new Error('Gebruik de Windows-app om uit een opname bladmuziek te maken.');
@@ -89,26 +110,28 @@ async function chooseAudioTranscription(services, file, previous = {}) {
   }
   const decision = await dialog({
     title: 'Opname naar bladmuziek',
-    body: `<div class="audio-import-settings"><p><strong>${escape(file.name)}</strong></p><p>De opname wordt lokaal verwerkt. Instrumentnamen, noten en ritme zijn schattingen. Vergelijk de partijen met de opname. Een partij kan meerdere instrumenten bevatten.</p>
+    body: `<div class="audio-import-settings"><p><strong>${escape(file.name)}</strong></p>
+      ${select('Soort opname', 'audio-profile', previous.profile ?? 'mix', audioProfiles)}
+      <p>Guitarist Companion verwerkt de opname lokaal. Vergelijk de herkende partijen met de opname.</p>
       ${field('Tempo (BPM)', 'audio-tempo', previous.tempo ?? '', 'number', 'min="20" max="300" step="0.01" placeholder="Schatten"')}
       <div class="fields">${field('Tellen per maat', 'audio-numerator', previous.numerator ?? 4, 'number', 'min="1" max="32" step="1" required')}
-      ${select('Nootwaarde van één tel', 'audio-denominator', previous.denominator ?? 4, audioBeatUnits)}</div></div>`,
+      ${select('Nootwaarde van één tel', 'audio-denominator', previous.denominator ?? 4, audioBeatUnits)}</div>
+      <div class="audio-rock-settings"><label><input type="checkbox" name="audio-infer-meter" value="yes" ${previous.inferMeter === false ? '' : 'checked'}> Maatsoortwisselingen schatten</label></div>
+      <div class="audio-solo-settings">${field('Eerste volle maat (seconden)', 'audio-first-downbeat', previous.firstDownbeatSeconds ?? '', 'number', `min="0" max="${MAX_AUDIO_SECONDS - 0.001}" step="any" placeholder="Schatten"`)}</div></div>`,
     buttons: [
       ['cancel', 'Annuleren'],
       ['transcribe', 'Maak bladmuziek', true],
     ],
   });
   if (!decision) return null;
-  const bpm = String(decision.fields.get('audio-tempo') ?? '').trim();
-  const settings = audioImportSettings({
-    ...(bpm ? { tempo: Number(bpm) } : {}),
-    numerator: Number(decision.fields.get('audio-numerator')),
-    denominator: Number(decision.fields.get('audio-denominator')),
-  });
+  const settings = readAudioSettings(decision.fields);
   return {
     settings,
     transcribeAudio: (context) => async (data) => {
-      const bytes = await decodeRecognitionAudio(data.bytes, context);
+      const bytes = await decodeRecognitionAudio(data.bytes, {
+        ...context,
+        preserveStereo: settings.profile === 'rock' || settings.profile === 'orchestra',
+      });
       context.signal?.throwIfAborted();
       return api.transcribeAudio({ ...data, bytes, ...settings });
     },

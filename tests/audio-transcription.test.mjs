@@ -67,6 +67,21 @@ test('tempo estimation uses repeated attacks, with a transparent fallback for sp
   assert.deepEqual(estimateAudioTempo([0, 0.6]), { bpm: 120, estimated: false });
 });
 
+test('the orchestra profile compares both nameless desktop MIDI perspectives', async () => {
+  const midi = new Midi();
+  const track = midi.addTrack();
+  track.instrument.number = 40;
+  for (let index = 0; index < 8; index++) track.addNote({ midi: 60 + index, time: index * 0.5, duration: 0.35 });
+  const bytes = midi.toArray();
+  const score = await importMusic({ name: 'Strijkers.mp3', bytes: Uint8Array.from([73, 68, 51]) }, {
+    transcribeAudio: async () => ({ name: 'result.mid', bytes, settings: { profile: 'orchestra', tempo: 120 },
+      variants: ['left', 'right'].map((role) => ({ role, bytes })) }),
+  });
+  assert.equal(score.origin.profile, 'orchestra');
+  assert.match(score.warnings.join(' '), /Stereocontrole bevestigde 8 inzetten/);
+  assert.equal(score.parts[0].notes.length, 8);
+});
+
 test('desktop validates the source type, bar settings and normalized PCM bounds', () => {
   assert.equal(isAudioSource('opname.FLAC'), true);
   const request = { name: 'clip.wav', bytes: pcm() };
