@@ -281,8 +281,8 @@ try {
     foreach ($running in $runningCases) { Complete-PortableCase $running }
     $binary.Position = 0
     $evidence.sha256After = (Get-FileHash -InputStream $binary -Algorithm SHA256).Hash.ToLowerInvariant()
-    $valid = $evidence.sha256After -eq $expected -and (Get-ExpectedHash $checksumsPath $portableName) -eq $expected -and
-        (!$MeasureStartup -or $evidence.startup.status -eq 'passed' -and $evidence.startup.sha256 -eq $sha256)
+    $startupValid = !$MeasureStartup -or ($evidence.startup.status -eq 'passed' -and $evidence.startup.sha256 -eq $sha256)
+    $valid = $evidence.sha256After -eq $expected -and (Get-ExpectedHash $checksumsPath $portableName) -eq $expected -and $startupValid
     $evidence.status = if ($valid -and !($evidence.cases | Where-Object status -ne 'passed')) { 'passed' } else { 'failed' }
 } catch {
     if ($evidencePath) { $evidence.status = 'failed'; $evidence.error = $_.Exception.Message }
