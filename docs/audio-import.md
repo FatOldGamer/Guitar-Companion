@@ -8,11 +8,13 @@ De audioherkenner schat toonhoogten, inzetten, duur, instrumenttypen en slagwerk
 
 De indeling in partijen is een schatting. Vergelijk elke partij aan de opname. Een partij kan noten van meerdere instrumenten bevatten. Spelers met een vergelijkbare klank kunnen in dezelfde partij terechtkomen. Het resultaat beschrijft de gevonden noten per partij. De import levert geen afzonderlijke geluidsopnamen per instrument op.
 
-De notatie rondt inzetten en nootduren af op zestienden. Controleer kleine versieringen, triolen, opmaten en passages met tempowisselingen extra. Voor de eerste maatindeling gebruikt de import één gekozen of geschat tempo en één maatsoort. Een bestand mag maximaal 160 MB en twaalf minuten lang zijn.
+De notatie rondt inzetten en nootduren af op zestienden. In het project blijven de oorspronkelijke inzetten en eindtijden van iedere geslaagde analyse in bronseconden beschikbaar, ook na wijzigingen aan de notatie. Controleer kleine versieringen, triolen, opmaten en passages met tempowisselingen extra. Een bestand mag maximaal 160 MiB en twintig minuten lang zijn.
+
+Bij het rockprofiel kun je de maatsoort laten schatten. De herkenning let op accenten in zowel het slagwerk als de melodische partijen, bijvoorbeeld om een 6/8-groepering in 3+3 te onderscheiden van 3/4. Het geschatte tempo wordt weergegeven in kwartnoten per minuut. In een 6/8-MIDI wordt de metronoompuls opgeslagen als gepunte kwartnoot.
 
 ## Lokale herkenning
 
-De Windows-portable bevat audio.cpp 0.9.7 en de Dettato-gewichten. Op ondersteunde hardware kan de herkenner Vulkan gebruiken. De runtime ondersteunt ook CPU-uitvoering. De opname wordt verwerkt op de eigen computer. Voor de portable is geen losse Python-installatie of online modeldownload nodig.
+De Windows-portable bevat audio.cpp 0.9.7 en de Dettato-gewichten. De mix en eventuele extra analyses, zoals de afgescheiden rocksporen of de linker- en rechterkant van een stereo-opname, worden binnen één Dettato-sessie verwerkt. Op ondersteunde hardware kan de herkenner Vulkan gebruiken. De runtime ondersteunt ook CPU-uitvoering. De opname wordt verwerkt op de eigen computer. Voor de portable is geen losse Python-installatie of online modeldownload nodig.
 
 Bronnen, licentieteksten en SHA-256-controlesommen staan in `resources/audio-transcription`. Voor een nieuwe ontwikkelinstallatie maakt `scripts/prepare-audio-engine.ps1` de gecontroleerde bundel klaar in `.local/audio-transcription/runtime`.
 

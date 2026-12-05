@@ -29,6 +29,7 @@ import { audioImportSettings, isAudioSource, MAX_AUDIO_BYTES } from './audio-imp
 import { rhythmForAudioScore, rhythmForRockScore, rhythmForViolinScore } from './core/audio-rhythm.ts';
 import { refineOrchestra } from './core/audio-orchestra.ts';
 import { refineRock } from './core/audio-rock-parts.ts';
+import { audioAnalysisFromRecognition } from './core/audio-analysis.ts';
 
 export { isAudioSource } from './audio-import-options.mjs';
 
@@ -1365,7 +1366,9 @@ async function importAudio(name, bytes, { transcribeAudio, onStatus, signal }) {
     ...(firstDownbeatSeconds === null ? {} : { firstDownbeatSeconds }) };
   audio.tempo = bpm;
   audio.tempoMap = tempoMap;
-  audio.parts = parts;
+  const audioAnalysis = audioAnalysisFromRecognition(name, result);
+  if (audioAnalysis) audio.audioAnalysis = audioAnalysis;
+  audio.parts = audioAnalysis ? parts.map(part => ({ ...part, audioSourceIndex: 0 })) : parts;
   audio.measures = rhythmicGrid(end, meters);
   if (settings.tempo === undefined && firstDownbeatSeconds === null) audio.warnings.push(estimated ? `Geschat tempo ${bpm} BPM. Controleer het ritme.` : `Begintempo ${bpm} BPM gebruikt. Controleer tempo en ritme.`);
   audio.warnings.push('Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname.');

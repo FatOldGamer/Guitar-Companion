@@ -128,6 +128,18 @@ export function attachWorkspaceSource(workspace,source,{partIds=workspace.score.
   for(const part of next.score.parts)if(partIds.includes(part.id)){part.sourceId=id;if(document.sha256)part.origin={...(part.origin??{}),sourceSha256:document.sha256};}
   return check(next);
 }
+function appendAudioSources(target,incoming,parts){
+  const indexes=new Set(parts.map(part=>part.audioSourceIndex).filter(index=>index!==undefined));
+  const mapped=new Map();
+  if(!indexes.size)return mapped;
+  const sources=[...(target.audioAnalysis?.sources??[])];
+  for(const index of indexes){
+    mapped.set(index,sources.length);
+    sources.push(clone(incoming.audioAnalysis.sources[index]));
+  }
+  target.audioAnalysis={version:1,sources};
+  return mapped;
+}
 export function appendWorkspaceScore(workspace,input,{partIds,activate:select=true,source}={}){
   const incoming=input?.score?input:{score:input};verifyScore(incoming.score);
   const next=mutableWorkspace(workspace),selected=incoming.score.parts.filter(p=>!partIds||partIds.includes(p.id));
@@ -139,6 +151,7 @@ export function appendWorkspaceScore(workspace,input,{partIds,activate:select=tr
   }
   const document=sourceDocument(source);let sourceId;
   if(document){sourceId=Object.entries(documents).find(([,d])=>d.base64===document.base64)?.[0]??freshId(Object.keys(documents).map(id=>({id})),document.sha256??'source');documents[sourceId]=document;}
+  const audioSourceMap=appendAudioSources(next.score,incoming.score,selected);
   const addedPartIds=[],partIdMap=Object.create(null);
   for(const original of selected){
     const id=freshId(next.score.parts,original.id),part={...clone(original),id,independent:true,measures:clone(original.measures??incoming.score.measures),
@@ -151,6 +164,7 @@ export function appendWorkspaceScore(workspace,input,{partIds,activate:select=tr
     if(Object.keys(archive).length)part.importedEdition={sourcePartId:original.id,...archive};
     if(original.performanceOrder??incoming.score.performanceOrder)part.performanceOrder=clone(original.performanceOrder??incoming.score.performanceOrder);
     const documentId=sourceId??documentMap.get(original.sourceId);if(documentId)part.sourceId=documentId;else delete part.sourceId;
+    if(audioSourceMap.has(original.audioSourceIndex))part.audioSourceIndex=audioSourceMap.get(original.audioSourceIndex);
     if(source?.localReference===true)linkSource(part,source);
     next.score.parts.push(part);const base=defaults(next.score,part),stored=incoming.partStates?.[original.id]??{},state=incoming.partId===original.id?{settings:{...stored.settings,...incoming.settings},practice:{...stored.practice,...incoming.practice}}:stored;
     next.partStates[id]={settings:{...base.settings,...clone(state.settings??{})},practice:{...base.practice,...clone(state.practice??{})}};
@@ -171,6 +185,15 @@ export function standalonePartProject(workspace,partId=workspace.partId){
     score.noteCompositionEdits.originalParts=(score.noteCompositionEdits.originalParts??[]).filter(p=>p.id===partId);
     score.noteCompositionEdits.operations=score.noteCompositionEdits.operations.filter(op=>!op.partId||op.partId===partId);
   }else delete score.noteCompositionEdits;
+  const sourceAudio=part.audioSourceIndex===undefined?undefined:score.audioAnalysis?.sources[part.audioSourceIndex];
+  if(sourceAudio){
+    score.audioAnalysis={version:1,sources:[sourceAudio]};
+    part.audioSourceIndex=0;
+    if(score.noteCompositionEdits){
+      score.noteCompositionEdits.originalPart.audioSourceIndex=0;
+      for(const original of score.noteCompositionEdits.originalParts)original.audioSourceIndex=0;
+    }
+  }else delete score.audioAnalysis;
   // Container-wide edit maps can carry other parts' archived notes. A separate
   // edition exports its current authored music and its own source reference.
   delete score.compositionEdits;delete score.structureCompositionEdits;

@@ -9,6 +9,7 @@ import { estimateAudioTempo } from '../src/core/audio-rhythm.ts';
 import { importMusic, isAudioSource } from '../src/sources.mjs';
 import engine from '../desktop/audio-transcription.cjs';
 import contracts from '../desktop/ipc-contracts.cjs';
+import native from '../desktop/dettato-session.cjs';
 
 const { Midi } = midiPackage;
 
@@ -122,4 +123,73 @@ test('cancel stops the native process before its private work files are removed'
   } finally {
     await fs.rm(home, { recursive: true, force: true });
   }
+});
+
+const rawAttack = { pitch: 62, onset: 0.2101999968290329, offset: 0.5187000036239624, velocity: 113 };
+
+async function batchFixture(t, malformedRole) {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'gc-dettato-test-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const launched = [], progress = [];
+  const requests = ['mix', 'left', 'right'].map((id) => ({
+    id, audio: path.join(directory, `${id}.wav`), completed: `${id} beluisterd`,
+  }));
+  const spawnProcess = (_exe, args) => {
+    launched.push(args);
+    const child = new EventEmitter();
+    child.stdout = new EventEmitter();
+    child.stderr = new EventEmitter();
+    setImmediate(async () => {
+      try {
+        child.emit('spawn');
+        const requestFile = args[args.indexOf('--request-sequence') + 1];
+        const manifestFile = args[args.indexOf('--batch-manifest-out') + 1];
+        assert.deepEqual(JSON.parse(await fs.readFile(requestFile, 'utf8')),
+          { requests: requests.map(({ id, audio }) => ({ id, audio })) });
+        const entries = [];
+        for (const { id } of requests) {
+          const note = id === malformedRole ? { ...rawAttack, offset: -1 } : rawAttack;
+          entries.push({ id, custom_schema_output: { schema: 'dettato-notes-v1', data: {
+            tracks: [{ name: 'Piano', program: 0, is_drum: false, notes: [note] }],
+          } } });
+          await fs.writeFile(path.join(directory, `${id}.mid`), audioMidi());
+          child.stdout.emit('data', Buffer.from('request_'));
+          child.stdout.emit('data', Buffer.from(`id=${id}\n`));
+        }
+        await fs.writeFile(manifestFile, JSON.stringify({ requests: entries }));
+        child.emit('close', 0);
+      } catch (error) {
+        child.emit('error', error);
+        child.emit('close', 1);
+      }
+    });
+    return child;
+  };
+  const options = { home: directory, directory, signal: new AbortController().signal,
+    durationSeconds: 1, onStage: (detail) => progress.push(detail), spawnProcess };
+  return { launched, progress, result: native.runDettatoSession(options, requests) };
+}
+
+test('one shared native session runs mix and stereo views and returns exact source seconds for each', async (t) => {
+  const { launched, progress, result } = await batchFixture(t);
+  const outputs = await result;
+  assert.equal(launched.length, 1);
+  assert.deepEqual([...outputs.keys()], ['mix', 'left', 'right']);
+  for (const { rawTracks, bytes } of outputs.values()) {
+    assert.ok(bytes instanceof Uint8Array);
+    assert.deepEqual(rawTracks, [{ name: 'Piano', program: 0, isDrum: false, notes: [rawAttack] }]);
+  }
+  assert.deepEqual(progress, ['Gedeelde Dettato-sessie gestart · 3 analyses…', 'mix beluisterd', 'left beluisterd', 'right beluisterd']);
+});
+
+test('an invalid side view is discarded without retrying the shared Dettato session', async (t) => {
+  const { launched, result } = await batchFixture(t, 'left');
+  const outputs = await result;
+  assert.deepEqual([...outputs.keys()], ['mix', 'right']);
+  assert.equal(launched.length, 1);
+});
+
+test('an invalid primary raw time cannot silently become an import', async (t) => {
+  const { result } = await batchFixture(t, 'mix');
+  await assert.rejects(result, /geen geldige noottijden/);
 });

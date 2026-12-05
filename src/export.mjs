@@ -497,7 +497,10 @@ export function scoreToMidi(score){
   for(const bar of performance.bars){
     const at=tick(bar.beat), meterChanged=!prior||prior.numerator!==bar.numerator||prior.denominator!==bar.denominator||
       Math.abs(prior.length-prior.numerator*4/prior.denominator)>EPS;
-    if(meterChanged)conductor.push({at,order:1,data:[255,88,4,bar.numerator,Math.log2(bar.denominator),24,8]});
+    if(meterChanged){
+      const clocksPerClick=bar.denominator===8&&bar.numerator>3&&bar.numerator%3===0?36:24;
+      conductor.push({at,order:1,data:[255,88,4,bar.numerator,Math.log2(bar.denominator),clocksPerClick,8]});
+    }
     const reset=prior&&bar.measure<=prior.measure?writtenSignatures[bar.measure-1]:{key,mode};
     const nextKey=bar.key??reset.key,nextMode=bar.mode??reset.mode;
     if(!prior||key!==nextKey||mode!==nextMode){

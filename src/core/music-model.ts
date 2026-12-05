@@ -1,3 +1,5 @@
+import { verifyAudioAnalysis, type AudioAnalysis } from './audio-analysis.ts';
+
 export type DataRecord = Record<string, unknown>;
 
 // Positions and durations are written quarter beats. MIDI pitches are sounding pitches.
@@ -38,6 +40,7 @@ export interface Part extends DataRecord {
   measures?: Measure[] | null;
   tempoMap?: TempoMark[];
   sourceId?: string;
+  audioSourceIndex?: number;
   instrumentType?: string;
 }
 
@@ -48,6 +51,7 @@ export interface Score extends DataRecord {
   parts: Part[];
   tempoMap?: TempoMark[] | null;
   warnings?: string[];
+  audioAnalysis?: AudioAnalysis;
 }
 
 export interface SourceDocument extends DataRecord {
@@ -257,6 +261,7 @@ export function validateScoreShape(input: unknown, boundary: Boundary = 'project
   if (boundary === 'import') validateImportBudget(parts);
   validateMeasureGridShape(input.measures);
   validateScoreMetadataShape(input);
+  if (input.audioAnalysis !== undefined) verifyAudioAnalysis(input.audioAnalysis);
 }
 
 /** Producers keep source metadata and identities because both checks are non-mutating. */

@@ -6146,6 +6146,49 @@ __export(feedback_024_runtime_entry_exports, {
 });
 module.exports = __toCommonJS(feedback_024_runtime_entry_exports);
 
+// src/core/audio-analysis.ts
+var roles = ["mix", "drums", "bass", "other", "left", "right"];
+function record(value2) {
+  return value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
+}
+function positive(value2) {
+  return typeof value2 === "number" && Number.isFinite(value2) && value2 > 0;
+}
+function midiValue(value2) {
+  return typeof value2 === "number" && Number.isInteger(value2) && value2 >= 0 && value2 <= 127;
+}
+function passRole(value2) {
+  return roles.some((role) => role === value2);
+}
+var corruptAudioAnalysis = () => new Error("De ruwe audioherkenning bevat ongeldige brongegevens.");
+function validTrackMetadata(track) {
+  return record(track) && typeof track.name === "string" && typeof track.isDrum === "boolean" && midiValue(track.program);
+}
+function validSourceEvent(event, durationSeconds) {
+  if (!record(event)) return false;
+  const { onsetSeconds, offsetSeconds, pitch: pitch2, velocity } = event;
+  return typeof onsetSeconds === "number" && onsetSeconds >= 0 && typeof offsetSeconds === "number" && offsetSeconds >= onsetSeconds && offsetSeconds <= durationSeconds + 2 && midiValue(pitch2) && midiValue(velocity);
+}
+function validStoredTrack(track, durationSeconds) {
+  return validTrackMetadata(track) && Array.isArray(track.events) && track.events.every((event) => validSourceEvent(event, durationSeconds));
+}
+function validStoredSource(source) {
+  if (!record(source) || typeof source.name !== "string" || !source.name || !positive(source.durationSeconds) || !Array.isArray(source.passes) || !source.passes.length)
+    return false;
+  const durationSeconds = source.durationSeconds;
+  const used = /* @__PURE__ */ new Set();
+  for (const pass of source.passes) {
+    if (!record(pass) || !passRole(pass.role) || used.has(pass.role) || !Array.isArray(pass.tracks)) return false;
+    if (!pass.tracks.every((track) => validStoredTrack(track, durationSeconds))) return false;
+    used.add(pass.role);
+  }
+  return used.has("mix");
+}
+function verifyAudioAnalysis(value2) {
+  if (!record(value2) || value2.version !== 1 || !Array.isArray(value2.sources) || value2.sources.length === 0 || !value2.sources.every(validStoredSource))
+    throw corruptAudioAnalysis();
+}
+
 // src/core/music-model.ts
 var meters = [1, 2, 4, 8, 16, 32, 64, 128];
 var maxMeasures = 1500;
@@ -6264,6 +6307,7 @@ function validateScoreShape(input, boundary = "project") {
   if (boundary === "import") validateImportBudget(parts);
   validateMeasureGridShape(input.measures);
   validateScoreMetadataShape(input);
+  if (input.audioAnalysis !== void 0) verifyAudioAnalysis(input.audioAnalysis);
 }
 function validatedImportScore(input) {
   validateScoreShape(input, "import");
@@ -17478,7 +17522,7 @@ function validateCompositionEdits(input) {
       json(value2, depth + 1);
     }
   }
-  function record(row, depth = 0) {
+  function record2(row, depth = 0) {
     if (depth > 32 || !object2(row) || row.kind !== "derived-composition" || row.outputVerified !== false || !object2(row.sourceIdentity)) fail();
     if (![null, void 0].includes(row.sourceIdentity.origin) && !object2(row.sourceIdentity.origin) || ![null, void 0].includes(row.sourceIdentity.recognition) && !object2(row.sourceIdentity.recognition)) fail();
     if (!array(row.sourceMeasureToEdited, 1500, (index) => index === null || integer4(index, 1499)) || !array(row.editedMeasureToSource, 1500, (index) => index === null || integer4(index, 1499))) fail();
@@ -17489,10 +17533,10 @@ function validateCompositionEdits(input) {
     const deleted = row.deleted;
     const archived = (entry, max) => object2(entry) && integer4(entry.sourceIndex, max) && object2(entry.event);
     if (!object2(deleted) || !array(deleted.measures, 1500, (entry) => object2(entry) && integer4(entry.sourceIndex, 1499) && object2(entry.measure)) || !array(deleted.parts, 128, (part) => object2(part) && typeof part.partId === "string" && part.partId.length <= 1e3 && array(part.notes, 9e4, (entry) => archived(entry, 89999)) && array(part.chords, 25e3, (entry) => archived(entry, 24999)) && (part.unpitchedNotes === void 0 || array(part.unpitchedNotes, 9e4, (entry) => archived(entry, 89999)))) || !array(deleted.tempoMap, 1e4, (entry) => archived(entry, 9999))) fail();
-    if (row.previous !== void 0) record(row.previous, depth + 1);
+    if (row.previous !== void 0) record2(row.previous, depth + 1);
   }
   json(input);
-  record(input);
+  record2(input);
   if (JSON.stringify(input).length > 20 * 1024 * 1024) fail();
   return input;
 }
@@ -17806,17 +17850,18 @@ function verifyScore(score, { archived = false } = {}) {
   if (!optional(score, "projectGenre", choice(...projectGenres))) throw Error("Kies een geldig projectgenre.");
   verifyMeasureMetadata(score.measures);
   if (Object.hasOwn(score, "noteCompositionEdits")) {
-    const record = score.noteCompositionEdits;
-    if (!isDataRecord(record) || record.version !== 1 || !text3(record.partId) || !isDataRecord(record.originalPart) || record.originalPart.id !== record.partId || !Array.isArray(record.originalPart.notes) || !Array.isArray(record.originalPart.chords) || !Array.isArray(record.operations) || record.operations.length > 200 || record.operations.some((row) => !isDataRecord(row) || !text3(row.type) || !integer3(row.notes, 0, 9e4) || !Array.isArray(row.measures) || row.measures.some((index) => !integer3(index, 0, 1499))) || JSON.stringify(record).length > 12e6) throw Error("Het archief van de nootbewerkingen is ongeldig.");
-    verifyScore({ title: "Oorspronkelijke partij", tempo: score.tempo, measures: score.measures, parts: [record.originalPart] }, { archived: true });
-    if (Object.hasOwn(record, "originalParts")) {
-      if (!Array.isArray(record.originalParts) || record.originalParts.length > 127) throw Error("Het partijenarchief is ongeldig.");
-      verifyScore({ title: "Oorspronkelijke partijen", tempo: score.tempo, measures: score.measures, parts: [record.originalPart, ...record.originalParts] }, { archived: true });
+    const record2 = score.noteCompositionEdits;
+    if (!isDataRecord(record2) || record2.version !== 1 || !text3(record2.partId) || !isDataRecord(record2.originalPart) || record2.originalPart.id !== record2.partId || !Array.isArray(record2.originalPart.notes) || !Array.isArray(record2.originalPart.chords) || !Array.isArray(record2.operations) || record2.operations.length > 200 || record2.operations.some((row) => !isDataRecord(row) || !text3(row.type) || !integer3(row.notes, 0, 9e4) || !Array.isArray(row.measures) || row.measures.some((index) => !integer3(index, 0, 1499))) || JSON.stringify(record2).length > 12e6) throw Error("Het archief van de nootbewerkingen is ongeldig.");
+    verifyScore({ title: "Oorspronkelijke partij", tempo: score.tempo, measures: score.measures, parts: [record2.originalPart] }, { archived: true });
+    if (Object.hasOwn(record2, "originalParts")) {
+      if (!Array.isArray(record2.originalParts) || record2.originalParts.length > 127) throw Error("Het partijenarchief is ongeldig.");
+      verifyScore({ title: "Oorspronkelijke partijen", tempo: score.tempo, measures: score.measures, parts: [record2.originalPart, ...record2.originalParts] }, { archived: true });
     }
   }
   if (Object.hasOwn(score, "compositionEdits")) validateCompositionEdits(score.compositionEdits);
   if (Object.hasOwn(score, "performanceOrder")) validatePerformanceOrder(score.performanceOrder, score.measures.length);
   for (const part of score.parts) {
+    if (!archived && !optional(part, "audioSourceIndex", (index) => integer3(index, 0, (score.audioAnalysis?.sources.length ?? 0) - 1))) throw Error("Een partij verwijst naar een onbekende audio-opname.");
     if (!optional(part, "program", (value2) => integer3(value2, 0, 127)) || !optional(part, "midiProgram", (value2) => integer3(value2, 0, 127)) || !optional(part, "channel", (value2) => integer3(value2, 0, 15)) || !optional(part, "percussion", flag) || !optional(part, "independent", flag) || !optional(part, "clef", choice(...CLEFS, "G", "F", "C", "TAB")) || !optional(part, "clefLine", (value2) => integer3(value2, 1, 5)) || !optional(part, "staves", (value2) => integer3(value2, 1, MAX_STAVES)) || !optional(part, "tuning", (value2) => Array.isArray(value2) && value2.length >= 1 && value2.length <= 12 && value2.every((n) => integer3(n, 0, 127))) || !optional(part, "writtenOctaveShift", (v) => integer3(v, -24, 24) && v % 12 === 0) || !optional(part, "defaultDrumPitch", (v) => integer3(v, 0, 127)) || !optional(part, "sourceNotation", validSourceNotation)) throw Error("De instrumentgegevens van de partij zijn ongeldig.");
     if (!optional(part, "notationTransposition", isWrittenTransposition)) throw Error("De geschreven instrumenttranspositie is ongeldig.");
     if (part.notes.some((note) => !optional(note, "stem", choice("up", "down", "none", "double")))) throw Error("De compositie bevat een ongeldige stem of stokrichting.");
@@ -17856,8 +17901,8 @@ function projectBytes(score, partId, settings, practice, partStates, documents) 
   return new TextEncoder().encode(JSON.stringify(projectRecord(score, partId, settings, practice, partStates, documents)));
 }
 function validateWorkspaceProject({ score, partId, settings, practice, partStates, documents }) {
-  const { documents: kept, ...record } = projectRecord(score, partId, settings, practice, partStates, documents);
-  const normalized = JSON.parse(JSON.stringify(record));
+  const { documents: kept, ...record2 } = projectRecord(score, partId, settings, practice, partStates, documents);
+  const normalized = JSON.parse(JSON.stringify(record2));
   if (kept !== void 0) normalized.documents = Object.fromEntries(Object.entries(kept).map(([id, document2]) => {
     if (!isDataRecord(document2)) return [id, document2];
     const { base64, ...metadata } = document2;
@@ -29059,8 +29104,8 @@ function storedMusicXmlTypes(identification, parts) {
     try {
       const raw = value(field["miscellaneous-field"]);
       if (raw.length > 1024) continue;
-      const record = JSON.parse(raw), type = notationInstrument(record?.id);
-      if (record?.version === 1 && known.has(record.partId) && type && !types.has(record.partId)) types.set(record.partId, type);
+      const record2 = JSON.parse(raw), type = notationInstrument(record2?.id);
+      if (record2?.version === 1 && known.has(record2.partId) && type && !types.has(record2.partId)) types.set(record2.partId, type);
     } catch {
     }
   }
@@ -29353,6 +29398,15 @@ function standalonePartProject(workspace, partId = workspace.partId) {
     score.noteCompositionEdits.originalParts = (score.noteCompositionEdits.originalParts ?? []).filter((p) => p.id === partId);
     score.noteCompositionEdits.operations = score.noteCompositionEdits.operations.filter((op) => !op.partId || op.partId === partId);
   } else delete score.noteCompositionEdits;
+  const sourceAudio = part.audioSourceIndex === void 0 ? void 0 : score.audioAnalysis?.sources[part.audioSourceIndex];
+  if (sourceAudio) {
+    score.audioAnalysis = { version: 1, sources: [sourceAudio] };
+    part.audioSourceIndex = 0;
+    if (score.noteCompositionEdits) {
+      score.noteCompositionEdits.originalPart.audioSourceIndex = 0;
+      for (const original of score.noteCompositionEdits.originalParts) original.audioSourceIndex = 0;
+    }
+  } else delete score.audioAnalysis;
   delete score.compositionEdits;
   delete score.structureCompositionEdits;
   const documents = part.sourceId ? { [part.sourceId]: clone(current.documents[part.sourceId]) } : {};

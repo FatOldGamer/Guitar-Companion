@@ -104,6 +104,30 @@ function rock() {
   return { grid, parts: [guitar, bass, drums], description: 'Eigen rockproef met 7/8 in 3+2+2, een middenstuk in 4/4 en een terugkeer naar 7/8.' };
 }
 
+function rockSixEight() {
+  const grid = timeline(0.21, Array(8).fill([6, 8]), [120]);
+  const guitar = part('Elektrische gitaar · vervormd', 'guitar', 'electric-guitar-fsbs-distortion-1', 30, 0.30, -0.22);
+  const bass = part('Elektrische bas · plectrum', 'bass', 'electric-bass-rbx-pick', 34, 0.33);
+  const drums = part('Akoestisch drumstel', 'drums', 'acoustic-jazz-drum-kit', 0, 0.35, 0.08, true);
+  grid.measures.forEach(({ index: bar, startBeat: start }) => {
+    const root = [43, 40, 45, 47, 43, 40, 45, 43][bar];
+    for (const [step, pitch] of [[0, root], [3, root + 2]]) {
+      const at = start + step / 2;
+      note(grid, drums, 36, at, 0.18, step === 0 ? 116 : 105);
+      note(grid, bass, pitch - 12, at, 1.15, 97);
+      for (const [interval, delay] of [[0, 0], [7, 0.012], [12, 0.025]]) {
+        note(grid, guitar, pitch + interval, at + delay, 0.84, 106 - interval / 4);
+      }
+    }
+    for (let step = 0; step < 6; step++) {
+      note(grid, drums, 42, start + step / 2, 0.16, step % 3 === 0 ? 94 : 65);
+    }
+    note(grid, drums, 38, start + 1.5, 0.17, 114);
+    if (bar === 0) note(grid, drums, 49, start, 0.54, 105);
+  });
+  return { grid, parts: [guitar, bass, drums], description: 'Eigen 6/8-proef met acht maten in 3+3, klemtonen op de eerste en vierde achtste en één openingsbekken.' };
+}
+
 function orchestral() {
   const grid = timeline(0.16, Array(11).fill([3, 4]), [102]);
   const violin = part('Viool', 'violin', 'violin', 40, 0.29, -0.21);
@@ -176,7 +200,7 @@ function referenceMidi(parts, grid) {
   return midi.toArray();
 }
 
-const recipes = { rock, orkest: orchestral, viool: solo };
+const recipes = { rock, 'rock-68': rockSixEight, orkest: orchestral, viool: solo };
 
 async function make(kind, folder) {
   assert.ok(Object.hasOwn(recipes, kind));
@@ -269,4 +293,4 @@ else if (action === 'score' && reportPath) {
     report.rhythm = compareRhythm(reference, rhythm.score ? fromProject(rhythm, reference) : rhythm);
   }
   await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
-} else throw Error('Gebruik make <rock|orkest|viool> <map> of score <verwacht.json> <herkend.mid> <uitvoer.json> [ritme.json|project.guitarist].');
+} else throw Error('Gebruik make <rock|rock-68|orkest|viool> <map> of score <verwacht.json> <herkend.mid> <uitvoer.json> [ritme.json|project.guitarist].');

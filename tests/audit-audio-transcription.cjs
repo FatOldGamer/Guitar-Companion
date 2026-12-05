@@ -8,6 +8,8 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { Midi, scoreTempoPoints, tempoAt, tempoSeconds } = require('./feedback-024-runtime.cjs');
 const { controls } = require('./audit-d9.cjs');
 const { clickAt, saveEditorProject } = require('./audit-note-insertion.cjs');
+const { rawAudioEvidence, sameRawAudio, batchAudioEvidence, saveReopenedAudio, observePrintedMeters, sixEightEvidence } =
+  require('./audit-audio-transcription-proof.cjs');
 const { MAX_AUDIO_SECONDS } = require('../src/audio-import-options.mjs');
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -218,14 +220,14 @@ function specializationChecks(profile, reference, sourceHash, saved, progress) {
   const details = progress.filter(({ phase }) => phase === 'recognize').map(({ detail }) => detail);
   if (profile === 'rock' && /^Eigen rockproef\b/.test(reference.description) && reference.parts.some(({ family }) => family === 'guitar')) {
     return {
-      'Een gitaarlaag is naar noten omgezet': details.some((detail) => /^Gitaar en overige instrumenten naar noten omzetten/.test(detail)),
+      'Een gitaarlaag is naar noten omgezet': details.some((detail) => /^Gitaar en overige instrumenten naar noten (?:omzetten|omgezet)/.test(detail)),
       'De partituur bevat een gitaarpartij met MIDI-programma 24–31': saved.parts.some(({ program, percussion }) => Number.isInteger(program) && program >= 24 && program <= 31 && !percussion),
     };
   }
   if (profile === 'orchestra' && /^Eigen orkestfragment\b/.test(reference.description)) {
     return {
       'De linker- en rechterkant zijn beide afzonderlijk geanalyseerd': ['Links', 'Rechts'].every((side) =>
-        details.some((detail) => detail.startsWith(`${side} in het orkest afzonderlijk beluisteren`))),
+        details.some((detail) => new RegExp(`^${side} in het orkest afzonderlijk (?:beluisteren|beluisterd)`).test(detail))),
       'De partituur bevestigt dat de stereocontrole is uitgevoerd': saved.warnings.some((warning) => /^Stereocontrole bevestigde\b/.test(warning)),
     };
   }
@@ -243,7 +245,7 @@ function pitchOccurrences(notes) {
 
 const sameRecognizedNotes = (parts) => parts.map(({ id, program, notes }) => ({ id, program, notes: pitchOccurrences(notes) }));
 
-async function checkNoteEdit(c, project, original) {
+async function checkNoteEdit(c, project, original, raw) {
   const part = original.score.parts.find((candidate) => !candidate.percussion && candidate.instrument !== 'drums');
   assert.ok(part, 'De proef bevat een melodische partij.');
   await clickAt(c, c.actions('station:write'));
@@ -267,12 +269,15 @@ async function checkNoteEdit(c, project, original) {
   assert.deepEqual(timing, newTiming);
   assert.deepEqual(sameRecognizedNotes(changed.score.parts.filter(({ id }) => id !== part.id)),
     sameRecognizedNotes(original.score.parts.filter(({ id }) => id !== part.id)));
+  const rawAfterEdit = raw && sameRawAudio(changed.score, raw);
   await c.screenshot('03a-audio-noot-bewerkt');
   await c.key('z', 'KeyZ', 2);
   const restored = await saveEditorProject(c, project);
   assert.deepEqual(sameRecognizedNotes(restored.score.parts), sameRecognizedNotes(original.score.parts),
     'Ongedaan maken herstelt exact alle herkende toonhoogtes en timings.');
-  return { part: part.name, beat: Number(timing[0]), fromMidi: Number(beforeMidi), toMidi: Number(afterMidi), undo: true };
+  const rawAfterUndo = raw && sameRawAudio(restored.score, raw);
+  return { part: part.name, beat: Number(timing[0]), fromMidi: Number(beforeMidi), toMidi: Number(afterMidi), undo: true,
+    rawAfterEdit, rawAfterUndo };
 }
 
 async function exportParts(c, format, count, folder) {
@@ -308,6 +313,7 @@ function readMidiParts(bytes) {
   assert.ok(notes > 0);
   return {
     bpm: midi.header.tempos[0]?.bpm ?? null,
+    timeSignatures: midi.header.timeSignatures.map(({ ticks, timeSignature }) => ({ ticks, meter: timeSignature })),
     tracks: midi.tracks.filter((track) => track.notes.length).map((track) => ({
       name: track.name, program: track.instrument.number, percussion: track.instrument.percussion, notes: track.notes.length,
     })),
@@ -391,6 +397,9 @@ async function runAuditAudioTranscription({ app, win, dialog, output }) {
   const originalOpen = dialog.showOpenDialog;
   const originalSave = dialog.showSaveDialog;
   const source = argument('--audio-transcription-fixture');
+  const checkCompoundMeter = process.argv.includes('--audio-audit-6-8');
+  const checkRaw = checkCompoundMeter || process.argv.includes('--audio-audit-raw');
+  let printed;
   try {
     assert.ok(path.isAbsolute(source ?? ''), 'Geef een absoluut lokaal audiobestand op.');
     const referencePath = argument('--audio-transcription-expected') ?? path.join(path.dirname(source), 'verwacht.json');
@@ -413,6 +422,7 @@ async function runAuditAudioTranscription({ app, win, dialog, output }) {
     };
     report.source = { filename: path.basename(source), sha256Before: hash(await fs.readFile(source)) };
     const project = path.join(output, 'uit-audio.guitarist');
+    let savePath = project;
     const exports = path.join(output, 'uitvoer');
     await fs.mkdir(exports);
     let file = source;
@@ -420,7 +430,7 @@ async function runAuditAudioTranscription({ app, win, dialog, output }) {
     dialog.showSaveDialog = async (_window, options) => {
       const [extension] = options.filters[0].extensions;
       assert.ok(['guitarist', 'pdf', 'mid'].includes(extension), 'De dialoog vraagt om een project, PDF of MIDI-bestand.');
-      return { canceled: false, filePath: extension === 'guitarist' ? project : path.join(exports, path.basename(options.defaultPath)) };
+      return { canceled: false, filePath: extension === 'guitarist' ? savePath : path.join(exports, path.basename(options.defaultPath)) };
     };
     win.setContentSize(1424, 921);
     if (process.argv.includes('--visible-tool-windows')) win.show();
@@ -431,13 +441,24 @@ async function runAuditAudioTranscription({ app, win, dialog, output }) {
     report.ensemble = observed;
     const saved = await saveEditorProject(c, project);
     report.saved = checkSavedScore(saved, source, settings, observed, reference?.rhythm);
+    if (checkRaw) {
+      report.rawAudio = rawAudioEvidence(saved.score, report.source.filename);
+      const knownSource = [reference?.audio?.sha256, reference?.mixSha256].includes(report.source.sha256Before);
+      report.batch = batchAudioEvidence(report.progress, report.rawAudio, settings.profile, knownSource);
+    }
     const rhythmFile = 'uitvoer-ritme-voor-meting.json';
     await fs.writeFile(path.join(output, rhythmFile), JSON.stringify(report.saved.rhythm, null, 2) + '\n');
-    report.edit = await checkNoteEdit(c, project, saved);
+    report.edit = await checkNoteEdit(c, project, saved, report.rawAudio);
+    if (checkCompoundMeter) printed = observePrintedMeters(c);
     report.pdf = await exportParts(c, 'pdf', observed.ids.length, exports);
     report.midi = await exportParts(c, 'midi', observed.ids.length, exports);
     report.measurement = { ...await combineMidiForMeasurement(exports, report.midi, output), rhythmFile };
     await checkReopen(c, observed, (next) => { file = next; }, project, output);
+    if (checkRaw) {
+      savePath = path.join(output, 'heropend-audio.guitarist');
+      report.reopenedAudio = await saveReopenedAudio(c, savePath, report.rawAudio);
+    }
+    if (checkCompoundMeter) report.sixEight = await sixEightEvidence({ app, report, reference, exports, printed });
     report.source.sha256After = hash(await fs.readFile(source));
     assert.equal(report.source.sha256Before, report.source.sha256After);
     assert.ok(report.progress?.some(({ phase }) => phase === 'recognize'), report.progressError || 'De herkenningsfasen ontbreken.');
@@ -449,6 +470,7 @@ async function runAuditAudioTranscription({ app, win, dialog, output }) {
     report.status = 'failed';
     await c.screenshot('fout').catch(() => {});
   } finally {
+    printed?.stop();
     dialog.showOpenDialog = originalOpen;
     dialog.showSaveDialog = originalSave;
     if (c.wc.debugger.isAttached()) c.wc.debugger.detach();

@@ -15,6 +15,13 @@ const score=(measures,notes,extra={})=>({title:'Test & tablatuur',artist:'Een sp
   parts:[{id:'guitar',name:'Gitaar 2',instrument:'guitar',notes,chords:[],tuning:[40,45,50,55,59,64],capo:2}],...extra});
 const sounds=notes=>notes.map(({beat,duration,midi})=>[beat,duration,midi]).sort((a,b)=>a[0]-b[0]||a[2]-b[2]||a[1]-b[1]);
 
+test('MIDI time signatures distinguish the 6/8 dotted-quarter pulse from the 3/4 quarter pulse',()=>{
+  const bars=[measure(0,3,{numerator:6,denominator:8}),measure(3,3,{numerator:3})];
+  const bytes=Buffer.from(scoreToMidi(score(bars,[note(0,1,57),note(3,1,60)])));
+  assert.notEqual(bytes.indexOf(Buffer.from([0xff,0x58,0x04,6,3,36,8])),-1);
+  assert.notEqual(bytes.indexOf(Buffer.from([0xff,0x58,0x04,3,2,24,8])),-1);
+});
+
 test('coda and to-coda directions use musical XML markers and survive reopening',async()=>{
   const original=score([measure(0,4,{toCoda:true,text:'To Coda'}),measure(4,4,{coda:true,sectionName:'Coda'})],
     [note(0,4,57),note(4,4,60)]);

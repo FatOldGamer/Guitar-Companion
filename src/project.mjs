@@ -145,6 +145,7 @@ export function verifyScore(score,{archived=false}={}) {
   if(Object.hasOwn(score,'compositionEdits'))validateCompositionEdits(score.compositionEdits);
   if(Object.hasOwn(score,'performanceOrder'))validatePerformanceOrder(score.performanceOrder,score.measures.length);
   for (const part of score.parts) {
+    if(!archived&&!optional(part,'audioSourceIndex',index=>integer(index,0,(score.audioAnalysis?.sources.length??0)-1)))throw Error('Een partij verwijst naar een onbekende audio-opname.');
     if(!optional(part,'program',value=>integer(value,0,127))||!optional(part,'midiProgram',value=>integer(value,0,127))||!optional(part,'channel',value=>integer(value,0,15))||
       !optional(part,'percussion',flag)||!optional(part,'independent',flag)||!optional(part,'clef',choice(...CLEFS,'G','F','C','TAB'))||!optional(part,'clefLine',value=>integer(value,1,5))||!optional(part,'staves',value=>integer(value,1,MAX_STAVES))||
       !optional(part,'tuning',value=>Array.isArray(value)&&value.length>=1&&value.length<=12&&value.every(n=>integer(n,0,127)))||!optional(part,'writtenOctaveShift',v=>integer(v,-24,24)&&v%12===0)||!optional(part,'defaultDrumPitch',v=>integer(v,0,127))||!optional(part,'sourceNotation',validSourceNotation))throw Error('De instrumentgegevens van de partij zijn ongeldig.');

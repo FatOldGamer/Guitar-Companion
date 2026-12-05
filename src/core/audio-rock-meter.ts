@@ -110,10 +110,35 @@ function recurringKickGroups(rows: readonly Uint8Array[], from: number, to: numb
   return groups.every((group) => group >= 2) ? groups : undefined;
 }
 
+function sixEighthGroups(rows: readonly Uint8Array[], from: number, to: number) {
+  const complete = Math.floor((to - from) / 6);
+  const drumAccents = new Float64Array(6);
+  const pitchedAccents = new Float64Array(6);
+  for (let bar = 0; bar < complete; bar++) {
+    for (let position = 0; position < drumAccents.length; position++) {
+      const [kick, snare, , pitched] = rows[from + bar * 6 + position];
+      drumAccents[position] += Math.max(kick, 0.85 * snare) / complete;
+      pitchedAccents[position] += pitched / complete;
+    }
+  }
+  // Both dotted-quarter pulses must recur, with a stronger midpoint than the competing quarter-note pulses.
+  const drumMargin = drumAccents[3] - (drumAccents[2] + drumAccents[4]) / 2;
+  const compoundDrums = Math.min(drumAccents[0], drumAccents[3]) >= 0.6 && drumMargin >= 0.16;
+  const pitchedMargin = pitchedAccents[3] - (pitchedAccents[2] + pitchedAccents[4]) / 2;
+  const compoundPitched = Math.min(pitchedAccents[0], pitchedAccents[3]) >= 0.75 && pitchedMargin >= 0.3;
+  return compoundDrums || (compoundPitched && drumMargin >= 0) ? [3, 3] : undefined;
+}
+
 function meterForPeriod(period: number, groups?: number[]): [number, number] {
   if (period === 8) return [4, 4];
   if (period === 6 && groups?.join(',') !== '3,3') return [3, 4];
   return [period, 8];
+}
+
+function openingAnchor(events: readonly RockAttack[], accents: readonly RockAttack[], openingEnd: number) {
+  const openingCymbal = accents.find((event) => event.seconds <= openingEnd);
+  const openingKick = events.find((event) => event.seconds <= openingEnd && event.percussion && kick.has(event.midi));
+  return (openingCymbal ?? openingKick)?.seconds;
 }
 
 export function rockMeterMap(events: readonly RockAttack[], bpm: number) {
@@ -122,7 +147,7 @@ export function rockMeterMap(events: readonly RockAttack[], bpm: number) {
   const first = ordered[0]?.seconds;
   if (first === undefined || !Number.isFinite(bpm) || bpm <= 0) return { changes: [], downbeatSeconds: null };
   const accents = ordered.filter((event) => event.percussion && cymbals.has(event.midi));
-  const start = accents.find((event) => event.seconds <= first + eighthSeconds * 1.1)?.seconds;
+  const start = openingAnchor(ordered, accents, first + eighthSeconds * 1.1);
   if (start === undefined) return { changes: [], downbeatSeconds: null };
   const rows = referenceGrid(ordered, start, eighthSeconds);
   const cuts = [0];
@@ -136,7 +161,12 @@ export function rockMeterMap(events: readonly RockAttack[], bpm: number) {
     const to = cuts[index + 1] ?? rows.length;
     const period = sectionPeriod(rows, from, to, index < cuts.length - 1);
     if (!period) continue;
-    const groups = period % 2 ? recurringKickGroups(rows, from, to, period) : undefined;
+    const groups =
+      period === 6
+        ? sixEighthGroups(rows, from, to)
+        : period % 2
+          ? recurringKickGroups(rows, from, to, period)
+          : undefined;
     const meter = meterForPeriod(period, groups);
     const previous = changes.at(-1);
     if (previous?.meter.join(',') === meter.join(',')) continue;
