@@ -6123,6 +6123,7 @@ __export(feedback_024_runtime_entry_exports, {
   COMPOSITION_TOOLS: () => COMPOSITION_TOOLS,
   HARMONY_GROUPS: () => HARMONY_GROUPS,
   HARMONY_TOOLS: () => HARMONY_TOOLS,
+  Midi: () => import_midi.Midi,
   arrangeScore: () => arrangeScore,
   createPartsWorkspace: () => createPartsWorkspace,
   expandTempoMap: () => expandTempoMap,
@@ -29184,8 +29185,8 @@ async function parseMidi(bytes, { name = "Partituur.mid" } = {}) {
   const tracks = view.getUint16(10), ppq = view.getUint16(12);
   if (!tracks || tracks > 256 || !ppq || ppq >= 32768) throw new Error("Deze MIDI gebruikt een niet-ondersteunde tijdsverdeling of te veel sporen.");
   const midiPackage = await Promise.resolve().then(() => __toESM(require_Midi(), 1));
-  const Midi = midiPackage.Midi ?? midiPackage.default?.Midi;
-  const file = new Midi(bytes);
+  const Midi2 = midiPackage.Midi ?? midiPackage.default?.Midi;
+  const file = new Midi2(bytes);
   const score = newScore(name, "MIDI", file.name, 120);
   const mappedTempos = /* @__PURE__ */ new Map([[0, 120]]);
   for (const tempo of file.header.tempos) if (tempoIsValid(tempo.bpm)) mappedTempos.set(tempo.ticks / ppq, tempo.bpm);
@@ -29216,6 +29217,9 @@ async function parseMidi(bytes, { name = "Partituur.mid" } = {}) {
 function applyMeasureKeys(bars, changes) {
   return changes.size ? bars.map((bar, index) => changes.has(index) ? { ...bar, ...changes.get(index) } : bar) : bars;
 }
+
+// feedback-024-runtime-entry.mjs
+var import_midi = __toESM(require_Midi(), 1);
 
 // src/parts-workspace.mjs
 var clone = (v) => structuredClone(v);
@@ -29350,6 +29354,7 @@ function standalonePartProject(workspace, partId = workspace.partId) {
   COMPOSITION_TOOLS,
   HARMONY_GROUPS,
   HARMONY_TOOLS,
+  Midi,
   arrangeScore,
   createPartsWorkspace,
   expandTempoMap,

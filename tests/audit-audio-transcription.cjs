@@ -5,7 +5,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
-const { Midi } = require('@tonejs/midi');
+const { Midi } = require('./feedback-024-runtime.cjs');
 const { controls } = require('./audit-d9.cjs');
 const { clickAt, saveEditorProject } = require('./audit-note-insertion.cjs');
 

@@ -18,6 +18,7 @@ export {parseHarmonyChord,scaleFamily} from './src/harmony-theory.mjs';
 export {arrangeScore} from './src/arrangement.mjs';
 export {verifyScore} from './src/project.mjs';
 export {parseMusicXml,parseMidi} from './src/sources.mjs';
+export {Midi} from '@tonejs/midi';
 export {projectBytes,parseProject} from './src/project.mjs';
 export {createPartsWorkspace,standalonePartProject} from './src/parts-workspace.mjs';
 export {instrumentDefinition} from './src/instruments.mjs';
@@ -33,7 +34,7 @@ const output=Object.values(result.metafile.outputs).find(output=>output.entryPoi
 assert.ok(output,'The acceptance runtime has one bundled entry point.');
 assert.deepEqual(output.imports,[],'The acceptance runtime must be self-contained, including its XML parser.');
 const runtime=createRequire(import.meta.url)(outfile);
-for(const name of ['parseMusicXml','parseMidi','projectBytes','planPractice','practicePosition','scoreTempoPoints','tempoAt','tempoSeconds','tempoBeatAtSeconds','expandTempoMap'])assert.equal(typeof runtime[name],'function',name);
+for(const name of ['parseMusicXml','parseMidi','Midi','projectBytes','planPractice','practicePosition','scoreTempoPoints','tempoAt','tempoSeconds','tempoBeatAtSeconds','expandTempoMap'])assert.equal(typeof runtime[name],'function',name);
 const fixture={title:'Runtime self-check',tempo:60,tempoMap:[{beat:4,bpm:120,transition:'linear'}],
   measures:[0,4].map(start=>({start,length:4,numerator:4,denominator:4})),
   parts:[{id:'g',name:'Guitar',instrument:'guitar',notes:[{beat:0,duration:1,midi:64},{beat:4,duration:1,midi:67}],chords:[]}]};
