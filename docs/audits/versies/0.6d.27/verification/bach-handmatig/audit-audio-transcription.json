@@ -1,0 +1,332 @@
+{
+  "status": "passed",
+  "version": "0.6.0-d.27",
+  "packaged": true,
+  "visible": true,
+  "settings": {
+    "profile": "solo-violin",
+    "inferMeter": false,
+    "firstDownbeatSeconds": 0.9922,
+    "tempo": 42,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "tempoMode": "manual",
+  "reference": {
+    "tempo": 42,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "source": {
+    "filename": "Bach BWV 1004 - Allemanda (20s).mp3",
+    "sha256Before": "7398ce4fe21a7e474597c7292a82b6df4e2238ca8257c2817d069369b331e1e2",
+    "sha256After": "7398ce4fe21a7e474597c7292a82b6df4e2238ca8257c2817d069369b331e1e2"
+  },
+  "progress": [
+    {
+      "phase": "prepare",
+      "state": "running",
+      "detail": "De opname wordt lokaal voorbereid.",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 0
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 8
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 1010
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 1427
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 2025
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 3037
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 4050
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 5061
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 6074
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De gevonden noten vergelijken…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 6910
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De gevonden noten vergelijken…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 7074
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Melodie en slagwerk aan partijen koppelen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 7250
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De instrumentpartijen samenstellen…",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 7511
+    },
+    {
+      "phase": "done",
+      "state": "completed",
+      "detail": "De herkende instrumentpartijen worden geopend.",
+      "jobId": "bb970afb-ed87-4888-9427-f1ef2e595993",
+      "elapsedMs": 7754
+    }
+  ],
+  "ensemble": {
+    "tabs": [
+      "Viool"
+    ],
+    "names": [
+      "Viool"
+    ],
+    "ids": [
+      "audio-violin"
+    ],
+    "view": "part"
+  },
+  "saved": {
+    "tempo": 45.353759322717195,
+    "meter": [
+      4,
+      4
+    ],
+    "measures": 5,
+    "warnings": [
+      "Tempowisselingen volgen de geschatte puls in de opname.",
+      "Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname."
+    ],
+    "origin": {
+      "filename": "Bach BWV 1004 - Allemanda (20s).mp3",
+      "format": "Audio",
+      "method": "Dettato",
+      "profile": "solo-violin",
+      "firstDownbeatSeconds": 0.9922
+    },
+    "rhythm": {
+      "firstDownbeatSeconds": 0.9922,
+      "firstFullMeasureSeconds": 0.9922,
+      "firstNoteSeconds": 0.6614666666666666,
+      "pickupBeats": 0.25,
+      "measures": [
+        {
+          "index": 0,
+          "label": "1",
+          "startBeat": 0,
+          "length": 0.75,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 0,
+          "endSeconds": 0.9922,
+          "relativeStartSeconds": -0.9922,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 45.353759322717195,
+          "beatSeconds": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "startBeat": 0.75,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 0.9922,
+          "endSeconds": 6.730487347023081,
+          "relativeStartSeconds": 0,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 41.824325880875875,
+          "beatSeconds": [
+            0.9922,
+            2.42677183675577,
+            3.8613436735115405,
+            5.29591551026731
+          ]
+        },
+        {
+          "index": 2,
+          "label": "3",
+          "startBeat": 4.75,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 6.730487347023081,
+          "endSeconds": 12.468774694046163,
+          "relativeStartSeconds": 5.73828734702308,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 41.824325880875875,
+          "beatSeconds": [
+            6.730487347023081,
+            8.165059183778851,
+            9.599631020534622,
+            11.034202857290392
+          ]
+        },
+        {
+          "index": 3,
+          "label": "4",
+          "startBeat": 8.75,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 12.468774694046163,
+          "endSeconds": 18.207062041069243,
+          "relativeStartSeconds": 11.476574694046162,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 41.824325880875875,
+          "beatSeconds": [
+            12.468774694046163,
+            13.903346530801931,
+            15.337918367557702,
+            16.77249020431347
+          ]
+        },
+        {
+          "index": 4,
+          "label": "5",
+          "startBeat": 12.75,
+          "length": 1.25,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 18.207062041069243,
+          "endSeconds": 20.000276837013956,
+          "relativeStartSeconds": 17.214862041069242,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 41.824325880875875,
+          "beatSeconds": [
+            18.207062041069243,
+            19.64163387782501
+          ]
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 45.353759322717195,
+          "seconds": 0
+        },
+        {
+          "beat": 0.75,
+          "bpm": 41.824325880875875,
+          "seconds": 0.9922
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "audio-violin",
+        "name": "Viool",
+        "instrument": "other",
+        "instrumentType": "gm:40",
+        "program": 40,
+        "percussion": false,
+        "notes": 55
+      }
+    ]
+  },
+  "edit": {
+    "part": "Viool",
+    "beat": 0.5,
+    "fromMidi": 62,
+    "toMidi": 63,
+    "undo": true
+  },
+  "pdf": [
+    {
+      "file": "Bach BWV 1004 - Allemanda (20s) – Viool.pdf",
+      "bytes": 64529,
+      "sha256": "d3c25549efc368613e0614509346bbdc0a2a31e2d49dacdb80aecd4feb330e11"
+    }
+  ],
+  "midi": [
+    {
+      "file": "Bach BWV 1004 - Allemanda (20s) – Viool.mid",
+      "bytes": 614,
+      "sha256": "fa6f5f28f39cd9b0bae3ffc5a12bfed2de8597d9cb0f7d64895366276971513f",
+      "bpm": 45.35377075029499,
+      "tracks": [
+        {
+          "name": "Viool",
+          "program": 40,
+          "percussion": false,
+          "notes": 55
+        }
+      ]
+    }
+  ],
+  "measurement": {
+    "file": "uitvoer-gecombineerd-voor-meting.mid",
+    "sha256": "3c1749ea46e7b3379491e0296f055ebc61c7d32ed6583fa5e820ac58adf3c60d",
+    "rhythmFile": "uitvoer-ritme-voor-meting.json"
+  },
+  "specialization": null
+}

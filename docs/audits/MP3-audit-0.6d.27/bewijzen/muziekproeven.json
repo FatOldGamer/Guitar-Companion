@@ -1,0 +1,88 @@
+{
+  "quantization": {
+    "expected": [
+      {
+        "beat": 0.02,
+        "duration": 0.04,
+        "midi": 60
+      },
+      {
+        "beat": 0.11,
+        "duration": 0.05,
+        "midi": 60
+      },
+      {
+        "beat": 0.3333333333333333,
+        "duration": 0.3333333333333333,
+        "midi": 62
+      },
+      {
+        "beat": 0.6666666666666666,
+        "duration": 0.3333333333333333,
+        "midi": 64
+      }
+    ],
+    "output": [
+      {
+        "beat": 0,
+        "duration": 0.25,
+        "midi": 60
+      },
+      {
+        "beat": 0.25,
+        "duration": 0.5,
+        "midi": 62
+      },
+      {
+        "beat": 0.75,
+        "duration": 0.25,
+        "midi": 64
+      }
+    ]
+  },
+  "compoundMeter": {
+    "expected": [
+      6,
+      8
+    ],
+    "marked": {
+      "changes": [
+        {
+          "beat": 0,
+          "meter": [
+            3,
+            4
+          ]
+        }
+      ],
+      "downbeatSeconds": 0.12
+    },
+    "noOpeningCrash": {
+      "changes": [],
+      "downbeatSeconds": null
+    },
+    "fittedTempo": {
+      "bpm": 120,
+      "confident": true
+    }
+  },
+  "formatLimit": {
+    "audioLengthSecs": 1199.15,
+    "bpm": 300,
+    "meter": [
+      7,
+      8
+    ],
+    "outcome": "Kies een fragment van maximaal 1.500 maten."
+  },
+  "soloContamination": {
+    "originalParts": [
+      "Viool",
+      "Trompet"
+    ],
+    "violinPitches": [
+      66,
+      49
+    ]
+  }
+}

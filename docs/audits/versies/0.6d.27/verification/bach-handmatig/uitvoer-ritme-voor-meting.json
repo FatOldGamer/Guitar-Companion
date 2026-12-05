@@ -1,0 +1,125 @@
+{
+  "firstDownbeatSeconds": 0.9922,
+  "firstFullMeasureSeconds": 0.9922,
+  "firstNoteSeconds": 0.6614666666666666,
+  "pickupBeats": 0.25,
+  "measures": [
+    {
+      "index": 0,
+      "label": "1",
+      "startBeat": 0,
+      "length": 0.75,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": true,
+      "startSeconds": 0,
+      "endSeconds": 0.9922,
+      "relativeStartSeconds": -0.9922,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 45.353759322717195,
+      "beatSeconds": [
+        0
+      ]
+    },
+    {
+      "index": 1,
+      "label": "2",
+      "startBeat": 0.75,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 0.9922,
+      "endSeconds": 6.730487347023081,
+      "relativeStartSeconds": 0,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 41.824325880875875,
+      "beatSeconds": [
+        0.9922,
+        2.42677183675577,
+        3.8613436735115405,
+        5.29591551026731
+      ]
+    },
+    {
+      "index": 2,
+      "label": "3",
+      "startBeat": 4.75,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 6.730487347023081,
+      "endSeconds": 12.468774694046163,
+      "relativeStartSeconds": 5.73828734702308,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 41.824325880875875,
+      "beatSeconds": [
+        6.730487347023081,
+        8.165059183778851,
+        9.599631020534622,
+        11.034202857290392
+      ]
+    },
+    {
+      "index": 3,
+      "label": "4",
+      "startBeat": 8.75,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 12.468774694046163,
+      "endSeconds": 18.207062041069243,
+      "relativeStartSeconds": 11.476574694046162,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 41.824325880875875,
+      "beatSeconds": [
+        12.468774694046163,
+        13.903346530801931,
+        15.337918367557702,
+        16.77249020431347
+      ]
+    },
+    {
+      "index": 4,
+      "label": "5",
+      "startBeat": 12.75,
+      "length": 1.25,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": true,
+      "startSeconds": 18.207062041069243,
+      "endSeconds": 20.000276837013956,
+      "relativeStartSeconds": 17.214862041069242,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 41.824325880875875,
+      "beatSeconds": [
+        18.207062041069243,
+        19.64163387782501
+      ]
+    }
+  ],
+  "tempoMarkers": [
+    {
+      "beat": 0,
+      "bpm": 45.353759322717195,
+      "seconds": 0
+    },
+    {
+      "beat": 0.75,
+      "bpm": 41.824325880875875,
+      "seconds": 0.9922
+    }
+  ]
+}

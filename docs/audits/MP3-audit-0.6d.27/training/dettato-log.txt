@@ -1,0 +1,17 @@
+Dettato-bundel 0.6d.27. Resamplingwaarschuwingen uit de rock-batch en verzoekstijden uit de Groove-toets.
+[warning][audio.resample.soxr] Dettato drum frontend libsoxr resampling unavailable; falling back to linear resampling: library was not found
+[warning][audio.resample.soxr] Dettato libsoxr resampling unavailable; falling back to linear resampling: library was not found
+family=dettato
+task=midi
+request_id=03
+[TIMING] request.03.wall_ms 5201.12
+request_id=04
+[TIMING] request.04.wall_ms 5606.64
+request_id=05
+[TIMING] request.05.wall_ms 6059.29
+request_id=15
+[TIMING] request.15.wall_ms 2351.2
+request_id=16
+[TIMING] request.16.wall_ms 2405.44
+request_id=17
+[TIMING] request.17.wall_ms 3322.04

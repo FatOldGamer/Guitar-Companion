@@ -1,0 +1,269 @@
+{
+  "toleranceMs": 80,
+  "tracks": [
+    {
+      "name": "Viool",
+      "channel": 0,
+      "program": 40,
+      "family": "gm:40",
+      "count": 44
+    }
+  ],
+  "pitchAndOnset": {
+    "expected": 44,
+    "detected": 44,
+    "matched": 44,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "meanOnsetErrorMs": 18.748881375803727,
+    "meanDurationErrorMs": 45.56204568881895
+  },
+  "pitchOnsetAndFamily": {
+    "expected": 44,
+    "detected": 44,
+    "matched": 44,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "meanOnsetErrorMs": 18.748881375803727,
+    "meanDurationErrorMs": 45.56204568881895
+  },
+  "pitchOnsetAndProgram": {
+    "expected": 44,
+    "detected": 44,
+    "matched": 44,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "meanOnsetErrorMs": 18.748881375803727,
+    "meanDurationErrorMs": 45.56204568881895
+  },
+  "byInstrument": {
+    "gm:40": {
+      "expected": 44,
+      "detected": 44,
+      "matched": 44,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "meanOnsetErrorMs": 18.748881375803727,
+      "meanDurationErrorMs": 45.56204568881895
+    }
+  },
+  "assignments": {
+    "gm:40:40 -> gm:40:40": 44
+  },
+  "unmatchedExpected": [],
+  "unmatchedDetected": [],
+  "rhythm": {
+    "firstDownbeatErrorMs": 15.280862447634824,
+    "downbeats": {
+      "expected": 10,
+      "detected": 10,
+      "matched": 10,
+      "meanErrorMs": 13.615412829174602
+    },
+    "beats": {
+      "expected": 31,
+      "detected": 31,
+      "matched": 31,
+      "meanErrorMs": 20.524399407799
+    },
+    "pickupExpected": 1,
+    "pickupDetected": 1,
+    "meters": [
+      {
+        "startSeconds": 0,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 1.1045454545454545,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 3.3431818181818183,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 5.463636363636365,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 7.425000000000001,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 9.219886363636364,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 10.950000000000001,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 12.605303030303032,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 14.454545454545457,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 16.54318181818182,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 18.897727272727277,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      }
+    ],
+    "tempoAtReferenceMarkers": [
+      {
+        "seconds": 0.31,
+        "expectedBpm": 76,
+        "detectedBpm": 81.48148148148148
+      },
+      {
+        "seconds": 1.0892645920978197,
+        "expectedBpm": 78,
+        "detectedBpm": 81.48148148148148
+      },
+      {
+        "seconds": 3.3397335179575816,
+        "expectedBpm": 82,
+        "detectedBpm": 80.40609137055837
+      },
+      {
+        "seconds": 5.4582605343761825,
+        "expectedBpm": 88,
+        "detectedBpm": 84.88745980707394
+      },
+      {
+        "seconds": 7.416016516642852,
+        "expectedBpm": 96,
+        "detectedBpm": 91.7728852838934
+      },
+      {
+        "seconds": 9.208259690436595,
+        "expectedBpm": 105,
+        "detectedBpm": 104.03940886699507
+      },
+      {
+        "seconds": 10.89069863365951,
+        "expectedBpm": 109,
+        "detectedBpm": 104.03940886699507
+      },
+      {
+        "seconds": 12.597486120813377,
+        "expectedBpm": 102,
+        "detectedBpm": 99.74811083123424
+      },
+      {
+        "seconds": 14.454802373047531,
+        "expectedBpm": 92,
+        "detectedBpm": 86.18063112078349
+      },
+      {
+        "seconds": 16.538538375573737,
+        "expectedBpm": 81,
+        "detectedBpm": 86.18063112078349
+      },
+      {
+        "seconds": 18.87830692986481,
+        "expectedBpm": 73,
+        "detectedBpm": 76.44787644787642
+      },
+      {
+        "seconds": 21.361104913685256,
+        "expectedBpm": 72,
+        "detectedBpm": 76.44787644787642
+      }
+    ]
+  }
+}

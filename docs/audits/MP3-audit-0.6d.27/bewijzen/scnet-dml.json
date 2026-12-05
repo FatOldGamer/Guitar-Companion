@@ -1,0 +1,5 @@
+{
+  "wallMs": 3435.0194,
+  "error": "neural-runtime: failed to load model — Exception during initialization: N:\\_work\\1\\s\\onnxruntime\\core\\providers\\dml\\DmlExecutionProvider\\src\\DmlGraphFusionHelper.cpp(614)\\onnxruntime.dll!00007FFB2FF60FBE: (caller: 00007FFB2FEE7556) Exception(1) tid(64a4) 80070057 De parameter is onjuist.\r\n",
+  "progress": []
+}

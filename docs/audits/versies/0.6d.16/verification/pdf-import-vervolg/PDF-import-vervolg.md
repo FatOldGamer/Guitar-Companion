@@ -1,0 +1,25 @@
+# PDF-import · vervolg na 0.6d.16
+
+De vervolgbroncode herkent lichte notenbalken in de voorcontrole, geeft twee eerder gemiste maatsoortproblemen aan en maakt het PDF-venster leesbaar in Donker en Hoog contrast. De gepubliceerde 0.6d.16 Portable bevat het kalligrafische monogram, de snellere opstart en de optie om TAB apart te houden. De aanvullingen in dit verslag zijn getest in de ontwikkelversie.
+
+## Uitgewerkt en gecontroleerd
+
+| Onderdeel | Wijziging en controle |
+|---|---|
+| Voorcontrole | Een tweede, gevoeligere controle draait alleen als de eerste rastercontrole geen balk oplevert. Op beide pagina’s van *Amazing Grace* staat nu **Waarschijnlijk bladmuziek**. De lichte lijnen leveren geen onbevestigde telling van notenbalken of TAB op. Het omslag van Dvořák blijft zonder vermoedelijke notenbalk. De 15 bestaande proefpagina’s en vier apart gehouden stukken behielden hun eerdere labels en balktellingen. Een eerder onzekere muziekpagina van Paganini werd waarschijnlijk bladmuziek. |
+| Voortgang | Het gekozen bereik en de laatste paginamelding van Audiveris staan apart. Een herkenner kan eerst pagina 122 melden en daarna pagina 2. Het venster gebruikt fases en verstreken tijd, zodat de paginamelding geen voortgangspercentage suggereert. De actie **Annuleren** blijft bereikbaar. |
+| Leesbaarheid | Het PDF-voorbeeld en de voortgang gebruiken de kleuren van het gekozen thema. De zichtbare controle meet ook de kop, voettekst en knop **Annuleren**. Het PDF-papier houdt zijn eigen kleuren. |
+| Twijfelmaten | De eerste maat krijgt een aanwijzing als Audiveris de openingsmaatsoort weglaat en minstens driekwart van minstens vier bruikbare openingsmaten onder de voorlopige maatduur zit. Het signaal werkt op de fluitproef en *Chaconne*, met *Children’s Corner* als negatieve controle. De noten, maatsoorten en partijrasters bleven in deze proeven gelijk. |
+
+Alle 1.024 codetests slaagden. Het laagst gemeten contrast was 6,78:1 op **Annuleren** in Donker. In Hoog contrast was het contrast van de kop 17,72:1. De originele twee pagina’s van *Amazing Grace* liepen zichtbaar door tot één partij met dertien maten en PDF-export.
+
+[Zichtbare proef van openen tot PDF](zichtbare-proef/audit-tab-preview.json) · [Voorcontrole op de echte PDF’s](voorcontrole-werkelijke-bronnen.json) · [Twijfelmaten en controlevoorbeelden](Twijfelmaten-D35.md) · [Codecontrole](codecontrole-eind.log)
+
+## Waar de volgende verbetering het meeste oplevert
+
+1. **Partijen koppelen met de bron in beeld.** Op één codapagina van Dvořáks achtste symfonie verbergt Audiveris zes bestaande partijen en maakt zes nieuwe ID’s aan op vrijwel dezelfde verticale posities. De andere acht partijen blijven zichtbaar. Leg eerst de MusicXML-gegevens over zichtbaarheid, bronpagina, balkpositie en sleutel vast. Laat daarna de mogelijke zes koppelingen naast de scan zien. Pas een bevestigde koppeling omkeerbaar toe en controleer dat alle 811 ruwe toon-events en hun bronposities meegaan. Toets ook partituren waar zwijgende of afwisselend zichtbare partijen terecht apart blijven. [Analyse van beide partijblokken](D38-Dvorak-partijkoppeling.md)
+2. **Twijfelmaten toetsen op echte fouten.** Label ontbrekende en extra maten afzonderlijk van foute noten, duur, maatsoort of octaaf. Koppel bronmaten vóór de vergelijking aan de herkenningsmaten. Daardoor maakt één ontbrekende maat de rest van de bladzijde niet automatisch fout. Rapporteer per fouttype hoeveel markeringen kloppen, hoeveel fouten onopgemerkt blijven en hoeveel maten geen eenduidige koppeling hebben. Gebruik die meting om de beoogde terugvindgraad van 95% te toetsen. [Meetmethode en huidige beperkingen](Twijfelmaten-D35.md)
+3. **Sterkere herkenning voor digitale pagina’s met tekenpaden.** Herken eerst meermaatsrusten, daarna noten die een stok delen en gelijktijdige hele noten. In *Weary Blues* verdween een meermaatsrust van veertien maten en ging bij sommige akkoorden de duur van een deel van de noten verloren. Toets de correcties op apart gehouden stukken. De succesvolle 81-matenproef van *Baby Brown* blijft een regressieproef omdat dit stuk eerder gebruikt is bij het afstellen. [Onafhankelijke tekenpadtoets](../pdf-herkenning/D38-tekenpaden-onafhankelijke-toets.md)
+4. **Grote PDF’s verwerken met behoud van paginanummers.** De proef met vier pagina’s uit een partituur van 179 pagina’s kwam tot PDF en MIDI. Op een bron van 220 pagina’s is annuleren tijdens herkenning bevestigd. Test een volledig groot document in herstartbare batches. Bewaar per batch de oorspronkelijke PDF-index, voortgang en eventuele uitval. Houd annuleren beschikbaar tijdens rasteren, herkennen en samenvoegen. Controleer bij export de samenhang van de partijen en de begrenzing op maten en noten. [Meerpagina-proef](../pdf-herkenning/D38-grote-PDF-doorloop.md)
+
+De grootste open risico’s voor speelbare uitvoer zijn partijverwisseling tussen pagina’s en intern plausibele toonhoogte- of ritmefouten. *Amazing Grace* bevestigt de dertien maten en de bewaarde bron. De ingelezen instrumentnaam, het tempo en enkele akkoordnamen vragen daar nog broncontrole.

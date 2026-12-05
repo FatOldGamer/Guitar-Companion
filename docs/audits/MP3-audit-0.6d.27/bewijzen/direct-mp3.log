@@ -1,0 +1,6 @@
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 2060 (NVIDIA) | uma: 0 | fp16: 1 | bf16: 1 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+ggml_vulkan: 1 = AMD Radeon(TM) Graphics (AMD proprietary driver) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 32768 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from D:\Gitaar\CODEX\Guitarist-Companion-0.6d.5\.local\audio-transcription\runtime\ggml-vulkan.dll
+load_backend: loaded CPU backend from D:\Gitaar\CODEX\Guitarist-Companion-0.6d.5\.local\audio-transcription\runtime\ggml-cpu-haswell.dll
+audiocpp_cli failed: input is MP3, not WAV; convert it first, e.g. `ffmpeg -i input -ac 1 -ar 44100 -c:a pcm_s16le output.wav`

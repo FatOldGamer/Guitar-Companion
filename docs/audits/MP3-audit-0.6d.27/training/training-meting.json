@@ -1,0 +1,160 @@
+{
+  "test": "Classification at ground-truth onset, grouped within 16 ms. Test audio MP3 192 kbit/s round trip, globally aligned.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0.zip",
+  "train": {
+    "clips": 12,
+    "drummers": [
+      "drummer1",
+      "drummer3",
+      "drummer4",
+      "drummer7"
+    ],
+    "attacks": 816
+  },
+  "holdout": {
+    "clips": 6,
+    "drummers": [
+      "drummer10",
+      "drummer9"
+    ],
+    "attacks": 525
+  },
+  "predictions": {
+    "kick": {
+      "truePos": 126,
+      "expected": 165,
+      "detected": 153,
+      "precision": 0.8235294117647058,
+      "recall": 0.7636363636363637,
+      "f1": 0.7924528301886793
+    },
+    "snare": {
+      "truePos": 134,
+      "expected": 248,
+      "detected": 190,
+      "precision": 0.7052631578947368,
+      "recall": 0.5403225806451613,
+      "f1": 0.6118721461187214
+    },
+    "hihat": {
+      "truePos": 110,
+      "expected": 193,
+      "detected": 267,
+      "precision": 0.41198501872659177,
+      "recall": 0.5699481865284974,
+      "f1": 0.4782608695652174
+    }
+  },
+  "macroF1": 0.6275286152908727,
+  "allLabelsBaseline": {
+    "kick": {
+      "truePos": 165,
+      "expected": 165,
+      "detected": 525,
+      "precision": 0.3142857142857143,
+      "recall": 1,
+      "f1": 0.4782608695652174
+    },
+    "snare": {
+      "truePos": 248,
+      "expected": 248,
+      "detected": 525,
+      "precision": 0.4723809523809524,
+      "recall": 1,
+      "f1": 0.6416558861578266
+    },
+    "hihat": {
+      "truePos": 193,
+      "expected": 193,
+      "detected": 525,
+      "precision": 0.3676190476190476,
+      "recall": 1,
+      "f1": 0.5376044568245125
+    }
+  },
+  "allLabelsBaselineMacroF1": 0.5525070708491855,
+  "byTestDrummer": {
+    "drummer10": {
+      "kick": {
+        "truePos": 80,
+        "expected": 119,
+        "detected": 106,
+        "precision": 0.7547169811320755,
+        "recall": 0.6722689075630253,
+        "f1": 0.7111111111111111
+      },
+      "snare": {
+        "truePos": 109,
+        "expected": 223,
+        "detected": 155,
+        "precision": 0.7032258064516129,
+        "recall": 0.48878923766816146,
+        "f1": 0.5767195767195767
+      },
+      "hihat": {
+        "truePos": 85,
+        "expected": 144,
+        "detected": 231,
+        "precision": 0.36796536796536794,
+        "recall": 0.5902777777777778,
+        "f1": 0.4533333333333333
+      }
+    },
+    "drummer9": {
+      "kick": {
+        "truePos": 46,
+        "expected": 46,
+        "detected": 47,
+        "precision": 0.9787234042553191,
+        "recall": 1,
+        "f1": 0.989247311827957
+      },
+      "snare": {
+        "truePos": 25,
+        "expected": 25,
+        "detected": 35,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333334
+      },
+      "hihat": {
+        "truePos": 25,
+        "expected": 49,
+        "detected": 36,
+        "precision": 0.6944444444444444,
+        "recall": 0.5102040816326531,
+        "f1": 0.5882352941176471
+      }
+    }
+  },
+  "native": {
+    "toleranceSeconds": 0.025,
+    "wallMs": 26048.7788,
+    "kick": {
+      "truePos": 69,
+      "expected": 165,
+      "detected": 82,
+      "precision": 0.8414634146341463,
+      "recall": 0.41818181818181815,
+      "f1": 0.5587044534412956
+    },
+    "snare": {
+      "truePos": 55,
+      "expected": 248,
+      "detected": 72,
+      "precision": 0.7638888888888888,
+      "recall": 0.2217741935483871,
+      "f1": 0.34375
+    },
+    "hihat": {
+      "truePos": 81,
+      "expected": 193,
+      "detected": 105,
+      "precision": 0.7714285714285715,
+      "recall": 0.41968911917098445,
+      "f1": 0.5436241610738255
+    },
+    "macroF1": 0.48202620483837366
+  }
+}

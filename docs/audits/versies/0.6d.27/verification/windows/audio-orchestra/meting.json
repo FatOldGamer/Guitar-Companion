@@ -1,0 +1,1951 @@
+{
+  "toleranceMs": 80,
+  "tracks": [
+    {
+      "name": "Cello",
+      "channel": 0,
+      "program": 42,
+      "family": "gm:42",
+      "count": 53
+    },
+    {
+      "name": "Drums",
+      "channel": 9,
+      "program": 0,
+      "family": "drums",
+      "count": 8
+    },
+    {
+      "name": "Klarinet",
+      "channel": 0,
+      "program": 71,
+      "family": "gm:71",
+      "count": 68
+    },
+    {
+      "name": "Viool",
+      "channel": 0,
+      "program": 40,
+      "family": "gm:40",
+      "count": 59
+    }
+  ],
+  "pitchAndOnset": {
+    "expected": 194,
+    "detected": 188,
+    "matched": 157,
+    "precision": 0.8351063829787234,
+    "recall": 0.8092783505154639,
+    "f1": 0.8219895287958116,
+    "meanOnsetErrorMs": 33.85912326714115,
+    "meanDurationErrorMs": 83.07418508804801
+  },
+  "pitchOnsetAndFamily": {
+    "expected": 194,
+    "detected": 188,
+    "matched": 98,
+    "precision": 0.5212765957446809,
+    "recall": 0.5051546391752577,
+    "f1": 0.5130890052356021,
+    "meanOnsetErrorMs": 34.8349339735894,
+    "meanDurationErrorMs": 62.7400960384153
+  },
+  "pitchOnsetAndProgram": {
+    "expected": 194,
+    "detected": 188,
+    "matched": 98,
+    "precision": 0.5212765957446809,
+    "recall": 0.5051546391752577,
+    "f1": 0.5130890052356021,
+    "meanOnsetErrorMs": 34.8349339735894,
+    "meanDurationErrorMs": 62.7400960384153
+  },
+  "byInstrument": {
+    "gm:40": {
+      "expected": 55,
+      "detected": 59,
+      "matched": 43,
+      "precision": 0.7288135593220338,
+      "recall": 0.7818181818181819,
+      "f1": 0.7543859649122807,
+      "meanOnsetErrorMs": 33.09849521203775,
+      "meanDurationErrorMs": 41.10807113543101
+    },
+    "gm:42": {
+      "expected": 33,
+      "detected": 53,
+      "matched": 29,
+      "precision": 0.5471698113207547,
+      "recall": 0.8787878787878788,
+      "f1": 0.6744186046511628,
+      "meanOnsetErrorMs": 36.318458417850245,
+      "meanDurationErrorMs": 94.8782961460445
+    },
+    "gm:60": {
+      "expected": 20,
+      "detected": 0,
+      "matched": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "meanOnsetErrorMs": null,
+      "meanDurationErrorMs": null
+    },
+    "gm:73": {
+      "expected": 40,
+      "detected": 0,
+      "matched": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "meanOnsetErrorMs": null,
+      "meanDurationErrorMs": null
+    },
+    "gm:71": {
+      "expected": 32,
+      "detected": 68,
+      "matched": 26,
+      "precision": 0.38235294117647056,
+      "recall": 0.8125,
+      "f1": 0.52,
+      "meanOnsetErrorMs": 36.05203619909545,
+      "meanDurationErrorMs": 62.66968325791832
+    },
+    "gm:47": {
+      "expected": 14,
+      "detected": 0,
+      "matched": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "meanOnsetErrorMs": null,
+      "meanDurationErrorMs": null
+    },
+    "drums": {
+      "expected": 0,
+      "detected": 8,
+      "matched": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0,
+      "meanOnsetErrorMs": null,
+      "meanDurationErrorMs": null
+    }
+  },
+  "assignments": {
+    "gm:40:40 -> gm:40:40": 43,
+    "gm:40:40 -> gm:42:42": 1,
+    "gm:42:42 -> gm:42:42": 29,
+    "gm:60:60 -> gm:42:42": 10,
+    "gm:73:73 -> gm:40:40": 4,
+    "gm:73:73 -> gm:71:71": 34,
+    "gm:71:71 -> gm:71:71": 26,
+    "gm:71:71 -> gm:42:42": 2,
+    "gm:71:71 -> gm:40:40": 2,
+    "gm:47:47 -> gm:42:42": 6
+  },
+  "unmatchedExpected": [
+    {
+      "midi": 72,
+      "beat": 4.25,
+      "writtenDuration": 0.64,
+      "time": 2.66,
+      "duration": 0.37647058823529367,
+      "velocity": 72,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 76,
+      "beat": 5.5,
+      "writtenDuration": 0.41,
+      "time": 3.395294117647059,
+      "duration": 0.24117647058823533,
+      "velocity": 74,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 70,
+      "beat": 6.75,
+      "writtenDuration": 0.43,
+      "time": 4.130588235294118,
+      "duration": 0.2529411764705882,
+      "velocity": 77,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 65,
+      "beat": 8.5,
+      "writtenDuration": 0.41,
+      "time": 5.16,
+      "duration": 0.24117647058823533,
+      "velocity": 80,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 73,
+      "beat": 9.75,
+      "writtenDuration": 0.43,
+      "time": 5.895294117647059,
+      "duration": 0.2529411764705882,
+      "velocity": 81,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 62,
+      "beat": 15.75,
+      "writtenDuration": 0.43,
+      "time": 9.424705882352942,
+      "duration": 0.25294117647058734,
+      "velocity": 80,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 67,
+      "beat": 17,
+      "writtenDuration": 0.47,
+      "time": 10.16,
+      "duration": 0.2764705882352949,
+      "velocity": 82,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 73,
+      "beat": 27,
+      "writtenDuration": 0.71,
+      "time": 16.042352941176475,
+      "duration": 0.4176470588235297,
+      "velocity": 87,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 73,
+      "beat": 27.75,
+      "writtenDuration": 0.43,
+      "time": 16.48352941176471,
+      "duration": 0.2529411764705891,
+      "velocity": 88,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 64,
+      "beat": 28.25,
+      "writtenDuration": 0.64,
+      "time": 16.777647058823533,
+      "duration": 0.37647058823529633,
+      "velocity": 89,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 73,
+      "beat": 29,
+      "writtenDuration": 0.47,
+      "time": 17.218823529411768,
+      "duration": 0.2764705882352949,
+      "velocity": 90,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 77,
+      "beat": 31.25,
+      "writtenDuration": 0.64,
+      "time": 18.542352941176475,
+      "duration": 0.37647058823529633,
+      "velocity": 69,
+      "family": "gm:40",
+      "program": 40
+    },
+    {
+      "midi": 53,
+      "beat": 2.25,
+      "writtenDuration": 0.68,
+      "time": 1.4835294117647058,
+      "duration": 0.40000000000000013,
+      "velocity": 73,
+      "family": "gm:42",
+      "program": 42
+    },
+    {
+      "midi": 49,
+      "beat": 11.25,
+      "writtenDuration": 0.68,
+      "time": 6.777647058823529,
+      "duration": 0.40000000000000036,
+      "velocity": 85,
+      "family": "gm:42",
+      "program": 42
+    },
+    {
+      "midi": 43,
+      "beat": 16.5,
+      "writtenDuration": 0.68,
+      "time": 9.865882352941178,
+      "duration": 0.3999999999999986,
+      "velocity": 80,
+      "family": "gm:42",
+      "program": 42
+    },
+    {
+      "midi": 49,
+      "beat": 29.25,
+      "writtenDuration": 0.68,
+      "time": 17.36588235294118,
+      "duration": 0.3999999999999986,
+      "velocity": 92,
+      "family": "gm:42",
+      "program": 42
+    },
+    {
+      "midi": 50,
+      "beat": 0.26,
+      "writtenDuration": 1.35,
+      "time": 0.3129411764705883,
+      "duration": 0.7941176470588236,
+      "velocity": 63,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 53,
+      "beat": 1.8,
+      "writtenDuration": 1.02,
+      "time": 1.2188235294117646,
+      "duration": 0.6000000000000001,
+      "velocity": 69,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 48,
+      "beat": 3.26,
+      "writtenDuration": 1.35,
+      "time": 2.077647058823529,
+      "duration": 0.7941176470588234,
+      "velocity": 65,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 52,
+      "beat": 4.8,
+      "writtenDuration": 1.02,
+      "time": 2.9835294117647058,
+      "duration": 0.6000000000000001,
+      "velocity": 71,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 45,
+      "beat": 9.26,
+      "writtenDuration": 1.35,
+      "time": 5.607058823529411,
+      "duration": 0.7941176470588234,
+      "velocity": 75,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 49,
+      "beat": 10.8,
+      "writtenDuration": 1.02,
+      "time": 6.512941176470589,
+      "duration": 0.5999999999999996,
+      "velocity": 81,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 50,
+      "beat": 12.26,
+      "writtenDuration": 1.35,
+      "time": 7.371764705882352,
+      "duration": 0.7941176470588243,
+      "velocity": 79,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 53,
+      "beat": 13.8,
+      "writtenDuration": 1.02,
+      "time": 8.27764705882353,
+      "duration": 0.5999999999999996,
+      "velocity": 85,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 43,
+      "beat": 15.26,
+      "writtenDuration": 1.35,
+      "time": 9.136470588235294,
+      "duration": 0.7941176470588243,
+      "velocity": 74,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 46,
+      "beat": 16.8,
+      "writtenDuration": 1.02,
+      "time": 10.042352941176471,
+      "duration": 0.5999999999999996,
+      "velocity": 80,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 47,
+      "beat": 18.26,
+      "writtenDuration": 1.35,
+      "time": 10.901176470588238,
+      "duration": 0.7941176470588243,
+      "velocity": 71,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 50,
+      "beat": 19.8,
+      "writtenDuration": 1.02,
+      "time": 11.807058823529413,
+      "duration": 0.5999999999999996,
+      "velocity": 77,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 48,
+      "beat": 21.26,
+      "writtenDuration": 1.35,
+      "time": 12.66588235294118,
+      "duration": 0.7941176470588243,
+      "velocity": 78,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 52,
+      "beat": 22.8,
+      "writtenDuration": 1.02,
+      "time": 13.571764705882355,
+      "duration": 0.5999999999999996,
+      "velocity": 84,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 46,
+      "beat": 24.26,
+      "writtenDuration": 1.35,
+      "time": 14.430588235294122,
+      "duration": 0.7941176470588243,
+      "velocity": 86,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 50,
+      "beat": 25.8,
+      "writtenDuration": 1.02,
+      "time": 15.336470588235297,
+      "duration": 0.5999999999999996,
+      "velocity": 92,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 45,
+      "beat": 27.26,
+      "writtenDuration": 1.35,
+      "time": 16.195294117647062,
+      "duration": 0.794117647058826,
+      "velocity": 82,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 49,
+      "beat": 28.8,
+      "writtenDuration": 1.02,
+      "time": 17.10117647058824,
+      "duration": 0.6000000000000014,
+      "velocity": 88,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 50,
+      "beat": 30.26,
+      "writtenDuration": 1.35,
+      "time": 17.960000000000004,
+      "duration": 0.794117647058826,
+      "velocity": 62,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 53,
+      "beat": 31.8,
+      "writtenDuration": 1.02,
+      "time": 18.86588235294118,
+      "duration": 0.6000000000000014,
+      "velocity": 68,
+      "family": "gm:60",
+      "program": 60
+    },
+    {
+      "midi": 79,
+      "beat": 3.5,
+      "writtenDuration": 0.41,
+      "time": 2.2188235294117646,
+      "duration": 0.24117647058823533,
+      "velocity": 62,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 72,
+      "beat": 4,
+      "writtenDuration": 0.62,
+      "time": 2.512941176470588,
+      "duration": 0.3647058823529412,
+      "velocity": 64,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 79,
+      "beat": 4.75,
+      "writtenDuration": 0.41,
+      "time": 2.9541176470588235,
+      "duration": 0.24117647058823533,
+      "velocity": 66,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 83,
+      "beat": 5.27,
+      "writtenDuration": 0.41,
+      "time": 3.26,
+      "duration": 0.24117647058823533,
+      "velocity": 68,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 70,
+      "beat": 6.5,
+      "writtenDuration": 0.41,
+      "time": 3.9835294117647058,
+      "duration": 0.24117647058823533,
+      "velocity": 68,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 77,
+      "beat": 7,
+      "writtenDuration": 0.62,
+      "time": 4.277647058823529,
+      "duration": 0.36470588235294166,
+      "velocity": 70,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 81,
+      "beat": 7.75,
+      "writtenDuration": 0.41,
+      "time": 4.718823529411765,
+      "duration": 0.24117647058823533,
+      "velocity": 72,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 77,
+      "beat": 8.27,
+      "writtenDuration": 0.41,
+      "time": 5.024705882352941,
+      "duration": 0.24117647058823533,
+      "velocity": 74,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 76,
+      "beat": 9.5,
+      "writtenDuration": 0.41,
+      "time": 5.748235294117647,
+      "duration": 0.24117647058823533,
+      "velocity": 72,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 80,
+      "beat": 10,
+      "writtenDuration": 0.62,
+      "time": 6.04235294117647,
+      "duration": 0.36470588235294077,
+      "velocity": 74,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 76,
+      "beat": 10.75,
+      "writtenDuration": 0.41,
+      "time": 6.483529411764706,
+      "duration": 0.24117647058823533,
+      "velocity": 76,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 69,
+      "beat": 11.27,
+      "writtenDuration": 0.41,
+      "time": 6.789411764705882,
+      "duration": 0.24117647058823533,
+      "velocity": 78,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 84,
+      "beat": 12.5,
+      "writtenDuration": 0.41,
+      "time": 7.512941176470588,
+      "duration": 0.24117647058823533,
+      "velocity": 76,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 81,
+      "beat": 13,
+      "writtenDuration": 0.62,
+      "time": 7.807058823529411,
+      "duration": 0.36470588235294166,
+      "velocity": 78,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 74,
+      "beat": 13.75,
+      "writtenDuration": 0.41,
+      "time": 8.248235294117647,
+      "duration": 0.2411764705882362,
+      "velocity": 80,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 81,
+      "beat": 14.27,
+      "writtenDuration": 0.41,
+      "time": 8.554117647058824,
+      "duration": 0.24117647058823444,
+      "velocity": 82,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 74,
+      "beat": 15.5,
+      "writtenDuration": 0.41,
+      "time": 9.277647058823531,
+      "duration": 0.24117647058823444,
+      "velocity": 71,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 67,
+      "beat": 16,
+      "writtenDuration": 0.62,
+      "time": 9.571764705882353,
+      "duration": 0.36470588235294166,
+      "velocity": 73,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 74,
+      "beat": 16.75,
+      "writtenDuration": 0.41,
+      "time": 10.012941176470589,
+      "duration": 0.2411764705882362,
+      "velocity": 75,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 77,
+      "beat": 17.27,
+      "writtenDuration": 0.41,
+      "time": 10.318823529411766,
+      "duration": 0.24117647058823444,
+      "velocity": 77,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 71,
+      "beat": 18.5,
+      "writtenDuration": 0.41,
+      "time": 11.042352941176473,
+      "duration": 0.24117647058823444,
+      "velocity": 68,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 78,
+      "beat": 19,
+      "writtenDuration": 0.62,
+      "time": 11.336470588235295,
+      "duration": 0.36470588235294166,
+      "velocity": 70,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 81,
+      "beat": 19.75,
+      "writtenDuration": 0.41,
+      "time": 11.777647058823531,
+      "duration": 0.2411764705882362,
+      "velocity": 72,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 78,
+      "beat": 20.27,
+      "writtenDuration": 0.41,
+      "time": 12.083529411764708,
+      "duration": 0.24117647058823444,
+      "velocity": 74,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 79,
+      "beat": 21.5,
+      "writtenDuration": 0.41,
+      "time": 12.807058823529415,
+      "duration": 0.24117647058823444,
+      "velocity": 75,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 83,
+      "beat": 22,
+      "writtenDuration": 0.62,
+      "time": 13.101176470588237,
+      "duration": 0.36470588235294166,
+      "velocity": 77,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 79,
+      "beat": 22.75,
+      "writtenDuration": 0.41,
+      "time": 13.542352941176473,
+      "duration": 0.2411764705882362,
+      "velocity": 79,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 72,
+      "beat": 23.27,
+      "writtenDuration": 0.41,
+      "time": 13.84823529411765,
+      "duration": 0.24117647058823444,
+      "velocity": 81,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 81,
+      "beat": 24.5,
+      "writtenDuration": 0.41,
+      "time": 14.571764705882357,
+      "duration": 0.24117647058823444,
+      "velocity": 83,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 77,
+      "beat": 25,
+      "writtenDuration": 0.62,
+      "time": 14.86588235294118,
+      "duration": 0.36470588235294166,
+      "velocity": 85,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 70,
+      "beat": 25.75,
+      "writtenDuration": 0.41,
+      "time": 15.307058823529415,
+      "duration": 0.2411764705882362,
+      "velocity": 87,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 77,
+      "beat": 26.27,
+      "writtenDuration": 0.41,
+      "time": 15.612941176470592,
+      "duration": 0.24117647058823444,
+      "velocity": 89,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 76,
+      "beat": 27.5,
+      "writtenDuration": 0.41,
+      "time": 16.336470588235297,
+      "duration": 0.2411764705882362,
+      "velocity": 79,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 69,
+      "beat": 28,
+      "writtenDuration": 0.62,
+      "time": 16.630588235294123,
+      "duration": 0.3647058823529399,
+      "velocity": 81,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 76,
+      "beat": 28.75,
+      "writtenDuration": 0.41,
+      "time": 17.07176470588236,
+      "duration": 0.24117647058823266,
+      "velocity": 83,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 80,
+      "beat": 29.27,
+      "writtenDuration": 0.41,
+      "time": 17.377647058823534,
+      "duration": 0.2411764705882362,
+      "velocity": 85,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 74,
+      "beat": 30.5,
+      "writtenDuration": 0.41,
+      "time": 18.10117647058824,
+      "duration": 0.2411764705882362,
+      "velocity": 59,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 81,
+      "beat": 31,
+      "writtenDuration": 0.62,
+      "time": 18.395294117647065,
+      "duration": 0.3647058823529399,
+      "velocity": 61,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 84,
+      "beat": 31.75,
+      "writtenDuration": 0.41,
+      "time": 18.8364705882353,
+      "duration": 0.24117647058823266,
+      "velocity": 63,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 81,
+      "beat": 32.27,
+      "writtenDuration": 0.41,
+      "time": 19.142352941176476,
+      "duration": 0.2411764705882362,
+      "velocity": 65,
+      "family": "gm:73",
+      "program": 73
+    },
+    {
+      "midi": 55,
+      "beat": 16,
+      "writtenDuration": 0.43,
+      "time": 9.571764705882353,
+      "duration": 0.2529411764705891,
+      "velocity": 72,
+      "family": "gm:71",
+      "program": 71
+    },
+    {
+      "midi": 70,
+      "beat": 16.5,
+      "writtenDuration": 0.9,
+      "time": 9.865882352941178,
+      "duration": 0.5294117647058805,
+      "velocity": 72,
+      "family": "gm:71",
+      "program": 71
+    },
+    {
+      "midi": 74,
+      "beat": 19,
+      "writtenDuration": 0.43,
+      "time": 11.336470588235295,
+      "duration": 0.2529411764705891,
+      "velocity": 69,
+      "family": "gm:71",
+      "program": 71
+    },
+    {
+      "midi": 76,
+      "beat": 21,
+      "writtenDuration": 0.9,
+      "time": 12.51294117647059,
+      "duration": 0.5294117647058822,
+      "velocity": 76,
+      "family": "gm:71",
+      "program": 71
+    },
+    {
+      "midi": 57,
+      "beat": 28,
+      "writtenDuration": 0.43,
+      "time": 16.630588235294123,
+      "duration": 0.25294117647058556,
+      "velocity": 80,
+      "family": "gm:71",
+      "program": 71
+    },
+    {
+      "midi": 69,
+      "beat": 31.5,
+      "writtenDuration": 0.9,
+      "time": 18.689411764705888,
+      "duration": 0.5294117647058805,
+      "velocity": 60,
+      "family": "gm:71",
+      "program": 71
+    },
+    {
+      "midi": 50,
+      "beat": 0,
+      "writtenDuration": 0.55,
+      "time": 0.16,
+      "duration": 0.32352941176470584,
+      "velocity": 76,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 45,
+      "beat": 2.15,
+      "writtenDuration": 0.55,
+      "time": 1.424705882352941,
+      "duration": 0.32352941176470584,
+      "velocity": 76,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 45,
+      "beat": 9,
+      "writtenDuration": 0.55,
+      "time": 5.4541176470588235,
+      "duration": 0.3235294117647065,
+      "velocity": 88,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 40,
+      "beat": 11.15,
+      "writtenDuration": 0.55,
+      "time": 6.718823529411765,
+      "duration": 0.3235294117647065,
+      "velocity": 88,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 47,
+      "beat": 18,
+      "writtenDuration": 0.55,
+      "time": 10.748235294117649,
+      "duration": 0.3235294117647065,
+      "velocity": 84,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 42,
+      "beat": 20.15,
+      "writtenDuration": 0.55,
+      "time": 12.012941176470589,
+      "duration": 0.3235294117647065,
+      "velocity": 84,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 48,
+      "beat": 21,
+      "writtenDuration": 0.55,
+      "time": 12.51294117647059,
+      "duration": 0.3235294117647065,
+      "velocity": 91,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 43,
+      "beat": 23.15,
+      "writtenDuration": 0.55,
+      "time": 13.777647058823531,
+      "duration": 0.3235294117647065,
+      "velocity": 91,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 46,
+      "beat": 24,
+      "writtenDuration": 0.55,
+      "time": 14.277647058823533,
+      "duration": 0.3235294117647065,
+      "velocity": 99,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 41,
+      "beat": 26.15,
+      "writtenDuration": 0.55,
+      "time": 15.542352941176473,
+      "duration": 0.3235294117647065,
+      "velocity": 99,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 45,
+      "beat": 27,
+      "writtenDuration": 0.55,
+      "time": 16.042352941176475,
+      "duration": 0.3235294117647065,
+      "velocity": 95,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 40,
+      "beat": 29.15,
+      "writtenDuration": 0.55,
+      "time": 17.307058823529417,
+      "duration": 0.32352941176470296,
+      "velocity": 95,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 50,
+      "beat": 30,
+      "writtenDuration": 0.55,
+      "time": 17.807058823529417,
+      "duration": 0.3235294117647065,
+      "velocity": 75,
+      "family": "gm:47",
+      "program": 47
+    },
+    {
+      "midi": 45,
+      "beat": 32.15,
+      "writtenDuration": 0.55,
+      "time": 19.07176470588236,
+      "duration": 0.32352941176470296,
+      "velocity": 75,
+      "family": "gm:47",
+      "program": 47
+    }
+  ],
+  "unmatchedDetected": [
+    {
+      "midi": 50,
+      "time": 0.5,
+      "duration": 0.875,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 53,
+      "time": 1.25,
+      "duration": 0.125,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 45,
+      "time": 1.375,
+      "duration": 1.875,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 53,
+      "time": 1.375,
+      "duration": 0.5,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 48,
+      "time": 2.125,
+      "duration": 0.75,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 49,
+      "time": 6.5,
+      "duration": 0.625,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 50,
+      "time": 7.25,
+      "duration": 0.875,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 53,
+      "time": 8.25,
+      "duration": 0.375,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 43,
+      "time": 9.125,
+      "duration": 0.75,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 62,
+      "time": 9.375,
+      "duration": 0.25,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 55,
+      "time": 9.625,
+      "duration": 0.25,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 43,
+      "time": 10,
+      "duration": 0.25,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 46,
+      "time": 10,
+      "duration": 0.625,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 50,
+      "time": 11.875,
+      "duration": 0.125,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 48,
+      "time": 12.5,
+      "duration": 1,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 46,
+      "time": 14.25,
+      "duration": 0.875,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 50,
+      "time": 15.375,
+      "duration": 0.625,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 57,
+      "time": 16.625,
+      "duration": 0.25,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 49,
+      "time": 17.125,
+      "duration": 0.625,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 40,
+      "time": 17.25,
+      "duration": 1,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 50,
+      "time": 17.875,
+      "duration": 0.25,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 50,
+      "time": 18.125,
+      "duration": 0.625,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 53,
+      "time": 18.875,
+      "duration": 0.375,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 45,
+      "time": 19.125,
+      "duration": 1.125,
+      "program": 42,
+      "family": "gm:42"
+    },
+    {
+      "midi": 50,
+      "time": 0.125,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 45,
+      "time": 1.375,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 45,
+      "time": 5.5,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 47,
+      "time": 10.75,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 41,
+      "time": 12,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 45,
+      "time": 14.25,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 45,
+      "time": 16,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 45,
+      "time": 19.125,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 79,
+      "time": 3,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 83,
+      "time": 3.25,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 77,
+      "time": 4.25,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 69,
+      "time": 4.75,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 81,
+      "time": 4.75,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 65,
+      "time": 4.875,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 77,
+      "time": 5,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 76,
+      "time": 5.75,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 80,
+      "time": 6.125,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 76,
+      "time": 6.5,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 69,
+      "time": 6.75,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 84,
+      "time": 7.5,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 81,
+      "time": 7.875,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 74,
+      "time": 8.25,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 69,
+      "time": 8.5,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 81,
+      "time": 8.625,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 74,
+      "time": 9.25,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 67,
+      "time": 9.625,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 74,
+      "time": 10,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 77,
+      "time": 10.375,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 78,
+      "time": 11.25,
+      "duration": 0.5,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 69,
+      "time": 11.75,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 81,
+      "time": 11.75,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 66,
+      "time": 12,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 78,
+      "time": 12.125,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 79,
+      "time": 12.875,
+      "duration": 0.125,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 83,
+      "time": 13.125,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 79,
+      "time": 13.5,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 72,
+      "time": 13.875,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 69,
+      "time": 14.625,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 81,
+      "time": 14.625,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 77,
+      "time": 14.875,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 70,
+      "time": 15.25,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 77,
+      "time": 15.625,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 76,
+      "time": 16.375,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 69,
+      "time": 16.625,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 76,
+      "time": 17.125,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 80,
+      "time": 17.375,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 74,
+      "time": 18.125,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 81,
+      "time": 18.375,
+      "duration": 0.375,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 84,
+      "time": 18.875,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 81,
+      "time": 19.125,
+      "duration": 0.25,
+      "program": 71,
+      "family": "gm:71"
+    },
+    {
+      "midi": 79,
+      "time": 2.25,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 72,
+      "time": 2.5,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 72,
+      "time": 2.75,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 70,
+      "time": 4,
+      "duration": 0.375,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 73,
+      "time": 6,
+      "duration": 0.125,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 72,
+      "time": 6.875,
+      "duration": 0.125,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 69,
+      "time": 7.875,
+      "duration": 0.125,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 70,
+      "time": 9.875,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 67,
+      "time": 10.25,
+      "duration": 0.125,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 71,
+      "time": 11,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 74,
+      "time": 11.375,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 73,
+      "time": 16.125,
+      "duration": 0.375,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 73,
+      "time": 16.625,
+      "duration": 0.125,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 64,
+      "time": 16.875,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 73,
+      "time": 17.375,
+      "duration": 0.125,
+      "program": 40,
+      "family": "gm:40"
+    },
+    {
+      "midi": 77,
+      "time": 18.625,
+      "duration": 0.25,
+      "program": 40,
+      "family": "gm:40"
+    }
+  ],
+  "rhythm": {
+    "firstDownbeatErrorMs": null,
+    "downbeats": {
+      "expected": 11,
+      "detected": 14,
+      "matched": 1,
+      "meanErrorMs": 16.47058823529335
+    },
+    "beats": {
+      "expected": 33,
+      "detected": 41,
+      "matched": 11,
+      "meanErrorMs": 41.60427807486612
+    },
+    "pickupExpected": 0,
+    "pickupDetected": 0,
+    "meters": [
+      {
+        "startSeconds": 0,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 1.5,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 3,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 4.5,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 6,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 7.5,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 9,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 10.5,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 12,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 13.5,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 15,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 16.5,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 18,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 19.5,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      }
+    ],
+    "tempoAtReferenceMarkers": [
+      {
+        "seconds": 0.16,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 1.924705882352941,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 3.6894117647058824,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 5.4541176470588235,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 7.218823529411765,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 8.983529411764707,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 10.748235294117649,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 12.51294117647059,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 14.277647058823533,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 16.042352941176475,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 17.807058823529417,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      },
+      {
+        "seconds": 19.57176470588236,
+        "expectedBpm": 102,
+        "detectedBpm": 120
+      }
+    ]
+  }
+}

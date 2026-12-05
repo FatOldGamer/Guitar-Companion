@@ -1,0 +1,107 @@
+{
+  "source": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bach_Partita_2_-_Allemanda_-_18-04-2013.ogg",
+    "sourceDownload": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Bach_Partita_2_-_Allemanda_-_18-04-2013.ogg",
+    "audioLicense": "CC0 1.0",
+    "sourceSha256": "6da913856de1f9929c8762a23ad691f52de50d59db89cc21f488a03990427fe0",
+    "audio": "Bach BWV 1004 - Allemanda (20s).mp3",
+    "audioSha256": "7398ce4fe21a7e474597c7292a82b6df4e2238ca8257c2817d069369b331e1e2",
+    "excerptSeconds": 20,
+    "scoreSource": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1423",
+    "scoreLicense": "CC BY-SA 3.0",
+    "scoreEditor": "Hajo Dezelski",
+    "scoreSha256": "6082e0c4b8e1431ee85919dc6f3081cccf714651e560afc35cfbb7a48a67932c",
+    "timeSignature": [
+      4,
+      4
+    ],
+    "pickupQuarters": 0.25,
+    "firstNoteSeconds": 0.5078999996185303,
+    "firstDownbeatSeconds": 0.9922000169754028,
+    "completeMeasures": [
+      {
+        "measure": 1,
+        "startSeconds": 0.9922000169754028,
+        "endSeconds": 7.07289981842041,
+        "measuredQuarterBpm": 39.469141354908984
+      },
+      {
+        "measure": 2,
+        "startSeconds": 7.07289981842041,
+        "endSeconds": 12.803000450134277,
+        "measuredQuarterBpm": 41.8840811750659
+      },
+      {
+        "measure": 3,
+        "startSeconds": 12.803000450134277,
+        "endSeconds": 18.38479995727539,
+        "measuredQuarterBpm": 42.99688652251919
+      }
+    ],
+    "measureOpenings": [
+      {
+        "measure": 1,
+        "onset": 0.9922000169754028,
+        "ticks": 96
+      },
+      {
+        "measure": 2,
+        "onset": 7.07289981842041,
+        "ticks": 1632
+      },
+      {
+        "measure": 3,
+        "onset": 12.803000450134277,
+        "ticks": 3168
+      },
+      {
+        "measure": 4,
+        "onset": 18.38479995727539,
+        "ticks": 4704
+      }
+    ],
+    "tracks": [
+      {
+        "program": 40,
+        "name": "violin",
+        "isDrum": false,
+        "notes": 55
+      }
+    ],
+    "pitchPrefix": {
+      "referenceNoteCount": 55,
+      "identicalPitchCount": 55
+    },
+    "comparisonLimit": "Exact sequence of semitones, first 55 performed notes. The recording varies in tempo. This does not verify engraved rhythms, articulations or the full piece."
+  },
+  "results": {
+    "automatisch": {
+      "notes": 55,
+      "pitchOrderMatches": 55,
+      "downbeatSeconds": null,
+      "openingBpm": 120.82379862700228,
+      "fullMeasureBpm": 120.82379862700228,
+      "pickupQuarters": 0,
+      "firstFourBarStartErrorsMs": [
+        -992.2000169754028,
+        -4896.168216688809,
+        -8319.47772286155,
+        -11581.012078487513
+      ]
+    },
+    "handmatig": {
+      "notes": 55,
+      "pitchOrderMatches": 45,
+      "downbeatSeconds": 0.9922,
+      "openingBpm": 45.353759322717195,
+      "fullMeasureBpm": 41.824325880875875,
+      "pickupQuarters": 0.25,
+      "firstFourBarStartErrorsMs": [
+        -0.000016975402861163502,
+        -342.41247139732957,
+        -334.2257560881148,
+        null
+      ]
+    }
+  }
+}

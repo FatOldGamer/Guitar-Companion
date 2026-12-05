@@ -1,0 +1,118 @@
+[
+  {
+    "id": "los-bass",
+    "wallMs": 8447.974999999999,
+    "code": 0,
+    "output": [
+      {
+        "file": "result.mid",
+        "bytes": 831,
+        "sha256": "301dae2a57a7a6f99752f0bd90a92b2da37a0b766506466fc1d342850771ba1a"
+      }
+    ],
+    "metricLines": [
+      "metrics.wall_ms=5465.57",
+      "metrics.memory.peak_rss_mb=588",
+      "metrics.memory.peak_footprint_mb=3470",
+      "metrics.memory.peak_footprint_source=windows_commit",
+      "metrics.audio_duration_ms=18278.4",
+      "metrics.rtf=0.299018",
+      "metrics.x_realtime=3.34428",
+      "metrics.audio_duration_source=input",
+      "metrics.sample_rate=48000",
+      "metrics.channels=1"
+    ]
+  },
+  {
+    "id": "los-drums",
+    "wallMs": 6130.960499999999,
+    "code": 0,
+    "output": [
+      {
+        "file": "result.mid",
+        "bytes": 1318,
+        "sha256": "cdfb750e3ea89bbc6df908e4542968852a20f111f45c405614b0f3f7bb52ae61"
+      }
+    ],
+    "metricLines": [
+      "metrics.wall_ms=5043.28",
+      "metrics.memory.peak_rss_mb=563",
+      "metrics.memory.peak_footprint_mb=3255",
+      "metrics.memory.peak_footprint_source=windows_commit",
+      "metrics.audio_duration_ms=18278.4",
+      "metrics.rtf=0.275915",
+      "metrics.x_realtime=3.62431",
+      "metrics.audio_duration_source=input",
+      "metrics.sample_rate=48000",
+      "metrics.channels=1"
+    ]
+  },
+  {
+    "id": "los-other",
+    "wallMs": 6359.152099999999,
+    "code": 0,
+    "output": [
+      {
+        "file": "result.mid",
+        "bytes": 1491,
+        "sha256": "7816ec4ed11a61e6be8c363516849cbf6c8186bc940eee215b3e1b4bd3457c54"
+      }
+    ],
+    "metricLines": [
+      "metrics.wall_ms=5277.58",
+      "metrics.memory.peak_rss_mb=591",
+      "metrics.memory.peak_footprint_mb=3483",
+      "metrics.memory.peak_footprint_source=windows_commit",
+      "metrics.audio_duration_ms=18278.4",
+      "metrics.rtf=0.288733",
+      "metrics.x_realtime=3.46341",
+      "metrics.audio_duration_source=input",
+      "metrics.sample_rate=48000",
+      "metrics.channels=1"
+    ]
+  },
+  {
+    "id": "batch",
+    "wallMs": 16274.1017,
+    "code": 0,
+    "output": [
+      {
+        "file": "bass.mid",
+        "bytes": 831,
+        "sha256": "301dae2a57a7a6f99752f0bd90a92b2da37a0b766506466fc1d342850771ba1a"
+      },
+      {
+        "file": "drums.mid",
+        "bytes": 1318,
+        "sha256": "cdfb750e3ea89bbc6df908e4542968852a20f111f45c405614b0f3f7bb52ae61"
+      },
+      {
+        "file": "other.mid",
+        "bytes": 1491,
+        "sha256": "7816ec4ed11a61e6be8c363516849cbf6c8186bc940eee215b3e1b4bd3457c54"
+      }
+    ],
+    "metricLines": [
+      "metrics[drums].wall_ms=4800.09",
+      "metrics[drums].memory.peak_rss_mb=620",
+      "metrics[drums].memory.peak_footprint_mb=3501",
+      "metrics[drums].memory.peak_footprint_source=windows_commit",
+      "metrics[drums].audio_duration_ms=18278.4",
+      "metrics[drums].rtf=0.26261",
+      "metrics[drums].x_realtime=3.80793",
+      "metrics[drums].audio_duration_source=input",
+      "metrics[drums].sample_rate=48000",
+      "metrics[drums].channels=1",
+      "metrics[other].wall_ms=5078.67",
+      "metrics[other].memory.peak_rss_mb=695",
+      "metrics[other].memory.peak_footprint_mb=3572",
+      "metrics[other].memory.peak_footprint_source=windows_commit",
+      "metrics[other].audio_duration_ms=18278.4",
+      "metrics[other].rtf=0.27785",
+      "metrics[other].x_realtime=3.59906",
+      "metrics[other].audio_duration_source=input",
+      "metrics[other].sample_rate=48000",
+      "metrics[other].channels=1"
+    ]
+  }
+]

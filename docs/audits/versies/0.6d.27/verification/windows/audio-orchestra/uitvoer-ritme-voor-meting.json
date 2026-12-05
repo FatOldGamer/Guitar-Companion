@@ -1,0 +1,308 @@
+{
+  "firstDownbeatSeconds": 0,
+  "firstFullMeasureSeconds": 0,
+  "firstNoteSeconds": 0.125,
+  "pickupBeats": 0,
+  "measures": [
+    {
+      "index": 0,
+      "label": "1",
+      "startBeat": 0,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 0,
+      "endSeconds": 1.5,
+      "relativeStartSeconds": 0,
+      "startRelativeToReferenceSeconds": -0.16,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "index": 1,
+      "label": "2",
+      "startBeat": 3,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 1.5,
+      "endSeconds": 3,
+      "relativeStartSeconds": 1.5,
+      "startRelativeToReferenceSeconds": 1.34,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        1.5,
+        2,
+        2.5
+      ]
+    },
+    {
+      "index": 2,
+      "label": "3",
+      "startBeat": 6,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 3,
+      "endSeconds": 4.5,
+      "relativeStartSeconds": 3,
+      "startRelativeToReferenceSeconds": 2.84,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        3,
+        3.5,
+        4
+      ]
+    },
+    {
+      "index": 3,
+      "label": "4",
+      "startBeat": 9,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 4.5,
+      "endSeconds": 6,
+      "relativeStartSeconds": 4.5,
+      "startRelativeToReferenceSeconds": 4.34,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        4.5,
+        5,
+        5.5
+      ]
+    },
+    {
+      "index": 4,
+      "label": "5",
+      "startBeat": 12,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 6,
+      "endSeconds": 7.5,
+      "relativeStartSeconds": 6,
+      "startRelativeToReferenceSeconds": 5.84,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        6,
+        6.5,
+        7
+      ]
+    },
+    {
+      "index": 5,
+      "label": "6",
+      "startBeat": 15,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 7.5,
+      "endSeconds": 9,
+      "relativeStartSeconds": 7.5,
+      "startRelativeToReferenceSeconds": 7.34,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        7.5,
+        8,
+        8.5
+      ]
+    },
+    {
+      "index": 6,
+      "label": "7",
+      "startBeat": 18,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 9,
+      "endSeconds": 10.5,
+      "relativeStartSeconds": 9,
+      "startRelativeToReferenceSeconds": 8.84,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        9,
+        9.5,
+        10
+      ]
+    },
+    {
+      "index": 7,
+      "label": "8",
+      "startBeat": 21,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 10.5,
+      "endSeconds": 12,
+      "relativeStartSeconds": 10.5,
+      "startRelativeToReferenceSeconds": 10.34,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        10.5,
+        11,
+        11.5
+      ]
+    },
+    {
+      "index": 8,
+      "label": "9",
+      "startBeat": 24,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 12,
+      "endSeconds": 13.5,
+      "relativeStartSeconds": 12,
+      "startRelativeToReferenceSeconds": 11.84,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        12,
+        12.5,
+        13
+      ]
+    },
+    {
+      "index": 9,
+      "label": "10",
+      "startBeat": 27,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 13.5,
+      "endSeconds": 15,
+      "relativeStartSeconds": 13.5,
+      "startRelativeToReferenceSeconds": 13.34,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        13.5,
+        14,
+        14.5
+      ]
+    },
+    {
+      "index": 10,
+      "label": "11",
+      "startBeat": 30,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 15,
+      "endSeconds": 16.5,
+      "relativeStartSeconds": 15,
+      "startRelativeToReferenceSeconds": 14.84,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        15,
+        15.5,
+        16
+      ]
+    },
+    {
+      "index": 11,
+      "label": "12",
+      "startBeat": 33,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 16.5,
+      "endSeconds": 18,
+      "relativeStartSeconds": 16.5,
+      "startRelativeToReferenceSeconds": 16.34,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        16.5,
+        17,
+        17.5
+      ]
+    },
+    {
+      "index": 12,
+      "label": "13",
+      "startBeat": 36,
+      "length": 3,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 18,
+      "endSeconds": 19.5,
+      "relativeStartSeconds": 18,
+      "startRelativeToReferenceSeconds": 17.84,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        18,
+        18.5,
+        19
+      ]
+    },
+    {
+      "index": 13,
+      "label": "14",
+      "startBeat": 39,
+      "length": 1.5,
+      "meter": [
+        3,
+        4
+      ],
+      "partial": true,
+      "startSeconds": 19.5,
+      "endSeconds": 20.25,
+      "relativeStartSeconds": 19.5,
+      "startRelativeToReferenceSeconds": 19.34,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        19.5,
+        20
+      ]
+    }
+  ],
+  "tempoMarkers": [
+    {
+      "beat": 0,
+      "bpm": 120,
+      "seconds": 0
+    }
+  ]
+}

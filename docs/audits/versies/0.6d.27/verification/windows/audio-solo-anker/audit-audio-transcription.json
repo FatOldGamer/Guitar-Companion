@@ -1,0 +1,835 @@
+{
+  "status": "passed",
+  "version": "0.6.0-d.27",
+  "packaged": true,
+  "visible": true,
+  "settings": {
+    "profile": "solo-violin",
+    "inferMeter": false,
+    "firstDownbeatSeconds": 1.089,
+    "meter": [
+      3,
+      4
+    ]
+  },
+  "tempoMode": "automatic",
+  "reference": {
+    "tempo": 76,
+    "meter": [
+      3,
+      4
+    ],
+    "rhythm": {
+      "leadSeconds": 0.31,
+      "pickupBeats": 1,
+      "firstDownbeatSeconds": 1.0892645920978197,
+      "measures": [
+        {
+          "index": 0,
+          "startBeat": 0,
+          "length": 1,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 0.31,
+          "endSeconds": 1.0892645920978197,
+          "quarterBpm": 76,
+          "beatSeconds": [
+            0.31
+          ],
+          "relativeStartSeconds": -0.7792645920978196
+        },
+        {
+          "index": 1,
+          "startBeat": 1,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 1.0892645920978197,
+          "endSeconds": 3.3397335179575816,
+          "quarterBpm": 78,
+          "beatSeconds": [
+            1.0892645920978197,
+            1.8519947162176167,
+            2.6020120780521436
+          ],
+          "relativeStartSeconds": 0
+        },
+        {
+          "index": 2,
+          "startBeat": 4,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 3.3397335179575816,
+          "endSeconds": 5.4582605343761825,
+          "quarterBpm": 82,
+          "beatSeconds": [
+            3.3397335179575816,
+            4.062660065329396,
+            4.76857498763522
+          ],
+          "relativeStartSeconds": 2.250468925859762
+        },
+        {
+          "index": 3,
+          "startBeat": 7,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 5.4582605343761825,
+          "endSeconds": 7.416016516642852,
+          "quarterBpm": 88,
+          "beatSeconds": [
+            5.4582605343761825,
+            6.129952205244009,
+            6.782171784892185
+          ],
+          "relativeStartSeconds": 4.368995942278363
+        },
+        {
+          "index": 4,
+          "startBeat": 10,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 7.416016516642852,
+          "endSeconds": 9.208259690436595,
+          "quarterBpm": 96,
+          "beatSeconds": [
+            7.416016516642852,
+            8.031449689977926,
+            8.628508952971549
+          ],
+          "relativeStartSeconds": 6.326751924545032
+        },
+        {
+          "index": 5,
+          "startBeat": 13,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 9.208259690436595,
+          "endSeconds": 10.89069863365951,
+          "quarterBpm": 105,
+          "beatSeconds": [
+            9.208259690436595,
+            9.776090568601113,
+            10.336845488302652
+          ],
+          "relativeStartSeconds": 8.118995098338775
+        },
+        {
+          "index": 6,
+          "startBeat": 16,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 10.89069863365951,
+          "endSeconds": 12.597486120813377,
+          "quarterBpm": 109,
+          "beatSeconds": [
+            10.89069863365951,
+            11.447134564891883,
+            12.015878128556372
+          ],
+          "relativeStartSeconds": 9.80143404156169
+        },
+        {
+          "index": 7,
+          "startBeat": 19,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 12.597486120813377,
+          "endSeconds": 14.454802373047531,
+          "quarterBpm": 102,
+          "beatSeconds": [
+            12.597486120813377,
+            13.195547778123144,
+            13.814165361198885
+          ],
+          "relativeStartSeconds": 11.508221528715557
+        },
+        {
+          "index": 8,
+          "startBeat": 22,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 14.454802373047531,
+          "endSeconds": 16.538538375573737,
+          "quarterBpm": 92,
+          "beatSeconds": [
+            14.454802373047531,
+            15.120328477735441,
+            15.814073988115751
+          ],
+          "relativeStartSeconds": 13.365537780949712
+        },
+        {
+          "index": 9,
+          "startBeat": 25,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 16.538538375573737,
+          "endSeconds": 18.87830692986481,
+          "quarterBpm": 81,
+          "beatSeconds": [
+            16.538538375573737,
+            17.2917467824925,
+            18.071045457404516
+          ],
+          "relativeStartSeconds": 15.449273783475917
+        },
+        {
+          "index": 10,
+          "startBeat": 28,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 18.87830692986481,
+          "endSeconds": 21.361104913685256,
+          "quarterBpm": 73,
+          "beatSeconds": [
+            18.87830692986481,
+            19.702106994798935,
+            20.529694659552238
+          ],
+          "relativeStartSeconds": 17.78904233776699
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 76,
+          "seconds": 0.31
+        },
+        {
+          "beat": 1,
+          "bpm": 78,
+          "seconds": 1.0892645920978197
+        },
+        {
+          "beat": 4,
+          "bpm": 82,
+          "seconds": 3.3397335179575816
+        },
+        {
+          "beat": 7,
+          "bpm": 88,
+          "seconds": 5.4582605343761825
+        },
+        {
+          "beat": 10,
+          "bpm": 96,
+          "seconds": 7.416016516642852
+        },
+        {
+          "beat": 13,
+          "bpm": 105,
+          "seconds": 9.208259690436595
+        },
+        {
+          "beat": 16,
+          "bpm": 109,
+          "seconds": 10.89069863365951
+        },
+        {
+          "beat": 19,
+          "bpm": 102,
+          "seconds": 12.597486120813377
+        },
+        {
+          "beat": 22,
+          "bpm": 92,
+          "seconds": 14.454802373047531
+        },
+        {
+          "beat": 25,
+          "bpm": 81,
+          "seconds": 16.538538375573737
+        },
+        {
+          "beat": 28,
+          "bpm": 73,
+          "seconds": 18.87830692986481
+        },
+        {
+          "beat": 31,
+          "bpm": 72,
+          "seconds": 21.361104913685256
+        }
+      ]
+    }
+  },
+  "source": {
+    "filename": "proefmix.mp3",
+    "sha256Before": "82bdf4d48345f2bfd048199526519969e86a4e12545de341723f9b5f3d391502",
+    "sha256After": "82bdf4d48345f2bfd048199526519969e86a4e12545de341723f9b5f3d391502"
+  },
+  "progress": [
+    {
+      "phase": "prepare",
+      "state": "running",
+      "detail": "De opname wordt lokaal voorbereid.",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 1
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 9
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 1012
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 1666
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 2021
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 3033
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 4047
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 5049
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 6063
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 7073
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 8074
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 9089
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 10105
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 11104
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 12117
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 13131
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 14145
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De gevonden noten vergelijken…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 14286
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Melodie en slagwerk aan partijen koppelen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 14634
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De instrumentpartijen samenstellen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 14925
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De instrumentpartijen samenstellen…",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 15157
+    },
+    {
+      "phase": "done",
+      "state": "completed",
+      "detail": "De herkende instrumentpartijen worden geopend.",
+      "jobId": "aac1ef9c-27ab-44d4-84f7-db094b3e1d91",
+      "elapsedMs": 15181
+    }
+  ],
+  "ensemble": {
+    "tabs": [
+      "Viool"
+    ],
+    "names": [
+      "Viool"
+    ],
+    "ids": [
+      "audio-violin"
+    ],
+    "view": "part"
+  },
+  "saved": {
+    "tempo": 82.64462809917356,
+    "meter": [
+      3,
+      4
+    ],
+    "measures": 11,
+    "warnings": [
+      "Tempowisselingen volgen de geschatte puls in de opname.",
+      "Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname."
+    ],
+    "origin": {
+      "filename": "proefmix.mp3",
+      "format": "Audio",
+      "method": "Dettato",
+      "profile": "solo-violin",
+      "firstDownbeatSeconds": 1.089
+    },
+    "rhythm": {
+      "firstDownbeatSeconds": 1.089,
+      "firstFullMeasureSeconds": 1.089,
+      "firstNoteSeconds": 0.363,
+      "pickupBeats": 1,
+      "measures": [
+        {
+          "index": 0,
+          "label": "1",
+          "startBeat": 0,
+          "length": 1.5,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 0,
+          "endSeconds": 1.089,
+          "relativeStartSeconds": -1.089,
+          "startRelativeToReferenceSeconds": -1.0892645920978197,
+          "quarterBpm": 82.64462809917356,
+          "beatSeconds": [
+            0,
+            0.726
+          ]
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "startBeat": 1.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 1.089,
+          "endSeconds": 3.318181818181818,
+          "relativeStartSeconds": 0,
+          "startRelativeToReferenceSeconds": -0.0002645920978197047,
+          "quarterBpm": 77.22911303533816,
+          "beatSeconds": [
+            1.089,
+            1.865909090909091,
+            2.5920454545454543
+          ]
+        },
+        {
+          "index": 2,
+          "label": "3",
+          "startBeat": 4.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 3.318181818181818,
+          "endSeconds": 5.4424242424242415,
+          "relativeStartSeconds": 2.229181818181818,
+          "startRelativeToReferenceSeconds": 2.2289172260839982,
+          "quarterBpm": 82.62910798122067,
+          "beatSeconds": [
+            3.318181818181818,
+            4.0443181818181815,
+            4.770454545454545
+          ]
+        },
+        {
+          "index": 3,
+          "label": "4",
+          "startBeat": 7.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 5.4424242424242415,
+          "endSeconds": 7.405303030303029,
+          "relativeStartSeconds": 4.353424242424241,
+          "startRelativeToReferenceSeconds": 4.353159650326422,
+          "quarterBpm": 89.28974069898536,
+          "beatSeconds": [
+            5.4424242424242415,
+            6.114393939393938,
+            6.786363636363635
+          ]
+        },
+        {
+          "index": 4,
+          "label": "5",
+          "startBeat": 10.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 7.405303030303029,
+          "endSeconds": 9.21988636363636,
+          "relativeStartSeconds": 6.316303030303029,
+          "startRelativeToReferenceSeconds": 6.31603843820521,
+          "quarterBpm": 96.94002447980418,
+          "beatSeconds": [
+            7.405303030303029,
+            8.024242424242424,
+            8.643181818181816
+          ]
+        },
+        {
+          "index": 5,
+          "label": "6",
+          "startBeat": 13.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 9.21988636363636,
+          "endSeconds": 10.949999999999998,
+          "relativeStartSeconds": 8.13088636363636,
+          "startRelativeToReferenceSeconds": 8.130621771538541,
+          "quarterBpm": 104.03940886699507,
+          "beatSeconds": [
+            9.21988636363636,
+            9.796590909090906,
+            10.373295454545453
+          ]
+        },
+        {
+          "index": 6,
+          "label": "7",
+          "startBeat": 16.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 10.949999999999998,
+          "endSeconds": 12.605303030303029,
+          "relativeStartSeconds": 9.860999999999997,
+          "startRelativeToReferenceSeconds": 9.860735407902178,
+          "quarterBpm": 110.73825503355697,
+          "beatSeconds": [
+            10.949999999999998,
+            11.49181818181818,
+            12.033636363636361
+          ]
+        },
+        {
+          "index": 7,
+          "label": "8",
+          "startBeat": 19.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 12.605303030303029,
+          "endSeconds": 14.454545454545453,
+          "relativeStartSeconds": 11.516303030303028,
+          "startRelativeToReferenceSeconds": 11.516038438205209,
+          "quarterBpm": 99.74811083123424,
+          "beatSeconds": [
+            12.605303030303029,
+            13.20681818181818,
+            13.830681818181816
+          ]
+        },
+        {
+          "index": 8,
+          "label": "9",
+          "startBeat": 22.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 14.454545454545453,
+          "endSeconds": 16.543181818181814,
+          "relativeStartSeconds": 13.365545454545453,
+          "startRelativeToReferenceSeconds": 13.365280862447634,
+          "quarterBpm": 86.18063112078349,
+          "beatSeconds": [
+            14.454545454545453,
+            15.150757575757574,
+            15.846969696969696
+          ]
+        },
+        {
+          "index": 9,
+          "label": "10",
+          "startBeat": 25.5,
+          "length": 3,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 16.543181818181814,
+          "endSeconds": 18.89772727272727,
+          "relativeStartSeconds": 15.454181818181814,
+          "startRelativeToReferenceSeconds": 15.453917226083995,
+          "quarterBpm": 76.44787644787642,
+          "beatSeconds": [
+            16.543181818181814,
+            17.3280303030303,
+            18.112878787878785
+          ]
+        },
+        {
+          "index": 10,
+          "label": "11",
+          "startBeat": 28.5,
+          "length": 2.5,
+          "meter": [
+            3,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 18.89772727272727,
+          "endSeconds": 20.859848484848484,
+          "relativeStartSeconds": 17.80872727272727,
+          "startRelativeToReferenceSeconds": 17.80846268062945,
+          "quarterBpm": 76.44787644787642,
+          "beatSeconds": [
+            18.89772727272727,
+            19.682575757575755,
+            20.46742424242424
+          ]
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 82.64462809917356,
+          "seconds": 0
+        },
+        {
+          "beat": 1.5,
+          "bpm": 77.22911303533816,
+          "seconds": 1.089
+        },
+        {
+          "beat": 2.5,
+          "bpm": 82.62910798122067,
+          "seconds": 1.865909090909091
+        },
+        {
+          "beat": 6.5,
+          "bpm": 89.28974069898536,
+          "seconds": 4.770454545454545
+        },
+        {
+          "beat": 9.5,
+          "bpm": 96.94002447980418,
+          "seconds": 6.786363636363635
+        },
+        {
+          "beat": 12.5,
+          "bpm": 104.03940886699507,
+          "seconds": 8.643181818181816
+        },
+        {
+          "beat": 16.5,
+          "bpm": 110.73825503355697,
+          "seconds": 10.949999999999998
+        },
+        {
+          "beat": 19,
+          "bpm": 99.74811083123424,
+          "seconds": 12.304545454545453
+        },
+        {
+          "beat": 20.5,
+          "bpm": 96.17486338797812,
+          "seconds": 13.20681818181818
+        },
+        {
+          "beat": 22.5,
+          "bpm": 86.18063112078349,
+          "seconds": 14.454545454545453
+        },
+        {
+          "beat": 25.5,
+          "bpm": 76.44787644787642,
+          "seconds": 16.543181818181814
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "audio-violin",
+        "name": "Viool",
+        "instrument": "other",
+        "instrumentType": "gm:40",
+        "program": 40,
+        "percussion": false,
+        "notes": 44
+      }
+    ]
+  },
+  "edit": {
+    "part": "Viool",
+    "beat": 0.5,
+    "fromMidi": 69,
+    "toMidi": 70,
+    "undo": true
+  },
+  "pdf": [
+    {
+      "file": "proefmix – Viool.pdf",
+      "bytes": 60428,
+      "sha256": "adfe4440d5445a2423a9d4bbde2023abb65b19fbb55ba60cee8b1f10cf15d401"
+    }
+  ],
+  "midi": [
+    {
+      "file": "proefmix – Viool.mid",
+      "bytes": 590,
+      "sha256": "f293cb64c42be0b2c77209d881f2bf6a8c0fb53df46e80273927283f13aab706",
+      "bpm": 82.64462809917356,
+      "tracks": [
+        {
+          "name": "Viool",
+          "program": 40,
+          "percussion": false,
+          "notes": 44
+        }
+      ]
+    }
+  ],
+  "measurement": {
+    "file": "uitvoer-gecombineerd-voor-meting.mid",
+    "sha256": "5faf6a8a58038e3a51dec3e0f7908f8641de1b2f509cf723a4d388d029f7e029",
+    "rhythmFile": "uitvoer-ritme-voor-meting.json"
+  },
+  "specialization": null,
+  "portableExecutable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d27-release\\Guitarist-Companion-0.6d.27-Portable.exe",
+  "portableSha256": "853338ebda4d5217f04fcab65593a8ab80488bb5157e672980bc14517f1b18f5"
+}

@@ -68,6 +68,8 @@ De desktopproef voert acties in een geïsoleerd profiel uit. Ze gebruikt vaste b
 
 Voor `prepare-poppler.py` is bij het bouwen Python 3.14 of hoger nodig. Het script downloadt uitsluitend exact vastgelegde pakketten en controleert de pakket-, DLL- en licentiehashes tegen `scripts/poppler-runtime-lock.json`. De portable bevat Poppler 26.11.0 en alle benodigde onderdelen; de gebruiker hoeft Python of Poppler niet te installeren. De bouw weigert een onvolledige, gewijzigde of niet van licenties voorziene bundel.
 
+De [auditrapporten en meetbestanden](docs/audits/README.md) staan bij de broncode.
+
 ## Verificatie van 0.1.0
 
 - Alle 38 automatische tests slaagden. Ze controleren onder meer bronkeuze, Guitar Pro-import, herhalingen, tempowisselingen, greepkeuze en het teruglezen van geëxporteerde bestanden. [Testlog](test-results/unit-final.txt)

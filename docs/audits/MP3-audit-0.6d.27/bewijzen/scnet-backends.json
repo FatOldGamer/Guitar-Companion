@@ -1,0 +1,37 @@
+{
+  "inputSeconds": 18.278416666666665,
+  "rows": [
+    {
+      "device": "node",
+      "wallMs": 22825.127900000003,
+      "progress": [
+        [
+          1,
+          1536
+        ],
+        [
+          2,
+          5471
+        ],
+        [
+          3,
+          9544
+        ],
+        [
+          4,
+          13713
+        ],
+        [
+          5,
+          17966
+        ]
+      ]
+    },
+    {
+      "device": "webgpu",
+      "wallMs": 1405.987500000003,
+      "error": "neural-runtime: failed to load model — N:\\_work\\1\\s\\onnxruntime\\core\\providers\\webgpu\\webgpu_context.cc:208 onnxruntime::webgpu::WebGpuContext::Initialize::<lambda_1>::operator () device_result.status == wgpu::RequestDeviceStatus::Success was false. Failed to get a WebGPU device: DynamicLib.Open: dxil.dll Windows Error: 87\n    at EnsureDXCLibraries (N:\\_work\\1\\b\\RelWithDebInfo\\_deps\\dawn-src\\src\\dawn\\native\\d3d12\\PlatformFunctionsD3D12.cpp:221)\n\n",
+      "progress": []
+    }
+  ]
+}

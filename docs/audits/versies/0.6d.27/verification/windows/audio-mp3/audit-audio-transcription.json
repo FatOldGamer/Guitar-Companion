@@ -1,0 +1,355 @@
+{
+  "status": "passed",
+  "version": "0.6.0-d.27",
+  "packaged": true,
+  "visible": true,
+  "settings": {
+    "profile": "mix",
+    "inferMeter": false,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "tempoMode": "automatic",
+  "reference": {
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "source": {
+    "filename": "proefmix.mp3",
+    "sha256Before": "0e9eea61f83ebe7dc0baf56bc68a570b78896c4fec4f34d8cbee40198deb52cd",
+    "sha256After": "0e9eea61f83ebe7dc0baf56bc68a570b78896c4fec4f34d8cbee40198deb52cd"
+  },
+  "cancellation": {
+    "unchanged": true,
+    "nativePhase": "De lokale audioherkenner wordt geladen…",
+    "state": "canceled",
+    "title": "Naamloos"
+  },
+  "progress": [
+    {
+      "phase": "prepare",
+      "state": "running",
+      "detail": "De opname wordt lokaal voorbereid.",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 0
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 5
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 1008
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 1265
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 2018
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 3026
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 4036
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 5037
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De gevonden noten vergelijken…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 5765
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De gevonden noten vergelijken…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 6052
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Melodie en slagwerk aan partijen koppelen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 6315
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De instrumentpartijen samenstellen…",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 6533
+    },
+    {
+      "phase": "done",
+      "state": "completed",
+      "detail": "De herkende instrumentpartijen worden geopend.",
+      "jobId": "bc44e840-71d5-40a9-bcb1-2d83fd09baf8",
+      "elapsedMs": 6772
+    }
+  ],
+  "ensemble": {
+    "tabs": [
+      "Drums",
+      "piano"
+    ],
+    "names": [
+      "Drums",
+      "piano"
+    ],
+    "ids": [
+      "midi-track-1",
+      "midi-track-2"
+    ],
+    "view": "ensemble"
+  },
+  "saved": {
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ],
+    "measures": 5,
+    "warnings": [
+      "Geschat tempo 120 BPM. Controleer het ritme.",
+      "Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname."
+    ],
+    "origin": {
+      "filename": "proefmix.mp3",
+      "format": "Audio",
+      "method": "Dettato"
+    },
+    "rhythm": {
+      "firstDownbeatSeconds": 0,
+      "firstFullMeasureSeconds": 0,
+      "firstNoteSeconds": 0.125,
+      "pickupBeats": 0,
+      "measures": [
+        {
+          "index": 0,
+          "label": "1",
+          "startBeat": 0,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 0,
+          "endSeconds": 2,
+          "relativeStartSeconds": 0,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            0,
+            0.5,
+            1,
+            1.5
+          ]
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "startBeat": 4,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 2,
+          "endSeconds": 4,
+          "relativeStartSeconds": 2,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            2,
+            2.5,
+            3,
+            3.5
+          ]
+        },
+        {
+          "index": 2,
+          "label": "3",
+          "startBeat": 8,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 4,
+          "endSeconds": 6,
+          "relativeStartSeconds": 4,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            4,
+            4.5,
+            5,
+            5.5
+          ]
+        },
+        {
+          "index": 3,
+          "label": "4",
+          "startBeat": 12,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 6,
+          "endSeconds": 8,
+          "relativeStartSeconds": 6,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            6,
+            6.5,
+            7,
+            7.5
+          ]
+        },
+        {
+          "index": 4,
+          "label": "5",
+          "startBeat": 16,
+          "length": 0.25,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 8,
+          "endSeconds": 8.125,
+          "relativeStartSeconds": 8,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            8
+          ]
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 120,
+          "seconds": 0
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "midi-track-1",
+        "name": "Drums",
+        "instrument": "drums",
+        "program": 0,
+        "percussion": true,
+        "notes": 58
+      },
+      {
+        "id": "midi-track-2",
+        "name": "piano",
+        "instrument": "other",
+        "program": 0,
+        "percussion": false,
+        "notes": 68
+      }
+    ]
+  },
+  "edit": {
+    "part": "piano",
+    "beat": 0.25,
+    "fromMidi": 36,
+    "toMidi": 37,
+    "undo": true
+  },
+  "pdf": [
+    {
+      "file": "proefmix – Drums.pdf",
+      "bytes": 48780,
+      "sha256": "8f1a79b4e3c766bb5297f617506807f37e388ee80ca7e826c556270116b13b0e"
+    },
+    {
+      "file": "proefmix – piano.pdf",
+      "bytes": 46906,
+      "sha256": "45cb0ba65ac48101a69989560cfa19422f145b64f14d4e3e15927ca047fb9fbf"
+    }
+  ],
+  "midi": [
+    {
+      "file": "proefmix – Drums.mid",
+      "bytes": 614,
+      "sha256": "41589664e0894b6f492f857430a60f26c46e77b2c4d03214736813bdc778b1d4",
+      "bpm": 120,
+      "tracks": [
+        {
+          "name": "Drums",
+          "program": 0,
+          "percussion": true,
+          "notes": 58
+        }
+      ]
+    },
+    {
+      "file": "proefmix – piano.mid",
+      "bytes": 690,
+      "sha256": "a8e5d56cf57fd929fd42bd8d025743bb919ee06f7e7c38a97f951a07ec55bb04",
+      "bpm": 120,
+      "tracks": [
+        {
+          "name": "piano",
+          "program": 0,
+          "percussion": false,
+          "notes": 68
+        }
+      ]
+    }
+  ],
+  "measurement": {
+    "file": "uitvoer-gecombineerd-voor-meting.mid",
+    "sha256": "ec6b528488538c52e478e5ad92ea4b7fbfac0fb2ea5aff3daf949cd6358ae738",
+    "rhythmFile": "uitvoer-ritme-voor-meting.json"
+  },
+  "specialization": null,
+  "portableExecutable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d27-release\\Guitarist-Companion-0.6d.27-Portable.exe",
+  "portableSha256": "853338ebda4d5217f04fcab65593a8ab80488bb5157e672980bc14517f1b18f5"
+}

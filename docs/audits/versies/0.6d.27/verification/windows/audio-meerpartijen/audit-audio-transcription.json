@@ -1,0 +1,629 @@
+{
+  "status": "passed",
+  "version": "0.6.0-d.27",
+  "packaged": true,
+  "visible": true,
+  "settings": {
+    "profile": "mix",
+    "inferMeter": false,
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "tempoMode": "manual",
+  "reference": {
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "source": {
+    "filename": "proefmix.wav",
+    "sha256Before": "64119780fb2e925c4d27cf2b9171dcbb6f5885768b738c87f5b9cc0b67d54b81",
+    "sha256After": "64119780fb2e925c4d27cf2b9171dcbb6f5885768b738c87f5b9cc0b67d54b81"
+  },
+  "progress": [
+    {
+      "phase": "prepare",
+      "state": "running",
+      "detail": "De opname wordt lokaal voorbereid.",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 1
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 9
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 1008
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 1307
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 2023
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 3036
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 4048
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 5061
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 6076
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Toonhoogten en inzetten herkennen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 7088
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De gevonden noten vergelijken…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 7990
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De gevonden noten vergelijken…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 8095
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Melodie en slagwerk aan partijen koppelen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 8359
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De instrumentpartijen samenstellen…",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 8630
+    },
+    {
+      "phase": "done",
+      "state": "completed",
+      "detail": "De herkende instrumentpartijen worden geopend.",
+      "jobId": "6f8ae06d-88e1-4cc0-b94a-69f832f867bc",
+      "elapsedMs": 8901
+    }
+  ],
+  "ensemble": {
+    "tabs": [
+      "Drums",
+      "piano",
+      "trumpet",
+      "acoustic guitar",
+      "tenor sax"
+    ],
+    "names": [
+      "Drums",
+      "piano",
+      "trumpet",
+      "acoustic guitar",
+      "tenor sax"
+    ],
+    "ids": [
+      "midi-track-1",
+      "midi-track-2",
+      "midi-track-3",
+      "midi-track-4",
+      "midi-track-5"
+    ],
+    "view": "ensemble"
+  },
+  "saved": {
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ],
+    "measures": 13,
+    "warnings": [
+      "Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname."
+    ],
+    "origin": {
+      "filename": "proefmix.wav",
+      "format": "Audio",
+      "method": "Dettato"
+    },
+    "rhythm": {
+      "firstDownbeatSeconds": 0,
+      "firstFullMeasureSeconds": 0,
+      "firstNoteSeconds": 0.125,
+      "pickupBeats": 0,
+      "measures": [
+        {
+          "index": 0,
+          "label": "1",
+          "startBeat": 0,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 0,
+          "endSeconds": 2,
+          "relativeStartSeconds": 0,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            0,
+            0.5,
+            1,
+            1.5
+          ]
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "startBeat": 4,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 2,
+          "endSeconds": 4,
+          "relativeStartSeconds": 2,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            2,
+            2.5,
+            3,
+            3.5
+          ]
+        },
+        {
+          "index": 2,
+          "label": "3",
+          "startBeat": 8,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 4,
+          "endSeconds": 6,
+          "relativeStartSeconds": 4,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            4,
+            4.5,
+            5,
+            5.5
+          ]
+        },
+        {
+          "index": 3,
+          "label": "4",
+          "startBeat": 12,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 6,
+          "endSeconds": 8,
+          "relativeStartSeconds": 6,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            6,
+            6.5,
+            7,
+            7.5
+          ]
+        },
+        {
+          "index": 4,
+          "label": "5",
+          "startBeat": 16,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 8,
+          "endSeconds": 10,
+          "relativeStartSeconds": 8,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            8,
+            8.5,
+            9,
+            9.5
+          ]
+        },
+        {
+          "index": 5,
+          "label": "6",
+          "startBeat": 20,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 10,
+          "endSeconds": 12,
+          "relativeStartSeconds": 10,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            10,
+            10.5,
+            11,
+            11.5
+          ]
+        },
+        {
+          "index": 6,
+          "label": "7",
+          "startBeat": 24,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 12,
+          "endSeconds": 14,
+          "relativeStartSeconds": 12,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            12,
+            12.5,
+            13,
+            13.5
+          ]
+        },
+        {
+          "index": 7,
+          "label": "8",
+          "startBeat": 28,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 14,
+          "endSeconds": 16,
+          "relativeStartSeconds": 14,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            14,
+            14.5,
+            15,
+            15.5
+          ]
+        },
+        {
+          "index": 8,
+          "label": "9",
+          "startBeat": 32,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 16,
+          "endSeconds": 18,
+          "relativeStartSeconds": 16,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            16,
+            16.5,
+            17,
+            17.5
+          ]
+        },
+        {
+          "index": 9,
+          "label": "10",
+          "startBeat": 36,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 18,
+          "endSeconds": 20,
+          "relativeStartSeconds": 18,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            18,
+            18.5,
+            19,
+            19.5
+          ]
+        },
+        {
+          "index": 10,
+          "label": "11",
+          "startBeat": 40,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 20,
+          "endSeconds": 22,
+          "relativeStartSeconds": 20,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            20,
+            20.5,
+            21,
+            21.5
+          ]
+        },
+        {
+          "index": 11,
+          "label": "12",
+          "startBeat": 44,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 22,
+          "endSeconds": 24,
+          "relativeStartSeconds": 22,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            22,
+            22.5,
+            23,
+            23.5
+          ]
+        },
+        {
+          "index": 12,
+          "label": "13",
+          "startBeat": 48,
+          "length": 0.25,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 24,
+          "endSeconds": 24.125,
+          "relativeStartSeconds": 24,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            24
+          ]
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 120,
+          "seconds": 0
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "midi-track-1",
+        "name": "Drums",
+        "instrument": "drums",
+        "program": 0,
+        "percussion": true,
+        "notes": 172
+      },
+      {
+        "id": "midi-track-2",
+        "name": "piano",
+        "instrument": "other",
+        "program": 0,
+        "percussion": false,
+        "notes": 94
+      },
+      {
+        "id": "midi-track-3",
+        "name": "trumpet",
+        "instrument": "other",
+        "program": 56,
+        "percussion": false,
+        "notes": 72
+      },
+      {
+        "id": "midi-track-4",
+        "name": "acoustic guitar",
+        "instrument": "guitar",
+        "program": 24,
+        "percussion": false,
+        "notes": 101
+      },
+      {
+        "id": "midi-track-5",
+        "name": "tenor sax",
+        "instrument": "other",
+        "program": 66,
+        "percussion": false,
+        "notes": 43
+      }
+    ]
+  },
+  "edit": {
+    "part": "piano",
+    "beat": 0.25,
+    "fromMidi": 34,
+    "toMidi": 35,
+    "undo": true
+  },
+  "pdf": [
+    {
+      "file": "proefmix – Drums.pdf",
+      "bytes": 71025,
+      "sha256": "e556f12148ad259815c0dfb7272a33aa8edfbf38d10fc1c248849833e0202de7"
+    },
+    {
+      "file": "proefmix – acoustic guitar.pdf",
+      "bytes": 116091,
+      "sha256": "332f6f71311e0c4a06d3c682c830a3acada2a9aa60df1305bdb9ea8086f6270b"
+    },
+    {
+      "file": "proefmix – piano.pdf",
+      "bytes": 123933,
+      "sha256": "a95f7d289b0cdc6ac453557eddb55729ff7f4456381726a3172e89b2aa06c459"
+    },
+    {
+      "file": "proefmix – tenor sax.pdf",
+      "bytes": 70006,
+      "sha256": "a749e4295a8983f0e486876c23b7ee47d5128677319ba1b171c87a8342e9b6ff"
+    },
+    {
+      "file": "proefmix – trumpet.pdf",
+      "bytes": 74936,
+      "sha256": "3d00b24d63fe4e32ff1ea0aa13c2f12074b2de826e47d6248ea640d5680ad086"
+    }
+  ],
+  "midi": [
+    {
+      "file": "proefmix – Drums.mid",
+      "bytes": 1584,
+      "sha256": "e416886839b41e74930db895187994ebea3fd3e36737b6bd4770f6046fc7ccf3",
+      "bpm": 120,
+      "tracks": [
+        {
+          "name": "Drums",
+          "program": 0,
+          "percussion": true,
+          "notes": 172
+        }
+      ]
+    },
+    {
+      "file": "proefmix – acoustic guitar.mid",
+      "bytes": 981,
+      "sha256": "cf8e65aebdc6390a04e035dc30770f9406a59ba8665e61e28d91f8fe220b4979",
+      "bpm": 120,
+      "tracks": [
+        {
+          "name": "acoustic guitar",
+          "program": 24,
+          "percussion": false,
+          "notes": 101
+        }
+      ]
+    },
+    {
+      "file": "proefmix – piano.mid",
+      "bytes": 979,
+      "sha256": "a3b2fd2fd745e6eae922344f79931580c69ffb9dfdee23f0f62a5f86e1352c07",
+      "bpm": 120,
+      "tracks": [
+        {
+          "name": "piano",
+          "program": 0,
+          "percussion": false,
+          "notes": 94
+        }
+      ]
+    },
+    {
+      "file": "proefmix – tenor sax.mid",
+      "bytes": 519,
+      "sha256": "182c834bd6f7f52f4d47e384e048d90c2cd0223846fd6cb2a05d58792328df4c",
+      "bpm": 120,
+      "tracks": [
+        {
+          "name": "tenor sax",
+          "program": 66,
+          "percussion": false,
+          "notes": 43
+        }
+      ]
+    },
+    {
+      "file": "proefmix – trumpet.mid",
+      "bytes": 782,
+      "sha256": "a1b7d21b58e7407e7f9ca77a16bdaef38f1a55fb093dab16a33fd1a3bbe78d41",
+      "bpm": 120,
+      "tracks": [
+        {
+          "name": "trumpet",
+          "program": 56,
+          "percussion": false,
+          "notes": 72
+        }
+      ]
+    }
+  ],
+  "measurement": {
+    "file": "uitvoer-gecombineerd-voor-meting.mid",
+    "sha256": "0defe66b3c25da3f488b752ca706b21e127ad2a1664bff845201eb2a03671937",
+    "rhythmFile": "uitvoer-ritme-voor-meting.json"
+  },
+  "specialization": null,
+  "portableExecutable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d27-release\\Guitarist-Companion-0.6d.27-Portable.exe",
+  "portableSha256": "853338ebda4d5217f04fcab65593a8ab80488bb5157e672980bc14517f1b18f5"
+}

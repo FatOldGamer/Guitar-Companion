@@ -1,0 +1,297 @@
+{
+  "source": "https://storage.googleapis.com/magentadata/datasets/groove/groove-v1.0.0.zip",
+  "provider": "Google LLC, Groove MIDI Dataset",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "objectETag": "\"99db7e2a087761a913b2abfb19e86181\"",
+  "downloadedRangeBytes": 23578186,
+  "clips": [
+    {
+      "drummer": "drummer1",
+      "split": "train",
+      "style": "punk",
+      "id": "drummer1/session2/33",
+      "audio": {
+        "member": "groove/drummer1/session2/33_punk_128_beat_4-4.wav",
+        "local": "00.wav",
+        "sha256": "687e0964cb10f444867a769f6fbb27aba68573dfb7123ffb986bc0cfca36a135"
+      },
+      "midi": {
+        "member": "groove/drummer1/session2/33_punk_128_beat_4-4.mid",
+        "local": "00.mid",
+        "sha256": "3fe2bf1624981784c5acdff21f022db88411e6d81aad3e501510e3054c293caf"
+      }
+    },
+    {
+      "drummer": "drummer1",
+      "split": "train",
+      "style": "jazz/mediumfast",
+      "id": "drummer1/session1/76",
+      "audio": {
+        "member": "groove/drummer1/session1/76_jazz-mediumfast_180_beat_4-4.wav",
+        "local": "01.wav",
+        "sha256": "d69348b61dd5ed21c4d871a4620aeff2cfe0797b76020b9ef5bc882237ee0cf2"
+      },
+      "midi": {
+        "member": "groove/drummer1/session1/76_jazz-mediumfast_180_beat_4-4.mid",
+        "local": "01.mid",
+        "sha256": "29eb9f0936e3759dfcd170a0929fdaad730f20ca775ecb0f1225fce4d09afa09"
+      }
+    },
+    {
+      "drummer": "drummer1",
+      "split": "train",
+      "style": "funk/groove1",
+      "id": "drummer1/eval_session/1",
+      "audio": {
+        "member": "groove/drummer1/eval_session/1_funk-groove1_138_beat_4-4.wav",
+        "local": "02.wav",
+        "sha256": "38ea8fc3ce15f1e69a14dbf25d9e6005002cc05673281d13370f8bd4ef778ad3"
+      },
+      "midi": {
+        "member": "groove/drummer1/eval_session/1_funk-groove1_138_beat_4-4.mid",
+        "local": "02.mid",
+        "sha256": "0c579a8e907ef5a9ccb7e47096f9894179a3a0ab1a2d97acb420044fc34f3562"
+      }
+    },
+    {
+      "drummer": "drummer10",
+      "split": "test",
+      "style": "jazz/swing",
+      "id": "drummer10/session1/7",
+      "audio": {
+        "member": "groove/drummer10/session1/7_jazz-swing_215_beat_4-4.wav",
+        "local": "03.wav",
+        "sha256": "90fd8d24a800aea08a29753b94cf1dfd3cea5d35284a357b3eb2b57cb4ba5a39"
+      },
+      "midi": {
+        "member": "groove/drummer10/session1/7_jazz-swing_215_beat_4-4.mid",
+        "local": "03.mid",
+        "sha256": "54ac859918e3fa41edf0420c8d9ab5d73022d828fab1ec4bf8727a6166977aff"
+      }
+    },
+    {
+      "drummer": "drummer10",
+      "split": "test",
+      "style": "jazz/swing",
+      "id": "drummer10/session1/8",
+      "audio": {
+        "member": "groove/drummer10/session1/8_jazz-swing_215_beat_4-4.wav",
+        "local": "04.wav",
+        "sha256": "f3b0a81a20bb4cb2cc7bf76b503ff1273f77482da4ab283db3572666f329b0ff"
+      },
+      "midi": {
+        "member": "groove/drummer10/session1/8_jazz-swing_215_beat_4-4.mid",
+        "local": "04.mid",
+        "sha256": "b2acfb3309442024a5fb252eb9edd3c617ba658afbe8865fb6263971535d9bdc"
+      }
+    },
+    {
+      "drummer": "drummer10",
+      "split": "test",
+      "style": "jazz/swing",
+      "id": "drummer10/session1/6",
+      "audio": {
+        "member": "groove/drummer10/session1/6_jazz-swing_215_beat_4-4.wav",
+        "local": "05.wav",
+        "sha256": "5fa5f6f61175493d8a106ad2a5bc88771101f041b9f4309005cd0ebe767ff7cd"
+      },
+      "midi": {
+        "member": "groove/drummer10/session1/6_jazz-swing_215_beat_4-4.mid",
+        "local": "05.mid",
+        "sha256": "ccd6b1ed8374b13463032c17953ec5d7b2b51513e77a18fffdce163ef625363f"
+      }
+    },
+    {
+      "drummer": "drummer3",
+      "split": "train",
+      "style": "rock",
+      "id": "drummer3/session1/48",
+      "audio": {
+        "member": "groove/drummer3/session1/48_rock_120_beat_4-4.wav",
+        "local": "06.wav",
+        "sha256": "6cd3230682eb036b7e5beaf8d9244d697aadc814efa88947c4201d3efea8be9a"
+      },
+      "midi": {
+        "member": "groove/drummer3/session1/48_rock_120_beat_4-4.mid",
+        "local": "06.mid",
+        "sha256": "59ae4c300164972353a610934fd46be521d27782b8a979db8aafcd4474ecff92"
+      }
+    },
+    {
+      "drummer": "drummer3",
+      "split": "train",
+      "style": "rock",
+      "id": "drummer3/session2/14",
+      "audio": {
+        "member": "groove/drummer3/session2/14_rock_100_beat_4-4.wav",
+        "local": "07.wav",
+        "sha256": "d144f759ec3b21983f241f2d06c97c8eb21d941ca8a92cad7e3c2ed438861cb6"
+      },
+      "midi": {
+        "member": "groove/drummer3/session2/14_rock_100_beat_4-4.mid",
+        "local": "07.mid",
+        "sha256": "6eef9bbca5d4444603521c25aa7ea0f16029e86015d0d0e2bdf81a8788028e16"
+      }
+    },
+    {
+      "drummer": "drummer3",
+      "split": "train",
+      "style": "rock",
+      "id": "drummer3/session1/44",
+      "audio": {
+        "member": "groove/drummer3/session1/44_rock_120_beat_4-4.wav",
+        "local": "08.wav",
+        "sha256": "719dc223597c915373d972b5b7c3bc2e9e53a5e01dd1922915f8bd4a324de3b3"
+      },
+      "midi": {
+        "member": "groove/drummer3/session1/44_rock_120_beat_4-4.mid",
+        "local": "08.mid",
+        "sha256": "d699f33a9b5366c79017f9e0f89dde8ce7ffb24dd6a78404530ef56c9bbff3a0"
+      }
+    },
+    {
+      "drummer": "drummer4",
+      "split": "train",
+      "style": "latin/brazilian",
+      "id": "drummer4/session1/4",
+      "audio": {
+        "member": "groove/drummer4/session1/4_latin-brazilian_92_beat_4-4.wav",
+        "local": "09.wav",
+        "sha256": "ebcde92d9c4ce76aa18d1621e70438f95a9fe637d3dbf220781031d745cbba04"
+      },
+      "midi": {
+        "member": "groove/drummer4/session1/4_latin-brazilian_92_beat_4-4.mid",
+        "local": "09.mid",
+        "sha256": "0f5aa65ef1f7c82ef25108795dc810b69acf6028823cd526dece049221e3a68e"
+      }
+    },
+    {
+      "drummer": "drummer4",
+      "split": "train",
+      "style": "blues/shuffle",
+      "id": "drummer4/session1/7",
+      "audio": {
+        "member": "groove/drummer4/session1/7_blues-shuffle_134_beat_4-4.wav",
+        "local": "10.wav",
+        "sha256": "2c7ca4b64796dac333c7a157096cb04dec8c3868b842ca025a9132303e14ba7e"
+      },
+      "midi": {
+        "member": "groove/drummer4/session1/7_blues-shuffle_134_beat_4-4.mid",
+        "local": "10.mid",
+        "sha256": "75626cf02379f4e0805771d06b8bfe0df039a92c8f83a59ab4d2d53bf0fae63b"
+      }
+    },
+    {
+      "drummer": "drummer4",
+      "split": "train",
+      "style": "blues/shuffle",
+      "id": "drummer4/session1/8",
+      "audio": {
+        "member": "groove/drummer4/session1/8_blues-shuffle_112_beat_4-4.wav",
+        "local": "11.wav",
+        "sha256": "ab08ad91759c53556dfe540ba6fcb3d8d3e0c3b74c8f6dce053568fb58bd4f21"
+      },
+      "midi": {
+        "member": "groove/drummer4/session1/8_blues-shuffle_112_beat_4-4.mid",
+        "local": "11.mid",
+        "sha256": "06e27dd6014956cb161013fa64830f9fbb3b918088e35ae8a84591e6ba54b8d5"
+      }
+    },
+    {
+      "drummer": "drummer7",
+      "split": "train",
+      "style": "rock",
+      "id": "drummer7/session2/7",
+      "audio": {
+        "member": "groove/drummer7/session2/7_rock_120_beat_4-4.wav",
+        "local": "12.wav",
+        "sha256": "d8560392598d24b9975c17a0457b399cbd5452feea2e99ed44dc9deebc7bf94c"
+      },
+      "midi": {
+        "member": "groove/drummer7/session2/7_rock_120_beat_4-4.mid",
+        "local": "12.mid",
+        "sha256": "c664e9a79d6d8c3aeb4cc90c333cb626606de7e492f321625d962a16d1e774de"
+      }
+    },
+    {
+      "drummer": "drummer7",
+      "split": "train",
+      "style": "funk",
+      "id": "drummer7/session2/78",
+      "audio": {
+        "member": "groove/drummer7/session2/78_funk_100_beat_4-4.wav",
+        "local": "13.wav",
+        "sha256": "2e8860ac61768aa974b72c6f974a6b5075e7b422fe9c5b449a3fe504426db3df"
+      },
+      "midi": {
+        "member": "groove/drummer7/session2/78_funk_100_beat_4-4.mid",
+        "local": "13.mid",
+        "sha256": "482270147f76f08d5f24bc17e2104a31b2abd2b326a974b042cebaf78eaeb631"
+      }
+    },
+    {
+      "drummer": "drummer7",
+      "split": "train",
+      "style": "rock",
+      "id": "drummer7/session2/2",
+      "audio": {
+        "member": "groove/drummer7/session2/2_rock_120_beat_4-4.wav",
+        "local": "14.wav",
+        "sha256": "fdb4fef2df5afcbb91903ea33b78f5c4b4e299e6cdbd81d4c0d081eca0619184"
+      },
+      "midi": {
+        "member": "groove/drummer7/session2/2_rock_120_beat_4-4.mid",
+        "local": "14.mid",
+        "sha256": "a1413a89d3c45434eb2d524c3220c4d4342d1dc8343318ea6c7e3378273a2483"
+      }
+    },
+    {
+      "drummer": "drummer9",
+      "split": "test",
+      "style": "rock",
+      "id": "drummer9/session1/6",
+      "audio": {
+        "member": "groove/drummer9/session1/6_rock_100_beat_4-4.wav",
+        "local": "15.wav",
+        "sha256": "3447a421ab77ee933d29609504347ef147c636fd0a9cb5f5c90c98d7cda2d98a"
+      },
+      "midi": {
+        "member": "groove/drummer9/session1/6_rock_100_beat_4-4.mid",
+        "local": "15.mid",
+        "sha256": "16e34c539cca6318bfc9b89a86d43d54a7282be1adeb266ac6018ac8f1a51c0b"
+      }
+    },
+    {
+      "drummer": "drummer9",
+      "split": "test",
+      "style": "rock",
+      "id": "drummer9/session1/21",
+      "audio": {
+        "member": "groove/drummer9/session1/21_rock_120_beat_4-4.wav",
+        "local": "16.wav",
+        "sha256": "07dbf2644e1b15571fa1f06b72a5d6b41fc6d2cd5130d92aa0be5f5eeea1c7ba"
+      },
+      "midi": {
+        "member": "groove/drummer9/session1/21_rock_120_beat_4-4.mid",
+        "local": "16.mid",
+        "sha256": "76517d38e05e0b7a693605bbadafe69e521070fe5772d9a6b33ddf4573c86aee"
+      }
+    },
+    {
+      "drummer": "drummer9",
+      "split": "test",
+      "style": "rock",
+      "id": "drummer9/session1/9",
+      "audio": {
+        "member": "groove/drummer9/session1/9_rock_100_beat_4-4.wav",
+        "local": "17.wav",
+        "sha256": "fc614f53a3923a61657207ee19faec7df9f7a78270537209929cf8184b5d4cd7"
+      },
+      "midi": {
+        "member": "groove/drummer9/session1/9_rock_100_beat_4-4.mid",
+        "local": "17.mid",
+        "sha256": "6d179249246603a989ac11c357f911509d0a1278dc5e72e941a3da38abc6bb10"
+      }
+    }
+  ]
+}
