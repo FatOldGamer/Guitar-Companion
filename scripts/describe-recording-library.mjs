@@ -1,6 +1,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import {RECORDING_BANKS,RECORDING_CATEGORIES} from '../src/recording-library.mjs';
+import {RECORDING_BANKS,RECORDING_CATEGORIES,recordingLicenseList} from '../src/recording-library.mjs';
+import {instrumentsWithoutRecording} from '../src/recording-coverage.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const sections=Map.groupBy(RECORDING_BANKS,bank=>bank.category);
@@ -16,7 +17,9 @@ const lines=[
   '',
   'Kies in de mixer achtereenvolgens een categorie, instrument en opname. De instrumenttekening toont het model en waar mogelijk de speelwijze. **Speelwijze en opname** toont hoe de klank ontstaat en welk klinkend bereik de opnamebank ondersteunt. Bij slagwerk gelden de geregistreerde MIDI-toetsen. Een partij buiten het opnamebereik krijgt een melding. Iedere bank blijft aan dezelfde fysieke bron gebonden.',
   '',
-  'De instrumentkeuze bij een nieuw blad toont welke eigen opname bij de partij hoort. Een partij zonder eigen opname kan worden geschreven en geëxporteerd. De mixer meldt welke partij geen opname heeft. De andere partijen en de metronoom blijven spelen. Via **MS Basic · algemene klanken** kun je een algemene MIDI-klank instellen.',
+  'De instrumentkeuze bij een nieuw blad toont welke eigen opname bij de partij hoort. Gebruik het filter **Geen eigen opname** om de ontbrekende instrumentkeuzes te vinden. Een partij zonder eigen opname kan worden geschreven en geëxporteerd. De mixer meldt welke partij geen opname heeft. De andere partijen en de metronoom blijven spelen. Via **MS Basic · algemene klanken** kun je een algemene MIDI-klank instellen.',
+  '',
+  'Open **Bronnen → Licenties van opnamebanken** voor de bron en licentie per bank. De installatie bevat de licentieteksten en een machineleesbare lijst in `resources/licenses/Recording-Licenses.json`.',
   '',
   'Geef een nieuw instrumenttype een eigen silhouet in `src/recording-symbols-melodic.mjs` of `src/recording-symbols-percussion.mjs`. Gebruik voor een opname het silhouet van het model en voeg zichtbare verschillen toe, bijvoorbeeld ventielen, kastvorm of strijkstok. Techniekvarianten kunnen de tekening van hun basisopname erven via `techniqueOf`. Tekeningen met dezelfde vorm en speelwijze krijgen in de opnamekolom een volgnummer.',
   '',
@@ -53,5 +56,36 @@ for(const [category,heading] of Object.entries(RECORDING_CATEGORIES)){
     lines.push(`| ${text(bank.name)} | ${range} | ${text(bank.excitation)} [${text(bank.source.name)}](${bank.source.url}) |`);
   }
   lines.push('');
+}
+lines.push(
+  '## Licenties van alle meegeleverde klankbanken', '',
+  'De voorwaarden gelden voor de meegeleverde bestanden. Iowa verleent via de eigen bronpagina onbeperkte toestemming voor projectgebruik, waaronder softwareprojecten. Die toestemming dekt de verwerking en opname in deze app. Herdistributie van de ruwe bestanden als losse download wordt in de verklaring niet apart genoemd.',
+  '',
+  '| Klankbank | Oorspronkelijke bron | Licentie | Herdistributie toegestaan | Vereiste vermelding |',
+  '| --- | --- | --- | --- | --- |',
+);
+for(const {name,source,license} of recordingLicenseList()){
+  lines.push(`| ${text(name)} | [${text(source.name)}](${source.url}) | [${text(license.label)}](${license.termsUrl}) | ${text(license.redistribution)} | ${text(license.credit)} |`);
+}
+
+const gaps=instrumentsWithoutRecording();
+lines.push('', '## Instrumentkeuzes zonder eigen opname', '',
+  `**${gaps.length} instrumentkeuzes** tonen **Geen eigen opname**. De lijst bevat ook General MIDI-effecten en synthesizerklanken die een aparte bank vereisen. Een naam kan voorkomen als General MIDI-keuze en als specifiek notatietype.`,
+  '',
+  '| Categorie | Keuzes in de instrumentzoeker |',
+  '| --- | --- |',
+);
+for(const [family,types] of Map.groupBy(gaps,row=>row.family)){
+  lines.push(`| ${text(family)} | ${types.map(({name,id})=>`${text(name)} (\`${id}\`)`).join(', ')} |`);
+}
+lines.push('', '## Voorstellen voor ontbrekende banken', '',
+  '| Instrument | Voorstel | Bron |',
+  '| --- | --- | --- |',
+);
+const proposed=new Set();
+for(const {name,proposal,source,url} of gaps){
+  if(!proposal||proposed.has(name))continue;
+  proposed.add(name);
+  lines.push(`| ${text(name)} | ${text(proposal)} | [${text(source)}](${url}) |`);
 }
 await writeFile(path.join(root,'docs/instrumentenbibliotheek.md'),lines.join('\n').trimEnd()+'\n');

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {recordingLicense} from '../src/recording-licenses.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const audio = path.join(root, 'public/soundfonts');
@@ -58,6 +59,8 @@ for (const filename of files.filter(file => file.endsWith('.sources.json'))) {
     && !source.licenseFile.split('/').some(component=>component==='..'||component==='.'), describe('Bron en gebruiksvoorwaarden'));
   const license = await readFile(path.join(audio, source.licenseFile));
   assert.ok(license.length && (!source.licenseSha256 || hash(license) === source.licenseSha256), describe('Licentietekst'));
+  const rights = recordingLicense(source);
+  assert.ok(rights.redistributionAllowed && new URL(rights.termsUrl).protocol === 'https:',describe('Toestemming voor herdistributie'));
   assert.ok(Array.isArray(item.samples) && item.samples.length && item.samples.every(take=>midi(take.root)&&
     midi(take.velocityMin)&&midi(take.velocityMax)&&take.velocityMin>0&&take.velocityMin<=take.velocityMax&&
     nonempty(take.sourcePath)&&validHash(take.sha256)), describe('Verifieerbare opnamegegevens'));

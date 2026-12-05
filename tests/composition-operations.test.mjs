@@ -139,9 +139,9 @@ test('tuplets change actual timing, retain a fixed measure, and can be removed e
   const restored=apply(result.score,'g',selection(0,1,2),{type:'remove-tuplet'});assert.deepEqual(notes(restored).map(note=>note.beat),[0,1,2]);assert.ok(notes(restored).every(note=>note.duration===1&&note.tuplet===undefined));
 });
 
-test('inserting and deleting notes creates real score data and actual rest measures in export',()=>{
+test('inserting notes creates score data and clearing a measure exports unoccupied time',()=>{
   const score=fixture(),inserted=apply(score,'g',{measureIndices:[1]},{type:'insert-note',midi:67,duration:.5});assert.equal(notes(inserted).at(-1).beat,4);assert.equal(notes(inserted).at(-1).midi,67);assert.deepEqual(inserted.noteIds,['source:4']);
-  const removed=apply(score,'g',{measureIndices:[0]},{type:'delete-notes'});assert.equal(notes(removed).length,0);const xml=new TextDecoder().decode(scoreToXml(removed.score));assert.match(xml,/<rest measure="yes"\/>/);assert.deepEqual(removed.mapping.parts.g.deletedNotes,[0,1,2,3]);assert.equal(removed.archivedNotes.length,4);
+  const removed=apply(score,'g',{measureIndices:[0]},{type:'delete-notes'});assert.equal(notes(removed).length,0);const xml=new TextDecoder().decode(scoreToXml(removed.score));assert.doesNotMatch(xml,/<rest[\s/>]/);assert.match(xml,/<forward><duration>\d+<\/duration><\/forward>/);assert.deepEqual(removed.mapping.parts.g.deletedNotes,[0,1,2,3]);assert.equal(removed.archivedNotes.length,4);
 });
 
 test('clear range trims crossing notes, leaves exact silence, preserves neighbouring music and the original',()=>{

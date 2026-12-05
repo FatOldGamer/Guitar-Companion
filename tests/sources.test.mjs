@@ -209,6 +209,7 @@ test('fresh Guitar Pro data retains track, string, fret and quarter-note beat un
   assert.deepEqual(score.measures.map(row => [row.start, row.length]), [[0, 4], [4, 4]]);
   assert.deepEqual(score.parts[0].tuning, [40, 45, 50, 55, 59, 64]);
   assert.deepEqual(score.parts[0].notes.map(row => [row.beat, row.midi, row.string, row.fret]), [[0, 40, 6, 0], [1, 42, 6, 2], [2, 43, 6, 3], [3, 45, 5, 0], [4, 47, 5, 2]]);
+  assert.deepEqual(score.measures[1].sourceRests.map(rest => [rest.offset, rest.duration, rest.partId]), [[2, 2, score.parts[0].id]]);
 });
 
 test('Guitar Pro retains successive written key changes on the original bar grid', async () => {

@@ -776,7 +776,16 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
         }
         if (!has(data, 'chord')) { onset = cursor; cursor += duration; }
         used = Math.max(used, cursor, onset + duration);
-        if (has(data, 'rest')) continue;
+        if (has(data, 'rest')) {
+          if (duration > 0) {
+            if (++noteCount > MAX_NOTES) throw Error('Gebruik een fragment met maximaal 50.000 noten, rusten en akkoorden.');
+            const ratio=child(data,'time-modification');
+            const actual=numberAt(ratio,'actual-notes'),normal=numberAt(ratio,'normal-notes');
+            (details.sourceRests??=[]).push({offset:onset,duration,partId:part.id,staff:Number(textAt(data,'staff'))||1,
+              voice:textAt(data,'voice')||'1',...(actual>0&&normal>0?{tuplet:{actual,normal}}:{})});
+          }
+          continue;
+        }
         const pitch = child(data, 'pitch'), unpitched = child(data, 'unpitched');
         const staff = textAt(data, 'staff') || '1';
         const instrumentId=attrs(data.find(row=>Object.hasOwn(row,'instrument'))).id;
@@ -877,7 +886,8 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
         if (Math.abs(previous.length - length) > 1e-7) warnings.add('Sommige stemmen vullen een maat verschillend. De langste stem bepaalt de maatgrens; aanslagen en nootduren binnen de maat zijn behouden.');
         if (String(previous.meter) !== String(barMeter)) warnings.add('Partijen gebruiken verschillende maatsoorten. Het blad gebruikt de maatsoort van de eerste partij.');
         previous.length = Math.max(previous.length, length);
-        previous.details = { ...details, ...previous.details };
+        const rests=[...(previous.details.sourceRests??[]),...(details.sourceRests??[])];
+        previous.details = { ...details, ...previous.details, ...(rests.length ? {sourceRests:rests} : {}) };
       }
       const overflow = used > meteredLength + 1e-7 && part.notes.length > notesBefore;
       if (overflow) warnings.add('Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.');
@@ -1230,6 +1240,13 @@ export async function parseGuitarPro(bytes, { name = 'Partituur.gp' } = {}) {
         const begin = barStart + beat.displayStart / ppq, duration = beat.displayDuration / ppq;
         if (!Number.isFinite(begin) || begin < 0 || !Number.isFinite(duration) || duration <= 0) continue;
         if (beat.chord?.name) part.chords.push({ beat: begin, symbol: clean(beat.chord.name, 60) });
+        if (beat.isRest && !beat.isEmpty) {
+          if (++count > MAX_NOTES) throw Error('Kies maximaal 50.000 Guitar Pro-noten en rusten.');
+          const target=score.measures[bar.masterBar.index],offset=begin-barStart;
+          const writtenDuration=beat.isFullBarRest?target.length:duration;
+          (target.sourceRests??=[]).push({offset,duration:writtenDuration,partId:part.id,voice:String(voice.index+1),
+            ...(beat.hasTuplet?{tuplet:{actual:beat.tupletNumerator,normal:beat.tupletDenominator}}:{})});
+        }
         for (const sourceNote of beat.notes) {
           if (++count > MAX_NOTES) throw new Error('Kies maximaal 50.000 Guitar Pro-noten.');
           const midi = sourceNote.realValue;
@@ -1237,7 +1254,7 @@ export async function parseGuitarPro(bytes, { name = 'Partituur.gp' } = {}) {
             if (staff.isPercussion) continue;
             throw new Error('Een Guitar Pro-noot valt buiten het MIDI-bereik.');
           }
-          const note = { beat: begin, duration, midi };
+          const note = { beat: begin, duration, midi, ...(voice.index>0?{voice:String(voice.index+1)}:{}) };
           if (sourceNote.string > 0 && sourceNote.string <= staff.tuning?.length && sourceNote.fret >= 0 && sourceNote.fret <= 36) {
             note.string = staff.tuning.length - sourceNote.string + 1; note.fret = sourceNote.fret;
           }

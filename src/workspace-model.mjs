@@ -12,13 +12,15 @@ export function normalizeSelection(selection, measureCount) {
   if (!Number.isInteger(end) || end < 0 || end >= measureCount) return null;
   const first = Math.min(selection.first,end), last = Math.max(selection.first,end);
   const anchor = selection.anchor ?? selection.first;
-  const kind = ['measure','note','chord','text','clef','line','page'].includes(selection.kind) ? selection.kind : 'measure';
+  const kind = ['measure','note','rest','chord','text','clef','line','page'].includes(selection.kind) ? selection.kind : 'measure';
   if(kind==='clef'&&(!Number.isInteger(selection.staff)||selection.staff<1||!Number.isFinite(selection.beat)||selection.beat<0))return null;
+  if(kind==='rest'&&typeof selection.restId!=='string')return null;
   return {
     kind,first,last,anchor:Number.isInteger(anchor) && anchor >= 0 && anchor < measureCount ? anchor : first,
     ...(kind === 'chord' ? {chordBeats:[...new Set((selection.chordBeats ?? []).filter(beat=>Number.isFinite(beat) && beat >= 0))].sort((a,b)=>a-b)} : {}),
     ...(kind === 'text' ? {textMeasures:[...new Set((selection.textMeasures ?? []).filter(index=>Number.isInteger(index)&&index>=first&&index<=last))]} : {}),
     ...(kind === 'clef' ? {staff:selection.staff,beat:selection.beat} : {}),
+    ...(kind === 'rest' ? {restId:selection.restId} : {}),
     ...(Number.isInteger(selection.page) && selection.page > 0 ? {page:selection.page} : {}),
   };
 }
@@ -33,7 +35,7 @@ export function getSelectionSummary({measures = [], selection, chords = []} = {}
   if (!chosen) return {kind:'none',first:null,last:null,measureCount:0,chordCount:0,chordBeats:[],label:'Geen selectie'};
   const firstBar = measures[chosen.first], lastBar = measures[chosen.last];
   const available = chords.filter(chord=>chord.beat >= firstBar.start-EPS && chord.beat < lastBar.start+lastBar.length-EPS);
-  const beats = ['note','text','clef'].includes(chosen.kind) ? [] : chosen.kind === 'chord' ? available.filter(chord=>chosen.chordBeats.includes(chord.beat)).map(chord=>chord.beat) : available.map(chord=>chord.beat);
+  const beats = ['note','rest','text','clef'].includes(chosen.kind) ? [] : chosen.kind === 'chord' ? available.filter(chord=>chosen.chordBeats.includes(chord.beat)).map(chord=>chord.beat) : available.map(chord=>chord.beat);
   const chordBeats = [...new Set(beats)].sort((a,b)=>a-b);
   const firstLabel = String(firstBar.label ?? chosen.first+1), lastLabel = String(lastBar.label ?? chosen.last+1);
   const rangeLabel = chosen.first === chosen.last ? `Maat ${firstLabel}` : `Maten ${firstLabel}–${lastLabel}`;

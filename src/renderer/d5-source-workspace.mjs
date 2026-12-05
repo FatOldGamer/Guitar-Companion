@@ -8,6 +8,7 @@ import {
 } from './d5-source-model.mjs';
 import { createOriginalPreview } from './d5-source-preview.mjs';
 import { changeSourceReview, sourceReviewStatuses } from '../source-review-marks.mjs';
+import { mountRecordingLicensePanel, recordingLicensePanel } from './recording-license-panel.mjs';
 
 const escape = (value) =>
   String(value ?? '').replace(
@@ -185,7 +186,7 @@ function rightPanel(model, context) {
   const title = model.recognized ? 'Twijfelmaten' : 'Bronnen';
   return `<section class="d5-source-panel" aria-label="${title}">
     <header class="ui-panel-head"><h2>${title}</h2>${model.recognized ? `<span>${model.openCount} open · ${model.laterCount} voor later</span>` : ''}</header>
-    ${model.library ? '<p class="d5-source-limit" data-source-library>Bekende uitgave · bibliotheektranscriptie</p>' : ''}
+    ${model.library ? `<p class="d5-source-limit" data-source-library>Bekende uitgave · bibliotheektranscriptie${model.sampled ? ' · Steekproef gecontroleerd' : ''}</p>` : ''}
     ${model.stage === 1 ? action('part-import', 'Kies een bronbestand', 'open', 'primary btn btn-primary') : ''}
     ${model.stage === 4 ? action('station:write', 'Gebruik deze partij', 'check', 'primary btn btn-primary') : ''}
     ${model.measureMismatch ? `<p class="d5-source-limit" data-d5-source-measure-count>De PDF telt ${model.measureMismatch.printed} maten. De herkenning telt ${model.measureMismatch.recognized} maten.</p>` : ''}
@@ -195,6 +196,7 @@ function rightPanel(model, context) {
     ${reviewActions(model)}${reviewDetails(model, source)}
     ${compare ? `<div class="d5-source-actions">${compare}</div>` : ''}
     ${model.filename ? `<details class="d5-source-details"><summary>Andere bron openen</summary>${sourceActions()}</details>` : sourceActions()}
+    ${recordingLicensePanel}
   </section>`;
 }
 
@@ -299,6 +301,7 @@ export function createSourceWorkspace() {
         target.dataset.d5SourceSelected = '';
     },
     paintReview,
+    mountLicenses: mountRecordingLicensePanel,
     changeReview(index, status) {
       if (!active?.model.recognized || !Number.isInteger(index)) return undefined;
       return changeSourceReview(active.model.grid, active.review, active.model.reviewKey, index, status);

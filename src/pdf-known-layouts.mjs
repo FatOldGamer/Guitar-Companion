@@ -101,6 +101,12 @@ export function usesLibraryTranscription(score) {
   return [...identities.values()].some(([sha, layout]) => sha === hash && layout !== carnival);
 }
 
+export function usesSampledLibraryReview(score) {
+  if (!usesLibraryTranscription(score) || score.recognition?.noteByNoteVerified === true) return false;
+  return [score.recognition?.sourceSha256, score.recognition?.referenceSourceSha256, score.origin?.sourceSha256]
+    .some(hash => layoutForPdfSha(hash) === carnival);
+}
+
 /** Match only an explicitly selected range wholly contained in one printed part. */
 export function pdfLayoutPart(layout, sourcePages) {
   if (!layout || !Array.isArray(sourcePages) || !sourcePages.length) return undefined;

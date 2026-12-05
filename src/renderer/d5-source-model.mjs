@@ -1,7 +1,7 @@
 import { sourcePageForMeasure, sourceReviewIssues } from '../source-review.mjs';
 import { sourceReviewMeasureKey, sourceReviewStatuses } from '../source-review-marks.mjs';
 import { MAX_PDF_PAGES } from '../pdf-limits.mjs';
-import { usesLibraryTranscription } from '../pdf-known-layouts.mjs';
+import { usesLibraryTranscription, usesSampledLibraryReview } from '../pdf-known-layouts.mjs';
 import { partDisplayNames } from '../workspace-shell.mjs';
 
 function documentKind(filename, mime) {
@@ -49,7 +49,8 @@ export function sourceWorkspaceSnapshot(context) {
   const flagged = recognition ? sourceReviewIssues(score, partId) : [];
   const issues = groupIssues(flagged, statuses, grid.length);
   const confirmed = [...statuses].flatMap(([index, status]) => (status === 'confirmed' ? [index] : []));
-  const verified = recognition?.sourceVerified === true;
+  const sampled = usesSampledLibraryReview(source);
+  const verified = recognition?.sourceVerified === true && !sampled;
   const library = usesLibraryTranscription(source);
   const printedCount = recognition?.printedMeasureCount;
   const measureMismatch =
@@ -65,6 +66,7 @@ export function sourceWorkspaceSnapshot(context) {
     recognized: Boolean(recognition),
     verified,
     library,
+    sampled,
     stage,
     selected,
     grid,

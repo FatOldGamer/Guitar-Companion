@@ -7,6 +7,7 @@ const { controls } = require('./audit-d9.cjs');
 
 const title = 'Proef · Een vijfde kwartnoot';
 const control = 2;
+const shiftKey = 8;
 const menu = '#note-insert-menu';
 const pivot = 2;
 const bar = (index) => `#sheet .music-bar[data-measure-index="${index}"]`;
@@ -14,14 +15,14 @@ const head = (index) => `${bar(index)} svg[data-entry-surface="staff"] [data-ent
 const gap = `${bar(0)} [data-note-insert-before="${pivot}"][data-note-insert-kind="staff"]`;
 
 function fixture() {
-  const measures = Array.from({ length: 3 }, (_, index) => ({
+  const measures = Array.from({ length: 7 }, (_, index) => ({
     start: 4 * index,
     length: 4,
     numerator: 4,
     denominator: 4,
     label: String(index + 1),
   }));
-  const notes = (groups) => groups.flat().map((midi, beat) => ({ beat, duration: 1, midi }));
+  const notes = (groups) => groups.flatMap((pitches,index)=>pitches.map((midi,i)=>({beat:index*4+i,duration:1,midi})));
   return {
     kind: 'guitarist-companion',
     version: 1,
@@ -44,6 +45,7 @@ function fixture() {
             [60, 62, 64, 65],
             [67, 69, 71, 72],
             [74, 76, 77, 79],
+            [], [], [], [79, 77, 76, 74],
           ]),
           chords: [
             { beat: 0, symbol: 'C' },
@@ -60,6 +62,7 @@ function fixture() {
             [48, 50, 52, 53],
             [55, 57, 59, 60],
             [62, 64, 65, 67],
+            [], [], [], [60, 59, 57, 55],
           ]),
           chords: [],
         },
@@ -207,7 +210,7 @@ async function checkCancelAndPlace(c, file, baseline) {
   return { escapeUnchanged: true, inserted, sameBeat: true, undo: true };
 }
 
-async function rhythmMarker(c, index, mode) {
+async function rhythmMarker(c, index, mode, amount=1) {
   const target = `${bar(index)}[data-measure-rhythm="${mode}"]`;
   await c.until(`Boolean(${c.get(target)}?.checkVisibility())`, `Zichtbare ritmemarkering in maat ${index + 1}`);
   const marker = await c.read(`(() => {
@@ -215,9 +218,12 @@ async function rhythmMarker(c, index, mode) {
     const positive=color=>{const [r,g,b,a=1]=color.match(/[\\d.]+/g)?.map(Number)??[];return r>g+18&&r>b+18&&a>0.05;};
     const style=getComputedStyle(node,'::before');
     const outline=style.content!=='none'&&style.visibility==='visible'&&parseFloat(style.borderTopWidth)>=1&&positive(style.borderTopColor);
-    return {amount:Number(node.dataset.measureRhythmAmount),outline,color:style.borderTopColor};
+    const badge=node.querySelector('[data-measure-rhythm-delta]');
+    return {amount:Number(node.dataset.measureRhythmAmount),outline,color:style.borderTopColor,badge:badge?.textContent.trim(),displayed:badge?.checkVisibility()};
   })()`);
-  assert.equal(marker.amount, 1, 'De visuele waarschuwing geeft één kwart tel aan.');
+  assert.equal(marker.amount, amount);
+  assert.equal(marker.badge, `${mode==='over'?'+':'−'}${String(amount).replace('.',',')}`);
+  assert.equal(marker.displayed,true,'De hoeveelheid staat zonder aanwijzen in de maatkop.');
   assert.ok(marker.outline, `De maat heeft een zichtbare rode rand. Aangetroffen kleur: ${marker.color}`);
   return marker;
 }
@@ -229,8 +235,8 @@ async function previewTime(c) {
   const preview = c.get('[data-note-insert-preview]');
   await c.until(`Boolean(${preview}?.checkVisibility())`, 'Het ritmevoorbeeld is zichtbaar');
   const text = await c.read(`${preview}.textContent`);
-  assert.match(text, /Latere maten schuiven 1 kwarttel/u);
-  assert.match(text, /Deze maat krijgt 1 kwarttel te veel/u);
+  assert.match(text, /Latere maten beginnen 1 kwartnoot later\. Hun noten blijven op dezelfde tel in hun eigen maat/u);
+  assert.match(text, /Deze maat krijgt 1 kwartnoot te veel/u);
   await c.until(`Boolean(${c.get(confirm)}?.checkVisibility())`, 'Tijd invoegen vraagt een aparte bevestiging');
   const moving = await c.read(`[...document.querySelectorAll(${JSON.stringify(head(0) + '[data-note-insert-moving]')})]
     .map(node=>Number(node.dataset.entryBeat)).sort((a,b)=>a-b)`);
@@ -255,12 +261,16 @@ async function checkInsertTime(c, file, baseline, placed) {
     [0, 5, 4, 4],
     [5, 4, 4, 4],
     [9, 4, 4, 4],
+    [13,4,4,4],[17,4,4,4],[21,4,4,4],[25,4,4,4],
   ]);
   const inserted = oneAddedNote(actual.parts.guitar.notes, baseline.parts.guitar.notes.map(shift(pivot)));
   assert.deepEqual(inserted, placed, 'De twee opties gebruiken dezelfde gekozen toonhoogte.');
   assert.deepEqual(actual.parts.guitar.chords, baseline.parts.guitar.chords.map(shift(pivot)));
   assert.deepEqual(actual.parts.piano.notes, baseline.parts.piano.notes.map(shift(4)));
   assert.equal(await c.read(projectedNotes(0)), 5, 'Alle vijf kwartnoten zijn in de oorspronkelijke maat te zien.');
+  const inSeventhBar=(record)=>record.parts.guitar.notes.filter(([beat])=>beat>=record.measures[6][0]).map(([beat,...note])=>[beat-record.measures[6][0],...note]);
+  assert.deepEqual(inSeventhBar(actual),inSeventhBar(baseline));
+  assert.equal(await c.read(`Boolean(${c.get(`${bar(6)}[data-measure-rhythm]`)})`),false);
   const marker = await rhythmMarker(c, 0, 'over');
   await c.key('Escape');
   await c.screenshot('vijf-kwartnoten-in-een-maat');
@@ -275,35 +285,86 @@ async function checkInsertTime(c, file, baseline, placed) {
 }
 
 async function checkUnderfill(c, file, baseline) {
-  await clickAt(c, `${head(1)}[data-entry-beat="7"]`);
+  const rest=`${bar(1)} [data-rest-id]`, tag=`${bar(1)}[data-measure-rhythm]`;
+  await clickAt(c, `${head(1)}[data-entry-beat="5"]`);
   await c.key('Delete');
   const actual = await saveSnapshot(c, file);
   assert.deepEqual(actual.measures, baseline.measures);
   assert.deepEqual(actual.parts.piano, baseline.parts.piano);
   assert.deepEqual(
     actual.parts.guitar.notes,
-    baseline.parts.guitar.notes.filter(([beat]) => beat !== 7),
+    baseline.parts.guitar.notes.filter(([beat]) => beat !== 5),
   );
   assert.equal(await c.read(projectedNotes(1)), 3);
-  const marker = await rhythmMarker(c, 1, 'under');
-  await c.screenshot('drie-kwartnoten-in-een-maat');
-  await clickAt(c, `${bar(1)} [data-entry-kind="staff"][data-entry-beat="7"]:not([data-entry-note-id])`);
-  await c.key('r', 'KeyR');
-  assert.deepEqual(
-    await saveSnapshot(c, file),
-    actual,
-    'Een rust vult het ritme zonder de gewiste noot terug te zetten.',
-  );
   const project = JSON.parse(await fs.readFile(file, 'utf8'));
   const rests = (project.score.parts[0].measures ?? project.score.measures)[1].rhythmRests;
-  assert.ok(rests?.some((rest) => rest.offset === 3 && rest.duration === 1 && rest.partId === 'guitar'));
-  assert.equal(await c.read(`Boolean(${c.get(`${bar(1)}[data-measure-rhythm]`)})`), false);
+  assert.ok(rests?.some((entry) => entry.offset === 1 && entry.duration === 1 && entry.partId === 'guitar'));
+  assert.equal(await c.read(`Boolean(${c.get(tag)})`), false);
   await c.screenshot('kwartnoot-vervangen-door-rust');
+  await clickAt(c,rest);
+  await c.until(`${c.get(rest)}?.getAttribute('aria-pressed')==='true'`,'Rust is zelfstandig geselecteerd');
+  await clickAt(c,c.actions('d5-rest-duration:0.5'));
+  const half=await rhythmMarker(c,1,'under',.5);
+  assert.equal(await c.read(`${c.get(rest)}?.dataset.restDuration`),'0.5');
   await c.key('z', 'KeyZ', control);
-  await rhythmMarker(c, 1, 'under');
+  await clickAt(c,rest);
+  await c.key('Delete');
+  const marker=await rhythmMarker(c,1,'under');
+  assert.equal(await c.read(`Boolean(${c.get(rest)})`),false);
+  await c.screenshot('drie-kwartnoten-in-een-maat');
+  await c.key('z', 'KeyZ', control);
+  assert.equal(await c.read(`Boolean(${c.get(tag)})`),false);
   await undo(c, file, baseline);
-  assert.equal(await c.read(`Boolean(${c.get(`${bar(1)}[data-measure-rhythm]`)})`), false);
-  return { deletedOneQuarter: true, restoredWidthWithRest: true, marker, undo: true };
+  return { deletedOneQuarter: true, fullWithRest: true, restSelectedAndShortened:half, removedRest:marker, undo: true };
+}
+
+const measureButton=(index)=>`${bar(index)} [data-select-measure="${index}"]`;
+const emptySpot=(index,beat)=>`${bar(index)} [data-entry-kind="staff"][data-entry-beat="${beat}"]:not([data-entry-note-id])`;
+const measureFace=(c,index)=>c.read(`(() => {
+  const bar=${c.get(bar(index))};return {mark:bar.getAttribute('data-measure-rhythm'),rests:bar.querySelectorAll('[data-rest-id], .vf-rest').length,notes:${projectedNotes(index)}};
+})()`);
+
+async function checkEmptyMeasures(c,file,baseline){
+  await clickAt(c,measureButton(1));
+  await c.key('Delete','Delete',shiftKey);
+  const cleared=await measureFace(c,1);
+  assert.deepEqual(cleared,{mark:null,rests:0,notes:0});
+  await c.key('b','KeyB',control);
+  assert.deepEqual(await measureFace(c,2),cleared,'Nieuw ingevoegd en gewist geven dezelfde lege weergave.');
+  await c.screenshot('gewiste-en-nieuwe-lege-maat');
+  await c.key('z','KeyZ',control);
+  await clickAt(c,emptySpot(1,6));
+  await c.key('c','KeyC',control);
+  await c.until(`${c.get('#notice')}?.textContent.includes('Maat gekopieerd')`,'Ctrl+C op een lege cursorpositie kopieert de maat');
+  await c.key('1','Digit1');
+  const separate=await rhythmMarker(c,1,'under',3);
+  assert.equal(await c.read(`Boolean(${c.get(`${bar(1)} [data-rest-id]`)})`),false);
+  await c.screenshot('een-kwartnoot-drie-te-weinig');
+  await clickAt(c,emptySpot(1,4));
+  await c.key('r','KeyR');
+  const placed=await rhythmMarker(c,1,'under',2);
+  assert.equal(await c.read(`${c.get(`${bar(1)} [data-rest-id]`)}?.dataset.restDuration`),'1');
+  await c.key('z','KeyZ',control);
+  await c.key('z','KeyZ',control);
+  await undo(c,file,baseline);
+  return {cleared,newBarMatches:true,noteOnThirdBeat:separate,realRestFromR:placed,copyWithCursor:true};
+}
+
+async function checkInsertionWithRest(c,file,baseline){
+  await clickAt(c,`${head(0)}[data-entry-beat="1"]`);
+  await c.key('Delete');
+  assert.equal((await measureFace(c,0)).mark,null);
+  await clickAt(c,`${bar(0)} [data-note-insert-before="3"][data-note-insert-kind="staff"]`);
+  await clickAt(c,`${menu} ${c.actions('note-insert-time')}`);
+  await clickAt(c,`${menu} ${c.actions('note-insert-confirm')}`);
+  const overflow=await rhythmMarker(c,0,'over');
+  const content=await measureFace(c,0);
+  assert.equal(content.notes,4);
+  assert.ok(content.rests>=1);
+  await c.screenshot('vier-kwartnoten-en-rust-in-een-maat');
+  await c.key('z','KeyZ',control);
+  await undo(c,file,baseline);
+  return {overflow,content};
 }
 
 async function runAuditNoteInsertion({ app, win, dialog, output }) {
@@ -331,6 +392,8 @@ async function runAuditNoteInsertion({ app, win, dialog, output }) {
     report.place = await checkCancelAndPlace(c, file, baseline);
     report.insert = await checkInsertTime(c, file, baseline, report.place.inserted);
     report.underfill = await checkUnderfill(c, file, baseline);
+    report.empty=await checkEmptyMeasures(c,file,baseline);
+    report.restOverflow=await checkInsertionWithRest(c,file,baseline);
     report.status = 'passed';
   } catch (error) {
     report.status = 'failed';

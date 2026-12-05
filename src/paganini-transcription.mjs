@@ -81,6 +81,6 @@ export async function reviewedPaganiniScore(name, sha256, pages) {
     parts:[{id:'paganini-violin',name:'Viool',instrument:'other',clef:'G',clefLine:2,program:printed.program,key,mode:'major',notes,chords:[]}],
     origin:{filename:name,format:'PDF',sourceSha256:sha256},
     recognition:{engine:'transcriptie van de druk',sourceSha256:sha256,pages,sourcePages:pages,reviewRequired:Boolean(marked),
-      ...(marked?{partial:true}:{sourceVerified:true})},
+      partial:true,reviewScope:'Steekproef gecontroleerd. De volledige vioolpartij wacht op een noot-voor-nootcontrole.'},
   };
 }

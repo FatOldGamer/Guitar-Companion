@@ -11,6 +11,7 @@ import {keySignatureFifths,rockExplicitKey} from './score-tonality.mjs';
 import {stepNoteEntryPitch} from './note-entry.mjs';
 import {writtenKeyName} from './written-part.mjs';
 import {clearSpans,clearMeasureEvents} from './composition-clear.mjs';
+import { editCompositionRests, restOperationTypes } from './composition-rests.mjs';
 
 const EPS=1e-7,clone=value=>structuredClone(value);
 const natural={C:0,D:2,E:4,F:5,G:7,A:9,B:11},letters=Object.keys(natural);
@@ -300,11 +301,10 @@ function tupletCandidates(rows,grid,operation,remove=false){
   return {groups,notes,first,actual,normal};
 }
 
-/** Pure, atomic edits of the authored timeline. Silence is represented by a
- * real gap in a voice, which the renderer/exporter writes as rests. Nothing is
- * shifted or discarded unless the selected operation explicitly requests it. */
+/** Pure, atomic edits of the authored timeline. */
 export function applyCompositionOperation(score,partId,selection={},operation={}){
   if(operation.type==='set-staff-clef')return editStaffClef(score,partId,operation);
+  if(restOperationTypes.has(operation.type))return editCompositionRests(score,partId,operation);
   const check=compositionOperationAvailability(score,partId,selection,operation);if(!check.enabled)throw Error(check.reason);
   const ctx=context(score,partId,selection),next=clone(score),target=next.parts.find(row=>row.id===partId);
   const originalRows=ctx.part.notes.map((note,index)=>({note,order:index,origins:[index]}));
@@ -376,7 +376,7 @@ export function applyCompositionOperation(score,partId,selection={},operation={}
     const spans=ctx.measureIndices.map(index=>({start:ctx.grid[index].start,end:ctx.grid[index].start+ctx.grid[index].length}));
     rows=clearSpans(rows,spans,{},{create,sanitizeRhythm,retainAttackExpression});
     for(const row of rows)row.selected=false;
-    sourceChordToEdited=clearMeasureEvents(target,spans);
+    sourceChordToEdited=clearMeasureEvents(target,spans,target.measures??next.measures,ctx.measureIndices);
   }else if(type==='insert-note'){
     const beat=operation.beat??(ctx.measureIndices.length?ctx.grid[ctx.measureIndices[0]].start:last),note={beat,duration:operation.duration??1,midi:operation.midi??64,voice:String(operation.voice??'1'),staff:operation.staff??1};
     if(!Number.isInteger(note.midi)||!finite(note.midi,0,127)||!finite(note.duration,1/1024,5000)||!['1','2','3','4'].includes(note.voice)||!Number.isInteger(note.staff)||!finite(note.staff,1,8))throw Error('Kies een geldige toonhoogte, nootwaarde, stem en notenbalk.');

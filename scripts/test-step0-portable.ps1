@@ -5,13 +5,16 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion', 'pdf-nieuwe-proef')]
     [string[]] $Case,
     [string] $ColourPlan,
+    [string] $RecognitionPlan,
     [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9-]*\.json$')]
     [string] $ToolsReport = 'd29-gereedschappen.json',
     [ValidateRange(10, 1800)] [int] $TimeoutSeconds = 240,
-    [switch] $Batch
+    [switch] $Batch,
+    [ValidateRange(1,12)] [int] $MaxConcurrent = 3,
+    [switch] $MeasureStartup
 )
 
 $ErrorActionPreference = 'Stop'
@@ -159,6 +162,7 @@ $routes = @{
     'invoegritme' = @{ arguments = @('--accept-audit-note-insertion'); reports = @('audit-note-insertion.json') }
     'music-clipboard' = @{ arguments = @('--accept-audit-music-clipboard'); reports = @('audit-music-clipboard.json') }
     'recording-expansion' = @{ arguments = @('--accept-audit-recording-expansion'); reports = @('audit-recording-expansion.json') }
+    'pdf-nieuwe-proef' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('herkenning.json') }
 }
 
 if ($ColourPlan) {
@@ -188,6 +192,7 @@ $versions = @{
     'Guitarist-Companion-0.6d.21-Portable.exe' = @('0.6d.21','0.6.0-d.21')
     'Guitarist-Companion-0.6d.22-Portable.exe' = @('0.6d.22','0.6.0-d.22')
     'Guitarist-Companion-0.6d.23-Portable.exe' = @('0.6d.23','0.6.0-d.23')
+    'Guitarist-Companion-0.6d.24-Portable.exe' = @('0.6d.24','0.6.0-d.24')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
@@ -200,7 +205,7 @@ if (!$Case) {
 }
 if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.style.arguments += '--d31-fixed-viewport' }
 if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.'d32-chords'.arguments += '--d36-locks' }
-if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
+if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23','0.6d.24') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'
@@ -227,6 +232,10 @@ if ($Case -contains 'paganini') {
     if (!$env:GC_PAGANINI_PDF -or !(Test-Path -LiteralPath $env:GC_PAGANINI_PDF -PathType Leaf)) { throw 'De Paganini-proef vereist de originele PDF.' }
     $routes.paganini.arguments += "--paganini-pdf=$((Resolve-Path -LiteralPath $env:GC_PAGANINI_PDF).ProviderPath)"
 }
+if ($Case -contains 'pdf-nieuwe-proef') {
+    if (!$RecognitionPlan -or !(Test-Path -LiteralPath $RecognitionPlan -PathType Leaf)) { throw 'De herkenningsproef vereist een vooraf geregistreerde PDF-selectie.' }
+    $routes.'pdf-nieuwe-proef'.arguments += "--d35-pdf-cases=$((Resolve-Path -LiteralPath $RecognitionPlan).ProviderPath)"
+}
 if (!$Checksums) { $Checksums = Join-Path $portableDirectory 'SHA256SUMS.txt' }
 $checksumsPath = (Resolve-Path -LiteralPath $Checksums).ProviderPath
 $expected = Get-ExpectedHash $checksumsPath $portableName
@@ -246,17 +255,32 @@ try {
         checksums = $checksumsPath; sha256Before = $sha256; expectedSha256 = $expected; cases = @()
     }
     Save-Evidence
+    if ($MeasureStartup) {
+        try {
+            & (Join-Path $PSScriptRoot 'measure-portable-startup.ps1') -Executable $portablePath -Version $versions[0] -Output (Join-Path $runDirectory 'opstart') -Runs 3
+            $evidence.startup = Get-Content -LiteralPath (Join-Path $runDirectory 'opstart/startup.json') -Raw | ConvertFrom-Json -AsHashtable
+        } catch { $evidence.startup = @{ status = 'failed'; error = $_.Exception.Message } }
+        Save-Evidence
+    }
     $runningCases = @()
     foreach ($id in ($Case.ToLowerInvariant() | Select-Object -Unique)) {
         $running = Start-PortableCase $id $routes[$id]
         if (!$running) { continue }
-        if ($Batch) { $runningCases += $running; Start-Sleep -Seconds 1 }
+        if ($Batch) {
+            $runningCases += $running
+            if ($runningCases.Count -ge $MaxConcurrent) {
+                Complete-PortableCase $runningCases[0]
+                $runningCases = @($runningCases | Select-Object -Skip 1)
+            }
+            Start-Sleep -Seconds 1
+        }
         else { Complete-PortableCase $running }
     }
     foreach ($running in $runningCases) { Complete-PortableCase $running }
     $binary.Position = 0
     $evidence.sha256After = (Get-FileHash -InputStream $binary -Algorithm SHA256).Hash.ToLowerInvariant()
-    $valid = $evidence.sha256After -eq $expected -and (Get-ExpectedHash $checksumsPath $portableName) -eq $expected
+    $valid = $evidence.sha256After -eq $expected -and (Get-ExpectedHash $checksumsPath $portableName) -eq $expected -and
+        (!$MeasureStartup -or $evidence.startup.status -eq 'passed' -and $evidence.startup.sha256 -eq $sha256)
     $evidence.status = if ($valid -and !($evidence.cases | Where-Object status -ne 'passed')) { 'passed' } else { 'failed' }
 } catch {
     if ($evidencePath) { $evidence.status = 'failed'; $evidence.error = $_.Exception.Message }

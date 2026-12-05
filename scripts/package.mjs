@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { access, copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import {RECORDING_BANKS} from '../src/recording-library.mjs';
+import {RECORDING_BANKS,recordingLicenseList} from '../src/recording-library.mjs';
+import {MS_BASIC_LICENSE_SOURCE} from '../src/recording-licenses.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const output = path.resolve(root, process.argv[2] || 'release');
@@ -53,6 +54,8 @@ for (const [label, name] of [
 const audioRoot=path.join(root,'public/soundfonts');
 const recordingNotices=path.join(notices,'recordings');
 await mkdir(recordingNotices,{recursive:true});
+await copyFile(path.join(audioRoot,MS_BASIC_LICENSE_SOURCE.licenseFile),path.join(notices,MS_BASIC_LICENSE_SOURCE.licenseFile));
+await writeFile(path.join(notices,'Recording-Licenses.json'),JSON.stringify(recordingLicenseList(),null,2)+'\n');
 for(const bank of RECORDING_BANKS){
   await copyFile(path.join(audioRoot,bank.file.replace(/\.sf3$/,'.sources.json')),path.join(recordingNotices,`${bank.id}.sources.json`));
   await copyFile(path.join(audioRoot,bank.source.licenseFile),path.join(recordingNotices,path.basename(bank.source.licenseFile)));

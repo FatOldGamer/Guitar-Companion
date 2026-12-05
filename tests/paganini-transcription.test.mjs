@@ -7,7 +7,8 @@ import { arrangeScore } from '../src/arrangement.mjs';
 import { sourceReviewIssues } from '../src/source-review.mjs';
 import { measureSegments } from '../src/notation.mjs';
 import { getSourceDocument, importMusic } from '../src/sources.mjs';
-import { identityForPdfBytes } from '../src/pdf-known-layouts.mjs';
+import { identityForPdfBytes, usesSampledLibraryReview } from '../src/pdf-known-layouts.mjs';
+import { sourceWorkspaceSnapshot } from '../src/renderer/d5-source-model.mjs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -71,9 +72,35 @@ test('a different edition or a piano selection continues through the normal reco
 
 test('review text is in Dutch and describes the uncertain rest rather than establishing a source duration',()=>{
   const alerts=edition.measures.filter(bar=>bar.reviewReason);
-  assert.equal(alerts.length,40);
+  assert.equal(alerts.length,38);
   for(const {reviewReason} of alerts)assert.doesNotMatch(reviewReason,/\b(?:the|keeps|printed|uncertain|verify|source|measure|pitch|rest|triplet|spacing|staff|check)\b/i);
   for(const number of [207,211])assert.match(edition.measures[number-1].reviewReason,/lijkt.*Breitkopf/i);
+});
+
+test('Ricordi p.16 confirms every double stop in 347 and keeps the last double stop in 357 under 8va', async ()=>{
+  const score=await reviewedPaganiniScore(name,edition.sha256,pages);
+  const read=number=>{
+    const bar=score.measures[number-1];
+    return [...Map.groupBy(score.parts[0].notes.filter(note=>note.beat>=bar.start&&note.beat<bar.start+bar.length),note=>note.beat)]
+      .map(([beat,notes])=>[beat-bar.start,notes[0].duration,notes.map(note=>note.midi),notes.some(note=>note.sourceOctaveUp)]);
+  };
+  assert.deepEqual(read(347),[[0,.5,[82,85],false],[.5,.25,[83,86],false],[1,.5,[93,97],true],
+    [1.5,.5,[97,100],true],[2,.25,[95,98],true],[2.5,.25,[83,86],false],[2.75,.25,[81,85],false]]);
+  assert.deepEqual(read(357).at(-1),[1.5,.25,[93,97],true]);
+  for(const number of [347,357]) assert.equal(score.measures[number-1].reviewRequired,undefined);
+  const lastA=edition.measures[346].notes.find(note=>note.offset===2.75&&note.spelling.step==='A');
+  assert.equal(lastA.accidental,'natural');
+});
+
+test('even a clean one-page Paganini excerpt and older projects remain sampled reviews', async ()=>{
+  const score=await reviewedPaganiniScore(name,edition.sha256,[5]);
+  assert.equal(score.recognition.sourceVerified,undefined);
+  assert.equal(usesSampledLibraryReview(score),true);
+  const old={...score,recognition:{...score.recognition,sourceVerified:true}};
+  const model=sourceWorkspaceSnapshot({source:old,score:old,partId:'paganini-violin'});
+  assert.equal(model.sampled,true);
+  assert.equal(model.verified,false);
+  assert.equal(usesSampledLibraryReview({...score,recognition:{...score.recognition,engine:'lokale notenherkenning'}}),false);
 });
 
 test('a trailing comment keeps the same edition while preserving the attached input bytes',async t=>{

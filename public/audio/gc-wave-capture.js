@@ -4,14 +4,18 @@
 class GuitaristWaveCapture extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.start = Infinity;
+    this.nextFrame = Infinity;
     this.end = Infinity;
+    this.finished = false;
     this.chunk = new Int16Array(8192);
     this.used = 0;
     this.port.onmessage = ({ data: { start, end } }) => {
-      this.start = start;
+      this.nextFrame = start;
       this.end = end;
-      if (currentFrame > start) this.port.postMessage({ late: true });
+      if (currentFrame > start) {
+        this.finished = true;
+        this.port.postMessage({ late: true });
+      }
     };
   }
 
@@ -23,17 +27,26 @@ class GuitaristWaveCapture extends AudioWorkletProcessor {
   }
 
   process(inputs, outputs) {
+    if (this.finished) return false;
     const blockSize = outputs[0][0].length;
-    if (currentFrame + blockSize <= this.start) return true;
+    if (currentFrame + blockSize <= this.nextFrame) return true;
+    if (currentFrame > this.nextFrame) {
+      this.finished = true;
+      this.port.postMessage({ incomplete: true });
+      return false;
+    }
     const [left, right = left] = inputs[0] ?? [];
-    const begin = Math.max(0, this.start - currentFrame);
-    const end = Math.min(blockSize, this.end - currentFrame);
+    const begin = this.nextFrame - currentFrame;
+    const stop = Math.min(currentFrame + blockSize, this.end);
+    const end = stop - currentFrame;
     for (let frame = begin; frame < end; frame++) {
       this.chunk[this.used++] = toInt16(left?.[frame]);
       this.chunk[this.used++] = toInt16(right?.[frame]);
       if (this.used === this.chunk.length) this.flush(false);
     }
-    if (currentFrame + blockSize < this.end) return true;
+    this.nextFrame = stop;
+    if (this.nextFrame < this.end) return true;
+    this.finished = true;
     this.flush(true);
     return false;
   }

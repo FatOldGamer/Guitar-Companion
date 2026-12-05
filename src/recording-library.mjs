@@ -1,4 +1,5 @@
 import catalog from './recording-catalog.json' with {type:'json'};
+import {MS_BASIC_LICENSE_SOURCE,recordingLicense} from './recording-licenses.mjs';
 
 export const RECORDING_CATEGORIES = Object.freeze({
   aerophone:'Aerofonen', chordophone:'Chordofonen', idiophone:'Idiofonen',
@@ -11,6 +12,12 @@ export const RECORDING_BANKS = Object.freeze(catalog.map(entry => Object.freeze(
   range:Object.freeze(entry.range), aliases:Object.freeze(entry.aliases ?? []),
   techniques:Object.freeze(entry.techniques ?? []), source:Object.freeze(entry.source),
 })));
+
+export function recordingLicenseList() {
+  return [...RECORDING_BANKS, {id:'ms-basic', name:'MS Basic · algemene klanken', source:MS_BASIC_LICENSE_SOURCE}]
+    .map(({id,name,source,aliases})=>({id,name,source,aliases,license:recordingLicense(source)}))
+    .sort((a,b)=>a.name.localeCompare(b.name,'nl'));
+}
 
 const byId = new Map(RECORDING_BANKS.map(bank => [`gc:${bank.id}`, bank]));
 const parents = new Map(RECORDING_BANKS.map(bank => [bank.id,bank]));

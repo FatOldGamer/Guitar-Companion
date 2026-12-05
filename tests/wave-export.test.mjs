@@ -1,7 +1,42 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { createWaveFile, renderPracticeWave } from '../src/wave-export.mjs';
 import contracts from '../desktop/ipc-contracts.cjs';
+
+function captureAtFrames(start, end, frameStarts) {
+  const messages = [];
+  let processor;
+  const scope = {
+    currentFrame: 0,
+    AudioWorkletProcessor: class {
+      port = { postMessage: (data) => messages.push(data) };
+    },
+    registerProcessor: (_, Capture) => (processor = new Capture()),
+  };
+  runInNewContext(readFileSync(new URL('../public/audio/gc-wave-capture.js', import.meta.url), 'utf8'), scope);
+  processor.port.onmessage({ data: { start, end } });
+  for (const frame of frameStarts) {
+    scope.currentFrame = frame;
+    const channel = Float32Array.from({ length: 4 }, (_, i) => (frame + i) / 16);
+    processor.process([[channel]], [[new Float32Array(4)]]);
+  }
+  return messages;
+}
+
+test('records each absolute frame once even when render blocks overlap', () => {
+  const messages = captureAtFrames(2, 10, [0, 4, 4, 7, 11]);
+  assert.equal(messages.length, 1);
+  assert.equal(messages[0].done, true);
+  const values = Array.from({ length: 8 }, (_, i) => Math.round(((i + 2) / 16) * 32767));
+  assert.deepEqual(Array.from(messages[0].pcm), values.flatMap((value) => [value, value]));
+});
+
+test('reports a missing frame instead of returning a shorter recording', () => {
+  const [message] = captureAtFrames(2, 10, [0, 5, 9]);
+  assert.equal(message.incomplete, true);
+});
 
 test('writes a valid stereo PCM WAV with the sample clock and interleaving intact', () => {
   const wave = createWaveFile(48000, 3);

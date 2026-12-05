@@ -6178,7 +6178,7 @@ function validAuthoredRhythm(bar) {
   if (bar.rhythmDraftParts !== void 0 && !arrayOf(bar.rhythmDraftParts, text)) return false;
   if (bar.rhythmRests === void 0) return true;
   return Array.isArray(bar.rhythmRests) && bar.rhythmRests.every(
-    (rest) => isDataRecord(rest) && finite(rest.offset, 0, 256) && finite(rest.duration, 1e-7, 256) && (rest.partId === void 0 || text(rest.partId))
+    (rest) => isDataRecord(rest) && finite(rest.offset, 0, 256) && finite(rest.duration, 1e-7, 256) && (rest.partId === void 0 || text(rest.partId)) && (rest.staff === void 0 || integer(rest.staff, 1, 8)) && (rest.voice === void 0 || text(rest.voice) && rest.voice.length <= 32)
   );
 }
 function validNote(value2) {
@@ -6392,7 +6392,7 @@ function validateFineOffset(bar) {
   }
 }
 function validatePerformanceOrder(order, measureCount) {
-  if (!Array.isArray(order) || !order.length || order.length > MAX_PERFORMANCE_MEASURES || !Number.isInteger(measureCount) || measureCount < 1 || order.some((number) => !Number.isInteger(number) || number < 1 || number > measureCount)) {
+  if (!Array.isArray(order) || !order.length || order.length > MAX_PERFORMANCE_MEASURES || !Number.isInteger(measureCount) || measureCount < 1 || order.some((number2) => !Number.isInteger(number2) || number2 < 1 || number2 > measureCount)) {
     throw new Error("De expliciete uitvoeringsroute moet 1\u201310.000 bezoeken aan bestaande bronmaten bevatten.");
   }
   return order;
@@ -6439,7 +6439,7 @@ function validateEndingText(measure2) {
     throw new Error("De tekst van een alternatief einde moet uit maximaal 120 gewone tekens bestaan.");
   return measure2;
 }
-var endingNumbers = (measure2) => (Array.isArray(measure2?.volta) ? measure2.volta : [measure2?.volta]).filter((number) => Number.isInteger(number) && number > 0 && number <= 16).sort((a, b) => a - b);
+var endingNumbers = (measure2) => (Array.isArray(measure2?.volta) ? measure2.volta : [measure2?.volta]).filter((number2) => Number.isInteger(number2) && number2 > 0 && number2 <= 16).sort((a, b) => a - b);
 function endingKey(measure2) {
   const numbers = endingNumbers(measure2);
   if (numbers.length) return `number:${numbers.join(",")}`;
@@ -14289,6 +14289,23 @@ var recording_catalog_default = [
   }
 ];
 
+// src/recording-licenses.mjs
+var standardLicenses = Object.freeze({
+  "CC0-1.0": ["CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  Unlicense: ["The Unlicense", "https://unlicense.org/"],
+  "CC-BY-3.0": ["CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"],
+  "CC-BY-4.0": ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  MIT: ["MIT", "https://opensource.org/license/mit"]
+});
+var MS_BASIC_LICENSE_SOURCE = Object.freeze({
+  name: "MuseScore Studio 4.6.5 \xB7 MS Basic",
+  url: "https://github.com/musescore/MuseScore/tree/v4.6.5/share/sound",
+  license: "MIT",
+  licenseUrl: "https://github.com/musescore/MuseScore/blob/v4.6.5/share/sound/MS%20Basic_License.md",
+  licenseFile: "MS Basic_License.md",
+  attribution: "Copyright- en toestemmingsverklaringen behouden. Behoud ook de namen en bijdragen uit MS Basic_License.md, waaronder Frank Wen, Michael Cowgill, S. Christian Collins, Ethan Winer en Michael Schorsch."
+});
+
 // src/recording-library.mjs
 var RECORDING_CATEGORIES = Object.freeze({
   aerophone: "Aerofonen",
@@ -15795,7 +15812,7 @@ function performedPracticeMeasures(measures, performanceOrder) {
   return performedMeasureVisits(measures, performanceOrder).map((visit) => visit.index);
 }
 function performedMeasureVisits(measures, performanceOrder) {
-  if (performanceOrder !== void 0) return validatePerformanceOrder(performanceOrder, measures.length).map((number) => ({ index: number - 1 }));
+  if (performanceOrder !== void 0) return validatePerformanceOrder(performanceOrder, measures.length).map((number2) => ({ index: number2 - 1 }));
   const starts = /* @__PURE__ */ new Map(), ends = /* @__PURE__ */ new Map(), open = [];
   const codas = [], toCodas = [], segnos = [], commands = [], blocks = [];
   for (let index2 = 0; index2 < measures.length; index2++) {
@@ -16417,10 +16434,10 @@ function parseChord(symbol) {
   }
   const trailingMajor = triad === "minor" ? /^(maj|Maj|M|△|Δ)(?=7|9|11|13)/.exec(rest)?.[0] : null;
   if (trailingMajor) rest = rest.slice(trailingMajor.length);
-  const number = /^(69|13|11|9|7|6|5)/.exec(rest)?.[0];
-  if (number) {
-    extension = Number(number);
-    rest = rest.slice(number.length);
+  const number2 = /^(69|13|11|9|7|6|5)/.exec(rest)?.[0];
+  if (number2) {
+    extension = Number(number2);
+    rest = rest.slice(number2.length);
   }
   const majorSeventh = trailingMajor || ["maj", "Maj", "M", "\u25B3", "\u0394"].includes(qualifier);
   if (extension === 5) {
@@ -17424,6 +17441,9 @@ var CHORD_DURATIONS = Object.freeze([
   ["eighth-triplet", "Achtstentriool", [1, 3]]
 ].map(([id, label, duration]) => Object.freeze({ id, label, duration: Object.freeze(duration), beats: fractionValue(duration) })));
 
+// src/core/measure-rhythm.ts
+var number = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 3 });
+
 // src/composition-model.mjs
 function validateCompositionEdits(input) {
   const fail = () => {
@@ -17431,7 +17451,7 @@ function validateCompositionEdits(input) {
   };
   const object2 = (item) => item !== null && typeof item === "object" && !Array.isArray(item);
   const integer4 = (item, max) => Number.isInteger(item) && item >= 0 && item <= max;
-  const number = (item, max = 5e4) => Number.isFinite(item) && item >= 0 && item <= max;
+  const number2 = (item, max = 5e4) => Number.isFinite(item) && item >= 0 && item <= max;
   const array = (items, max, test) => Array.isArray(items) && items.length <= max && items.every(test);
   const fractionPair = (item) => Array.isArray(item) && item.length === 2 && integer4(item[0], Number.MAX_SAFE_INTEGER) && Number.isInteger(item[1]) && item[1] > 0 && item[1] <= 65536;
   let nodes = 0;
@@ -17464,7 +17484,7 @@ function validateCompositionEdits(input) {
     if (!row.sourceMeasureToEdited.length || !row.editedMeasureToSource.length) fail();
     for (const [index, mapped] of row.sourceMeasureToEdited.entries()) if (mapped !== null && row.editedMeasureToSource[mapped] !== index) fail();
     for (const [index, mapped] of row.editedMeasureToSource.entries()) if (mapped !== null && row.sourceMeasureToEdited[mapped] !== index) fail();
-    if (!array(row.intervals, 1500, (span) => object2(span) && (span.sourceIndex === null || integer4(span.sourceIndex, 1499)) && integer4(span.editedIndex, 1499) && (span.sourceStart === null || number(span.sourceStart)) && (span.sourceLength === null || number(span.sourceLength, 256)) && number(span.editedStart) && number(span.editedLength, 256) && span.editedLength > 0 && fractionPair(span.editedStartFraction) && fractionPair(span.editedLengthFraction) && ["keep", "scale"].includes(span.strategy))) fail();
+    if (!array(row.intervals, 1500, (span) => object2(span) && (span.sourceIndex === null || integer4(span.sourceIndex, 1499)) && integer4(span.editedIndex, 1499) && (span.sourceStart === null || number2(span.sourceStart)) && (span.sourceLength === null || number2(span.sourceLength, 256)) && number2(span.editedStart) && number2(span.editedLength, 256) && span.editedLength > 0 && fractionPair(span.editedStartFraction) && fractionPair(span.editedLengthFraction) && ["keep", "scale"].includes(span.strategy))) fail();
     const deleted = row.deleted;
     const archived = (entry, max) => object2(entry) && integer4(entry.sourceIndex, max) && object2(entry.event);
     if (!object2(deleted) || !array(deleted.measures, 1500, (entry) => object2(entry) && integer4(entry.sourceIndex, 1499) && object2(entry.measure)) || !array(deleted.parts, 128, (part) => object2(part) && typeof part.partId === "string" && part.partId.length <= 1e3 && array(part.notes, 9e4, (entry) => archived(entry, 89999)) && array(part.chords, 25e3, (entry) => archived(entry, 24999)) && (part.unpitchedNotes === void 0 || array(part.unpitchedNotes, 9e4, (entry) => archived(entry, 89999)))) || !array(deleted.tempoMap, 1e4, (entry) => archived(entry, 9999))) fail();
@@ -28779,7 +28799,22 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
           cursor += duration;
         }
         used = Math.max(used, cursor, onset + duration);
-        if (has(data, "rest")) continue;
+        if (has(data, "rest")) {
+          if (duration > 0) {
+            if (++noteCount > MAX_NOTES) throw Error("Gebruik een fragment met maximaal 50.000 noten, rusten en akkoorden.");
+            const ratio = child(data, "time-modification");
+            const actual2 = numberAt(ratio, "actual-notes"), normal2 = numberAt(ratio, "normal-notes");
+            (details.sourceRests ??= []).push({
+              offset: onset,
+              duration,
+              partId: part.id,
+              staff: Number(textAt(data, "staff")) || 1,
+              voice: textAt(data, "voice") || "1",
+              ...actual2 > 0 && normal2 > 0 ? { tuplet: { actual: actual2, normal: normal2 } } : {}
+            });
+          }
+          continue;
+        }
         const pitch2 = child(data, "pitch"), unpitched = child(data, "unpitched");
         const staff = textAt(data, "staff") || "1";
         const instrumentId = attrs(data.find((row) => Object.hasOwn(row, "instrument"))).id;
@@ -28901,7 +28936,8 @@ function musicXmlBars(partEntries, catalog, score, { recognizedPdf, recognizedSc
         if (Math.abs(previous.length - length) > 1e-7) warnings.add("Sommige stemmen vullen een maat verschillend. De langste stem bepaalt de maatgrens; aanslagen en nootduren binnen de maat zijn behouden.");
         if (String(previous.meter) !== String(barMeter)) warnings.add("Partijen gebruiken verschillende maatsoorten. Het blad gebruikt de maatsoort van de eerste partij.");
         previous.length = Math.max(previous.length, length);
-        previous.details = { ...details, ...previous.details };
+        const rests = [...previous.details.sourceRests ?? [], ...details.sourceRests ?? []];
+        previous.details = { ...details, ...previous.details, ...rests.length ? { sourceRests: rests } : {} };
       }
       const overflow = used > meteredLength + 1e-7 && part.notes.length > notesBefore;
       if (overflow) warnings.add("Een maat bevat meer notentijd dan de maatsoort aangeeft. De bronduur is behouden.");

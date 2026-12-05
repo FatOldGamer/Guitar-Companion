@@ -2,6 +2,7 @@ import {createChordBuilder,chordDuration,validateChordBuilder,builderFromText,bu
 import {scoreTempoPoints,tempoAt as evaluatedTempoAt} from './tempo-model.mjs';
 import {scoreForPartContext,finalizePartMaterialization} from './materialization-context.mjs';
 import {rhythmSymbol,sliceStrumming,strumPatternForDuration} from './strumming.mjs';
+import {scaleMeasureRests} from './measure-rhythm.mjs';
 
 const clone=value=>structuredClone(value);
 const EPS=1e-9;
@@ -342,6 +343,7 @@ function renderGrid(oldGrid,referenceGrid,bars,mapping,score,part){
     const sourceIndex=bar.sourceMeasureIndex??null,span=mapping.intervals[index];
     const original=sourceIndex===null?{}:clone(oldGrid[sourceIndex]??referenceGrid[sourceIndex]);
     const output={...original,start:span.editedStart,length:span.editedLength,numerator:bar.meter[0],denominator:bar.meter[1],label:bar.label??original.label??String(index+1)};
+    scaleMeasureRests(output,span);
     if(mapping.insertedMeasures.length&&/^\d+$/.test(String(output.label)))output.label=String(index+1);
     delete output.duration;
     if(sourceIndex===null){output.compositionInserted=true;output.sourceMeasureIndex=null;}

@@ -459,7 +459,7 @@
   }
 
   #workspace[data-station] #d5-note-tools .button {
-    color: var(--sheet-white);
+    color: var(--ui-colour-text);
     border-color: transparent;
     background: transparent;
     min-inline-size: 34px;

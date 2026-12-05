@@ -42,6 +42,9 @@
   #sheet .music-bar[data-note-insert-shift]::before {border-style:dashed;}
   #sheet .music-bar[data-measure-rhythm]::before {border-color:var(--ui-colour-danger-border);}
   #sheet [data-measure-rhythm] .bar-index {color:var(--ui-colour-danger);font-weight:700;}
+  #sheet .measure-rhythm-delta {color:var(--ui-colour-danger);font-variant-numeric:tabular-nums;font-weight:700;}
+  #sheet [data-rest-id] {cursor:pointer;}
+  #sheet [data-rest-id]:focus-visible {outline:2px solid var(--ui-colour-focus);outline-offset:3px;}
   #sheet [data-note-insert-moving] :is(path,text),
   #sheet :is(path,text)[data-note-insert-moving] {fill:var(--ui-colour-focus);}
   @media(width <= 970px){.workspace-part-tabs{padding-left:var(--space-8);padding-right:var(--space-8);}}

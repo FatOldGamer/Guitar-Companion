@@ -154,11 +154,11 @@ test('pasting a selection between notes keeps its rhythm, notation and one archi
     operation, { firstMeasure: 2, lastMeasure: 3 });
   const [active, bass] = result.score.parts, [bar] = result.score.measures;
   assert.equal(result.growth, 2.5);
-  assert.deepEqual([bar.length, bar.numerator, bar.denominator, result.overflow], [6.5, 4, 4, 2.5]);
+  assert.deepEqual([bar.length, bar.numerator, bar.denominator, result.overflow], [6.5, 4, 4, 2]);
   assert.deepEqual(result.noteIds, ['source:2', 'source:3', 'source:4']);
   const pasted = result.noteIndices.map((index) => active.notes[index]);
   assert.deepEqual(pasted, notes.map((row) => ({ ...row, beat: row.beat + 2 })));
-  assert.deepEqual(bar.rhythmRests, [{ partId, offset: 3, duration: .5 }]);
+  assert.equal(bar.rhythmRests, undefined);
   assert.deepEqual(result.mapping.parts.g.sourceNoteToEdited.slice(0, 5), [[0], [1], [5], [6], [7]]);
   assert.deepEqual(active.notes.slice(5, 8).map(({ beat, midi, duration }) => [beat, midi, duration]),
     [[4.5, 64, 1], [5.5, 65, 1], [6.5, 67, 1]]);
@@ -170,7 +170,7 @@ test('pasting a selection between notes keeps its rhythm, notation and one archi
   assert.deepEqual(score, before);
 });
 
-test('pasted pauses fill remaining capacity and invalid copied timing leaves the score intact', () => {
+test('pasted gaps remain unoccupied and invalid copied timing leaves the score intact', () => {
   const score = fixture(), active = score.parts[0], partId = active.id;
   active.notes = [note(0, 60), note(1, 62), note(4, 67)];
   active.chords = [];
@@ -180,9 +180,9 @@ test('pasted pauses fill remaining capacity and invalid copied timing leaves the
   const result = insertCompositionTime(score, partId, request);
   const bar = result.score.measures[0], notes = result.score.parts[0].notes;
   assert.equal(result.growth, 0);
-  assert.deepEqual(bar.rhythmRests, [{ partId, offset: 1.5, duration: 1 }]);
+  assert.equal(bar.rhythmRests, undefined);
   assert.deepEqual(notes.map(({ beat, midi }) => [beat, midi]), [[0, 60], [1, 63], [2.5, 65], [3, 62], [4, 67]]);
-  assert.equal(measureRhythmStatus(bar, notes, partId), null);
+  assert.equal(measureRhythmStatus(bar, notes, partId).sign, '−1');
   assert.throws(() => insertCompositionTime(score, partId, { ...request, duration: 1 }), /minstens de lengte/);
   assert.throws(() => insertCompositionTime(score, partId, { ...request, notes: [note(-.5, 63)] }), /ongeldige toonhoogte of tijdsduur/);
   assert.throws(() => insertCompositionTime(score, partId, { ...request, note: { midi: 63 } }), /geldige selectie/);

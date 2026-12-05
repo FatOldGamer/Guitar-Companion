@@ -86,13 +86,13 @@ test('switching between two parts retains both original archives over g→b→g 
   assert.deepEqual(saved.score.noteCompositionEdits.originalPart,before.parts[0]);assert.deepEqual(saved.score.noteCompositionEdits.originalParts.find(part=>part.id==='b'),originalSecond);assert.equal(saved.score.noteCompositionEdits.operations.length,3);assert.deepEqual(saved.score.noteCompositionEdits.operations.map(row=>row.partId),['g','b','g']);
 });
 
-test('all-rest compositions remain genuine editable projects and roundtrip XML with composed=true and no note fallback',async()=>{
+test('empty compositions remain editable projects and roundtrip XML with composed=true and no note fallback',async()=>{
   const score=fixture();score.parts=score.parts.slice(0,1);score.parts[0].chords=[];const state=workspace(score),result=edit(score,'g',state.arranged,state.settings,{noteIds:ids(state.arranged)},{type:'delete-notes'});
   assert.equal(result.score.parts[0].notes.length,0);assert.equal(result.score.parts[0].chords.length,0);assert.equal(result.score.parts[0].composed,true);assert.doesNotThrow(()=>verifyScore(result.score));
   const saved=parseSaved(result),actual=arrangeScore(saved.score,'g',saved.settings);assert.equal(actual.part.notes.length,0);assert.equal(actual.part.composed,true);
-  const xml=new TextDecoder().decode(scoreToXml(actual.score));assert.match(xml,/<rest measure="yes"\/>/);assert.match(xml,/guitarist-companion-composed-parts/);
+  const xml=new TextDecoder().decode(scoreToXml(actual.score));assert.doesNotMatch(xml,/<rest[\s/>]/);assert.match(xml,/<forward><duration>\d+<\/duration><\/forward>/);assert.match(xml,/guitarist-companion-composed-parts/);
   const parsed=await parseMusicXml(xml);assert.equal(parsed.parts[0].notes.length,0);assert.equal(parsed.parts[0].composed,true);assert.equal(parsed.parts[0].chords.length,0);
-  assert.throws(()=>scoreToMidi(actual.score),/MIDI heeft klinkende noten nodig/,'The existing MIDI guard stays explicit; an all-rest score never falls back to old source notes.');
+  assert.throws(()=>scoreToMidi(actual.score),/MIDI heeft klinkende noten nodig/,'An empty score never falls back to old source notes.');
 });
 
 test('duplicate session copies the played arrangement in all parts, remaps practice/layout and retains exact tempo curves',()=>{

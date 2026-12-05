@@ -234,6 +234,31 @@ async function checkGenericPlayback(c, file, partId) {
   return { preset, notationType: 'cornet-bb', banks: measured.banks, peaks: measured.peaks };
 }
 
+async function checkLicenses(c) {
+  await c.click(c.actions('station:sources'));
+  await clickAt(c,'[data-recording-license-panel] > summary');
+  const search='[data-recording-license-search]';
+  const result=c.get('[data-recording-license-results]');
+  const count=c.get('[data-recording-license-count]');
+  await c.until(`${count}?.textContent.includes('134 opnamebanken')`,'Alle licenties staan in Bronnen');
+  await clickAt(c,search);
+  await c.wc.debugger.sendCommand('Input.insertText',{text:'gitaarbanjo'});
+  await c.until(`Boolean(${result}?.textContent.includes('Gitaarbanjo'))`,'De opnamebron is vindbaar');
+  const details=await c.read(`${result}.textContent`);
+  assert.match(details,/CC0/u);
+  assert.match(details,/Herdistributie toegestaan/u);
+  assert.match(details,/Vereiste vermelding/u);
+  await c.screenshot('licentie-per-opnamebank');
+  await clickAt(c,'[data-recording-license-missing]');
+  await clickAt(c,search);
+  await c.key('a','KeyA',2);
+  await c.wc.debugger.sendCommand('Input.insertText',{text:'althobo'});
+  await c.until(`${result}?.textContent.includes('Geen eigen opname')`,'Ontbrekende instrumenten hebben een eigen zoekfilter');
+  assert.match(await c.read(`${result}.textContent`),/Althobo/u);
+  await c.screenshot('instrument-zonder-eigen-opname');
+  return { listedBanks:134,license:'CC0',redistribution:true,attribution:true,missingFilter:'Althobo' };
+}
+
 async function runAuditRecordingExpansion({ app, win, dialog, output }) {
   const c = controls(win, output),
     originalOpen = dialog.showOpenDialog;
@@ -261,6 +286,7 @@ async function runAuditRecordingExpansion({ app, win, dialog, output }) {
     report.mixer = await checkMixer(c, chosen);
     report.playback = await checkPlayback(c, report.saved);
     report.genericPlayback = await checkGenericPlayback(c, file, chosen.at(-1).id);
+    report.licenses=await checkLicenses(c);
     report.status = 'passed';
   } catch (error) {
     report.status = 'failed';

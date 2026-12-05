@@ -11,6 +11,7 @@ import {instrumentDefinition,notationInstrument,notationInstrumentSound} from '.
 import {validSourceNotation} from './source-notation.mjs';
 import {scoreInWrittenPitch,writtenInterval} from './written-part.mjs';
 import {defaultStaffClef,staffCount,validStaffClef,withStaffClefEdits} from './staff-clefs.mjs';
+import {writeXmlMeasureVoices,xmlShift as shift} from './xml-voice-timeline.mjs';
 
 const PPQ=9600;
 const EPS=1e-7;
@@ -121,7 +122,6 @@ function harmony(symbol,offset,index){
   return `<harmony>${keyXml('root',root)}<kind text="${esc(quality)}">${kind}</kind>${bass?keyXml('bass',bass):''}${changes.join('')}${at}</harmony>`;
 }
 
-const shift=(distance,type='forward')=>distance>0?`<${type}><duration>${distance}</duration></${type}>`:'';
 const XML_NOTE_TYPES=[[16,'long'],[8,'breve'],[4,'whole'],[2,'half'],[1,'quarter'],[.5,'eighth'],[.25,'16th'],[.125,'32nd'],[.0625,'64th'],[.03125,'128th'],[.015625,'256th'],[.0078125,'512th'],[.00390625,'1024th']];
 function xmlBeamRhythm(note,duration){
   const explicit=Object.hasOwn(note,'beams'),beams=explicit?validateBeamMetadata(note.beams):[],ratio=note.tuplet?note.tuplet.actual/note.tuplet.normal:1;
@@ -331,6 +331,14 @@ function xmlInstrumentMetadata(part,definition){
     drumKeys.map(midi=>`<midi-instrument id="P1-D${midi}"><midi-channel>10</midi-channel><midi-program>${program}</midi-program><midi-unpitched>${midi+1}</midi-unpitched></midi-instrument>`).join('');
 }
 
+function xmlRest(rest, duration, staves, wholeMeasure) {
+  const { actual, normal }=rest.tuplet??{};
+  const ratio=Number.isInteger(actual)&&Number.isInteger(normal)&&actual>0&&normal>0;
+  const timing=ratio?`<time-modification><actual-notes>${actual}</actual-notes><normal-notes>${normal}</normal-notes></time-modification>`:'';
+  const {rhythm}=xmlBeamRhythm({},duration/PPQ*(ratio?actual/normal:1));
+  return `<note><rest${wholeMeasure?' measure="yes"':''}/><duration>${duration}</duration><voice>${esc(rest.voice)}</voice>${wholeMeasure?'':rhythm}${timing}${staves>1?`<staff>${rest.staff}</staff>`:''}</note>`;
+}
+
 export function scoreToXml(score){
   score=scoreInWrittenPitch(score);
   const data=measureData(score),grid=data.grid,definition=instrumentDefinition(data.part),part=definition.percussion?{...data.part,notes:data.part.notes.map(n=>({...n,unpitched:true}))}:data.part,{groups}=allocateVoices(part,grid),staves=staffCount(part,grid);
@@ -404,20 +412,14 @@ export function scoreToXml(score){
     for(const [offset,changes] of Map.groupBy(clefs.filter(change=>tick(change.offset)>0),change=>tick(change.offset))){
       contents.push(shift(offset),`<attributes>${changes.map(change=>clefXml(change,staves)).join('')}</attributes>`,shift(offset,'backup'));
     }
-    const voices=[...Map.groupBy(notesInBars[index],fragment=>fragment.lane).values()];
-    if(!voices.length)contents.push(`<note><rest measure="yes"/><duration>${barsize}</duration></note>`);
-    for(const [voiceIndex,fragments] of voices.entries()){
-      let cursor=0;
-      for(const fragment of fragments){
-        const from=Math.max(fragment.start,bar.startTick),end=Math.min(fragment.end,bar.endTick);
-        const offset=from-bar.startTick;
-        contents.push(shift(offset-cursor));
-        if(from===fragment.start)fragment.notes.filter(note=>note.expression?.grace).forEach((note,n)=>contents.push(xmlGrace(note,{chord:n>0,flat:signature?.fifths<0,staves,voice:fragment.lane.voice,octaveShift})));
-        fragment.notes.forEach((note,n)=>contents.push(xmlNote(note,fragment,{from,end},{chord:n>0,flat:signature?.fifths<0,staves,octaveShift})));
-        cursor=end-bar.startTick;
-      }
-      contents.push(voiceIndex<voices.length-1?shift(cursor,'backup'):shift(barsize-cursor));
-    }
+    const flat=signature?.fifths<0;
+    writeXmlMeasureVoices(contents,bar,index,notesInBars[index],part.id,{
+      tick,writeRest:(rest,duration,whole)=>xmlRest(rest,duration,staves,whole),
+      writeNotes:(fragment,from,end)=>{
+        if(from===fragment.start)fragment.notes.filter(note=>note.expression?.grace).forEach((note,n)=>contents.push(xmlGrace(note,{chord:n>0,flat,staves,voice:fragment.lane.voice,octaveShift})));
+        fragment.notes.forEach((note,n)=>contents.push(xmlNote(note,fragment,{from,end},{chord:n>0,flat,staves,octaveShift})));
+      },
+    });
     // The jump follows the complete measure, including its last sustained note.
     contents.push(toCodaDirection(bar,index));
     const lastEnding=hasEnding(bar)&&endingKey(bar)!==endingKey(grid[index+1])?endingTag(bar.repeatEnd?'stop':'discontinue'):'';

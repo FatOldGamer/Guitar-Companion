@@ -1,13 +1,12 @@
 import { applyCompositionOperation } from './composition-operations.mjs';
 import { verifyScore } from './project.mjs';
-import { gapsInRhythm, mergeRhythmRanges } from './core/measure-rhythm.ts';
+import { measureRhythmStatus, partRest, restFields } from './measure-rhythm.mjs';
 
 const EPS = 1e-7;
 const timedPartFields = ['notes', 'chords', 'graceNotes', 'unpitchedNotes', 'staffClefEdits', 'tempoMap'];
 const lengthOf = (value) => Number.isFinite(value.duration) ? value.duration : 0;
 const endOf = (event) => event.beat + lengthOf(event);
 const within = (value, start, end) => value >= start - EPS && value < end - EPS;
-const choosePartRests = (bar, partId) => (bar.rhythmRests ?? []).filter((rest) => !rest.partId || rest.partId === partId);
 
 export function sharesCompositionTimeGrid(score, part) {
   if (part.independent) return false;
@@ -20,7 +19,7 @@ export function sharesCompositionTimeGrid(score, part) {
 
 function measureGrowth(part, bar, beat, duration) {
   const end = bar.start + bar.length;
-  const rests = [...(bar.sourceRests ?? []), ...choosePartRests(bar, part.id)];
+  const rests = restFields.flatMap(field => (bar[field] ?? []).filter(rest => partRest(rest, part.id)));
   const marks = [...(bar.staffClefs ?? []), ...(bar.fineOffset === undefined ? [] : [{ offset: bar.fineOffset }])];
   const events = [
     ...timedPartFields.flatMap((field) => part[field] ?? []),
@@ -60,7 +59,7 @@ function updateGrid(grid, change, remap, partId, markDraft = true) {
   for (const field of ['sourceRests', 'rhythmRests', 'staffClefs']) {
     if (!Array.isArray(bar[field])) continue;
     for (const event of bar[field]) {
-      if (field === 'rhythmRests' && event.partId && event.partId !== partId) continue;
+      if (restFields.includes(field) && !partRest(event, partId)) continue;
       event.offset = offset(event.offset, field === 'staffClefs');
     }
   }
@@ -157,24 +156,6 @@ function copiedDuration({ note, notes, duration }) {
   return duration ?? span;
 }
 
-function recordInsertedRests(score, partId, { measureIndex, beat, duration }) {
-  const part = score.parts.find((row) => row.id === partId), bar = (part.measures ?? score.measures)[measureIndex];
-  const end = beat + duration;
-  const occupied = part.notes
-    .filter((note) => note.beat < end - EPS && endOf(note) > beat + EPS)
-    .map((note) => ({ start: note.beat - beat, end: endOf(note) - beat }));
-  for (const rest of [...(bar.sourceRests ?? []), ...choosePartRests(bar, partId)]) {
-    const start = bar.start + rest.offset - beat;
-    occupied.push({ start, end: start + rest.duration });
-  }
-  const rests = gapsInRhythm(mergeRhythmRanges(occupied, duration), duration);
-  if (rests.length) {
-    (bar.rhythmRests ??= []).push(...rests.map(({ start, end }) => ({
-      partId, offset: beat + start - bar.start, duration: end - start,
-    })));
-  }
-}
-
 function insertionContext(score, partId, { measureIndex, beat, duration, note }) {
   const part = score.parts.find((row) => row.id === partId);
   if (!part) throw Error('Kies een bestaande partij.');
@@ -226,13 +207,15 @@ export function insertCompositionTime(score, partId, request = {}) {
     maps[edited.id] = partsTiming(before, edited, remap, { barline: bar.start, primary });
   }
   const inserted = insertPayload(next, partId, change, request, maps[partId]);
-  if (notes) recordInsertedRests(inserted.score, partId, change);
   verifyScore(inserted.score);
+  const editedPart=inserted.score.parts.find(row=>row.id===partId);
+  const editedBar=(editedPart.measures??inserted.score.measures)[change.measureIndex];
+  const rhythm=measureRhythmStatus(editedBar,editedPart.notes,partId);
   const partMappings = new Map(affected.map(({ id }) => [id, operationMap(id, grid, growth, maps, id === partId ? active : shared)]));
   const label = notes ? 'Noten tussenvoegen' : note ? 'Noot tussenvoegen' : 'Tijd in de maat invoegen';
   return { score: inserted.score, label, changed: true,
     mapping: partMappings.get(partId), partMappings, noteIds: inserted.noteIds, noteIndices: inserted.noteIndices,
     oldLength: bar.length, newLength: bar.length + growth, growth,
-    overflow: Math.max(0, bar.length + growth - 4 * bar.numerator / bar.denominator),
+    overflow: rhythm?.kind==='over'?rhythm.amount*4/bar.denominator:0,
   };
 }

@@ -121,10 +121,8 @@ export function planNoteEntry(context,hit,key,{buffer=null,time=0}={}){
   }
   if(key==='Delete'||key==='Backspace'){
     const next={...cursor};delete next.noteId;
-    if(note)return {handled:true,cursor:next,buffer:null,selection,operation:{type:'delete-notes'},label:'Noot verwijderen',message:'Noot verwijderd.'};
-    const rest=cursor.kind==='staff'&&!context.part.notes.some(n=>(n.staff??1)===cursor.staff&&n.beat<=cursor.beat+EPS&&n.beat+n.duration>cursor.beat+EPS);
-    const message=rest?'Hier staat een rust. Selecteer een noot om die te verwijderen.':'Op deze plek staat geen noot om te verwijderen.';
-    return {handled:true,cursor:next,buffer:null,message};
+    if(note)return {handled:true,cursor:next,buffer:null,selection,operation:{type:'delete-notes',explicitRest:true},label:'Noot in rust veranderen',message:'Rust geplaatst.'};
+    return {handled:true,cursor:next,buffer:null,message:'Op deze plek staat geen noot om in een rust te veranderen.'};
   }
   if(cursor.kind==='staff'&&key==='1'){
     const pitch=definition.percussion?defaultNoteEntryPitch(context,cursor.beat):{midi:cursor.midi,spelling:cursor.spelling??stepNoteEntryPitch(cursor,0,noteEntryKey(context,cursor.beat)).spelling},duration=insertedDuration(context,cursor);

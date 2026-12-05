@@ -9,6 +9,7 @@ import { scoreForPartContext } from './materialization-context.mjs';
 import { verifyScore } from './project.mjs';
 import { staffClefAt, staffCount, withStaffClefEdits } from './staff-clefs.mjs';
 import { scoreTempoPoints, tempoAt } from './tempo-model.mjs';
+import { partRest, restFields } from './measure-rhythm.mjs';
 
 const EPS = 1e-7;
 const clone = (value) => structuredClone(value);
@@ -18,7 +19,7 @@ const near = (a, b) => Math.abs(a - b) < EPS;
 const activeTempo = (score, part) => scoreTempoPoints({ tempo: part.tempo ?? score.tempo, tempoMap: part.tempoMap ?? score.tempoMap });
 const displayFields = [
   'beginBarline', 'endBarline', 'doubleBarline', 'finalBarline', 'text', 'sectionLetter',
-  'sectionName', 'break', 'breakMark', 'sourceRests', 'rhythmDraft',
+  'sectionName', 'break', 'breakMark',
 ];
 const sourceLinks = [
   'sourceId', 'sourcePartId', 'sourcePage', 'sourceSystem', 'sourceMeasureIndex', 'sourceDocumentId', 'sourceHref',
@@ -62,8 +63,11 @@ function copiedMeasureMetadata(score, part, first, last) {
     if (repeats.has(index)) {
       for (const field of ['repeatStart', 'repeatEnd', 'volta', 'endingText']) if (Object.hasOwn(bar, field)) metadata[field] = clone(bar[field]);
     }
-    const localRests = (bar.rhythmRests ?? []).filter((rest) => !rest.partId || rest.partId === part.id);
-    if (localRests.length) metadata.rhythmRests = clone(localRests);
+    for (const field of restFields) {
+      const localRests = (bar[field] ?? []).filter((rest) => partRest(rest, part.id));
+      if (localRests.length) metadata[field] = clone(localRests);
+    }
+    if(bar.rhythmDraftParts?.length?bar.rhythmDraftParts.includes(part.id):bar.rhythmDraft)metadata.rhythmDraft=true;
     const clefs = clone(bar.staffClefs ?? []);
     if (index === first) {
       for (const clef of opening) if (!clefs.some((change) => change.staff === clef.staff && near(change.offset, 0))) clefs.push(clef);
@@ -206,14 +210,17 @@ function mergeHarmony(original, target, source, map, { at, duration, end }) {
 
 function putMeasureMetadata(grid, source, partId, index) {
   for (const [offset, metadata] of source.entries()) {
-    const { tempo, rhythmRests, ...written } = clone(metadata), bar = grid[index + offset];
+    const { tempo, sourceRests, rhythmRests, rhythmDraft, ...written } = clone(metadata), bar = grid[index + offset];
     Object.assign(bar, written);
-    if (rhythmRests) bar.rhythmRests = rhythmRests.map((rest) => rest.partId ? { ...rest, partId } : rest);
+    for (const [field, rests] of Object.entries({sourceRests,rhythmRests})) {
+      if(rests) bar[field]=rests.map(rest=>({...rest,partId}));
+    }
+    if(rhythmDraft)bar.rhythmDraftParts=[...new Set([...(bar.rhythmDraftParts??[]),partId])];
   }
 }
 
 function putSharedMetadata(grid, source, index) {
-  for (const [offset, { staffClefs, sourceRests, rhythmRests, tempo, ...written }] of source.entries()) {
+  for (const [offset, { staffClefs, sourceRests, rhythmRests, tempo, rhythmDraft, ...written }] of source.entries()) {
     Object.assign(grid[index + offset], clone(written));
   }
 }

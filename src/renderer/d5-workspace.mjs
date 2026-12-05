@@ -89,8 +89,8 @@ function clipboardToolbar({ action, clipboardKind, copyMeasures }, notes) {
       'Klembord',
       action('keyboard-copy', 'Noten kopiëren', '', 'copy') +
         (clipboardKind === 'notes'
-          ? action('keyboard-paste', 'Plak op deze tel', '', 'paste') +
-            action('keyboard-paste-between', 'Plak ertussen', '', 'measure-insert-before')
+          ? action('keyboard-paste', 'Plak op deze tel · Ctrl+V', '', 'paste') +
+            action('keyboard-paste-between', 'Plak ertussen · Ctrl+Shift+V', '', 'measure-insert-before')
           : ''),
     );
   }
@@ -99,8 +99,8 @@ function clipboardToolbar({ action, clipboardKind, copyMeasures }, notes) {
     'Klembord',
     action('keyboard-copy', 'Maten kopiëren', '', 'copy') +
       (clipboardKind === 'measures'
-        ? action('keyboard-paste-between', 'Plak ervoor', '', 'measure-insert-before') +
-          action('keyboard-paste', 'Plak erna', '', 'measure-add')
+        ? action('keyboard-paste-between', 'Plak ervoor · Ctrl+Shift+V', '', 'measure-insert-before') +
+          action('keyboard-paste', 'Plak erna · Ctrl+V', '', 'measure-add')
         : ''),
   );
 }
@@ -140,14 +140,44 @@ function measureProperties(services) {
     ${toolbar('Maat en vorm', tools(measureTools, draw))}
     ${toolbar(
       'Bewerken',
-      (cursor ? action('entry-add', 'Noot invoegen', '', 'note-add') : '') +
+      (cursor
+        ? action('entry-add', 'Noot invoegen', '', 'note-add') +
+          action('keyboard-rest', 'Rust plaatsen · R', '', 'rest')
+        : '') +
         action('sheet-dialog:measures', 'Tekst en markeringen', '', 'edit') +
         tools(['insert-measure-before', 'insert-measure', 'clear-measure-content', 'delete-measures'], draw) +
         action('c-search-all', 'Alle opdrachten', '', 'search'),
     )}`;
 }
 
+const restLengths = [
+  [4, 'Hele rust', 'whole'],
+  [2, 'Halve rust', 'half'],
+  [1, 'Kwartrust', 'quarter'],
+  [0.5, 'Achtste rust', 'eighth'],
+  [0.25, 'Zestiende rust', 'sixteenth'],
+  [0.125, 'Tweeëndertigste rust', 'thirty-second'],
+];
+
+function restProperties({ rest, action, iconAction, selectionLabel, escape }) {
+  const durationButtons = restLengths
+    .map(([duration, label, name]) =>
+      iconAction(
+        `d5-rest-duration:${duration}`,
+        label,
+        getCompositionTool(name)?.icon ?? 'rest',
+        `aria-pressed="${Math.abs(rest.duration - duration) < 1e-7}"`,
+      ),
+    )
+    .join('');
+  return `<header class="d5-panel-heading ui-panel-head">${uiIcon('rest')}<div class="ui-panel-titles"><h2>Rust</h2><p>${escape(selectionLabel)}</p></div>
+    ${iconAction('clear-selection', 'Selectie wissen', 'close')}</header>
+    ${toolbar('Duur', durationButtons)}
+    ${toolbar('Bewerken', action('keyboard-delete', 'Rust verwijderen · Delete', '', 'nt-delete'))}`;
+}
+
 export function d5WritePanel(services) {
+  if (services.rest) return restProperties(services);
   if (services.notes.length) return noteProperties(services);
   if (services.measureSelected) return measureProperties(services);
   if (services.chordEditor) {

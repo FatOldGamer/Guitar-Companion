@@ -384,6 +384,7 @@ async function runAuditD35Pdf({win, app, dialog}) {
   for (const test of cases) {
     assert.match(test.id,/^[a-z0-9-]+$/u);
     const bytes = await fs.readFile(test.file);
+    if(test.sha256)assert.equal(sha(bytes),test.sha256,`Geregistreerde PDF ${test.id} is gewijzigd vóór de herkenning.`);
     const name = path.basename(test.file);
     const started = performance.now();
     const observed = await win.webContents.executeJavaScript(nativeRequest(name, bytes.toString('base64'), test.pages, test.cancelAfter, test.notationOnly));
@@ -401,7 +402,8 @@ async function runAuditD35Pdf({win, app, dialog}) {
       entry.music = { ...details, rawFile, rawSha256:sha(result.bytes) };
     }
     assert.equal(sha(await fs.readFile(test.file)),entry.sha256);
-    if (test.expected && test.expected !== entry.status) mismatches++;
+    const expected=test.expected??(test.sha256?'recognized':undefined);
+    if (expected && expected !== entry.status) mismatches++;
     report.cases.push(entry);
     await write();
     console.log(JSON.stringify({pdf:test.id,status:entry.status,durationMs:entry.durationMs}));

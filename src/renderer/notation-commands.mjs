@@ -81,7 +81,7 @@ export const notationCommands = [
     ids: ['entry-add', 'entry-delete'],
     run: async ({ noteEntry, runNoteOperation, selectedNotes }, name) => {
       if (name === 'entry-delete' && selectedNotes().length) {
-        runNoteOperation({ type: 'delete-notes' });
+        runNoteOperation({ type: 'delete-notes', explicitRest: true });
         return;
       }
       if (name === 'entry-add' && noteEntry.cursor?.kind !== 'staff') return;

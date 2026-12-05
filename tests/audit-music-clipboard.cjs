@@ -161,7 +161,7 @@ async function checkNotePastePreview(c, file, baseline) {
     `Boolean(${c.get(paste)}?.checkVisibility() && !${c.get(paste)}.disabled)`,
     'Plak ertussen is zichtbaar in de noteninvoerkeuze',
   );
-  assert.match(await c.read(`${c.get(paste)}.textContent`), /Plak ertussen/iu);
+  assert.match(await c.read(`${c.get(paste)}.textContent`), /Plak ertussen · Ctrl\+Shift\+V/iu);
   await clickAt(c, paste);
   const preview = c.get('[data-note-insert-preview]');
   await c.until(
@@ -169,7 +169,7 @@ async function checkNotePastePreview(c, file, baseline) {
     'Het plakvoorbeeld vraagt bevestiging',
   );
   const text = await c.read(`${preview}.textContent`);
-  assert.match(text, /2 kwarttellen/u);
+  assert.match(text, /2 kwartnoten/u);
   const moving = await c.read(`[...document.querySelectorAll('${bar(0)} [data-note-insert-moving][data-entry-beat]')]
     .map(node=>Number(node.dataset.entryBeat)).sort((a,b)=>a-b)`);
   assert.deepEqual(moving, [2, 2.5]);
@@ -190,6 +190,7 @@ async function checkKeyboardNotePaste(c, file, baseline) {
   await clickAt(c, head(0, pivot));
   await c.key('V', 'KeyV', control | shift);
   assert.deepEqual(await snapshot(c, file), expectedNotePaste(baseline));
+  await c.screenshot('noten-ertussen-met-sneltoets');
   await undo(c, file, baseline);
   return { shortcut: 'Ctrl+Shift+V', attack: pivot, inserted: copiedNotes, undo: true };
 }
@@ -202,7 +203,7 @@ async function checkCoincidentNotePaste(c, file, baseline) {
     'Plak op deze tel is zichtbaar naast Plak ertussen',
   );
   const label = await c.read(`${c.get(place)}.textContent`);
-  assert.match(label, /Plak op deze tel/iu);
+  assert.match(label, /Plak op deze tel · Ctrl\+V/iu);
   assert.ok(await c.read(`Boolean(${c.get(panelAction(c, 'keyboard-paste-between'))}?.checkVisibility())`));
   await c.key('v', 'KeyV', control);
   const expected = {
@@ -283,6 +284,7 @@ async function checkMeasurePaste(c, file, baseline, { method, before, partId = '
     `${c.get(button)}.getAttribute('aria-label')||${c.get(button)}.title||${c.get(button)}.textContent`,
   );
   assert.match(label, before ? /vóór|ervoor|ertussen/iu : /na|erna/iu);
+  assert.match(await c.read(`${c.get(button)}.textContent`),before?/Ctrl\+Shift\+V/u:/Ctrl\+V/u);
   if (method === 'toolbar') await clickAt(c, button);
   else await c.key(before ? 'V' : 'v', 'KeyV', control | (before ? shift : 0));
   const result = await snapshot(c, file);
@@ -333,6 +335,18 @@ async function runAuditMusicClipboard({ app, win, dialog, output }) {
       before: true,
       partId: 'piano',
     });
+    await clickAt(c, `#part-tabs ${c.actions('part-switch:guitar')}`);
+    await clickAt(c,head(0,0));
+    await c.screenshot('maatnummer-bereikbaar-met-geselecteerde-noot');
+    await clickAt(c,measureButton(0));
+    assert.deepEqual(await measuresSelected(c),[0]);
+    assert.deepEqual(await snapshot(c,file),baseline,'Een aanwijsklik op het maatnummer verschuift geen noot.');
+    await c.key('Escape');
+    await c.read('document.querySelector("#music-sheet").focus()');
+    await c.key('c','KeyC',control);
+    await c.until(`${c.get('#notice')}?.textContent.includes('Selecteer eerst noten of een maat')`,'Zonder selectie geeft Ctrl+C een hint');
+    report.measureNumberSafe=true;
+    report.copyWithoutSelectionHint=true;
     report.status = 'passed';
   } catch (error) {
     report.status = 'failed';

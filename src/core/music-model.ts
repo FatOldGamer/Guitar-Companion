@@ -127,7 +127,9 @@ function validAuthoredRhythm(bar: DataRecord): boolean {
         isDataRecord(rest) &&
         finite(rest.offset, 0, 256) &&
         finite(rest.duration, 0.0000001, 256) &&
-        (rest.partId === undefined || text(rest.partId)),
+        (rest.partId === undefined || text(rest.partId)) &&
+        (rest.staff === undefined || integer(rest.staff, 1, 8)) &&
+        (rest.voice === undefined || (text(rest.voice) && (rest.voice as string).length <= 32)),
     )
   );
 }

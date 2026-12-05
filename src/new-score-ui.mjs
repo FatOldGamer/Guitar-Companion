@@ -28,10 +28,11 @@ export function pickerInstrument(value){
   const id=String(value);
   return notationInstrument(id==='-1'?'drum-kit':/^\d+$/.test(id)?`gm:${id}`:id)??notationInstrument('gm:24');
 }
-export function matchingInstruments({query='',family='',favorites=[]}={}){
+export function matchingInstruments({query='',family='',favorites=[],withoutRecording=false}={}){
   const normalized=instrumentText(query);
   const saved=new Set(favorites.map(String));
-  const rows=NOTATION_INSTRUMENTS.filter(row=>family==='favorites'?saved.has(pickerValue(row)):!family||row.family===family);
+  const rows=NOTATION_INSTRUMENTS.filter(row=>!withoutRecording||!row.recorded)
+    .filter(row=>family==='favorites'?saved.has(pickerValue(row)):!family||row.family===family);
   if(!normalized)return rows;
   const preferred=notationInstrumentFromName(query)?.id;
   const matches=rows.filter(row=>[row.name,...(row.aliases??[]),...(recordingBank(row.presetId)?.aliases??[])]
@@ -44,6 +45,7 @@ export function instrumentPickerFields(program){
   const instruments=NOTATION_INSTRUMENTS,familyLabels=[...new Set(instruments.map(row=>row.family))];
   return `<div class="gc-instrument-filters"><label class="field"><span>Zoek instrument</span><input type="search" name="partInstrumentSearch" placeholder="Bijvoorbeeld altviool" autocomplete="off"></label>
     <label class="field"><span>Categorie</span><select name="partInstrumentFamily"><option value="">Alle categorieën</option><option value="favorites">Favorieten</option>${familyLabels.map(family=>`<option>${escape(family)}</option>`).join('')}</select></label></div>
+    <label class="gc-instrument-filter-missing"><input type="checkbox" name="partInstrumentMissing"> Geen eigen opname</label>
     <div class="part-identity gc-instrument-picker"><label class="field"><span>Instrument</span><select name="partProgram" aria-describedby="gc-instrument-match gc-instrument-recording">${instrumentOptions(instruments,pickerValue(pickerInstrument(program)))}</select></label><div data-part-visual></div>
       <button type="button" class="button icon-button" data-instrument-favorite aria-label="Instrument als favoriet" aria-pressed="false"></button></div><p id="gc-instrument-match" class="gc-instrument-match" role="status"></p>
       <p id="gc-instrument-recording" class="gc-instrument-match" aria-live="polite"></p>`;
@@ -55,7 +57,7 @@ function instrumentOptions(visible,current){
 }
 
 export function bindInstrumentPicker(form,updateSuggestion){
-  const {partProgram:program,partInstrumentSearch:search,partInstrumentFamily:family}=form.elements;
+  const {partProgram:program,partInstrumentSearch:search,partInstrumentFamily:family,partInstrumentMissing:missing}=form.elements;
   const favorite=form.querySelector('[data-instrument-favorite]'),status=form.querySelector('#gc-instrument-match');
   let favorites=[];
   try{
@@ -72,9 +74,9 @@ export function bindInstrumentPicker(form,updateSuggestion){
   };
   const filter=()=>{
     const selection=program.value,previous=pickerInstrument(selection);
-    const matches=matchingInstruments({query:search.value,family:family.value,favorites});
+    const matches=matchingInstruments({query:search.value,family:family.value,favorites,withoutRecording:missing.checked});
     const keep=matches.some(row=>pickerValue(row)===selection);
-    const result=matches.length===1||(family.value||search.value.trim())&&matches.length&&!keep?pickerValue(matches[0]):selection;
+    const result=matches.length===1||(family.value||search.value.trim()||missing.checked)&&matches.length&&!keep?pickerValue(matches[0]):selection;
     program.innerHTML=instrumentOptions(matches.some(row=>pickerValue(row)===result)?matches:[{...previous,family:'Huidige keuze'},...matches],result);
     status.textContent=matches.length?'':family.value==='favorites'&&!favorites.length?'Voeg een instrument toe met de ster.':'Geen instrumenten met dit filter.';
     status.hidden=Boolean(matches.length);
@@ -83,6 +85,7 @@ export function bindInstrumentPicker(form,updateSuggestion){
   search.addEventListener('keydown',event=>{if(event.key==='Enter'&&search.value){event.preventDefault();event.stopPropagation();program.focus();}});
   search.addEventListener('input',filter);
   family.addEventListener('change',filter);
+  missing.addEventListener('change',filter);
   program.addEventListener('change',update);
   favorite.addEventListener('click',()=>{
     const value=program.value;

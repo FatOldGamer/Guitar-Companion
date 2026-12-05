@@ -352,7 +352,7 @@
 }
 
 @media print {
-  .practice-results,.practice-loop-marker,.entry-keys {
+  .practice-results,.practice-loop-marker {
     display: none;
   }
 }

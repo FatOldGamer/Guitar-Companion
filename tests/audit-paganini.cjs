@@ -79,7 +79,7 @@ async function runAuditPaganini({ app, win, dialog, output }) {
     await waitFor(c, `Boolean(${c.get('[data-d5-original-rendered]')}) && ${c.get('[data-d5-source-page]')}?.textContent.includes('Pagina ')`,
       'Originele bronpagina staat naast de transcriptie', 60);
     assert.ok(!await c.read('window.paganiniEvents.some(event=>event.phase==="recognize")'));
-    assert.match(await c.read(`${c.get('[data-source-library]')}.textContent`), /bibliotheektranscriptie/);
+    assert.match(await c.read(`${c.get('[data-source-library]')}.textContent`), /bibliotheektranscriptie · Steekproef gecontroleerd/);
     await c.screenshot('viool-broncontrole');
     await c.click(c.actions('save-project'));
     await waitFor(c, `${c.get('#project-state')}?.textContent.trim()==='Opgeslagen'`, 'Het vioolproject is opgeslagen');
@@ -102,6 +102,12 @@ async function runAuditPaganini({ app, win, dialog, output }) {
     assert.ok(violin.notes.some(note => note.sourceOctaveUp));
     assert.ok(violin.notes.some(note => note.sourceGraces?.length > 1));
     assert.equal(score.recognition.method,'library');
+    assert.notEqual(score.recognition.sourceVerified,true);
+    const soundingStops=Object.fromEntries([[347,2.75],[357,1.5]].map(([label,offset])=>{
+      const bar=measures[label-1];
+      return [label,violin.notes.filter(note=>note.beat===bar.start+offset).map(note=>[note.midi,note.sourceOctaveUp===true])];
+    }));
+    assert.deepEqual(soundingStops,{347:[[81,false],[85,false]],357:[[93,true],[97,true]]});
     await c.click(c.actions('station:output'));
     await c.click('#tool-panel [data-action="export-dialog:pdf"]');
     await c.click('#output-dialog[open] [data-output-save]:not(:disabled)');
@@ -139,6 +145,7 @@ async function runAuditPaganini({ app, win, dialog, output }) {
     assert.ok(!await c.read('window.paganiniEvents.some(event=>event.phase==="recognize")'));
     Object.assign(report, { status: 'passed', sourceHash, editionButtons, measures: measures.length, writtenMeasures: 367,
       sourcePageCounts: counts, notes: violin.notes.length, review: measures.filter(bar=>bar.reviewRequired).length,
+      reviewScope:score.recognition.reviewScope,soundingStops,
       seconds: (Date.now() - started)/1000, pdfBytes: pdf.length, pdfSha256: sha(pdf) });
   } catch (error) {
     Object.assign(report, { status: 'failed', error: error.stack || String(error) });

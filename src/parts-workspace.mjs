@@ -2,6 +2,7 @@ import {verifyScore,validateWorkspaceProject} from './project.mjs';
 import {createArrangementOptions,arrangeScore} from './arrangement.mjs';
 import {createInstrumentPart,instrumentDefinition,instrumentPlaybackPreset} from './instruments.mjs';
 import {MAX_EMBEDDED_SOURCE_BYTES} from './pdf-limits.mjs';
+import {transferRestPart} from './measure-rhythm.mjs';
 const clone=v=>structuredClone(v);
 const own=(object,key)=>Object.hasOwn(object,key);
 function freshId(parts,base='part'){
@@ -51,6 +52,7 @@ export function addWorkspacePart(workspace,config={}){
 export function duplicateWorkspacePart(workspace,partId=workspace.partId,{name,activate:select=true}={}){
   const next=mutableWorkspace(workspace),original=next.score.parts.find(p=>p.id===partId);if(!original)throw Error('Kies een bestaande partij om te kopiëren.');
   const id=freshId(next.score.parts,partId),part={...clone(original),id,name:name??original.name+' · kopie'};
+  transferRestPart(part.measures??next.score.measures,original.id,id,{share:!part.measures});
   next.score.parts.push(part);next.partStates[id]=clone(next.partStates[partId]??defaults(next.score,part));
   if(next.partStates[id].practice?.attempts)next.partStates[id].practice.attempts=[];
   return {...activate(next,id,select),addedPartIds:[id]};
@@ -143,6 +145,7 @@ export function appendWorkspaceScore(workspace,input,{partIds,activate:select=tr
       key:original.key??incoming.score.key,mode:original.mode??incoming.score.mode,tempo:original.tempo??incoming.score.tempo,
       title:original.title??incoming.score.title,rhythmUnknown:original.rhythmUnknown??incoming.score.rhythmUnknown??false,
       warnings:clone(original.warnings??incoming.score.warnings??[]),tempoMap:clone(original.tempoMap??incoming.score.tempoMap??[]),origin:clone(original.origin??incoming.score.origin??{})};
+    transferRestPart(part.measures,original.id,id);
     if(original.recognition??incoming.score.recognition)part.recognition=clone(original.recognition??incoming.score.recognition);
     const archive=Object.fromEntries(['noteCompositionEdits','compositionEdits','structureCompositionEdits'].filter(k=>incoming.score[k]!==undefined).map(k=>[k,clone(incoming.score[k])]));
     if(Object.keys(archive).length)part.importedEdition={sourcePartId:original.id,...archive};

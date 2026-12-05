@@ -16,6 +16,8 @@
   .gc-part-fields .part-identity { align-items: end; gap: var(--space-4); }
   .gc-part-fields .part-identity .part-symbol { width: 38px; height: 36px; }
   .gc-instrument-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+  .gc-instrument-filter-missing { display: flex; align-items: center; gap: var(--space-4); }
+  .gc-part-fields .gc-instrument-filter-missing input { width: auto; }
   .gc-instrument-picker.part-identity { grid-template-columns: minmax(0, 1fr) auto auto; }
   .gc-instrument-picker [data-instrument-favorite] { width: 36px; height: 36px; font-size: var(--type-20); line-height: 1; }
   .gc-instrument-match { margin: 0; font-size: var(--type-12); }

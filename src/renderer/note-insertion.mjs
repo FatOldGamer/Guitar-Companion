@@ -1,5 +1,5 @@
-import { quarterCount } from '../core/measure-rhythm.ts';
 import { instrumentDefinition } from '../instruments.mjs';
+import { meterDuration } from '../measure-rhythm.mjs';
 import { defaultNoteEntryPitch, noteEntryKey, stepNoteEntryPitch } from '../note-entry.mjs';
 import './note-insertion.css';
 
@@ -80,9 +80,10 @@ function placeMenu(menu, anchor) {
 }
 
 function paintMovement(sheet, context, position, result) {
+  const end = position.bar.start + position.bar.length;
   const ids = new Set(
     context.part.notes
-      .filter(({ beat }) => Math.abs(result.mapping.mapBeat(beat) - beat) > EPS)
+      .filter(({ beat }) => beat < end - EPS && Math.abs(result.mapping.mapBeat(beat) - beat) > EPS)
       .map(({ editId }) => editId),
   );
   for (const glyph of sheet.querySelectorAll('[data-entry-note-id],[data-note-id]')) {
@@ -96,11 +97,15 @@ function paintMovement(sheet, context, position, result) {
   return ids.size;
 }
 
-function describeMovement(result, duration, moved, hasFollowing) {
-  const local = moved === 1 ? '1 noot schuift.' : `${moved} noten schuiven.`;
-  const later = hasFollowing && result.growth > EPS ? ` Latere maten schuiven ${quarterCount(result.growth)}.` : '';
-  const excess = result.overflow > EPS ? ` Deze maat krijgt ${quarterCount(result.overflow)} te veel.` : '';
-  return `${quarterCount(duration)} invoegen. ${local}${later}${excess}`;
+function describeMovement(result, duration, moved, position, measureCount) {
+  const { bar, measureIndex } = position;
+  const local = moved ? ` ${moved === 1 ? '1 noot schuift' : `${moved} noten schuiven`} binnen deze maat.` : '';
+  const later =
+    measureIndex < measureCount - 1 && result.growth > EPS
+      ? ` Latere maten beginnen ${meterDuration(result.growth, bar)} later. Hun noten blijven op dezelfde tel in hun eigen maat.`
+      : '';
+  const excess = result.overflow > EPS ? ` Deze maat krijgt ${meterDuration(result.overflow, bar)} te veel.` : '';
+  return `${meterDuration(duration, bar)} invoegen.${local}${later}${excess}`;
 }
 
 /** A temporary overlay keeps the actual score unchanged until a preview is confirmed. */
@@ -144,7 +149,7 @@ function initializeMenu(menu, { bar, measureIndex, beat }) {
     <p data-note-insert-preview role="status" hidden></p>
     <div class="note-insert-actions"><button class="button" type="submit" value="place" data-action="note-insert-here">Plaats op deze tel</button>
     <button class="button primary" type="submit" value="time" data-action="note-insert-time">Voeg tijd in</button>
-    <button class="button" type="submit" value="paste" data-action="note-insert-paste" hidden>Plak ertussen</button>
+    <button class="button" type="submit" value="paste" data-action="note-insert-paste" aria-keyshortcuts="Control+Shift+V" hidden>Plak ertussen · Ctrl+Shift+V</button>
     <button class="button primary" type="submit" value="confirm" data-action="note-insert-confirm" hidden>Invoegen</button></div></form>`;
   menu.querySelector('[data-note-insert-position]').textContent =
     `Maat ${bar.label ?? measureIndex + 1} · tel ${new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 3 }).format(1 + ((beat - bar.start) * bar.denominator) / 4)}`;
@@ -244,7 +249,7 @@ function preparePreview(form, services, { anchor, menu, context, position }, cop
     clearMovement(sheet);
     planned = services.plan(operation);
     const moved = paintMovement(sheet, context, position, planned);
-    preview.textContent = describeMovement(planned, length, moved, measureIndex < context.score.measures.length - 1);
+    preview.textContent = describeMovement(planned, length, moved, position, context.score.measures.length);
     preview.hidden = false;
     time.hidden = true;
     paste.hidden = true;
@@ -314,6 +319,16 @@ function bindChoices(form, services, session) {
     (event) => {
       event.preventDefault();
       safely(() => run(event.submitter?.value), services.onError);
+    },
+    { signal },
+  );
+  form.addEventListener(
+    'keydown',
+    (event) => {
+      if (!copied.length || !event.ctrlKey || !event.shiftKey || event.altKey || event.key.toLowerCase() !== 'v')
+        return;
+      event.preventDefault();
+      safely(() => run('paste'), services.onError);
     },
     { signal },
   );

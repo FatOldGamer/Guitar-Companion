@@ -50,9 +50,10 @@ function createCapture({ duration, onProgress, onError }) {
       });
       node.connect(context.destination);
       node.onprocessorerror = () => onError(Error('De audio-opname is onverwacht gestopt.'));
-      node.port.onmessage = ({ data: { pcm, done, late } }) => {
+      node.port.onmessage = ({ data: { pcm, done, late, incomplete } }) => {
         try {
           if (late) throw Error('De audio-opname kon niet op tijd starten. Probeer opnieuw.');
+          if (incomplete) throw Error('De audio-opname is onderbroken. Probeer opnieuw.');
           const progress = wave.append(pcm);
           const percent = Math.floor(progress * 100);
           if (percent !== previousProgress) onProgress?.({ phase: 'capture', percent });

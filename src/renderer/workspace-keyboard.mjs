@@ -87,6 +87,8 @@ function handleActivation(event, services, editable, measureDialog) {
     return take(event, () => services.selectText(Number(event.target.dataset.selectText), measureDialog));
   const clef = editable && event.target.closest?.('#sheet [data-select-clef]');
   if (clef) return take(event, () => services.selectClef(clef));
+  const rest = editable && event.target.closest?.('#sheet [data-rest-id]');
+  if (rest) return take(event, () => services.selectRest(rest.dataset.restId));
   if (event.target.matches?.('[data-note-id][role="button"]'))
     return take(event, () => services.selectNote(event.target, event));
   return false;
@@ -101,7 +103,11 @@ function handleScopedCommand(event, services, session, dialog) {
     event,
     dialog ? scopes.filter((scope) => scope === 'selection' || scope === 'score') : scopes,
   );
-  if (!binding || (dialog && binding.scope === 'score' && binding.action !== 'composition-select-all-notes')) return;
+  if (
+    !binding ||
+    (dialog && binding.scope === 'score' && !['composition-select-all-notes', 'keyboard-copy'].includes(binding.action))
+  )
+    return;
   if (!canEdit && binding.action === 'composition-select-all-notes') return;
   take(event, () => services.run(binding.action, event, { measureDialog }));
 }

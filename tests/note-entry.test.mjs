@@ -59,12 +59,12 @@ test('Delete reports the new rest, leaves its timing intact and never deletes a 
     const note=s.getContext().part.notes.find(n=>n.beat===0&&n.midi===midi);
     s.controller.select({kind:'staff',beat:0,duration:.5,noteId:note.editId});
     await s.key('Delete');
-    assert.equal(s.messages.at(-1),'Noot verwijderd.');
+    assert.equal(s.messages.at(-1),'Rust geplaatst.');
     assert.ok(!s.source.parts[0].notes.some(n=>n.beat===0&&n.midi===midi));
   }
   const afterRemoval=s.source;
   await s.key('Delete');
-  assert.equal(s.messages.at(-1),'Hier staat een rust. Selecteer een noot om die te verwijderen.');
+  assert.equal(s.messages.at(-1),'Op deze plek staat geen noot om in een rust te veranderen.');
   assert.equal(s.edits.length,2);
   assert.equal(s.source,afterRemoval);
   assert.deepEqual(s.source.parts[0].notes.map(({beat,duration,midi})=>[beat,duration,midi]),[[1,1,64]]);

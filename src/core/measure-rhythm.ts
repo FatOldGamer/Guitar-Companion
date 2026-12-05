@@ -7,6 +7,8 @@ export interface RhythmRest {
   offset: number;
   duration: number;
   partId?: string;
+  staff?: number;
+  voice?: string;
 }
 
 export interface RhythmMeasure {
@@ -33,8 +35,21 @@ export function nominalMeasureLength(measure: RhythmMeasure): number {
   return (measure.numerator * 4) / measure.denominator;
 }
 
-export function quarterCount(value: number): string {
-  return `${number.format(value)} ${Math.abs(value - 1) < EPS ? 'kwarttel' : 'kwarttellen'}`;
+const meterUnits: Record<number, [string, string]> = {
+  1: ['hele noot', 'hele noten'],
+  2: ['halve noot', 'halve noten'],
+  4: ['kwartnoot', 'kwartnoten'],
+  8: ['achtste', 'achtsten'],
+  16: ['zestiende', 'zestienden'],
+  32: ['tweeëndertigste', 'tweeëndertigsten'],
+  64: ['vierenzestigste', 'vierenzestigsten'],
+  128: ['honderdachtentwintigste', 'honderdachtentwintigsten'],
+};
+
+export function meterDuration(quarters: number, measure: Pick<RhythmMeasure, 'denominator'>): string {
+  const units = (quarters * measure.denominator) / 4;
+  const names = meterUnits[measure.denominator] ?? ['tel', 'tellen'];
+  return `${number.format(units)} ${names[Math.abs(units - 1) < EPS ? 0 : 1]}`;
 }
 
 export function mergeRhythmRanges(ranges: RhythmRange[], length: number): RhythmRange[] {
@@ -73,19 +88,27 @@ export function measureRhythmStatus(
   measure: RhythmMeasure,
   notes: readonly TimedNote[],
   partId?: string,
-): { kind: 'under' | 'over'; amount: number; label: string } | null {
-  const authored = measure.rhythmDraft || measure.rhythmDraftParts?.includes(partId ?? '');
+): { kind: 'under' | 'over'; amount: number; sign: string; label: string } | null {
+  const authored = measure.rhythmDraftParts?.length
+    ? measure.rhythmDraftParts.includes(partId ?? '')
+    : measure.rhythmDraft;
   if (!authored) return null;
-  const expected = nominalMeasureLength(measure);
-  const excess = measure.length - expected;
-  if (excess > EPS) return { kind: 'over', amount: excess, label: `${quarterCount(excess)} te veel` };
-  if (measure.rhythmDraftParts?.length && !measure.rhythmDraftParts.includes(partId ?? '')) return null;
 
   const printed = Array.isArray(measure.sourceRests) ? measure.sourceRests : [];
   const restRanges = [...(measure.rhythmRests ?? []), ...printed]
     .filter((rest) => eligible(rest, partId))
     .map(({ offset, duration }) => ({ start: offset, end: offset + duration }));
   const occupied = mergeRhythmRanges([...measureNoteRanges(measure, notes), ...restRanges], measure.length);
-  const missing = expected - occupied.reduce((sum, { start, end }) => sum + end - start, 0);
-  return missing > EPS ? { kind: 'under', amount: missing, label: `${quarterCount(missing)} te weinig` } : null;
+  if (!occupied.length) return null;
+  const difference = occupied.reduce((sum, { start, end }) => sum + end - start, 0) - nominalMeasureLength(measure);
+  if (Math.abs(difference) < EPS) return null;
+  const over = difference > 0;
+  const quarters = Math.abs(difference);
+  const amount = (quarters * measure.denominator) / 4;
+  return {
+    kind: over ? 'over' : 'under',
+    amount,
+    sign: `${over ? '+' : '−'}${number.format(amount)}`,
+    label: `${meterDuration(quarters, measure)} ${over ? 'te veel' : 'te weinig'}`,
+  };
 }

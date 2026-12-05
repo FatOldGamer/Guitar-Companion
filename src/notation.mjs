@@ -12,11 +12,11 @@ import { noteExpressionLabels } from './note-expression.mjs';
 import { scoreTempoPoints } from './tempo-model.mjs';
 import {instrumentDefinition} from './instruments.mjs';
 import {defaultNoteEntryPitch,percussionEntryDisplay} from './note-entry.mjs';
-import {measureRhythmStatus} from './measure-rhythm.mjs';
+import {measureRhythmStatus,meterDuration,writtenMeasureRests} from './measure-rhythm.mjs';
 import {scoreInWrittenPitch,writtenInterval} from './written-part.mjs';
 import {sheetSizeRatio} from './sheet-sizes.mjs';
 import {chordChangesOnlyEnabled,chordReminderScope,indexChordDisplay} from './chord-display.mjs';
-import {usesLibraryTranscription} from './pdf-known-layouts.mjs';
+import {usesLibraryTranscription,usesSampledLibraryReview} from './pdf-known-layouts.mjs';
 import {defaultStaffClef,legacyMeasureClef,staffClefAnnotation,staffClefType,staffCount,staffMiddlePitch,showStaffClef,withStaffClefEdits} from './staff-clefs.mjs';
 
 const EPS = 1e-6;
@@ -80,6 +80,7 @@ export function scoreProvenance(score,settings={}) {
   const derived=score.compositionEdits?.kind==='derived-composition'||Boolean(score.noteCompositionEdits)||Boolean(score.structureCompositionEdits);
   const edited=derived||[settings.noteOverrides,settings.chordSymbolOverrides,settings.chordRootOverrides,
     settings.measureOverrides,settings.expressionOverrides,settings.voicingOverrides,settings.tempoOverrides].some(changes=>changes?.length);
+  if(usesSampledLibraryReview(score))return {edited,label:'Steekproef gecontroleerd'};
   if(usesLibraryTranscription(score))return {edited,label:edited?'Bibliotheektranscriptie · bewerkt':'Bibliotheektranscriptie'};
   const label=score.recognition?.sourceVerified
     ? edited?'Bron gecontroleerd · bewerking controleren':'Melodie gecontroleerd aan de bron'
@@ -127,25 +128,14 @@ export function indexNotesByMeasure(notes,grid) {
   return buckets;
 }
 
-function writtenRests(measure, active) {
-  if (!Array.isArray(measure.sourceRests)) return [];
-  const rests = [];
-  for (const rest of measure.sourceRests) {
-    if (!Number.isFinite(rest?.offset) || !Number.isFinite(rest?.duration) || rest.offset < 0 || rest.duration <= EPS ||
-        rest.offset + rest.duration > measure.length + EPS) continue;
-    const beat = measure.start + rest.offset, end = Math.min(measure.start + measure.length, beat + rest.duration);
-    if (active.some(note => note.beat < end - EPS && note.beat + note.duration > beat + EPS)) continue;
-    rests.push({ beat, end, tuplet: supportedTuplet(rest.tuplet) ? rest.tuplet : undefined });
-  }
-  return rests;
-}
-
-export function measureSegments(notes, measure, internalBreaks=[]) {
+export function measureSegments(notes, measure, internalBreaks=[], {partId,measureIndex=0,staff}={}) {
   const { start, length } = measure, end = start + length;
   const active = notes.filter(note => note.beat < end - EPS && note.beat + note.duration > start + EPS);
   const points = [start, end,...internalBreaks.filter(beat=>beat>start+EPS&&beat<end-EPS)];
   for (const note of active) points.push(Math.max(start, note.beat), Math.min(end, note.beat + note.duration));
-  const rests = writtenRests(measure, active);
+  const rests = writtenMeasureRests(measure,partId,measureIndex)
+    .filter(rest=>staff===undefined||rest.staff===staff)
+    .map(rest=>({...rest,end:rest.beat+rest.duration}));
   for (const rest of rests) points.push(rest.beat, rest.end);
   points.sort((a,b) => a - b);
   const times = points.filter((point, i) => !i || point - points[i - 1] > EPS);
@@ -154,8 +144,9 @@ export function measureSegments(notes, measure, internalBreaks=[]) {
   for (let i = 0; i < times.length - 1; i += 1) {
     const stop = times[i + 1], pitches = active.filter(note => note.beat <= times[i] + EPS && note.beat + note.duration >= stop - EPS);
     let at = times[i];
+    const rest = pitches.length ? undefined : rests.find(rest => rest.beat <= at + EPS && rest.end >= stop - EPS);
     const ratio = pitches.find(note => supportedTuplet(note.tuplet))?.tuplet ??
-      rests.find(rest => rest.beat <= at + EPS && rest.end >= stop - EPS)?.tuplet;
+      (supportedTuplet(rest?.tuplet) ? rest.tuplet : undefined);
     const scale = ratio && pitches.every(note => !note.tuplet || sameRatio(note.tuplet, ratio)) ? ratio.normal / ratio.actual : 1;
     while (at < stop - EPS) {
       const remaining = (stop - at) / scale;
@@ -166,7 +157,7 @@ export function measureSegments(notes, measure, internalBreaks=[]) {
         advance = stop - at;
         approximate = true;
       } else advance = Math.min(stop - at, value[0] * scale);
-      segments.push({ beat: at, end: at + advance, pitches, value: value[1], dots: value[2], ...(scale !== 1 ? { ratio } : {}) });
+      segments.push({ beat: at, end: at + advance, pitches, value: value[1], dots: value[2], ...(rest ? {rest} : {}), ...(scale !== 1 ? { ratio } : {}) });
       at += advance;
     }
   }
@@ -441,15 +432,15 @@ function planStaffClefs(part,native,grid,instrument,settings){
   });
 }
 
-function engravingPlan(base,frame,notes,measure){
+function engravingPlan(base,frame,notes,measure,restContext){
   if(frame.staffCount===1&&!frame.staffFrames[0]?.clefChanges.length)return {...base,...frame.staffFrames[0]};
   const {signature,cancelSignature,time,percussion,stringCount,rockKey}=base;
   const staffPlans=frame.staffFrames.map(staff=>{
-    const {segments,approximate}=measureSegments(notes.filter(note=>Number(note.staff??1)===staff.staffNumber),measure,staff.clefChanges.map(change=>change.beat));
+    const {segments,approximate}=measureSegments(notes.filter(note=>Number(note.staff??1)===staff.staffNumber),measure,staff.clefChanges.map(change=>change.beat),{...restContext,staff:staff.staffNumber});
     return {signature,cancelSignature,time,percussion,stringCount,rockKey,...staff,segments,approximate,beams:planBeams(segments,measure)};
   });
   const tabPlan={signature,cancelSignature,time,percussion,stringCount,staffNumber:frame.tabStaff,
-    segments:frame.sourceTab?measureSegments(notes.filter(note=>Number(note.staff??1)===frame.tabStaff),measure).segments:base.segments};
+    segments:frame.sourceTab?measureSegments(notes.filter(note=>Number(note.staff??1)===frame.tabStaff),measure,[],{...restContext,staff:frame.tabStaff}).segments:base.segments};
   return {...base,staffPlans,tabPlan,approximate:base.approximate||staffPlans.some(staff=>staff.approximate)};
 }
 
@@ -522,7 +513,8 @@ function makeVoice(stave, measure, tab, signature, octaveShift, segments, tabRes
     });
     const positions = notes.map(note => ({ str: note.string, fret: note.expression?.techniques?.some(mark=>['dead-note','muted'].includes(mark)) ? 'x' : note.fret }));
     const explicitStem=notes.find(note=>['up','down','none'].includes(note.stem))?.stem;
-    const symbol = !tab || tabRests && !segment.pitches.length ? new StaveNote({ ...duration,glyph_font_scale:39*noteFactor,
+    const visibleRest = Boolean(segment.rest) && (!tab || tabRests);
+    const symbol = !tab && segment.pitches.length || visibleRest ? new StaveNote({ ...duration,glyph_font_scale:39*noteFactor,
       clef:tab?'treble':currentClef,keys:keys.length ? keys : [tab?'b/5':staffMiddlePitch(currentClef).join('/').toLowerCase()],type:keys.length ? 'n' : 'r',auto_stem:!explicitStem,...(explicitStem&&explicitStem!=='none'?{stem_direction:explicitStem==='up'?Stem.UP:Stem.DOWN}:{}) }) :
       !segment.pitches.length ? new GhostNote(duration) : new TabNote({ ...duration, positions: positions.length ? positions : [{ str: 3, fret: '?' }] }, explicitStem!=='none');
     if (symbol instanceof TabNote && fretFactor !== 1) {
@@ -672,12 +664,12 @@ export function noteEntrySlots(segments,measure,unit=1){
 function markEntrySlots(svg,current,measure,width,height,entryContext,plan){
   const {stave,list,tab}=current,kind=tab?'tab':'staff',midY=stave.getYForLine(tab?0:2),stepY=stave.getSpacingBetweenLines()/(tab?1:2),strings=tab?plan.stringCount:1,tuning=instrumentDefinition(entryContext.part,entryContext.settings).tuning;
   const left=stave.getNoteStartX()+5,right=stave.getNoteEndX()-5;
-  const anchors=[{beat:measure.start,x:left},...list.filter(entry=>entry.notes.length).map(entry=>({beat:entry.beat,x:entry.symbol.getAbsoluteX()})),{beat:measure.start+measure.length,x:right}].sort((a,b)=>a.beat-b.beat);
+  const anchors=[{beat:measure.start,x:left},...list.filter(entry=>entry.notes.length||entry.rest).map(entry=>({beat:entry.beat,x:entry.symbol.getAbsoluteX()})),{beat:measure.start+measure.length,x:right}].sort((a,b)=>a.beat-b.beat);
   const xFor=beat=>{
     const before=anchors.findLast(a=>a.beat<=beat+EPS)??anchors[0],after=anchors.find(a=>a.beat>beat+EPS)??anchors.at(-1);
     return before===after||nearBeat(before.beat,after.beat)?before.x:before.x+(after.x-before.x)*(beat-before.beat)/(after.beat-before.beat);
   };
-  const slots=noteEntrySlots(list,measure),group=svgNode('g',{'data-entry-grid':kind,'data-screen-only':'true'}),surface=[],pitches=new Map();
+  const slots=noteEntrySlots(list,measure,4/(measure.denominator??4)),group=svgNode('g',{'data-entry-grid':kind,'data-screen-only':'true'}),surface=[],pitches=new Map();
   const voice=String(list.find(entry=>entry.notes.length)?.notes[0].voice??'1');
   for(const [index,slot]of slots.entries()){
     const x1=index?Math.max(left,(xFor(slots[index-1].beat)+xFor(slot.beat))/2):left,x2=index+1<slots.length?Math.max(x1+5,(xFor(slot.beat)+xFor(slots[index+1].beat))/2):right;
@@ -686,7 +678,8 @@ function markEntrySlots(svg,current,measure,width,height,entryContext,plan){
     const meta={kind,...slot,staff:plan.staffNumber??1,voice,midi:pitches.get(clef),midY,stepY,clef};surface.push({...meta,x1,x2});
     for(let string=1;string<=strings;string++){
       const y=tab?stave.getYForLine(string-1):midY,half=tab?stepY/2:stave.getSpacingBetweenLines()*3;
-      const rect=svgNode('rect',{x:x1,y:y-half,width:Math.max(5,x2-x1),height:2*half,fill:'transparent',stroke:'none','pointer-events':'all',role:'button',tabindex:index===0&&string===1?'0':'-1','aria-label':tab?`TAB-invoer · tel ${Number((slot.beat-measure.start+1).toFixed(3))} · snaar ${string}`:`Noot invoeren · tel ${Number((slot.beat-measure.start+1).toFixed(3))}`});
+      const tel=Number((1+(slot.beat-measure.start)*(measure.denominator??4)/4).toFixed(3));
+      const rect=svgNode('rect',{x:x1,y:y-half,width:Math.max(5,x2-x1),height:2*half,fill:'transparent',stroke:'none','pointer-events':'all',role:'button',tabindex:index===0&&string===1?'0':'-1','aria-label':tab?`TAB-invoer · tel ${tel} · snaar ${string}`:`Noot invoeren · tel ${tel}`});
       markEntryTarget(rect,{...meta,...(tab?{string,midi:tuning[plan.stringCount-string]+(entryContext.part.capo??0)}:{})});group.append(rect);
     }
   }
@@ -748,6 +741,23 @@ function markEditableNotes(svg, list, tablature, editable) {
         ? `Noot bewerken · snaar ${note.string}, fret ${note.fret}`
         : `Noot bewerken · ${symbol.getKeys()[index].replace('/',' ')}`);
     }
+  }
+}
+
+function markWrittenRests(svg,list,measure,editable){
+  const seen=new Set();
+  for(const {rest,symbol} of list){
+    if(!rest||!(symbol instanceof StaveNote))continue;
+    const target=svg.getElementById(`vf-${symbol.getAttribute('id')}`);
+    if(!target)continue;
+    target.dataset.writtenRest='true';
+    if(!editable)continue;
+    Object.assign(target.dataset,{restId:rest.id,restDuration:String(rest.duration),entryBeat:String(rest.beat),
+      entryStaff:String(rest.staff),entryVoice:rest.voice});
+    target.setAttribute('role','button');target.setAttribute('tabindex',seen.has(rest.id)?'-1':'0');
+    target.setAttribute('aria-pressed','false');
+    target.setAttribute('aria-label',`Rust · ${meterDuration(rest.duration,measure)}`);
+    seen.add(rest.id);
   }
 }
 
@@ -829,6 +839,7 @@ function engraveMeasureVoices(voices, measure, width, plan, opts) {
     for (const note of svg.querySelectorAll('.vf-stavenote')) note.dataset.size = 'noteSize';
     for (const digit of svg.querySelectorAll('.vf-tabnote > text')) digit.dataset.size = 'tabNumberSize';
     markEditableNotes(svg,list,current.tab,editable);
+    markWrittenRests(svg,list,measure,editable===true);
     if(editable===true){
       markEntrySlots(svg,current,measure,logicalWidth,current.height,opts.entryContext,lane);
       markInsertionGaps(svg,current,measure);
@@ -1450,7 +1461,8 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
   const plans = score.measures.map((measure,index) => {
     const previous = score.measures[index - 1];
     const time = !previous || previous.numerator !== measure.numerator || previous.denominator !== measure.denominator;
-    const { segments, approximate } = chordOnly ? { segments:[], approximate:false } : measureSegments(noteBuckets[index],measure);
+    const restContext={partId:part.id,measureIndex:index};
+    const { segments, approximate } = chordOnly ? { segments:[], approximate:false } : measureSegments(noteBuckets[index],measure,[],restContext);
     const { chords: printed, reminder } = chordBuckets[index];
     const chords = printed.map(chordMark);
     const openingChords = reminderScope.page && reminder
@@ -1464,7 +1476,7 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
     const cancelSignature = index > 0 && previousSignature !== signature ? previousSignature : undefined;
     const rockKey=instrument.percussion?'':rockExplicitKey(activeKey,genre);
     const base={segments,approximate,chords:reminderScope.measure?openingChords:chords,marks,time,signature,cancelSignature,rockKey,clef:instrument.clef,percussion:instrument.percussion,stringCount:instrument.stringCount,beams:planBeams(segments,measure)};
-    const plan=chordOnly?base:engravingPlan(base,staffFrames[index],noteBuckets[index],measure);
+    const plan=chordOnly?base:engravingPlan(base,staffFrames[index],noteBuckets[index],measure,restContext);
     if(settings.editable===true)plan.rhythmStatus=measureRhythmStatus(measure,noteBuckets[index],part.id);
     const labelWidth = Math.max(chordOnly ? 67 * textScale : 92 * noteScale,spacingWidth(marks));
     const widthFor = (width,harmony) => Math.ceil(Math.max(labelWidth,spacingWidth(harmony),width * engravingScale));
@@ -1678,6 +1690,13 @@ export function renderSheet(container, score, settings = {}, {reuseEngraving=fal
         marker.style.minWidth = `${20 * textSizes.measureNumberSize}px`;
         marker.style.minHeight = `${20 * textSizes.measureNumberSize}px`;
         label.append(marker);
+        if(plan.rhythmStatus){
+          const delta=element('span','measure-rhythm-delta',plan.rhythmStatus.sign);
+          delta.dataset.measureRhythmDelta='';delta.dataset.screenOnly='true';
+          delta.title=plan.rhythmStatus.label;
+          delta.setAttribute('aria-hidden','true');
+          label.append(delta);
+        }
         if (measure.coda) label.append(codaSymbol(textSizes.sectionSize));
         if (measure.segno) label.append(codaSymbol(textSizes.sectionSize,'segno'));
         if (measure.sectionLetter) {
@@ -2007,9 +2026,10 @@ function prepareEnsembleTrack({score,settings={}}, reference) {
     if(index<0||index>=measures.length)return null;
     if(!cached[index]){
       const measure=measures[index],framesAt=frames[index];
-      const {segments}=chordOnly?{segments:[]}:measureSegments(notes[index],measure);
+      const restContext={partId:part.id,measureIndex:index};
+      const {segments}=chordOnly?{segments:[]}:measureSegments(notes[index],measure,[],restContext);
       const base={...framesAt,segments,chords:chordBuckets[index].printed,marks:techniqueMarks(segments,{staff:instrument.staff}),beams:planBeams(segments,measure)};
-      cached[index]=chordOnly?base:engravingPlan(base,staffFrames[index],notes[index],measure);
+      cached[index]=chordOnly?base:engravingPlan(base,staffFrames[index],notes[index],measure,restContext);
     }
     const plan=cached[index],openingChords=chordBuckets[index].opening;
     return opening&&openingChords!==plan.chords?{...plan,chords:openingChords}:plan;

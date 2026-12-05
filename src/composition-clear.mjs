@@ -1,3 +1,5 @@
+import { removePartRests } from './measure-rhythm.mjs';
+
 const EPS = 1e-7;
 
 function matchesClearLane(note, { staff, voice, string }) {
@@ -30,7 +32,7 @@ export function clearSpans(rows, spans, lane, { create, sanitizeRhythm, retainAt
   return rows;
 }
 
-export function clearMeasureEvents(target, spans) {
+export function clearMeasureEvents(target, spans, grid, indices) {
   const isCleared = ({ beat }) => spans.some(({ start, end }) => beat >= start - EPS && beat < end - EPS);
   const chords = [];
   const sourceChordToEdited = target.chords.map((chord) => {
@@ -42,5 +44,6 @@ export function clearMeasureEvents(target, spans) {
   for (const key of ['graceNotes', 'unpitchedNotes']) {
     if (target[key]) target[key] = target[key].filter((event) => !isCleared(event));
   }
+  for (const index of indices) removePartRests(grid[index], target.id);
   return sourceChordToEdited;
 }

@@ -5,7 +5,7 @@ export function captureWorkspaceFocus(root){
   const node=document.activeElement;
   if(!root?.contains(node)||node===root)return null;
   let selector,within;
-  for(const name of ['data-workspace-mode','data-action','data-neck-input','data-finger-string','data-tempo-cursor','data-note-id','data-select-measure','data-chord-beat']){
+  for(const name of ['data-workspace-mode','data-action','data-neck-input','data-finger-string','data-tempo-cursor','data-note-id','data-rest-id','data-select-measure','data-chord-beat']){
     if(!node.hasAttribute(name))continue;
     selector=attribute(name,node.getAttribute(name));
     if(node.dataset.neckScope)selector+=attribute('data-neck-scope',node.dataset.neckScope);
