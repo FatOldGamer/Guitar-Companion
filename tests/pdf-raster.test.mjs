@@ -121,6 +121,36 @@ test('first and last requested pages preserve middle page and sorted original-pa
   const {document,task}=await loadPdf(result.bytes);try{assert.equal(document.numPages,3);assert.equal((await(await document.getPage(2)).getTextContent()).items[0].str,'ORIGINAL-PAGE-2');}finally{await task.destroy();}
 });
 
+test('scan preparation replaces only its selected physical pages and leaves unconfirmed TAB intact',async()=>{
+  const {bytes,streams}=textPdf(),before=hash(bytes),progress=[];
+  const result=await fixtureRasterize({bytes,pages:[1,3],notationOnly:true,
+    scanPreparation:{mode:'paper',pages:[3]},onPage:(...step)=>progress.push(step)});
+  assert.deepEqual(progress,[[1,1,2],[3,2,2]],'a page selected for both operations renders once');
+  assert.deepEqual(result.sourcePages,[1,2,3]);
+  assert.deepEqual(result.rasterizedPages,[3]);
+  assert.deepEqual(result.preprocessedPages,[3]);
+  assert.deepEqual(result.tabPages,[]);
+  assert.equal(hash(bytes),before);
+  const output=Buffer.from(result.bytes);
+  assert.ok(output.includes(Buffer.from(streams[0])));
+  assert.ok(output.includes(Buffer.from(streams[1])));
+  assert.ok(!output.includes(Buffer.from(streams[2])));
+});
+
+test('scan preparation has the same physical page limit and validates input and cancellation',async()=>{
+  const {bytes}=textPdf();
+  const result=await fixtureRasterize({bytes,scanPreparation:{mode:'grayscale',pages:[3,1]}});
+  assert.deepEqual(result.preprocessedPages,[1,3]);
+  assert.deepEqual(result.rasterizedPages,[1,3]);
+  assert.equal('tabPages' in result,false);
+  await assert.rejects(()=>fixtureRasterize({bytes,scanPreparation:{mode:'unknown',pages:[1]}}),{code:'PDF_RASTER_PROFILE'});
+  await assert.rejects(()=>fixtureRasterize({bytes,scanPreparation:{mode:'paper',pages:[1,1]}}),{code:'PDF_RASTER_PAGES'});
+  await assert.rejects(()=>fixtureRasterize({bytes,notationOnly:true,pages:[1,2,3,4,5,6,7,8],scanPreparation:{mode:'paper',pages:[9]}}),{code:'PDF_RASTER_PAGES'});
+  const controller=new AbortController();
+  await assert.rejects(()=>fixtureRasterize({bytes,scanPreparation:{mode:'paper',pages:[1]},signal:controller.signal,
+    onPage:()=>controller.abort()}),{name:'AbortError'});
+});
+
 test('worker rejects missing pages and invalid inputs without transferring caller data',async()=>{
   const {bytes}=textPdf();
   for(const input of [new Uint8Array(8),new Uint8Array(20*1024*1024+1)])await assert.rejects(()=>rasterizePdf({bytes:input,pages:[1]}),{code:'PDF_RASTER_INPUT'});

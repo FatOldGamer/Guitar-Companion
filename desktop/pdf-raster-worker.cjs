@@ -5,8 +5,10 @@ const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 const {deflateSync}=require('node:zlib');
 const {MAX_PDF_BYTES,MAX_PDF_MB,MAX_PDF_PAGES}=require('../src/pdf-limits.mjs');
+const {prepareScanImage}=require('../src/pdf-scan-preparation.mjs');
 const {notationOnlyImage}=require('./pdf-tab-suppression.cjs');
-const MAX_BYTES=20*1024*1024,MAX_PIXELS=16_000_000,MAX_TOTAL_PIXELS=64_000_000,DPI=300;
+// Eight A4 pages at the chosen resolution require about 70 million pixels.
+const MAX_BYTES=20*1024*1024,MAX_PIXELS=16_000_000,MAX_TOTAL_PIXELS=72_000_000,DPI=300;
 const fail=(message,code)=>{throw Object.assign(new Error(message),{code});};
 function rasterDimensions(width,height){
   if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)fail('Deze PDF-pagina heeft geen bruikbaar formaat.','PDF_RASTER_DIMENSIONS');
@@ -36,7 +38,29 @@ function grayscaleImagePdf(gray,width,height,pageWidth,pageHeight){
   for(const [index,object]of objects.entries()){offsets.push(length);const chunk=Buffer.concat([Buffer.from(`${index+1} 0 obj\n`),object,Buffer.from('\nendobj\n')]);chunks.push(chunk);length+=chunk.length;}
   const start=length;chunks.push(Buffer.from(`xref\n0 ${objects.length+1}\n0000000000 65535 f \n${offsets.slice(1).map(value=>String(value).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF\n`));return new Uint8Array(Buffer.concat(chunks));
 }
-async function rasterize({bytes,pages,runtimeHome,notationOnly}){
+function renderReplacements(rasters,geometries,{notationOnly,tabTargets,scanPreparation}){
+  const replacements=new Map(),tabPages=[],preprocessedPages=[];
+  let total=0,compressedTotal=0;
+  for(const row of rasters){
+    const image=parsePgm(row.bytes),geometry=geometries.get(row.page);
+    total+=image.width*image.height;
+    if(total>MAX_TOTAL_PIXELS)fail('Er zijn te veel paginapixels voor één PDF-herstel.','PDF_RASTER_PIXELS');
+    const target=scanPreparation?.pages.includes(row.page);
+    const cleaned=tabTargets.includes(row.page)?notationOnlyImage(image):null;
+    const systems=cleaned?.suppressed.length??0;
+    if(systems)tabPages.push({page:row.page,systems});
+    if(target)preprocessedPages.push(row.page);
+    if(notationOnly&&!systems&&!target)continue;
+    const masked=systems?{...image,gray:cleaned.gray}:image;
+    const prepared=target?prepareScanImage(masked,scanPreparation.mode):masked;
+    const pdf=grayscaleImagePdf(prepared.gray,image.width,image.height,geometry.width,geometry.height);
+    compressedTotal+=pdf.length;
+    if(compressedTotal>MAX_BYTES)fail('De herstelde pagina’s worden groter dan 20 MB.','PDF_RASTER_OUTPUT');
+    replacements.set(row.page,pdf);
+  }
+  return {replacements,tabPages,preprocessedPages};
+}
+async function rasterize({bytes,pages,runtimeHome,notationOnly,tabTargets,scanPreparation}){
   if(!(bytes instanceof Uint8Array)||bytes.length>MAX_PDF_BYTES)fail('De PDF is te groot voor herstel.','PDF_RASTER_INPUT');
   const load=runtimeHome?createRequire(path.join(runtimeHome,'package.json')):require,modulePath=load.resolve('pdfjs-dist/legacy/build/pdf.mjs'),resource=path.resolve(path.dirname(modulePath),'../..'),dir=name=>path.join(resource,name).replaceAll('\\','/')+'/';
   const {getDocument}=await import(pathToFileURL(modulePath).href);
@@ -50,23 +74,9 @@ async function rasterize({bytes,pages,runtimeHome,notationOnly}){
     const sourcePages=Array.from({length:document.numPages},(_,index)=>index+1);parentPort.postMessage({plan:{sourcePages,rasterizedPages:[...pages]}});
     const rasters=await new Promise((resolve,reject)=>parentPort.once('message',message=>Array.isArray(message?.rasters)?resolve(message.rasters):reject(new Error('De PDF-renderer leverde geen paginapixels.'))));
     if(rasters.length!==pages.length||rasters.some((row,index)=>row.page!==pages[index]))fail('De herstelde pagina’s komen niet overeen met de bronkeuze.','PDF_RASTER_PAGES');
-    const replacements=new Map(),tabPages=[];let total=0,compressedTotal=0;
-    for(const row of rasters){
-      const image=parsePgm(row.bytes),geometry=geometries.get(row.page);
-      total+=image.width*image.height;
-      if(total>MAX_TOTAL_PIXELS)fail('Er zijn te veel paginapixels voor één PDF-herstel.','PDF_RASTER_PIXELS');
-      const cleaned=notationOnly?notationOnlyImage(image):null;
-      if(cleaned){
-        if(!cleaned.suppressed.length)continue;
-        tabPages.push({page:row.page,systems:cleaned.suppressed.length});
-      }
-      const pdf=grayscaleImagePdf(cleaned?.gray??image.gray,image.width,image.height,geometry.width,geometry.height);
-      compressedTotal+=pdf.length;
-      if(compressedTotal>MAX_BYTES)fail('De herstelde pagina’s worden groter dan 20 MB.','PDF_RASTER_OUTPUT');
-      replacements.set(row.page,pdf);
-    }
+    const {replacements,tabPages,preprocessedPages}=renderReplacements(rasters,geometries,{notationOnly,tabTargets,scanPreparation});
     const rasterizedPages=[...replacements.keys()];
-    const metadata={sourcePages,rasterizedPages,...(notationOnly?{tabPages}:{})};
+    const metadata={sourcePages,rasterizedPages,...(notationOnly?{tabPages}:{}),...(scanPreparation?{preprocessedPages}:{})};
     if(!rasterizedPages.length)return {bytes:null,...metadata};
     const pageInfos=[];let start=0;for(const number of rasterizedPages){if(number-1>start)pageInfos.push({document:null,includePages:[[start,number-2]]});pageInfos.push({document:replacements.get(number),includePages:[0]});start=number;}
     if(start<document.numPages)pageInfos.push({document:null,includePages:[[start,document.numPages-1]]});

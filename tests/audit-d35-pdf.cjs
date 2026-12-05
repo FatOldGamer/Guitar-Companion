@@ -13,7 +13,7 @@ const { controls } = require('./audit-d9.cjs');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const argument = name => process.argv.find(item => item.startsWith(name + '='))?.slice(name.length + 1);
 
-function nativeRequest(name, encoded, pages, cancelAfter, notationOnly) {
+function nativeRequest(name, encoded, { pages, cancelAfter, notationOnly, scanPreparation }) {
   return `
     (async () => {
       const progress = [], started = performance.now();
@@ -21,7 +21,7 @@ function nativeRequest(name, encoded, pages, cancelAfter, notationOnly) {
       const bytes = Uint8Array.from(atob(${JSON.stringify(encoded)}), char => char.charCodeAt(0));
       const timer = ${JSON.stringify(cancelAfter ?? null)} === null ? null : setTimeout(() => guitarist.cancelRecognition(), ${JSON.stringify(cancelAfter ?? null)});
       try {
-        const result = await guitarist.recognize({ name: ${JSON.stringify(name)}, bytes, pages: ${JSON.stringify(pages)}, notationOnly: ${notationOnly === true} });
+        const result = await guitarist.recognize({ name: ${JSON.stringify(name)}, bytes, pages: ${JSON.stringify(pages)}, notationOnly: ${notationOnly === true}, scanPreparation: ${JSON.stringify(scanPreparation)} });
         return { result, progress, durationMs: performance.now() - started };
       } catch (error) {
         return { error: error.message, progress, durationMs: performance.now() - started };
@@ -31,6 +31,23 @@ function nativeRequest(name, encoded, pages, cancelAfter, notationOnly) {
       }
     })()
   `;
+}
+
+async function trialScanPreparation(c) {
+  const mode = '[name=scanPreparationMode]';
+  const preview = '[data-scan-preparation-preview]';
+  await c.click('[data-scan-preparation] > summary');
+  await c.read(`(() => {
+    const option = ${c.get(mode)};
+    option.value = 'paper';
+    option.dispatchEvent(new Event('change', { bubbles: true }));
+  })()`);
+  await waitFor(c.read, `Boolean(${c.get(preview)}?.checkVisibility() && !${c.get(preview)}.disabled)`, 'Voorbeeld van voorbewerking beschikbaar', 30);
+  if (await c.read(`${c.get(preview)}.getAttribute('aria-pressed')`) !== 'true') await c.click(preview);
+  await c.screenshot('voorbewerking-papier');
+  await c.click(preview);
+  assert.equal(await c.read(`${c.get(preview)}.getAttribute('aria-pressed')`), 'false');
+  await c.screenshot('voorbewerking-origineel');
 }
 
 async function waitFor(read,expression,label,seconds){
@@ -93,6 +110,8 @@ async function runTabPreview({app,win,dialog,output,input}){
       report.previewFooterContrast=await testContrast(c,'.scan-preview-footer>p','PDF-voettekst',false);
     }
     await c.screenshot('origineel-en-tab-keuze');
+    const verifyPreparation = process.argv.includes('--d35-pdf-scan-preparation');
+    if (verifyPreparation) await trialScanPreparation(c);
     await c.click('.scan-preview [value=scan]');
     if(verifyFaintLayout){
       await waitFor(c.read,`${c.get('#busy-strip')}?.textContent.includes('Gekozen bereik · Alle pagina’s')`,'Het gekozen PDF-bereik is zichtbaar tijdens herkenning',30);
@@ -119,6 +138,11 @@ async function runTabPreview({app,win,dialog,output,input}){
     assert.equal(saved.score.measures.length,13);
     assert.equal(saved.score.origin.sourceSha256,sourceSha256);
     assert.ok(saved.score.warnings.some(warning=>/TAB.*apart gehouden/iu.test(warning)));
+    if (verifyPreparation) {
+      assert.ok(saved.score.warnings.some(warning => /bronpagina’s 1.*papierachtergrond/u.test(warning)));
+      assert.ok(await c.read('window.d35Events.some(row => row.phase === "prepare" && row.detail.includes("voorbewerkt"))'));
+      report.scanPreparation = { mode: 'paper', pages: [1], originalVerified: true };
+    }
     if(defaultTab){
       const measures=saved.score.parts[0].measures??saved.score.measures;
       assert.deepEqual(measures.filter(bar=>bar.reviewReason?.includes('ontbreekt een akkoord')).map(bar=>bar.label),['9','13']);
@@ -387,7 +411,7 @@ async function runAuditD35Pdf({win, app, dialog}) {
     if(test.sha256)assert.equal(sha(bytes),test.sha256,`Geregistreerde PDF ${test.id} is gewijzigd vóór de herkenning.`);
     const name = path.basename(test.file);
     const started = performance.now();
-    const observed = await win.webContents.executeJavaScript(nativeRequest(name, bytes.toString('base64'), test.pages, test.cancelAfter, test.notationOnly));
+    const observed = await win.webContents.executeJavaScript(nativeRequest(name, bytes.toString('base64'), test));
     const { result, progress, error } = observed;
     const entry = {
       ...test, sha256:sha(bytes), durationMs:Math.round(observed.durationMs ?? performance.now() - started),
@@ -404,6 +428,12 @@ async function runAuditD35Pdf({win, app, dialog}) {
     assert.equal(sha(await fs.readFile(test.file)),entry.sha256);
     const expected=test.expected??(test.sha256?'recognized':undefined);
     if (expected && expected !== entry.status) mismatches++;
+    const prepared = result?.recognition?.scanPreparation;
+    if (test.expectPreparation && (prepared?.mode !== test.scanPreparation?.mode ||
+        JSON.stringify(prepared?.pages) !== JSON.stringify(test.scanPreparation?.pages))) {
+      entry.preparationMismatch = true;
+      mismatches++;
+    }
     report.cases.push(entry);
     await write();
     console.log(JSON.stringify({pdf:test.id,status:entry.status,durationMs:entry.durationMs}));

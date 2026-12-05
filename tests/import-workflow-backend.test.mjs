@@ -12,9 +12,21 @@ const require=createRequire(import.meta.url);
 const {createRecognitionProgress}=require('../desktop/recognition-progress.cjs');
 const {createPdfInspector}=require('../desktop/pdf-info.cjs');
 const {createPublicRequests,musicSearchUrl}=require('../desktop/public-requests.cjs');
+const {mainRequest}=require('../desktop/ipc-contracts.cjs');
 const bytes=text=>new TextEncoder().encode(text);
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('scan preparation accepts only supported modes and PDF pages within the recognition scope',()=>{
+  const recognitionRequest=payload=>mainRequest('recognize',payload);
+  const request={name:'viool.pdf',bytes:bytes('%PDF-test'),pages:[3,4,5]};
+  assert.deepEqual(recognitionRequest({...request,notationOnly:true,scanPreparation:{mode:'paper',pages:[5,3]}}).scanPreparation,{mode:'paper',pages:[3,5]});
+  assert.equal(recognitionRequest(request).scanPreparation,undefined);
+  for(const scanPreparation of [{mode:'unknown',pages:[3]},{mode:'paper',pages:[]},{mode:'paper',pages:[3,3]},{mode:'paper',pages:[2]},{mode:'grayscale',pages:[3,,5]}]){
+    assert.throws(()=>recognitionRequest({...request,scanPreparation}),/bestaande PDF-pagina’s/);
+  }
+  assert.throws(()=>recognitionRequest({...request,name:'viool.png',scanPreparation:{mode:'paper',pages:[3]}}),/bestaande PDF-pagina’s/);
+});
 
 test('long PDF ranges get proportionate recognition time and remain cancelable',async()=>{
   assert.equal(pdfRecognitionBudgetMs(1),360_000);
@@ -201,7 +213,10 @@ test('actual main recognition handlers emit prepare/recognize/recover/done only 
   if(name==='./audiveris-process.cjs')return audiveris.exports;
   if(name==='./pdf-info.cjs')return {createPdfInspector:()=>async()=>({pageCount:2})};
   if(name==='./omr-exports.cjs')return omrExports.exports;
-  if(name==='./pdf-raster.cjs')return {rasterizePdf:async data=>{rasterCalls.push(data);if(mode==='raster-wait')await new Promise((_,reject)=>data.signal.addEventListener('abort',()=>reject(data.signal.reason),{once:true}));return {bytes:bytes('%PDF-hybrid'),sourcePages:[1,2],rasterizedPages:[2]};}};
+ if(name==='./pdf-raster.cjs')return {
+  rasterizePdf:async data=>{rasterCalls.push(data);if(mode==='raster-wait')await new Promise((_,reject)=>data.signal.addEventListener('abort',()=>reject(data.signal.reason),{once:true}));return {bytes:bytes('%PDF-hybrid'),sourcePages:[1,2],rasterizedPages:[2]};},
+  prepareRecognitionPdf:async data=>{rasterCalls.push(data);data.onPrepare();if(mode==='prepare-wait')await new Promise((_,reject)=>data.signal.addEventListener('abort',()=>reject(data.signal.reason),{once:true}));return {input:data.target,tabPages:[],preprocessedPages:data.scanPreparation.pages,notice:''};},
+ };
   return name.startsWith('./')?require(path.join(desktop,name)):require(name);
  }};
  vm.runInNewContext('(function(){\n'+source+'\n;globalThis.audit={start};\n})()',context);await context.audit.start();
@@ -259,6 +274,19 @@ test('actual main recognition handlers emit prepare/recognize/recover/done only 
  assert.deepEqual(Array.from(metronomeResult.recognition.rasterizedPages),[2]);
  assert.equal(metronomeResult.recognition.partial,true);
  assert.equal(rasterCalls.length,4,'The same bounded recovery handles the observed metronome OCR exception.');
+ mode='success';events.length=0;const scanPreparation={mode:'paper',pages:[2]};
+ const prepared=await recognize(event,{name:'piece.pdf',bytes:bytes('%PDF-valid'),pages:[2],scanPreparation});
+ assert.deepEqual(JSON.parse(JSON.stringify(prepared.recognition.scanPreparation)),scanPreparation);
+ assert.equal(path.basename(children.at(-1).args.at(-1)),'score-notation.pdf');
+ assert.equal(prepared.recognition.partial,false);
+ assert.match(prepared.warnings.join(' '),/bronpagina’s 2.*papierachtergrond/u);
+ assert.ok(events.some(row=>row.phase==='prepare'&&row.detail.includes('voorbewerkt')));
+ mode='prepare-wait';const beforePrepare=children.length;
+ const preparing=recognize(event,{name:'piece.pdf',bytes:bytes('%PDF-valid'),pages:[2],scanPreparation});
+ for(let i=0;i<50&&rasterCalls.length<6;i++)await tick();
+ assert.equal(await handlers.get('guitarist:cancel-recognition')(event),true);
+ assert.equal((await preparing).canceled,true);
+ assert.equal(children.length,beforePrepare,'Canceling the raster preparation never launches Audiveris.');
 });
 
 test('a lone exact artist name finds actual work titles as candidates without claiming an exact requested edition',async()=>{

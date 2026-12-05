@@ -13,6 +13,7 @@ files:
   - src/ui-icons.mjs
   - src/pdf-limits.mjs
   - src/pdf-known-layouts.mjs
+  - src/pdf-scan-preparation.mjs
   - tests/desktop.cjs
   - tests/audit-c-files.cjs
   - tests/audit-c-workspace.cjs
@@ -120,7 +121,7 @@ win:
   icon: assets/mark.ico
   signExecutable: false
 portable:
-  artifactName: Guitarist-Companion-0.6d.24-Portable.${ext}
+  artifactName: Guitarist-Companion-0.6d.25-Portable.${ext}
   unpackDirName: true
   useZip: true
   splashImage: assets/portable-splash.bmp

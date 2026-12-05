@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)] [string] $Output,
     [string] $Checksums,
     [ValidateNotNullOrEmpty()]
-    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion', 'pdf-nieuwe-proef')]
+    [ValidateSet('harmony', 'chord-flow', 'tonality', 'style', 'tools', 'wheel', 'genre', 'bouwstenen', 'repertoire', 'kleurbeelden', 'd31-layout', 'd32-chords', 'd33-leesbaarheid', 'd34-kleurmeting', 'd35-tab', 'd35-voorbewerking', 'd36-ui', 'd37-pdf', 'd37-debussy', 'paganini', 'd38-editor', 'invoegritme', 'music-clipboard', 'recording-expansion', 'pdf-nieuwe-proef')]
     [string[]] $Case,
     [string] $ColourPlan,
     [string] $RecognitionPlan,
@@ -154,6 +154,7 @@ $routes = @{
     'd33-leesbaarheid' = @{ arguments = @('--accept-audit-d33-reading'); reports = @('d33-leesbaarheid.json') }
     'd34-kleurmeting' = @{ arguments = @('--accept-audit-d34-palette'); reports = @('d34-kleurmeting.json') }
     'd35-tab' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('audit-tab-preview.json') }
+    'd35-voorbewerking' = @{ arguments = @('--accept-audit-d35-pdf','--d35-pdf-default-tab','--d35-pdf-faint-layout','--d35-pdf-scan-preparation'); reports = @('audit-tab-preview.json') }
     'd36-ui' = @{ arguments = @('--accept-audit-d34-palette','--d36-painted-contrast','--d36-require-readable'); reports = @('d34-kleurmeting.json','d36-werkelijk-contrast.json','d36-bereikbaarheid.json') }
     'd37-pdf' = @{ arguments = @('--accept-audit-d37-pdf'); reports = @('audit-d37-pdf.json') }
     'd37-debussy' = @{ arguments = @('--accept-audit-d35-pdf'); reports = @('audit-debussy-preview.json') }
@@ -193,6 +194,7 @@ $versions = @{
     'Guitarist-Companion-0.6d.22-Portable.exe' = @('0.6d.22','0.6.0-d.22')
     'Guitarist-Companion-0.6d.23-Portable.exe' = @('0.6d.23','0.6.0-d.23')
     'Guitarist-Companion-0.6d.24-Portable.exe' = @('0.6d.24','0.6.0-d.24')
+    'Guitarist-Companion-0.6d.25-Portable.exe' = @('0.6d.25','0.6.0-d.25')
 }[$portableName]
 if (!$versions) { throw 'Kies een ondersteunde portable van Guitarist Companion.' }
 if (!$Case) {
@@ -205,7 +207,7 @@ if (!$Case) {
 }
 if ($versions[0] -in '0.6d.12','0.6d.13','0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.style.arguments += '--d31-fixed-viewport' }
 if ($versions[0] -in '0.6d.14','0.6d.15','0.6d.16','0.6d.17') { $routes.'d32-chords'.arguments += '--d36-locks' }
-if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23','0.6d.24') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
+if ($versions[0] -in '0.6d.17','0.6d.18','0.6d.19','0.6d.20','0.6d.21','0.6d.22','0.6d.23','0.6d.24','0.6d.25') { $routes.'d35-tab'.arguments += @('--d35-pdf-default-tab','--d35-pdf-faint-layout') }
 if ($Case -contains 'kleurbeelden' -and !$ColourPlan) { throw 'Geef het ontwerp-kleurplan mee voor de kleurbeelden.' }
 if (($Case -contains 'd34-kleurmeting' -or $Case -contains 'd36-ui') -and (!$env:GC_D34_COLOUR_IMPLEMENTATION -or !(Test-Path -LiteralPath $env:GC_D34_COLOUR_IMPLEMENTATION -PathType Leaf))) {
     throw 'De kleurmeting vereist het register met de toegepaste kleuren.'
@@ -220,9 +222,9 @@ if ($Case -contains 'repertoire') {
         if (!$fixture -or !(Test-Path -LiteralPath $fixture -PathType Leaf)) { throw 'De repertoireproef vereist een project met vier partijen en de Amazing Grace-scan.' }
     }
 }
-if ($Case -contains 'd35-tab') {
-    if (!$env:GC_D6_SCAN_PDF -or !(Test-Path -LiteralPath $env:GC_D6_SCAN_PDF -PathType Leaf)) { throw 'De TAB-proef vereist de Amazing Grace-scan.' }
-    $routes.'d35-tab'.arguments += "--d35-pdf-preview=$((Resolve-Path -LiteralPath $env:GC_D6_SCAN_PDF).ProviderPath)"
+foreach ($scanCase in @('d35-tab','d35-voorbewerking') | Where-Object { $Case -contains $_ }) {
+    if (!$env:GC_D6_SCAN_PDF -or !(Test-Path -LiteralPath $env:GC_D6_SCAN_PDF -PathType Leaf)) { throw 'De PDF-voorbeeldproef vereist de Amazing Grace-scan.' }
+    $routes[$scanCase].arguments += "--d35-pdf-preview=$((Resolve-Path -LiteralPath $env:GC_D6_SCAN_PDF).ProviderPath)"
 }
 if ($Case -contains 'd37-debussy') {
     if (!$env:GC_D37_DEBUSSY_PDF -or !(Test-Path -LiteralPath $env:GC_D37_DEBUSSY_PDF -PathType Leaf)) { throw 'De Debussy-proef vereist de originele PDF.' }

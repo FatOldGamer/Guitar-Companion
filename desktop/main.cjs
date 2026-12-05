@@ -233,7 +233,7 @@ function omrHome() {
   return __dirname.includes('.asar') ? path.resolve(__dirname, '../../audiveris') : path.resolve(__dirname, '../.local/audiveris/Audiveris');
 }
 
-async function recognize({ name, bytes: value, pages, notationOnly }) {
+async function recognize({ name, bytes: value, pages, notationOnly, scanPreparation }) {
   if (recognition) throw new Error('Er loopt al een herkenning.');
   const extension = path.extname(name).toLowerCase(), isPdf=extension==='.pdf';
   const bytes = fileBytes(value,isPdf?MAX_PDF_BYTES:limit);
@@ -264,7 +264,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       sourcePageCount=info.pageCount;
       job.progress.update('prepare','PDF gecontroleerd. Lokale herkenning wordt gestart.',{pageCount:info.pageCount});
     }catch{job.controller.signal.throwIfAborted();}
-    if(sourcePageCount&&pages.some(page=>page>sourcePageCount))throw new Error(`Deze PDF heeft ${sourcePageCount} pagina’s. Kies alleen bestaande bronpagina’s.`);
+    if(sourcePageCount&&[...selection,...(scanPreparation?.pages??[])].some(page=>page>sourcePageCount))throw new Error(`Deze PDF heeft ${sourcePageCount} pagina’s. Kies alleen bestaande bronpagina’s.`);
     const audiverisSelection=selection.length===sourcePageCount?[]:selection;
     const workload=isPdf?(selection.length||sourcePageCount||MAX_PDF_PAGES):1;
     clearTimeout(timeout);timeout=timeForPages(workload);
@@ -286,10 +286,11 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
     const rasterSettings={
       runtimeHome:app.isPackaged?path.join(process.resourcesPath,'pdf-runtime'):undefined,
       popplerHome:app.isPackaged?path.join(process.resourcesPath,'poppler'):path.resolve(__dirname,'../.local/poppler'),signal:job.controller.signal};
-    let {input:recognitionInput,tabPages,notice:tabNotice}=isPdf&&notationOnly
-      ? await require('./pdf-raster.cjs').prepareNotationPdf({source,target:path.join(directory,'score-notation.pdf'),bytes,selection,pageCount:sourcePageCount,...rasterSettings,
-        onPrepare:()=>job.progress.update('prepare','De gekozen pagina’s worden op TAB onder notenbalken gecontroleerd.')})
-      : {input:source,tabPages:[],notice:''};
+    let {input:recognitionInput,tabPages,preprocessedPages,notice:preparationNotice}=isPdf&&(notationOnly||scanPreparation)
+      ? await require('./pdf-raster.cjs').prepareRecognitionPdf({source,target:path.join(directory,'score-notation.pdf'),bytes,selection,pageCount:sourcePageCount,notationOnly,scanPreparation,...rasterSettings,
+        onPrepare:()=>job.progress.update('prepare',scanPreparation?'De gekozen pagina’s worden lokaal voorbewerkt.':'De gekozen pagina’s worden op TAB onder notenbalken gecontroleerd.'),
+        onPage:(page,index,total)=>job.progress.update('prepare',`Bronpagina ${page} voorbereiden (${index} van ${total}).`,{page})})
+      : {input:source,tabPages:[],preprocessedPages:[],notice:''};
     job.progress.update('recognize','Audiveris herkent de gekozen bronpagina’s. Dit gebeurt lokaal.', {pageCount:sourcePageCount??1});
     await runAudiveris(recognitionInput,audiverisSelection,output);
     job.controller.signal.throwIfAborted();
@@ -321,12 +322,14 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
       }
     }
     await exportCompletedBook(output);
-    if(tabPages.length&&(!recognizedFiles.length||recoveryPlan)){
+    if((tabPages.length&&recoveryPlan)||((tabPages.length||preprocessedPages.length)&&!recognizedFiles.length)){
       const originalOutput=path.join(directory,'original-result');
       await fs.mkdir(originalOutput);
-      tail='';partial=false;rasterRetryNeeded=false;tabPages=[];
-      tabNotice='Met TAB apart hield de herkenning geen volledige partituur over. De volledige bron is opnieuw gelezen.';
-      job.progress.update('recover','De herkenner leest de oorspronkelijke pagina’s opnieuw, inclusief TAB.');
+      preparationNotice=preprocessedPages.length
+        ?'Na de voorbewerking kon de herkenner geen volledige partij maken. De oorspronkelijke pagina’s zijn opnieuw gelezen.'
+        :'Met TAB apart hield de herkenning geen volledige partituur over. De volledige bron is opnieuw gelezen.';
+      tail='';partial=false;rasterRetryNeeded=false;tabPages=[];preprocessedPages=[];
+      job.progress.update('recover','De herkenner leest de oorspronkelijke pagina’s opnieuw.');
       await runAudiveris(source,audiverisSelection,originalOutput);
       await exportCompletedBook(originalOutput);
     }
@@ -349,8 +352,9 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
     if(!recognizedFiles.length&&incompletePages.length)throw new Error(`De notenherkenning kon bronpagina’s ${incompletePages.join(', ')} niet afronden. Daardoor kon geen volledige bewerkbare partij worden gemaakt. De oorspronkelijke PDF is niet gewijzigd. Bekijk deze pagina’s in het bronvoorbeeld of kies een ander bereik.`);
     if (!recognizedFiles.length) throw new Error(`Audiveris vond geen bewerkbare partituur. ${tail.trim().split(/\r?\n/).slice(-3).join(' ').slice(-400)}`);
     const warnings = partial ? ['Audiveris meldde een probleem met het ritme. Gebruik dit blad als concept en vergelijk de maten met de scan.'] : [];
-    if(tabNotice)warnings.push(tabNotice);
+    if(preparationNotice)warnings.push(preparationNotice);
     if(tabPages.length)warnings.push(`TAB is voor de notenherkenning apart gehouden op bronpagina’s ${tabPages.map(row=>row.page).join(', ')}. De originele PDF bevat nog alle TAB.`);
+    if(preprocessedPages.length)warnings.push(`Voor de herkenning zijn bronpagina’s ${preprocessedPages.join(', ')} voorbereid met ${scanPreparation.mode==='paper'?'een mildere papierachtergrond':'een verliesloze grijstintenscan'}.`);
     if(rasterizedPages.length)warnings.push(`Bronpagina’s ${rasterizedPages.join(', ')} zijn na een herkenningsfout opnieuw gelezen via een verliesloze lokale scan. De oorspronkelijke PDF is ongewijzigd. Dit blijft een herkenningsconcept: controleer de noten en ritmen aan de bron.`);
     if(recoveryPlan)warnings.push(`Bronpagina’s ${recoveryPlan.skippedPages.join(', ')} zijn door de herkenner als ongeldig gemarkeerd en niet overgenomen. De overige herkende pagina’s zijn behouden. Vergelijk deze selectie met de oorspronkelijke PDF.`);
     const exports=await readOmrExportSet({
@@ -363,6 +367,7 @@ async function recognize({ name, bytes: value, pages, notationOnly }) {
     job.controller.signal.throwIfAborted();
     outcome='completed';
     if(tabPages.length)exports.recognition.tabPages=tabPages;
+    if(preprocessedPages.length)exports.recognition.scanPreparation={mode:scanPreparation.mode,pages:preprocessedPages};
     return exports;
   } catch (error) {
     if (job.canceled) {outcome='canceled';return { canceled:true };}

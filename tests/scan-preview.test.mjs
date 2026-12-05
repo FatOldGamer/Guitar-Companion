@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialScanRange,scanCanvasBounds,scanDurationEstimate,scanPageIndex,scanPageRange} from '../src/scan-preview.mjs';
+import {initialScanRange,scanCanvasBounds,scanDurationEstimate,scanPageIndex,scanPageRange,scanPreparationForSelection} from '../src/scan-preview.mjs';
 import {layoutForPdfBytes,layoutForPdfSha,pdfLayoutPart} from '../src/pdf-known-layouts.mjs';
 
 test('PDF cursor accepts only nonempty existing integral pages of a bounded document',()=>{
@@ -25,6 +25,22 @@ test('page selection keeps blank-all semantics while rejecting nonexistent or ov
   assert.equal(scanPageRange('2-220, 100-125',220),'2-220, 100-125');
   assert.equal(scanPageRange('1-500',500),'1-500');
   assert.throws(()=>scanPageRange('1-501',500));
+});
+
+test('optional scan preparation targets only the pages that will be recognized',()=>{
+  const selected=new Set([16,5,9]);
+  assert.equal(scanPreparationForSelection('', 'page', selected, 16), null);
+  assert.equal(scanPreparationForSelection('paper', 'page', selected, 15), null);
+  assert.deepEqual(scanPreparationForSelection('grayscale', 'page', selected, 16), {mode:'grayscale',pages:[16]});
+  assert.deepEqual(scanPreparationForSelection('paper', 'selected', selected, 15), {mode:'paper',pages:[5,9,16]});
+  assert.equal(scanPreparationForSelection('paper', 'selected', new Set(), 1), null);
+});
+
+test('a long recognition job can prepare one page while keeping all selected pages eligible',()=>{
+  const selected=new Set(Array.from({length:500},(_,index)=>index+1));
+  assert.equal(scanPreparationForSelection('paper', 'selected', selected, 500), null);
+  assert.deepEqual(scanPreparationForSelection('paper', 'page', selected, 500), {mode:'paper',pages:[500]});
+  assert.equal(selected.size,500);
 });
 
 test('only large PDF selections get a rounded range estimate for the whole recognition',()=>{

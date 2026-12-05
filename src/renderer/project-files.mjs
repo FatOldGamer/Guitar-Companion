@@ -49,7 +49,12 @@ async function chooseScan(services, file, initialPages = '') {
     if (result?.pdfMode === 'library') return result;
     return result
       ? {
-          recognize: (data) => api.recognize(result.notationOnly ? { ...data, notationOnly: true } : data),
+          recognize: (data) =>
+            api.recognize({
+              ...data,
+              ...(result.notationOnly ? { notationOnly: true } : {}),
+              ...(result.scanPreparation ? { scanPreparation: result.scanPreparation } : {}),
+            }),
           pages: result.pages,
         }
       : null;

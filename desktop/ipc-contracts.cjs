@@ -2,6 +2,7 @@
 'use strict';
 
 const { MAX_PDF_PAGES } = require('../src/pdf-limits.mjs');
+const { MAX_SCAN_PREPARATION_PAGES, SCAN_PREPARATION_MODES } = require('../src/pdf-scan-preparation.mjs');
 
 const outputKinds = /** @type {const} */ (['pdf', 'xml', 'midi']);
 const saveKinds = /** @type {const} */ (['project', 'wav', ...outputKinds]);
@@ -101,22 +102,47 @@ function inspectPdf(value) {
   };
 }
 
+/** @param {unknown} value @param {number} limit @param {string} error */
+function recognitionPages(value, limit, error) {
+  const pages = array(value, error);
+  if (pages.length > limit) throw Error(error);
+  return Array.from(pages, (page) => {
+    if (typeof page !== 'number' || !Number.isInteger(page) || page < 1 || page > MAX_PDF_PAGES) throw Error(error);
+    return page;
+  });
+}
+
+/** @param {unknown} value @param {string} name @param {number[]} selection */
+function scanPreparationOptions(value, name, selection) {
+  const error = 'Kies bestaande PDF-pagina’s binnen het bereik voor notenherkenning.';
+  const { mode, pages } = record(value, error);
+  const targets = recognitionPages(pages, MAX_SCAN_PREPARATION_PAGES, error);
+  if (
+    !/\.pdf$/i.test(name) ||
+    !isOneOf(SCAN_PREPARATION_MODES, mode) ||
+    !targets.length ||
+    new Set(targets).size !== targets.length ||
+    (selection.length && targets.some((page) => !selection.includes(page)))
+  ) {
+    throw Error(error);
+  }
+  return { mode, pages: targets.sort((left, right) => left - right) };
+}
+
 /** @param {unknown} value */
 function recognize(value) {
   const error = 'Kies een geldige PDF, PNG, JPG of TIFF.';
-  const { name, bytes: data, pages = [], notationOnly } = record(value, error);
-  const validPages = array(pages, 'Kies geldige paginanummers.');
-  if (validPages.length > MAX_PDF_PAGES) throw Error('Kies geldige paginanummers.');
+  const { name, bytes: data, pages = [], notationOnly, scanPreparation } = record(value, error);
+  const filename = text(name, error);
+  const selection = recognitionPages(pages, MAX_PDF_PAGES, 'Kies geldige paginanummers.');
   return {
-    name: text(name, error),
+    name: filename,
     bytes: bytes(data, fileBytesError),
-    pages: Array.from(validPages, (page) => {
-      if (typeof page !== 'number' || !Number.isInteger(page) || page < 1 || page > MAX_PDF_PAGES) {
-        throw Error('Kies geldige paginanummers.');
-      }
-      return page;
-    }),
+    pages: selection,
     ...(notationOnly === undefined ? {} : { notationOnly: boolean(notationOnly, error) }),
+    ...(scanPreparation === undefined
+      ? {}
+      : { scanPreparation: scanPreparationOptions(scanPreparation, filename, selection) }),
   };
 }
 
