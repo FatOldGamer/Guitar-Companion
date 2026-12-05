@@ -125,7 +125,7 @@ const projectedNotes = (index) =>
 async function saveEditorProject(c, file) {
   await c.key('s', 'KeyS', control);
   await c.until(
-    `!${c.get('#busy-strip')} && ${c.get('#project-state')}?.textContent.trim()==='Opgeslagen'`,
+    `!${c.get('#busy-strip')} && (${c.get('#project-state [data-project-save-state]')} ?? ${c.get('#project-state')})?.textContent.trim()==='Opgeslagen'`,
     'Het proefproject is opgeslagen en de werkruimte is weer actief',
   );
   return JSON.parse(await fs.readFile(file, 'utf8'));
