@@ -1,0 +1,298 @@
+{
+  "firstDownbeatSeconds": 0,
+  "firstFullMeasureSeconds": 0,
+  "firstNoteSeconds": 0.125,
+  "pickupBeats": 0,
+  "measures": [
+    {
+      "index": 0,
+      "label": "1",
+      "startBeat": 0,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 0,
+      "endSeconds": 2,
+      "relativeStartSeconds": 0,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        0,
+        0.5,
+        1,
+        1.5
+      ]
+    },
+    {
+      "index": 1,
+      "label": "2",
+      "startBeat": 4,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 2,
+      "endSeconds": 4,
+      "relativeStartSeconds": 2,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        2,
+        2.5,
+        3,
+        3.5
+      ]
+    },
+    {
+      "index": 2,
+      "label": "3",
+      "startBeat": 8,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 4,
+      "endSeconds": 6,
+      "relativeStartSeconds": 4,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        4,
+        4.5,
+        5,
+        5.5
+      ]
+    },
+    {
+      "index": 3,
+      "label": "4",
+      "startBeat": 12,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 6,
+      "endSeconds": 8,
+      "relativeStartSeconds": 6,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        6,
+        6.5,
+        7,
+        7.5
+      ]
+    },
+    {
+      "index": 4,
+      "label": "5",
+      "startBeat": 16,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 8,
+      "endSeconds": 10,
+      "relativeStartSeconds": 8,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        8,
+        8.5,
+        9,
+        9.5
+      ]
+    },
+    {
+      "index": 5,
+      "label": "6",
+      "startBeat": 20,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 10,
+      "endSeconds": 12,
+      "relativeStartSeconds": 10,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        10,
+        10.5,
+        11,
+        11.5
+      ]
+    },
+    {
+      "index": 6,
+      "label": "7",
+      "startBeat": 24,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 12,
+      "endSeconds": 14,
+      "relativeStartSeconds": 12,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        12,
+        12.5,
+        13,
+        13.5
+      ]
+    },
+    {
+      "index": 7,
+      "label": "8",
+      "startBeat": 28,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 14,
+      "endSeconds": 16,
+      "relativeStartSeconds": 14,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        14,
+        14.5,
+        15,
+        15.5
+      ]
+    },
+    {
+      "index": 8,
+      "label": "9",
+      "startBeat": 32,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 16,
+      "endSeconds": 18,
+      "relativeStartSeconds": 16,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        16,
+        16.5,
+        17,
+        17.5
+      ]
+    },
+    {
+      "index": 9,
+      "label": "10",
+      "startBeat": 36,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 18,
+      "endSeconds": 20,
+      "relativeStartSeconds": 18,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        18,
+        18.5,
+        19,
+        19.5
+      ]
+    },
+    {
+      "index": 10,
+      "label": "11",
+      "startBeat": 40,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 20,
+      "endSeconds": 22,
+      "relativeStartSeconds": 20,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        20,
+        20.5,
+        21,
+        21.5
+      ]
+    },
+    {
+      "index": 11,
+      "label": "12",
+      "startBeat": 44,
+      "length": 4,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": false,
+      "startSeconds": 22,
+      "endSeconds": 24,
+      "relativeStartSeconds": 22,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        22,
+        22.5,
+        23,
+        23.5
+      ]
+    },
+    {
+      "index": 12,
+      "label": "13",
+      "startBeat": 48,
+      "length": 0.25,
+      "meter": [
+        4,
+        4
+      ],
+      "partial": true,
+      "startSeconds": 24,
+      "endSeconds": 24.125,
+      "relativeStartSeconds": 24,
+      "startRelativeToReferenceSeconds": null,
+      "quarterBpm": 120,
+      "beatSeconds": [
+        24
+      ]
+    }
+  ],
+  "tempoMarkers": [
+    {
+      "beat": 0,
+      "bpm": 120,
+      "seconds": 0
+    }
+  ]
+}

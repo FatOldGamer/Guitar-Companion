@@ -1,0 +1,1723 @@
+{
+  "status": "passed",
+  "version": "0.6.0-d.28",
+  "packaged": true,
+  "visible": true,
+  "settings": {
+    "profile": "rock",
+    "inferMeter": true,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "tempoMode": "automatic",
+  "reference": {
+    "tempo": 152,
+    "meter": [
+      7,
+      8
+    ],
+    "rhythm": {
+      "leadSeconds": 0.21,
+      "pickupBeats": 0,
+      "firstDownbeatSeconds": 0.21,
+      "measures": [
+        {
+          "index": 0,
+          "startBeat": 0,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 0.21,
+          "endSeconds": 1.591578947368421,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            0.21,
+            0.4073684210526316,
+            0.6047368421052631,
+            0.8021052631578947,
+            0.9994736842105263,
+            1.196842105263158,
+            1.3942105263157893
+          ],
+          "relativeStartSeconds": 0
+        },
+        {
+          "index": 1,
+          "startBeat": 3.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 1.591578947368421,
+          "endSeconds": 2.973157894736842,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            1.591578947368421,
+            1.7889473684210526,
+            1.986315789473684,
+            2.183684210526316,
+            2.3810526315789473,
+            2.5784210526315787,
+            2.7757894736842106
+          ],
+          "relativeStartSeconds": 1.381578947368421
+        },
+        {
+          "index": 2,
+          "startBeat": 7,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 2.973157894736842,
+          "endSeconds": 4.354736842105263,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            2.973157894736842,
+            3.1705263157894734,
+            3.3678947368421053,
+            3.5652631578947367,
+            3.762631578947368,
+            3.96,
+            4.157368421052631
+          ],
+          "relativeStartSeconds": 2.763157894736842
+        },
+        {
+          "index": 3,
+          "startBeat": 10.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 4.354736842105263,
+          "endSeconds": 5.736315789473684,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            4.354736842105263,
+            4.552105263157895,
+            4.749473684210526,
+            4.9468421052631575,
+            5.144210526315789,
+            5.34157894736842,
+            5.538947368421052
+          ],
+          "relativeStartSeconds": 4.144736842105263
+        },
+        {
+          "index": 4,
+          "startBeat": 14,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 5.736315789473684,
+          "endSeconds": 7.315263157894737,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            5.736315789473684,
+            6.131052631578947,
+            6.525789473684211,
+            6.920526315789473
+          ],
+          "relativeStartSeconds": 5.526315789473684
+        },
+        {
+          "index": 5,
+          "startBeat": 18,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 7.315263157894737,
+          "endSeconds": 8.89421052631579,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            7.315263157894737,
+            7.71,
+            8.104736842105263,
+            8.499473684210527
+          ],
+          "relativeStartSeconds": 7.105263157894737
+        },
+        {
+          "index": 6,
+          "startBeat": 22,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 8.89421052631579,
+          "endSeconds": 10.473157894736843,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            8.89421052631579,
+            9.288947368421054,
+            9.683684210526316,
+            10.07842105263158
+          ],
+          "relativeStartSeconds": 8.68421052631579
+        },
+        {
+          "index": 7,
+          "startBeat": 26,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 10.473157894736843,
+          "endSeconds": 12.052105263157896,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            10.473157894736843,
+            10.867894736842107,
+            11.262631578947369,
+            11.657368421052633
+          ],
+          "relativeStartSeconds": 10.263157894736842
+        },
+        {
+          "index": 8,
+          "startBeat": 30,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 12.052105263157896,
+          "endSeconds": 13.433684210526318,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            12.052105263157896,
+            12.249473684210528,
+            12.44684210526316,
+            12.644210526315792,
+            12.841578947368422,
+            13.038947368421054,
+            13.236315789473686
+          ],
+          "relativeStartSeconds": 11.842105263157896
+        },
+        {
+          "index": 9,
+          "startBeat": 33.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 13.433684210526318,
+          "endSeconds": 14.815263157894739,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            13.433684210526318,
+            13.63105263157895,
+            13.828421052631581,
+            14.025789473684213,
+            14.223157894736843,
+            14.420526315789475,
+            14.617894736842107
+          ],
+          "relativeStartSeconds": 13.223684210526317
+        },
+        {
+          "index": 10,
+          "startBeat": 37,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 14.815263157894739,
+          "endSeconds": 16.19684210526316,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            14.815263157894739,
+            15.01263157894737,
+            15.210000000000003,
+            15.407368421052634,
+            15.604736842105265,
+            15.802105263157896,
+            15.999473684210528
+          ],
+          "relativeStartSeconds": 14.605263157894738
+        },
+        {
+          "index": 11,
+          "startBeat": 40.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 16.19684210526316,
+          "endSeconds": 17.57842105263158,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            16.19684210526316,
+            16.39421052631579,
+            16.591578947368422,
+            16.788947368421052,
+            16.986315789473686,
+            17.183684210526316,
+            17.381052631578946
+          ],
+          "relativeStartSeconds": 15.986842105263158
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 152,
+          "seconds": 0.21
+        },
+        {
+          "beat": 3.5,
+          "bpm": 152,
+          "seconds": 1.591578947368421
+        },
+        {
+          "beat": 7,
+          "bpm": 152,
+          "seconds": 2.973157894736842
+        },
+        {
+          "beat": 10.5,
+          "bpm": 152,
+          "seconds": 4.354736842105263
+        },
+        {
+          "beat": 14,
+          "bpm": 152,
+          "seconds": 5.736315789473684
+        },
+        {
+          "beat": 18,
+          "bpm": 152,
+          "seconds": 7.315263157894737
+        },
+        {
+          "beat": 22,
+          "bpm": 152,
+          "seconds": 8.89421052631579
+        },
+        {
+          "beat": 26,
+          "bpm": 152,
+          "seconds": 10.473157894736843
+        },
+        {
+          "beat": 30,
+          "bpm": 152,
+          "seconds": 12.052105263157896
+        },
+        {
+          "beat": 33.5,
+          "bpm": 152,
+          "seconds": 13.433684210526318
+        },
+        {
+          "beat": 37,
+          "bpm": 152,
+          "seconds": 14.815263157894739
+        },
+        {
+          "beat": 40.5,
+          "bpm": 152,
+          "seconds": 16.19684210526316
+        },
+        {
+          "beat": 44,
+          "bpm": 152,
+          "seconds": 17.57842105263158
+        }
+      ]
+    }
+  },
+  "source": {
+    "filename": "proefmix.mp3",
+    "sha256Before": "023f036671cb5e6ba0a97d7daf2a285b6d3a51fde8b6fd6ba0d9230c678827da",
+    "sha256After": "023f036671cb5e6ba0a97d7daf2a285b6d3a51fde8b6fd6ba0d9230c678827da"
+  },
+  "progress": [
+    {
+      "phase": "prepare",
+      "state": "running",
+      "detail": "De opname wordt lokaal voorbereid.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 1
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 254
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 1002
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 2008
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 2781
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 3021
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 4031
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 5064
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 6087
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 7105
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 8125
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 9135
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 10156
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 11172
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 1 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 12185
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 12432
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 13204
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 14216
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 15249
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 16270
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 17275
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 18285
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 19298
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 2 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 20309
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 20710
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 21324
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 22337
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 23357
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 24361
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 25368
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 26383
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 27384
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 28394
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 29408
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 3 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 30411
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 30609
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 31423
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 32433
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 33437
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 34439
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 35440
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 36442
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 4 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 37456
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 5 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 38002
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 5 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 38463
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 5 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 39474
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 5 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 40487
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 5 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 41498
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 5 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 42513
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Bas en drums scheiden · fragment 1 van 1 · stap 5 van 5…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 43518
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 44190
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 44296
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 44534
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 45533
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 46534
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 47535
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 48544
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 49556
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 50569
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 51585
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 52590
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 53595
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 54611
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 55612
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 56616
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 57619
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 58630
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 59638
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 60643
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 61653
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 62663
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 63678
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 64687
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 65690
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 66698
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 67698
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 68711
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 69723
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 4 analyses…",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 70723
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 70768
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 71723
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 72735
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 73739
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 74752
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 75765
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 76765
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Drumlaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 77777
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Baslaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 78180
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Baslaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 78790
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Baslaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 79791
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Baslaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 80804
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Baslaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 81811
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Baslaag naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 82814
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gitaar en overige instrumenten naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 83452
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gitaar en overige instrumenten naar noten omgezet.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 83813
+    },
+    {
+      "phase": "done",
+      "state": "completed",
+      "detail": "De herkende instrumentpartijen worden geopend.",
+      "jobId": "953bc704-b585-4084-83a6-956cb2cc1fed",
+      "elapsedMs": 83857
+    }
+  ],
+  "ensemble": {
+    "tabs": [
+      "electric bass",
+      "Drums",
+      "Elektrische gitaar"
+    ],
+    "names": [
+      "electric bass",
+      "Drums",
+      "Elektrische gitaar"
+    ],
+    "ids": [
+      "midi-track-1",
+      "midi-track-2",
+      "midi-track-3"
+    ],
+    "view": "ensemble"
+  },
+  "saved": {
+    "tempo": 136.08247422680415,
+    "meter": [
+      7,
+      8
+    ],
+    "measures": 13,
+    "warnings": [
+      "De exacte klankvariant van de gitaar is onzeker. Controleer het instrument aan de opname.",
+      "Geschat kwartnoottempo 152 BPM. Controleer de maatsoorten op het blad.",
+      "Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname."
+    ],
+    "origin": {
+      "filename": "proefmix.mp3",
+      "format": "Audio",
+      "method": "Dettato",
+      "profile": "rock",
+      "firstDownbeatSeconds": 0.22045454545454543
+    },
+    "rhythm": {
+      "firstDownbeatSeconds": 0.22045454545454543,
+      "firstFullMeasureSeconds": 0.2204545454545454,
+      "firstNoteSeconds": 0.2204545454545454,
+      "pickupBeats": 0,
+      "measures": [
+        {
+          "index": 0,
+          "label": "1",
+          "startBeat": 0,
+          "length": 0.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": true,
+          "startSeconds": 0,
+          "endSeconds": 0.2204545454545454,
+          "relativeStartSeconds": -0.22045454545454543,
+          "startRelativeToReferenceSeconds": -0.21,
+          "quarterBpm": 136.08247422680415,
+          "beatSeconds": [
+            0
+          ]
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "startBeat": 0.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 0.2204545454545454,
+          "endSeconds": 1.6020334928229665,
+          "relativeStartSeconds": -2.7755575615628914E-17,
+          "startRelativeToReferenceSeconds": 0.01045454545454541,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            0.2204545454545454,
+            0.417822966507177,
+            0.6151913875598085,
+            0.8125598086124401,
+            1.0099282296650718,
+            1.2072966507177032,
+            1.4046650717703348
+          ]
+        },
+        {
+          "index": 2,
+          "label": "3",
+          "startBeat": 4,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 1.6020334928229665,
+          "endSeconds": 2.9836124401913873,
+          "relativeStartSeconds": 1.381578947368421,
+          "startRelativeToReferenceSeconds": 1.3920334928229665,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            1.6020334928229665,
+            1.7994019138755981,
+            1.9967703349282298,
+            2.194138755980861,
+            2.3915071770334926,
+            2.588875598086124,
+            2.786244019138756
+          ]
+        },
+        {
+          "index": 3,
+          "label": "4",
+          "startBeat": 7.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 2.9836124401913873,
+          "endSeconds": 4.3651913875598085,
+          "relativeStartSeconds": 2.763157894736842,
+          "startRelativeToReferenceSeconds": 2.7736124401913873,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            2.9836124401913873,
+            3.180980861244019,
+            3.3783492822966505,
+            3.575717703349282,
+            3.773086124401914,
+            3.9704545454545452,
+            4.167822966507177
+          ]
+        },
+        {
+          "index": 4,
+          "label": "5",
+          "startBeat": 11,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 4.3651913875598085,
+          "endSeconds": 5.74677033492823,
+          "relativeStartSeconds": 4.144736842105263,
+          "startRelativeToReferenceSeconds": 4.1551913875598085,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            4.3651913875598085,
+            4.56255980861244,
+            4.759928229665072,
+            4.957296650717703,
+            5.154665071770335,
+            5.352033492822967,
+            5.549401913875598
+          ]
+        },
+        {
+          "index": 5,
+          "label": "6",
+          "startBeat": 14.5,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 5.74677033492823,
+          "endSeconds": 7.325717703349283,
+          "relativeStartSeconds": 5.526315789473684,
+          "startRelativeToReferenceSeconds": 5.53677033492823,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            5.74677033492823,
+            6.1415071770334935,
+            6.536244019138756,
+            6.930980861244019
+          ]
+        },
+        {
+          "index": 6,
+          "label": "7",
+          "startBeat": 18.5,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 7.325717703349283,
+          "endSeconds": 8.904665071770335,
+          "relativeStartSeconds": 7.105263157894737,
+          "startRelativeToReferenceSeconds": 7.115717703349283,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            7.325717703349283,
+            7.720454545454546,
+            8.115191387559808,
+            8.509928229665071
+          ]
+        },
+        {
+          "index": 7,
+          "label": "8",
+          "startBeat": 22.5,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 8.904665071770335,
+          "endSeconds": 10.483612440191388,
+          "relativeStartSeconds": 8.68421052631579,
+          "startRelativeToReferenceSeconds": 8.694665071770334,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            8.904665071770335,
+            9.299401913875599,
+            9.69413875598086,
+            10.088875598086124
+          ]
+        },
+        {
+          "index": 8,
+          "label": "9",
+          "startBeat": 26.5,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 10.483612440191388,
+          "endSeconds": 12.062559808612441,
+          "relativeStartSeconds": 10.263157894736842,
+          "startRelativeToReferenceSeconds": 10.273612440191387,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            10.483612440191388,
+            10.87834928229665,
+            11.273086124401914,
+            11.667822966507178
+          ]
+        },
+        {
+          "index": 9,
+          "label": "10",
+          "startBeat": 30.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 12.062559808612441,
+          "endSeconds": 13.44413875598086,
+          "relativeStartSeconds": 11.842105263157896,
+          "startRelativeToReferenceSeconds": 11.85255980861244,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            12.062559808612441,
+            12.259928229665071,
+            12.457296650717703,
+            12.654665071770335,
+            12.852033492822967,
+            13.049401913875599,
+            13.24677033492823
+          ]
+        },
+        {
+          "index": 10,
+          "label": "11",
+          "startBeat": 34,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 13.44413875598086,
+          "endSeconds": 14.825717703349282,
+          "relativeStartSeconds": 13.223684210526315,
+          "startRelativeToReferenceSeconds": 13.23413875598086,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            13.44413875598086,
+            13.641507177033493,
+            13.838875598086124,
+            14.036244019138756,
+            14.233612440191388,
+            14.43098086124402,
+            14.62834928229665
+          ]
+        },
+        {
+          "index": 11,
+          "label": "12",
+          "startBeat": 37.5,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 14.825717703349282,
+          "endSeconds": 16.2072966507177,
+          "relativeStartSeconds": 14.605263157894736,
+          "startRelativeToReferenceSeconds": 14.615717703349281,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            14.825717703349282,
+            15.023086124401914,
+            15.220454545454546,
+            15.417822966507178,
+            15.61519138755981,
+            15.812559808612441,
+            16.00992822966507
+          ]
+        },
+        {
+          "index": 12,
+          "label": "13",
+          "startBeat": 41,
+          "length": 3.5,
+          "meter": [
+            7,
+            8
+          ],
+          "partial": false,
+          "startSeconds": 16.2072966507177,
+          "endSeconds": 17.588875598086123,
+          "relativeStartSeconds": 15.986842105263156,
+          "startRelativeToReferenceSeconds": 15.9972966507177,
+          "quarterBpm": 152,
+          "beatSeconds": [
+            16.2072966507177,
+            16.404665071770335,
+            16.602033492822965,
+            16.799401913875595,
+            16.99677033492823,
+            17.19413875598086,
+            17.391507177033493
+          ]
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 136.08247422680415,
+          "seconds": 0
+        },
+        {
+          "beat": 0.5,
+          "bpm": 152,
+          "seconds": 0.2204545454545454
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "midi-track-1",
+        "name": "electric bass",
+        "instrument": "bass",
+        "program": 33,
+        "percussion": false,
+        "notes": 67
+      },
+      {
+        "id": "midi-track-2",
+        "name": "Drums",
+        "instrument": "drums",
+        "program": 0,
+        "percussion": true,
+        "notes": 194
+      },
+      {
+        "id": "midi-track-3",
+        "name": "Elektrische gitaar",
+        "instrument": "guitar",
+        "program": 26,
+        "percussion": false,
+        "notes": 139
+      }
+    ]
+  },
+  "rawAudio": {
+    "filename": "proefmix.mp3",
+    "durationSeconds": 18.278395833333335,
+    "passes": [
+      {
+        "role": "mix",
+        "tracks": 3,
+        "events": 398,
+        "firstEvents": [
+          {
+            "onsetSeconds": 0.22529999911785126,
+            "offsetSeconds": 0.5170000195503235,
+            "pitch": 40,
+            "velocity": 105
+          },
+          {
+            "onsetSeconds": 0.2337000072002411,
+            "offsetSeconds": 0.5246999859809875,
+            "pitch": 47,
+            "velocity": 100
+          },
+          {
+            "onsetSeconds": 0.24169999361038208,
+            "offsetSeconds": 0.5232999920845032,
+            "pitch": 52,
+            "velocity": 100
+          }
+        ]
+      },
+      {
+        "role": "drums",
+        "tracks": 1,
+        "events": 152,
+        "firstEvents": [
+          {
+            "onsetSeconds": 0.22,
+            "offsetSeconds": 0.32,
+            "pitch": 36,
+            "velocity": 106
+          },
+          {
+            "onsetSeconds": 0.8,
+            "offsetSeconds": 0.9,
+            "pitch": 42,
+            "velocity": 98
+          },
+          {
+            "onsetSeconds": 1,
+            "offsetSeconds": 1.1,
+            "pitch": 38,
+            "velocity": 103
+          }
+        ]
+      },
+      {
+        "role": "bass",
+        "tracks": 2,
+        "events": 90,
+        "firstEvents": [
+          {
+            "onsetSeconds": 0.2101999968290329,
+            "offsetSeconds": 0.5187000036239624,
+            "pitch": 28,
+            "velocity": 113
+          },
+          {
+            "onsetSeconds": 0.557699978351593,
+            "offsetSeconds": 0.7677000164985657,
+            "pitch": 28,
+            "velocity": 98
+          },
+          {
+            "onsetSeconds": 0.7997000217437744,
+            "offsetSeconds": 1.0133999586105347,
+            "pitch": 31,
+            "velocity": 112
+          }
+        ]
+      },
+      {
+        "role": "other",
+        "tracks": 2,
+        "events": 170,
+        "firstEvents": [
+          {
+            "onsetSeconds": 0.2076999992132187,
+            "offsetSeconds": 0.48500001430511475,
+            "pitch": 40,
+            "velocity": 99
+          },
+          {
+            "onsetSeconds": 0.21170000731945038,
+            "offsetSeconds": 0.49320000410079956,
+            "pitch": 47,
+            "velocity": 93
+          },
+          {
+            "onsetSeconds": 0.21879999339580536,
+            "offsetSeconds": 0.508300006389618,
+            "pitch": 52,
+            "velocity": 90
+          }
+        ]
+      }
+    ],
+    "sha256": "c44c372eb78dafc3ca994c28e3ee1d9adaf39fbc45f3f3d3b5e92439a8970676"
+  },
+  "batch": {
+    "sessions": 1,
+    "requests": 4,
+    "roles": [
+      "mix",
+      "drums",
+      "bass",
+      "other"
+    ],
+    "launch": "Gedeelde Dettato-sessie gestart · 4 analyses…"
+  },
+  "edit": {
+    "part": "electric bass",
+    "beat": 0.5,
+    "fromMidi": 28,
+    "toMidi": 29,
+    "undo": true,
+    "rawAfterEdit": "c44c372eb78dafc3ca994c28e3ee1d9adaf39fbc45f3f3d3b5e92439a8970676",
+    "rawAfterUndo": "c44c372eb78dafc3ca994c28e3ee1d9adaf39fbc45f3f3d3b5e92439a8970676"
+  },
+  "pdf": [
+    {
+      "file": "proefmix – Drums.pdf",
+      "bytes": 103033,
+      "sha256": "cfd6e219ad44b4fdc634434e66116b853a46cdc87a0deaa006e3d23f57830d2a"
+    },
+    {
+      "file": "proefmix – Elektrische gitaar.pdf",
+      "bytes": 156350,
+      "sha256": "ea5ff2cd217a262af4a7c0eafd4d626534b43a8dc1addd90d7b001b83df381ff"
+    },
+    {
+      "file": "proefmix – electric bass.pdf",
+      "bytes": 109878,
+      "sha256": "0ef477ce8c108eb0a0e03a50b4d76123b56807d0bdf4d059a16e11fbaf60436a"
+    }
+  ],
+  "midi": [
+    {
+      "file": "proefmix – Drums.mid",
+      "bytes": 1822,
+      "sha256": "5334a45852fb9eb9f6af543c4633bc047437d1b73a2f20afd6cdf9051ddcfb23",
+      "bpm": 136.08250228505202,
+      "timeSignatures": [
+        {
+          "ticks": 0,
+          "meter": [
+            7,
+            8
+          ]
+        },
+        {
+          "ticks": 4800,
+          "meter": [
+            7,
+            8
+          ]
+        },
+        {
+          "ticks": 139200,
+          "meter": [
+            4,
+            4
+          ]
+        },
+        {
+          "ticks": 292800,
+          "meter": [
+            7,
+            8
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "name": "Drums",
+          "program": 0,
+          "percussion": true,
+          "notes": 194
+        }
+      ]
+    },
+    {
+      "file": "proefmix – Elektrische gitaar.mid",
+      "bytes": 1346,
+      "sha256": "05506637892d7a7481fe8448fd5eebe42a424f4a227bc1f34346f88cef5689d1",
+      "bpm": 136.08250228505202,
+      "timeSignatures": [
+        {
+          "ticks": 0,
+          "meter": [
+            7,
+            8
+          ]
+        },
+        {
+          "ticks": 4800,
+          "meter": [
+            7,
+            8
+          ]
+        },
+        {
+          "ticks": 139200,
+          "meter": [
+            4,
+            4
+          ]
+        },
+        {
+          "ticks": 292800,
+          "meter": [
+            7,
+            8
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "name": "Elektrische gitaar",
+          "program": 26,
+          "percussion": false,
+          "notes": 139
+        }
+      ]
+    },
+    {
+      "file": "proefmix – electric bass.mid",
+      "bytes": 748,
+      "sha256": "0fa892f9077d9ac1984a36058eb7f2c4aa51b1831fa1e0a86167e7487734206e",
+      "bpm": 136.08250228505202,
+      "timeSignatures": [
+        {
+          "ticks": 0,
+          "meter": [
+            7,
+            8
+          ]
+        },
+        {
+          "ticks": 4800,
+          "meter": [
+            7,
+            8
+          ]
+        },
+        {
+          "ticks": 139200,
+          "meter": [
+            4,
+            4
+          ]
+        },
+        {
+          "ticks": 292800,
+          "meter": [
+            7,
+            8
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "name": "electric bass",
+          "program": 33,
+          "percussion": false,
+          "notes": 67
+        }
+      ]
+    }
+  ],
+  "measurement": {
+    "file": "uitvoer-gecombineerd-voor-meting.mid",
+    "sha256": "fcae031bfb345e9ba1125c789925b67c39c54d27f4f5c8b47ac28ec0c8dace12",
+    "rhythmFile": "uitvoer-ritme-voor-meting.json"
+  },
+  "reopenedAudio": {
+    "file": "heropend-audio.guitarist",
+    "sha256": "c44c372eb78dafc3ca994c28e3ee1d9adaf39fbc45f3f3d3b5e92439a8970676"
+  },
+  "specialization": {
+    "Een gitaarlaag is naar noten omgezet": true,
+    "De partituur bevat een gitaarpartij met MIDI-programma 24–31": true
+  },
+  "portableExecutable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-release\\Guitarist-Companion-0.6d.28-Portable.exe",
+  "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+}

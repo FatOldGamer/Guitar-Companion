@@ -1,0 +1,1853 @@
+{
+  "toleranceMs": 80,
+  "tracks": [
+    {
+      "name": "Drums",
+      "channel": 9,
+      "program": 0,
+      "family": "drums",
+      "count": 31
+    },
+    {
+      "name": "synth lead",
+      "channel": 0,
+      "program": 80,
+      "family": "gm:80",
+      "count": 57
+    }
+  ],
+  "pitchAndOnset": {
+    "expected": 137,
+    "detected": 88,
+    "matched": 78,
+    "precision": 0.8863636363636364,
+    "recall": 0.5693430656934306,
+    "f1": 0.6933333333333334,
+    "meanOnsetErrorMs": 7.498807692307557,
+    "meanDurationErrorMs": 49.4736842105262
+  },
+  "pitchOnsetAndFamily": {
+    "expected": 137,
+    "detected": 88,
+    "matched": 21,
+    "precision": 0.23863636363636365,
+    "recall": 0.15328467153284672,
+    "f1": 0.18666666666666668,
+    "meanOnsetErrorMs": 10.454499999999836,
+    "meanDurationErrorMs": null
+  },
+  "pitchOnsetAndProgram": {
+    "expected": 137,
+    "detected": 88,
+    "matched": 21,
+    "precision": 0.23863636363636365,
+    "recall": 0.15328467153284672,
+    "f1": 0.18666666666666668,
+    "meanOnsetErrorMs": 10.454499999999836,
+    "meanDurationErrorMs": null
+  },
+  "byInstrument": {
+    "guitar": {
+      "expected": 48,
+      "detected": 0,
+      "matched": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "meanOnsetErrorMs": null,
+      "meanDurationErrorMs": null
+    },
+    "bass": {
+      "expected": 16,
+      "detected": 0,
+      "matched": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": 0,
+      "meanOnsetErrorMs": null,
+      "meanDurationErrorMs": null
+    },
+    "drums": {
+      "expected": 73,
+      "detected": 31,
+      "matched": 21,
+      "precision": 0.6774193548387096,
+      "recall": 0.2876712328767123,
+      "f1": 0.40384615384615385,
+      "meanOnsetErrorMs": 10.454499999999836,
+      "meanDurationErrorMs": null
+    },
+    "gm:80": {
+      "expected": 0,
+      "detected": 57,
+      "matched": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": 0,
+      "meanOnsetErrorMs": null,
+      "meanDurationErrorMs": null
+    }
+  },
+  "assignments": {
+    "guitar:30 -> gm:80:80": 41,
+    "bass:34 -> gm:80:80": 16,
+    "drums:0 -> drums:0": 21
+  },
+  "unmatchedExpected": [
+    {
+      "midi": 43,
+      "beat": 0,
+      "writtenDuration": 0.84,
+      "time": 0.21,
+      "duration": 0.42000000000000004,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 50,
+      "beat": 0.012,
+      "writtenDuration": 0.84,
+      "time": 0.216,
+      "duration": 0.42000000000000004,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 55,
+      "beat": 0.025,
+      "writtenDuration": 0.84,
+      "time": 0.2225,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 45,
+      "beat": 1.5,
+      "writtenDuration": 0.84,
+      "time": 0.96,
+      "duration": 0.4199999999999997,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 52,
+      "beat": 1.512,
+      "writtenDuration": 0.84,
+      "time": 0.966,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 57,
+      "beat": 1.525,
+      "writtenDuration": 0.84,
+      "time": 0.9724999999999999,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 40,
+      "beat": 3,
+      "writtenDuration": 0.84,
+      "time": 1.71,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 47,
+      "beat": 3.012,
+      "writtenDuration": 0.84,
+      "time": 1.716,
+      "duration": 0.42000000000000015,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 52,
+      "beat": 3.025,
+      "writtenDuration": 0.84,
+      "time": 1.7225,
+      "duration": 0.42000000000000015,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 42,
+      "beat": 4.5,
+      "writtenDuration": 0.84,
+      "time": 2.46,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 49,
+      "beat": 4.512,
+      "writtenDuration": 0.84,
+      "time": 2.4659999999999997,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 54,
+      "beat": 4.525,
+      "writtenDuration": 0.84,
+      "time": 2.4725,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 45,
+      "beat": 6,
+      "writtenDuration": 0.84,
+      "time": 3.21,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 52,
+      "beat": 6.012,
+      "writtenDuration": 0.84,
+      "time": 3.2159999999999997,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 57,
+      "beat": 6.025,
+      "writtenDuration": 0.84,
+      "time": 3.2225,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 47,
+      "beat": 7.5,
+      "writtenDuration": 0.84,
+      "time": 3.96,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 54,
+      "beat": 7.512,
+      "writtenDuration": 0.84,
+      "time": 3.9659999999999997,
+      "duration": 0.4200000000000004,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 59,
+      "beat": 7.525,
+      "writtenDuration": 0.84,
+      "time": 3.9725,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 47,
+      "beat": 9,
+      "writtenDuration": 0.84,
+      "time": 4.71,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 54,
+      "beat": 9.012,
+      "writtenDuration": 0.84,
+      "time": 4.716,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 59,
+      "beat": 9.025,
+      "writtenDuration": 0.84,
+      "time": 4.7225,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 49,
+      "beat": 10.5,
+      "writtenDuration": 0.84,
+      "time": 5.46,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 56,
+      "beat": 10.512,
+      "writtenDuration": 0.84,
+      "time": 5.466,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 61,
+      "beat": 10.525,
+      "writtenDuration": 0.84,
+      "time": 5.4725,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 43,
+      "beat": 12,
+      "writtenDuration": 0.84,
+      "time": 6.21,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 50,
+      "beat": 12.012,
+      "writtenDuration": 0.84,
+      "time": 6.216,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 55,
+      "beat": 12.025,
+      "writtenDuration": 0.84,
+      "time": 6.2225,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 45,
+      "beat": 13.5,
+      "writtenDuration": 0.84,
+      "time": 6.96,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 52,
+      "beat": 13.512,
+      "writtenDuration": 0.84,
+      "time": 6.966,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 57,
+      "beat": 13.525,
+      "writtenDuration": 0.84,
+      "time": 6.9725,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 40,
+      "beat": 15,
+      "writtenDuration": 0.84,
+      "time": 7.71,
+      "duration": 0.41999999999999904,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 47,
+      "beat": 15.012,
+      "writtenDuration": 0.84,
+      "time": 7.716,
+      "duration": 0.41999999999999904,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 52,
+      "beat": 15.025,
+      "writtenDuration": 0.84,
+      "time": 7.7225,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 42,
+      "beat": 16.5,
+      "writtenDuration": 0.84,
+      "time": 8.46,
+      "duration": 0.41999999999999815,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 49,
+      "beat": 16.512,
+      "writtenDuration": 0.84,
+      "time": 8.466000000000001,
+      "duration": 0.41999999999999815,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 54,
+      "beat": 16.525,
+      "writtenDuration": 0.84,
+      "time": 8.4725,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 45,
+      "beat": 18,
+      "writtenDuration": 0.84,
+      "time": 9.21,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 52,
+      "beat": 18.012,
+      "writtenDuration": 0.84,
+      "time": 9.216000000000001,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 57,
+      "beat": 18.025,
+      "writtenDuration": 0.84,
+      "time": 9.2225,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 47,
+      "beat": 19.5,
+      "writtenDuration": 0.84,
+      "time": 9.96,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 54,
+      "beat": 19.512,
+      "writtenDuration": 0.84,
+      "time": 9.966000000000001,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 59,
+      "beat": 19.525,
+      "writtenDuration": 0.84,
+      "time": 9.9725,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 43,
+      "beat": 21,
+      "writtenDuration": 0.84,
+      "time": 10.71,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 50,
+      "beat": 21.012,
+      "writtenDuration": 0.84,
+      "time": 10.716000000000001,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 55,
+      "beat": 21.025,
+      "writtenDuration": 0.84,
+      "time": 10.7225,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 45,
+      "beat": 22.5,
+      "writtenDuration": 0.84,
+      "time": 11.46,
+      "duration": 0.41999999999999993,
+      "velocity": 106,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 52,
+      "beat": 22.512,
+      "writtenDuration": 0.84,
+      "time": 11.466000000000001,
+      "duration": 0.41999999999999993,
+      "velocity": 104,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 57,
+      "beat": 22.525,
+      "writtenDuration": 0.84,
+      "time": 11.4725,
+      "duration": 0.41999999999999993,
+      "velocity": 103,
+      "family": "guitar",
+      "program": 30
+    },
+    {
+      "midi": 31,
+      "beat": 0,
+      "writtenDuration": 1.15,
+      "time": 0.21,
+      "duration": 0.575,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 33,
+      "beat": 1.5,
+      "writtenDuration": 1.15,
+      "time": 0.96,
+      "duration": 0.575,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 28,
+      "beat": 3,
+      "writtenDuration": 1.15,
+      "time": 1.71,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 30,
+      "beat": 4.5,
+      "writtenDuration": 1.15,
+      "time": 2.46,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 33,
+      "beat": 6,
+      "writtenDuration": 1.15,
+      "time": 3.21,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 35,
+      "beat": 7.5,
+      "writtenDuration": 1.15,
+      "time": 3.96,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 35,
+      "beat": 9,
+      "writtenDuration": 1.15,
+      "time": 4.71,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 37,
+      "beat": 10.5,
+      "writtenDuration": 1.15,
+      "time": 5.46,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 31,
+      "beat": 12,
+      "writtenDuration": 1.15,
+      "time": 6.21,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 33,
+      "beat": 13.5,
+      "writtenDuration": 1.15,
+      "time": 6.96,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 28,
+      "beat": 15,
+      "writtenDuration": 1.15,
+      "time": 7.71,
+      "duration": 0.5750000000000002,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 30,
+      "beat": 16.5,
+      "writtenDuration": 1.15,
+      "time": 8.46,
+      "duration": 0.5749999999999993,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 33,
+      "beat": 18,
+      "writtenDuration": 1.15,
+      "time": 9.21,
+      "duration": 0.5749999999999993,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 35,
+      "beat": 19.5,
+      "writtenDuration": 1.15,
+      "time": 9.96,
+      "duration": 0.5749999999999993,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 31,
+      "beat": 21,
+      "writtenDuration": 1.15,
+      "time": 10.71,
+      "duration": 0.5749999999999993,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 33,
+      "beat": 22.5,
+      "writtenDuration": 1.15,
+      "time": 11.46,
+      "duration": 0.5749999999999993,
+      "velocity": 97,
+      "family": "bass",
+      "program": 34
+    },
+    {
+      "midi": 42,
+      "beat": 0,
+      "writtenDuration": 0.16,
+      "time": 0.21,
+      "duration": 0.07999999999999999,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 49,
+      "beat": 0,
+      "writtenDuration": 0.54,
+      "time": 0.21,
+      "duration": 0.27000000000000013,
+      "velocity": 105,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 0.5,
+      "writtenDuration": 0.16,
+      "time": 0.45999999999999996,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 1,
+      "writtenDuration": 0.16,
+      "time": 0.71,
+      "duration": 0.07999999999999996,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 36,
+      "beat": 1.5,
+      "writtenDuration": 0.18,
+      "time": 0.96,
+      "duration": 0.09000000000000008,
+      "velocity": 105,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 38,
+      "beat": 1.5,
+      "writtenDuration": 0.17,
+      "time": 0.96,
+      "duration": 0.08499999999999996,
+      "velocity": 114,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 1.5,
+      "writtenDuration": 0.16,
+      "time": 0.96,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 2,
+      "writtenDuration": 0.16,
+      "time": 1.21,
+      "duration": 0.0800000000000003,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 2.5,
+      "writtenDuration": 0.16,
+      "time": 1.46,
+      "duration": 0.0800000000000003,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 3,
+      "writtenDuration": 0.16,
+      "time": 1.71,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 3.5,
+      "writtenDuration": 0.16,
+      "time": 1.96,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 4,
+      "writtenDuration": 0.16,
+      "time": 2.21,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 4.5,
+      "writtenDuration": 0.16,
+      "time": 2.46,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 5,
+      "writtenDuration": 0.16,
+      "time": 2.71,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 5.5,
+      "writtenDuration": 0.16,
+      "time": 2.96,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 36,
+      "beat": 6,
+      "writtenDuration": 0.18,
+      "time": 3.21,
+      "duration": 0.08999999999999986,
+      "velocity": 116,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 6,
+      "writtenDuration": 0.16,
+      "time": 3.21,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 6.5,
+      "writtenDuration": 0.16,
+      "time": 3.46,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 7,
+      "writtenDuration": 0.16,
+      "time": 3.71,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 7.5,
+      "writtenDuration": 0.16,
+      "time": 3.96,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 8,
+      "writtenDuration": 0.16,
+      "time": 4.21,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 8.5,
+      "writtenDuration": 0.16,
+      "time": 4.46,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 36,
+      "beat": 9,
+      "writtenDuration": 0.18,
+      "time": 4.71,
+      "duration": 0.08999999999999986,
+      "velocity": 116,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 9.5,
+      "writtenDuration": 0.16,
+      "time": 4.96,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 10,
+      "writtenDuration": 0.16,
+      "time": 5.21,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 10.5,
+      "writtenDuration": 0.16,
+      "time": 5.46,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 11,
+      "writtenDuration": 0.16,
+      "time": 5.71,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 11.5,
+      "writtenDuration": 0.16,
+      "time": 5.96,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 12.5,
+      "writtenDuration": 0.16,
+      "time": 6.46,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 13,
+      "writtenDuration": 0.16,
+      "time": 6.71,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 36,
+      "beat": 13.5,
+      "writtenDuration": 0.18,
+      "time": 6.96,
+      "duration": 0.08999999999999986,
+      "velocity": 105,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 38,
+      "beat": 13.5,
+      "writtenDuration": 0.17,
+      "time": 6.96,
+      "duration": 0.08499999999999996,
+      "velocity": 114,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 13.5,
+      "writtenDuration": 0.16,
+      "time": 6.96,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 14,
+      "writtenDuration": 0.16,
+      "time": 7.21,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 14.5,
+      "writtenDuration": 0.16,
+      "time": 7.46,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 15.5,
+      "writtenDuration": 0.16,
+      "time": 7.96,
+      "duration": 0.07999999999999918,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 16,
+      "writtenDuration": 0.16,
+      "time": 8.21,
+      "duration": 0.0799999999999983,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 16.5,
+      "writtenDuration": 0.16,
+      "time": 8.46,
+      "duration": 0.0799999999999983,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 17,
+      "writtenDuration": 0.16,
+      "time": 8.71,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 17.5,
+      "writtenDuration": 0.16,
+      "time": 8.96,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 36,
+      "beat": 18,
+      "writtenDuration": 0.18,
+      "time": 9.21,
+      "duration": 0.08999999999999986,
+      "velocity": 116,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 18.5,
+      "writtenDuration": 0.16,
+      "time": 9.46,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 19,
+      "writtenDuration": 0.16,
+      "time": 9.71,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 19.5,
+      "writtenDuration": 0.16,
+      "time": 9.96,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 20,
+      "writtenDuration": 0.16,
+      "time": 10.21,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 20.5,
+      "writtenDuration": 0.16,
+      "time": 10.46,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 21.5,
+      "writtenDuration": 0.16,
+      "time": 10.96,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 22,
+      "writtenDuration": 0.16,
+      "time": 11.21,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 38,
+      "beat": 22.5,
+      "writtenDuration": 0.17,
+      "time": 11.46,
+      "duration": 0.08500000000000085,
+      "velocity": 114,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 22.5,
+      "writtenDuration": 0.16,
+      "time": 11.46,
+      "duration": 0.08000000000000007,
+      "velocity": 94,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 23,
+      "writtenDuration": 0.16,
+      "time": 11.71,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    },
+    {
+      "midi": 42,
+      "beat": 23.5,
+      "writtenDuration": 0.16,
+      "time": 11.96,
+      "duration": 0.08000000000000007,
+      "velocity": 65,
+      "family": "drums",
+      "program": 0
+    }
+  ],
+  "unmatchedDetected": [
+    {
+      "midi": 44,
+      "time": 0.9704545,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 40,
+      "time": 2.4704544999999998,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 44,
+      "time": 2.4704544999999998,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 44,
+      "time": 3.9704544999999998,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 44,
+      "time": 5.4704545,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 44,
+      "time": 6.9704545,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 40,
+      "time": 8.4704545,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 44,
+      "time": 8.4704545,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 44,
+      "time": 9.9704545,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 44,
+      "time": 11.4704545,
+      "duration": 0.125,
+      "program": 0,
+      "family": "drums"
+    },
+    {
+      "midi": 31,
+      "time": 0.2204545,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 43,
+      "time": 0.2204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 50,
+      "time": 0.2204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 55,
+      "time": 0.2204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 33,
+      "time": 0.9704545,
+      "duration": 0.5,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 52,
+      "time": 0.9704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 57,
+      "time": 0.9704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 28,
+      "time": 1.7204545,
+      "duration": 0.4999999999999998,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 40,
+      "time": 1.7204545,
+      "duration": 0.3749999999999998,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 47,
+      "time": 1.7204545,
+      "duration": 0.3749999999999998,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 52,
+      "time": 1.7204545,
+      "duration": 0.3749999999999998,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 30,
+      "time": 2.4704544999999998,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 42,
+      "time": 2.4704544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 49,
+      "time": 2.4704544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 54,
+      "time": 2.4704544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 33,
+      "time": 3.2204544999999998,
+      "duration": 0.5,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 52,
+      "time": 3.2204544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 57,
+      "time": 3.2204544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 35,
+      "time": 3.9704544999999998,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 47,
+      "time": 3.9704544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 54,
+      "time": 3.9704544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 59,
+      "time": 3.9704544999999998,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 35,
+      "time": 4.7204545,
+      "duration": 0.5,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 47,
+      "time": 4.7204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 54,
+      "time": 4.7204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 59,
+      "time": 4.7204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 37,
+      "time": 5.4704545,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 49,
+      "time": 5.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 56,
+      "time": 5.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 61,
+      "time": 5.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 31,
+      "time": 6.2204545,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 50,
+      "time": 6.2204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 55,
+      "time": 6.2204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 33,
+      "time": 6.9704545,
+      "duration": 0.5,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 52,
+      "time": 6.9704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 57,
+      "time": 6.9704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 28,
+      "time": 7.7204545,
+      "duration": 0.5000000000000009,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 40,
+      "time": 7.7204545,
+      "duration": 0.3750000000000009,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 47,
+      "time": 7.7204545,
+      "duration": 0.3750000000000009,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 52,
+      "time": 7.7204545,
+      "duration": 0.3750000000000009,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 30,
+      "time": 8.4704545,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 42,
+      "time": 8.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 49,
+      "time": 8.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 54,
+      "time": 8.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 33,
+      "time": 9.2204545,
+      "duration": 0.5,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 52,
+      "time": 9.2204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 57,
+      "time": 9.2204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 35,
+      "time": 9.9704545,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 47,
+      "time": 9.9704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 54,
+      "time": 9.9704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 59,
+      "time": 9.9704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 31,
+      "time": 10.7204545,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 50,
+      "time": 10.7204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 55,
+      "time": 10.7204545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 33,
+      "time": 11.4704545,
+      "duration": 0.625,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 52,
+      "time": 11.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    },
+    {
+      "midi": 57,
+      "time": 11.4704545,
+      "duration": 0.375,
+      "program": 80,
+      "family": "gm:80"
+    }
+  ],
+  "rhythm": {
+    "firstDownbeatErrorMs": 10.454545454545439,
+    "downbeats": {
+      "expected": 8,
+      "detected": 7,
+      "matched": 7,
+      "meanErrorMs": 10.454545454545451
+    },
+    "beats": {
+      "expected": 48,
+      "detected": 49,
+      "matched": 48,
+      "meanErrorMs": 10.454545454545302
+    },
+    "pickupExpected": 0,
+    "pickupDetected": 0,
+    "meters": [
+      {
+        "startSeconds": 0,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 0.2204545454545454,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 1.7204545454545455,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 3.2204545454545452,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 4.720454545454546,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 6.220454545454546,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 7.720454545454546,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 9.220454545454546,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 10.720454545454546,
+        "meter": [
+          6,
+          8
+        ],
+        "expected": [
+          6,
+          8
+        ],
+        "correct": true
+      }
+    ]
+  }
+}

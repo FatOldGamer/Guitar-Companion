@@ -1,0 +1,455 @@
+{
+  "status": "passed",
+  "version": "0.6.0-d.28",
+  "packaged": true,
+  "visible": true,
+  "settings": {
+    "profile": "mix",
+    "inferMeter": false,
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "tempoMode": "manual",
+  "reference": {
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ]
+  },
+  "source": {
+    "filename": "proefmix.wav",
+    "sha256Before": "87b81430b459ecdcee07ac7e548ecc2a79209646ed62f226a124a34076c5820f",
+    "sha256After": "87b81430b459ecdcee07ac7e548ecc2a79209646ed62f226a124a34076c5820f"
+  },
+  "progress": [
+    {
+      "phase": "prepare",
+      "state": "running",
+      "detail": "De opname wordt lokaal voorbereid.",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 1
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "De lokale audioherkenner wordt geladen…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 7
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 70
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 1000
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 2001
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 3014
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 4028
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 5040
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 6054
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 7064
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 8069
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 9072
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 10081
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 11091
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 12106
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 13120
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 14135
+    },
+    {
+      "phase": "recognize",
+      "state": "running",
+      "detail": "Gedeelde Dettato-sessie gestart · 1 analyse…",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 15139
+    },
+    {
+      "phase": "done",
+      "state": "completed",
+      "detail": "De herkende instrumentpartijen worden geopend.",
+      "jobId": "d07fa263-a080-4c18-b451-81044863028b",
+      "elapsedMs": 15377
+    }
+  ],
+  "ensemble": {
+    "tabs": [
+      "Drums",
+      "piano"
+    ],
+    "names": [
+      "Drums",
+      "piano"
+    ],
+    "ids": [
+      "midi-track-1",
+      "midi-track-2"
+    ],
+    "view": "ensemble"
+  },
+  "saved": {
+    "tempo": 120,
+    "meter": [
+      4,
+      4
+    ],
+    "measures": 5,
+    "warnings": [
+      "Concept uit audio. Controleer instrumentnamen, toonhoogten en ritme aan de opname."
+    ],
+    "origin": {
+      "filename": "proefmix.wav",
+      "format": "Audio",
+      "method": "Dettato"
+    },
+    "rhythm": {
+      "firstDownbeatSeconds": 0,
+      "firstFullMeasureSeconds": 0,
+      "firstNoteSeconds": 0.125,
+      "pickupBeats": 0,
+      "measures": [
+        {
+          "index": 0,
+          "label": "1",
+          "startBeat": 0,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 0,
+          "endSeconds": 2,
+          "relativeStartSeconds": 0,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            0,
+            0.5,
+            1,
+            1.5
+          ]
+        },
+        {
+          "index": 1,
+          "label": "2",
+          "startBeat": 4,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 2,
+          "endSeconds": 4,
+          "relativeStartSeconds": 2,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            2,
+            2.5,
+            3,
+            3.5
+          ]
+        },
+        {
+          "index": 2,
+          "label": "3",
+          "startBeat": 8,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 4,
+          "endSeconds": 6,
+          "relativeStartSeconds": 4,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            4,
+            4.5,
+            5,
+            5.5
+          ]
+        },
+        {
+          "index": 3,
+          "label": "4",
+          "startBeat": 12,
+          "length": 4,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": false,
+          "startSeconds": 6,
+          "endSeconds": 8,
+          "relativeStartSeconds": 6,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            6,
+            6.5,
+            7,
+            7.5
+          ]
+        },
+        {
+          "index": 4,
+          "label": "5",
+          "startBeat": 16,
+          "length": 0.25,
+          "meter": [
+            4,
+            4
+          ],
+          "partial": true,
+          "startSeconds": 8,
+          "endSeconds": 8.125,
+          "relativeStartSeconds": 8,
+          "startRelativeToReferenceSeconds": null,
+          "quarterBpm": 120,
+          "beatSeconds": [
+            8
+          ]
+        }
+      ],
+      "tempoMarkers": [
+        {
+          "beat": 0,
+          "bpm": 120,
+          "seconds": 0
+        }
+      ]
+    },
+    "parts": [
+      {
+        "id": "midi-track-1",
+        "name": "Drums",
+        "instrument": "drums",
+        "program": 0,
+        "percussion": true,
+        "notes": 58
+      },
+      {
+        "id": "midi-track-2",
+        "name": "piano",
+        "instrument": "other",
+        "program": 0,
+        "percussion": false,
+        "notes": 68
+      }
+    ]
+  },
+  "rawAudio": {
+    "filename": "proefmix.wav",
+    "durationSeconds": 8.65,
+    "passes": [
+      {
+        "role": "mix",
+        "tracks": 2,
+        "events": 126,
+        "firstEvents": [
+          {
+            "onsetSeconds": 0.12439999729394913,
+            "offsetSeconds": 0.516700029373169,
+            "pitch": 36,
+            "velocity": 117
+          },
+          {
+            "onsetSeconds": 0.1307000070810318,
+            "offsetSeconds": 0.3434000015258789,
+            "pitch": 55,
+            "velocity": 113
+          },
+          {
+            "onsetSeconds": 0.2484000027179718,
+            "offsetSeconds": 0.534500002861023,
+            "pitch": 72,
+            "velocity": 108
+          }
+        ]
+      }
+    ],
+    "sha256": "47932512ab61a53e408188a4d7f51ae74ac97b03794106df380261a54772af73"
+  },
+  "batch": {
+    "sessions": 1,
+    "requests": 1,
+    "roles": [
+      "mix"
+    ],
+    "launch": "Gedeelde Dettato-sessie gestart · 1 analyse…"
+  },
+  "edit": {
+    "part": "piano",
+    "beat": 0.25,
+    "fromMidi": 36,
+    "toMidi": 37,
+    "undo": true,
+    "rawAfterEdit": "47932512ab61a53e408188a4d7f51ae74ac97b03794106df380261a54772af73",
+    "rawAfterUndo": "47932512ab61a53e408188a4d7f51ae74ac97b03794106df380261a54772af73"
+  },
+  "pdf": [
+    {
+      "file": "proefmix – Drums.pdf",
+      "bytes": 49905,
+      "sha256": "5bc58427d198b7b68a86b99413799a1b57c9af832e75824c31f49536c07aeacb"
+    },
+    {
+      "file": "proefmix – piano.pdf",
+      "bytes": 48033,
+      "sha256": "8951a63c6095e061c780ef5ccd476b97a3a0c46f73ff06367b28c98ef0d8eef2"
+    }
+  ],
+  "midi": [
+    {
+      "file": "proefmix – Drums.mid",
+      "bytes": 614,
+      "sha256": "ff77e99d540407961831e3a2908958fd27f9c3eb29c08bdb45fd49991d3c7a64",
+      "bpm": 120,
+      "timeSignatures": [
+        {
+          "ticks": 0,
+          "meter": [
+            4,
+            4
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "name": "Drums",
+          "program": 0,
+          "percussion": true,
+          "notes": 58
+        }
+      ]
+    },
+    {
+      "file": "proefmix – piano.mid",
+      "bytes": 690,
+      "sha256": "f53f37151f84e49ad4a9d4f6634cb60d7e2fc27e1e0dfbf11817559c3cf9d323",
+      "bpm": 120,
+      "timeSignatures": [
+        {
+          "ticks": 0,
+          "meter": [
+            4,
+            4
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "name": "piano",
+          "program": 0,
+          "percussion": false,
+          "notes": 68
+        }
+      ]
+    }
+  ],
+  "measurement": {
+    "file": "uitvoer-gecombineerd-voor-meting.mid",
+    "sha256": "37509d2792be1804befacdd0f00a409cbff0b6e18a713a3369767f3fc1b3625b",
+    "rhythmFile": "uitvoer-ritme-voor-meting.json"
+  },
+  "reopenedAudio": {
+    "file": "heropend-audio.guitarist",
+    "sha256": "47932512ab61a53e408188a4d7f51ae74ac97b03794106df380261a54772af73"
+  },
+  "specialization": null,
+  "portableExecutable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-release\\Guitarist-Companion-0.6d.28-Portable.exe",
+  "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+}

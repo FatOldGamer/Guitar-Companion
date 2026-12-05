@@ -1,0 +1,319 @@
+{
+  "status": "passed",
+  "startedUtc": "2026-12-05T17:55:14.1892528+00:00",
+  "version": "0.6d.28",
+  "executable": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-release\\Guitarist-Companion-0.6d.28-Portable.exe",
+  "checksums": "D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-release\\SHA256SUMS.txt",
+  "sha256Before": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+  "expectedSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+  "cases": [
+    {
+      "id": "audio-rock-68",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-profile=rock",
+        "--audio-auto-tempo",
+        "--audio-infer-meter",
+        "--audio-audit-6-8",
+        "--audio-transcription-fixture=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\audio-repertoire-fixtures\\rock-68\\proefmix.mp3",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-rock-68"
+      ],
+      "output": "audio-rock-68",
+      "startedUtc": "2026-12-05T17:55:14.3039986+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-rock-68.stdout.log",
+      "stderr": "audio-rock-68.stderr.log",
+      "reports": [
+        {
+          "file": "audio-rock-68\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 26476,
+      "finishedUtc": "2026-12-05T17:57:35.2724181+00:00"
+    },
+    {
+      "id": "audio-rock",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-profile=rock",
+        "--audio-auto-tempo",
+        "--audio-infer-meter",
+        "--audio-transcription-fixture=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\audio-repertoire-fixtures\\rock\\proefmix.mp3",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-rock"
+      ],
+      "output": "audio-rock",
+      "startedUtc": "2026-12-05T17:55:15.4270576+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-rock.stdout.log",
+      "stderr": "audio-rock.stderr.log",
+      "reports": [
+        {
+          "file": "audio-rock\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 36104,
+      "finishedUtc": "2026-12-05T17:57:46.2526894+00:00"
+    },
+    {
+      "id": "audio-orchestra",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-profile=orchestra",
+        "--audio-auto-tempo",
+        "--audio-transcription-fixture=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\audio-repertoire-fixtures\\orkest\\proefmix.mp3",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-orchestra"
+      ],
+      "output": "audio-orchestra",
+      "startedUtc": "2026-12-05T17:57:36.3296649+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-orchestra.stdout.log",
+      "stderr": "audio-orchestra.stderr.log",
+      "reports": [
+        {
+          "file": "audio-orchestra\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 9068,
+      "finishedUtc": "2026-12-05T17:59:11.8278058+00:00"
+    },
+    {
+      "id": "audio-solo",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-profile=solo-violin",
+        "--audio-auto-tempo",
+        "--audio-transcription-fixture=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\audio-repertoire-fixtures\\viool\\proefmix.mp3",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-solo"
+      ],
+      "output": "audio-solo",
+      "startedUtc": "2026-12-05T17:57:47.2656925+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-solo.stdout.log",
+      "stderr": "audio-solo.stderr.log",
+      "reports": [
+        {
+          "file": "audio-solo\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 32424,
+      "finishedUtc": "2026-12-05T17:59:12.8735354+00:00"
+    },
+    {
+      "id": "audio-solo-anker",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-profile=solo-violin",
+        "--audio-auto-tempo",
+        "--audio-transcription-fixture=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\audio-repertoire-fixtures\\viool\\proefmix.mp3",
+        "--audio-audit-raw",
+        "--audio-first-downbeat=1.089",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-solo-anker"
+      ],
+      "output": "audio-solo-anker",
+      "startedUtc": "2026-12-05T17:59:12.8371595+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-solo-anker.stdout.log",
+      "stderr": "audio-solo-anker.stderr.log",
+      "reports": [
+        {
+          "file": "audio-solo-anker\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 36084,
+      "finishedUtc": "2026-12-05T18:00:36.8347134+00:00"
+    },
+    {
+      "id": "audio-mp3",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-auto-tempo",
+        "--audio-cancel",
+        "--audio-transcription-fixture=D:\\Codex\\Guitar Companion\\Versies\\0.6d.26\\verification\\windows\\audio-mp3\\proefbron\\proefmix.mp3",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-mp3"
+      ],
+      "output": "audio-mp3",
+      "startedUtc": "2026-12-05T17:59:13.8852291+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-mp3.stdout.log",
+      "stderr": "audio-mp3.stderr.log",
+      "reports": [
+        {
+          "file": "audio-mp3\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 32312,
+      "finishedUtc": "2026-12-05T18:00:37.8843952+00:00"
+    },
+    {
+      "id": "audio-wav",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-transcription-fixture=D:\\Codex\\Guitar Companion\\Versies\\0.6d.26\\verification\\windows\\audio-wav\\proefbron\\proefmix.wav",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-wav"
+      ],
+      "output": "audio-wav",
+      "startedUtc": "2026-12-05T18:00:37.8495814+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-wav.stdout.log",
+      "stderr": "audio-wav.stderr.log",
+      "reports": [
+        {
+          "file": "audio-wav\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 32728,
+      "finishedUtc": "2026-12-05T18:01:48.5256303+00:00"
+    },
+    {
+      "id": "audio-meerpartijen",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-transcription-fixture=D:\\Codex\\Guitar Companion\\Versies\\0.6d.26\\verification\\windows\\audio-meerpartijen\\proefbron\\proefmix.wav",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-meerpartijen"
+      ],
+      "output": "audio-meerpartijen",
+      "startedUtc": "2026-12-05T18:00:38.8995257+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-meerpartijen.stdout.log",
+      "stderr": "audio-meerpartijen.stderr.log",
+      "reports": [
+        {
+          "file": "audio-meerpartijen\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 33176,
+      "finishedUtc": "2026-12-05T18:01:52.3341044+00:00"
+    },
+    {
+      "id": "audio-solo-publiek",
+      "sha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+      "arguments": [
+        "--self-test",
+        "--visible-tool-windows",
+        "--force-device-scale-factor=1",
+        "--accept-audit-audio-transcription",
+        "--audio-profile=solo-violin",
+        "--audio-auto-tempo",
+        "--audio-transcription-fixture=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\audio-repertoire-fixtures\\viool-publiek\\Bach BWV 1004 - Allemanda (20s).mp3",
+        "--audio-audit-raw",
+        "--smoke-out=D:\\Gitaar\\CODEX\\Guitarist-Companion-0.6d.5\\.local\\portable-06d28-verification\\windows\\audio-solo-publiek"
+      ],
+      "output": "audio-solo-publiek",
+      "startedUtc": "2026-12-05T18:01:49.5462044+00:00",
+      "status": "passed",
+      "visible": true,
+      "exitCode": 0,
+      "stdout": "audio-solo-publiek.stdout.log",
+      "stderr": "audio-solo-publiek.stderr.log",
+      "reports": [
+        {
+          "file": "audio-solo-publiek\\audit-audio-transcription.json",
+          "status": "passed",
+          "visible": true,
+          "version": "0.6.0-d.28",
+          "packaged": true,
+          "portableSha256": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920"
+        }
+      ],
+      "pid": 36080,
+      "finishedUtc": "2026-12-05T18:02:41.1430960+00:00"
+    }
+  ],
+  "sha256After": "cd4d7633c74671aa577c4c74a569f315378e281490adda02f26c696b97298920",
+  "finishedUtc": "2026-12-05T18:02:42.7185667+00:00"
+}

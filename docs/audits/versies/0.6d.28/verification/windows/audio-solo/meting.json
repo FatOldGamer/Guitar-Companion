@@ -1,0 +1,207 @@
+{
+  "toleranceMs": 80,
+  "tracks": [
+    {
+      "name": "Viool",
+      "channel": 0,
+      "program": 40,
+      "family": "gm:40",
+      "count": 44
+    }
+  ],
+  "pitchAndOnset": {
+    "expected": 44,
+    "detected": 44,
+    "matched": 44,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "meanOnsetErrorMs": 18.748881375803727,
+    "meanDurationErrorMs": 45.56204568881895
+  },
+  "pitchOnsetAndFamily": {
+    "expected": 44,
+    "detected": 44,
+    "matched": 44,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "meanOnsetErrorMs": 18.748881375803727,
+    "meanDurationErrorMs": 45.56204568881895
+  },
+  "pitchOnsetAndProgram": {
+    "expected": 44,
+    "detected": 44,
+    "matched": 44,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "meanOnsetErrorMs": 18.748881375803727,
+    "meanDurationErrorMs": 45.56204568881895
+  },
+  "byInstrument": {
+    "gm:40": {
+      "expected": 44,
+      "detected": 44,
+      "matched": 44,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "meanOnsetErrorMs": 18.748881375803727,
+      "meanDurationErrorMs": 45.56204568881895
+    }
+  },
+  "assignments": {
+    "gm:40:40 -> gm:40:40": 44
+  },
+  "unmatchedExpected": [],
+  "unmatchedDetected": [],
+  "rhythm": {
+    "firstDownbeatErrorMs": 15.280862447634824,
+    "downbeats": {
+      "expected": 10,
+      "detected": 9,
+      "matched": 9,
+      "meanErrorMs": 12.970420603253165
+    },
+    "beats": {
+      "expected": 31,
+      "detected": 32,
+      "matched": 30,
+      "meanErrorMs": 19.269152115331686
+    },
+    "pickupExpected": 1,
+    "pickupDetected": 1,
+    "meters": [
+      {
+        "startSeconds": 0,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": null,
+        "correct": false
+      },
+      {
+        "startSeconds": 1.1045454545454545,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 3.3431818181818183,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 5.463636363636365,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 7.425000000000001,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 9.219886363636364,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 10.950000000000001,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 12.605303030303032,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 14.454545454545457,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 16.54318181818182,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      },
+      {
+        "startSeconds": 18.897727272727277,
+        "meter": [
+          3,
+          4
+        ],
+        "expected": [
+          3,
+          4
+        ],
+        "correct": true
+      }
+    ]
+  }
+}
